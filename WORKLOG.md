@@ -77,3 +77,19 @@
 ### Current destination status
 - This audit and porting plan are recorded before the first application-code transfer.
 - Destination currently contains only this `WORKLOG.md`; no application files have been copied yet.
+
+
+## 2026-11-21 — Start of source port into MyWebApp
+
+### Transfer scope
+- Port the version-aligned Orchard backend and `MyWebApp.Content` module from the inspected source branch.
+- Port the independent `NewCms/` frontend as the destination Next.js frontend; do not bring over the legacy `MyWebApp/frontend/` as the active UI.
+- Keep the destination layout under `MyWebApp/`: solution at the root, backend host under `Server/`, Orchard module under `Modules/MyWebApp.Content/`, and Next.js app under `Frontend/`.
+- Adapt project references, frontend build target, static export path and CI workflow to the destination layout; preserve Orchard `/Admin` and NewCms `/management/`.
+- Copy the source project tracker into the destination project as `MyWebApp/PROJECT_TRACKER.md` for task continuity; keep this root `WORKLOG.md` as the destination repository's authoritative development log.
+
+### Safety and validation
+- Source contains no solution file, so create a new `MyWebApp.sln`.
+- Source log says latest NewCms TypeScript/.NET builds, API tests and SQL migration verification are pending; do not represent them as passed.
+- Do not execute/apply SQL migrations during the source transfer.
+- Do not copy any source secrets; keep connection strings as placeholders and use environment/secret configuration.
