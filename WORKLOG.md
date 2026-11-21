@@ -18,17 +18,22 @@
 ### Repository inspection
 - The target repository exists and the connected GitHub account has push/admin permissions.
 - The repository was empty at inspection time; it had no initial commit or source tree.
-- No authoritative latest Work Log document or exact `newcms` source package was found in the accessible project files during this handoff.
+- No authoritative latest Work Log document or exact `newcms` source package was found in the accessible project files during the initial handoff.
 
 ### Current status
 - This log is the first repository commit and records the handoff before implementation.
 - No application code, project files, solution files, or UI assets have been fabricated or claimed as migrated.
-- Implementation is pending confirmation/access to the exact latest Work Log and the `newcms` baseline source, so the solution can preserve the agreed architecture and UI rather than reconstructing it from guesses.
+- Implementation was held pending the exact latest Work Log and the `newcms` baseline source.
 
-### Next steps
-1. Reconcile this handoff with the latest authoritative Work Log and source baseline.
-2. Inspect the current Orchard Core version and choose compatible .NET/Next.js versions.
-3. Create `MyWebApp/MyWebApp.sln`, the backend projects, and the Next.js frontend.
-4. Port/adapt the `newcms` UI into the modular Orchard Core content-driven structure.
-5. Implement and verify the agreed authentication, CAPTCHA, ordering, and content features.
-6. Append a dated entry here for every meaningful implementation step, including tests and outcomes.
+## 2026-11-21 — Source baseline supplied
+
+### User-provided source
+- Source repository: https://github.com/shojaeenia/ehs-erp/tree/feature/newcms
+- Source repository/branch is now identified as the authoritative `newcms` baseline supplied for inspection.
+- Next action: inspect its tree, recent history, existing Work Log(s), solution/project layout, framework versions, and UI assets before deciding what to port.
+
+### Scope and guardrails
+- Keep the destination project in `shojaeenia/Orchard` under `MyWebApp/`.
+- Preserve source provenance; do not blindly copy unrelated ERP modules.
+- Record architecture decisions, porting steps, and verification outcomes in this Work Log before/while implementing them.
+- No destination application files have yet been created in this step.
