@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent,useEffect,useState } from "react";
 type Slide={id:number;eyebrowFa:string;eyebrowEn:string;eyebrowAr?:string;titleLine1Fa:string;titleLine1En:string;titleLine1Ar?:string;titleLine2Fa:string;titleLine2En:string;titleLine2Ar?:string;bodyFa:string;bodyEn:string;bodyAr?:string;primaryLabelFa?:string;primaryLabelEn?:string;primaryLabelAr?:string;primaryUrl?:string;secondaryLabelFa?:string;secondaryLabelEn?:string;secondaryLabelAr?:string;secondaryUrl?:string;mediaType:string;mediaUrl:string;posterUrl?:string;mediaAltFa:string;mediaAltEn:string;mediaAltAr?:string;overlayPosition:string;effect:string;displayOrder:number;isPublished:boolean};
-type Product={id:number;nameFa:string;nameEn:string;nameAr?:string;descriptionFa?:string;descriptionEn?:string;descriptionAr?:string;groupNameFa?:string;groupNameEn?:string;groupNameAr?:string;imageUrl?:string};
+type Product={id:string;nameFa:string;nameEn:string;nameAr?:string;descriptionFa?:string;descriptionEn?:string;descriptionAr?:string;groupNameFa?:string;groupNameEn?:string;groupNameAr?:string;imageUrl?:string};
 type Setting={siteName:string;tagline?:string;phone?:string;secondaryPhone?:string;email?:string;address?:string;whatsAppUrl?:string;instagramUrl?:string;telegramUrl?:string;linkedInUrl?:string;facebookUrl?:string;xUrl?:string;footerText?:string;navHome?:string;navAbout?:string;navServices?:string;navProducts?:string;navTestimonials?:string;navContact?:string;heroCta?:string;about?:string;aboutTitle?:string;aboutText?:string;products?:string;productsTitle?:string;contact?:string;contactTitle?:string;contactText?:string;send?:string;more?:string;aboutFeature1?:string;aboutFeature2?:string;feature1?:string;feature2?:string;cta?:string;ctaText?:string;messageSent?:string;messageError?:string;servicesEyebrow?:string;servicesTitle?:string;service1Title?:string;service1Text?:string;service2Title?:string;service2Text?:string;service3Title?:string;service3Text?:string;service4Title?:string;service4Text?:string;approachEyebrow?:string;approachTitle?:string;approachText?:string;ctaButton?:string;addressLabel?:string;phoneLabel?:string;emailLabel?:string;namePlaceholder?:string;emailPlaceholder?:string;phonePlaceholder?:string;subjectPlaceholder?:string;messagePlaceholder?:string;loginLabel?:string;ordersLabel?:string;quickLinksLabel?:string;customerAccessLabel?:string};
 type CultureResponse={culture:string;supportedCultures:string[]};
 const textField=(value:any)=>typeof value?.text==="string"?value.text:"";
@@ -37,22 +37,65 @@ export default function HomePage(){
           ordersLabel { text } quickLinksLabel { text } customerAccessLabel { text }
         }
       }
+      heroSlide(where: { localization: { culture: $culture } }) {
+        contentItemId displayText
+        heroSlide {
+          eyebrow { text } title { text } subtitle { text } description { text }
+          mediaType { text } displayMode { text } animation { text } transitionEffect { text }
+          textPosition { text } animationDuration { text } overlayOpacity { text } autoplay { text }
+          displayOrder { text } primaryButtonLabel { text } primaryButtonUrl { text }
+          secondaryButtonLabel { text } secondaryButtonUrl { text }
+          media { files { url } } poster { files { url } }
+        }
+      }
+      product(where: { localization: { culture: $culture } }) {
+        contentItemId displayText
+        product {
+          sku { text } summary { text } description { text } badge { text } displayOrder { text }
+          primaryImage { files { url } }
+        }
+      }
+      testimonial(where: { localization: { culture: $culture } }) {
+        contentItemId displayText
+        testimonial {
+          customerName { text } role { text } quote { text } rating { text } displayOrder { text }
+          avatar { files { url } }
+        }
+      }
     }`;
     const result=await fetch("/api/graphql",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,variables:{culture:selected}})});
     if(result.ok){
       const payload=await result.json();
-      const config=payload.data?.siteConfiguration?.[0]?.siteConfiguration;
+      const data=payload.data;
+      const config=data?.siteConfiguration?.[0]?.siteConfiguration;
       if(config){
         const mapped:Record<string,string>={};
         for(const [key,value] of Object.entries(config))mapped[key]=textField(value);
         setSettings({siteName:mapped.brandName||"",tagline:mapped.tagline,phone:mapped.phone,secondaryPhone:mapped.secondaryPhone,email:mapped.email,address:mapped.address,whatsAppUrl:mapped.whatsAppUrl,instagramUrl:mapped.instagramUrl,telegramUrl:mapped.telegramUrl,linkedInUrl:mapped.linkedInUrl,facebookUrl:mapped.facebookUrl,xUrl:mapped.xUrl,footerText:mapped.footerText,
           navHome:mapped.navHome,navAbout:mapped.navAbout,navServices:mapped.navServices,navProducts:mapped.navProducts,navTestimonials:mapped.navTestimonials,navContact:mapped.navContact,heroCta:mapped.heroCta,about:mapped.about,aboutTitle:mapped.aboutTitle,aboutText:mapped.aboutText,products:mapped.products,productsTitle:mapped.productsTitle,contact:mapped.contact,contactTitle:mapped.contactTitle,contactText:mapped.contactText,send:mapped.send,more:mapped.more,aboutFeature1:mapped.aboutFeature1,aboutFeature2:mapped.aboutFeature2,feature1:mapped.feature1,feature2:mapped.feature2,cta:mapped.cta,ctaText:mapped.ctaText,messageSent:mapped.messageSent,messageError:mapped.messageError,servicesEyebrow:mapped.servicesEyebrow,servicesTitle:mapped.servicesTitle,service1Title:mapped.service1Title,service1Text:mapped.service1Text,service2Title:mapped.service2Title,service2Text:mapped.service2Text,service3Title:mapped.service3Title,service3Text:mapped.service3Text,service4Title:mapped.service4Title,service4Text:mapped.service4Text,approachEyebrow:mapped.approachEyebrow,approachTitle:mapped.approachTitle,approachText:mapped.approachText,ctaButton:mapped.ctaButton,addressLabel:mapped.addressLabel,phoneLabel:mapped.phoneLabel,emailLabel:mapped.emailLabel,namePlaceholder:mapped.namePlaceholder,emailPlaceholder:mapped.emailPlaceholder,phonePlaceholder:mapped.phonePlaceholder,subjectPlaceholder:mapped.subjectPlaceholder,messagePlaceholder:mapped.messagePlaceholder,loginLabel:mapped.loginLabel,ordersLabel:mapped.ordersLabel,quickLinksLabel:mapped.quickLinksLabel,customerAccessLabel:mapped.customerAccessLabel});
       }
+      const slidesFromCms=(data?.heroSlide||[]).map((item:any,index:number)=>{
+        const h=item.heroSlide||{};const media=h.media?.files?.[0]?.url||"";
+        return {id:index+1,eyebrowFa:textField(h.eyebrow),eyebrowEn:textField(h.eyebrow),eyebrowAr:textField(h.eyebrow),
+          titleLine1Fa:textField(h.title),titleLine1En:textField(h.title),titleLine1Ar:textField(h.title),
+          titleLine2Fa:textField(h.subtitle),titleLine2En:textField(h.subtitle),titleLine2Ar:textField(h.subtitle),
+          bodyFa:textField(h.description),bodyEn:textField(h.description),bodyAr:textField(h.description),
+          primaryLabelFa:textField(h.primaryButtonLabel),primaryLabelEn:textField(h.primaryButtonLabel),primaryLabelAr:textField(h.primaryButtonLabel),
+          primaryUrl:textField(h.primaryButtonUrl),secondaryLabelFa:textField(h.secondaryButtonLabel),secondaryLabelEn:textField(h.secondaryButtonLabel),secondaryLabelAr:textField(h.secondaryButtonLabel),
+          secondaryUrl:textField(h.secondaryButtonUrl),mediaType:textField(h.mediaType)||"image",mediaUrl:media,posterUrl:h.poster?.files?.[0]?.url||"",
+          mediaAltFa:textField(h.title),mediaAltEn:textField(h.title),mediaAltAr:textField(h.title),overlayPosition:textField(h.textPosition)||"right",
+          effect:textField(h.animation)||textField(h.transitionEffect)||"none",displayOrder:Number(textField(h.displayOrder)||index+1),isPublished:true};
+      }).sort((a:any,b:any)=>a.displayOrder-b.displayOrder);
+      setSlides(slidesFromCms);setActiveSlide(0);
+      const productsFromCms=(data?.product||[]).map((item:any)=>({id:item.contentItemId,nameFa:item.displayText,nameEn:item.displayText,nameAr:item.displayText,
+        descriptionFa:textField(item.product?.description)||textField(item.product?.summary),descriptionEn:textField(item.product?.description)||textField(item.product?.summary),
+        descriptionAr:textField(item.product?.description)||textField(item.product?.summary),imageUrl:item.product?.primaryImage?.files?.[0]?.url||""}));
+      setProducts(productsFromCms);
+      const testimonialsFromCms=(data?.testimonial||[]).map((item:any)=>({id:item.contentItemId,displayText:item.displayText,content:{Testimonial:{
+        Quote:{Text:textField(item.testimonial?.quote)},CustomerName:{Text:textField(item.testimonial?.customerName)},CustomerRole:{Text:textField(item.testimonial?.role)}}}}));
+      setTestimonials(testimonialsFromCms);
     }
   }).catch(()=>{});
-  fetch("/api/newcms/hero-slides").then(r=>r.ok?r.json():[]).then((items:Slide[])=>{if(items.length){setSlides(items);setActiveSlide(0);}}).catch(()=>{});
-  fetch("/api/newcms/products").then(r=>r.ok?r.json():[]).then(setProducts).catch(()=>{});
-  fetch("/api/site/home").then(r=>r.ok?r.json():null).then(d=>setTestimonials(d?.testimonials||[])).catch(()=>{});
   fetch("/api/auth/me",{credentials:"include"}).then(r=>r.ok?r.json():null).then(u=>{if(u)setAccount((u.roles||[]).some((x:string)=>["Administrator","SiteManager"].includes(x))?"admin":"customer");}).catch(()=>{});
  },[]);
  useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=rtl?"rtl":"ltr";},[language,rtl]);
