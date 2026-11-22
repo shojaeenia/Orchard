@@ -58,9 +58,12 @@ for (const item of content) {
     `Missing/unsupported culture for ${item.ContentItemId}`);
 }
 function visit(value, key = "") {
+  if (key === "ContentItemIds") {
+    for (const id of value ?? []) assert(ids.has(id), `Broken ContentPicker reference: ${id}`);
+    return;
+  }
   if (Array.isArray(value)) return value.forEach(x => visit(x, key));
   if (!value || typeof value !== "object") return;
-  if (key === "ContentItemIds") for (const id of value) assert(ids.has(id), `Broken ContentPicker reference: ${id}`);
   for (const [k, v] of Object.entries(value)) visit(v, k);
 }
 content.forEach(item => visit(item));
