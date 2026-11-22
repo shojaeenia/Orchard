@@ -154,11 +154,16 @@ public static class OrchardContentManagementEndpoints
 
     private static string ReadDisplayName(JsonObject settings, string fallback)
     {
-        foreach (var key in new[] { "DisplayName", "Hint" })
+        foreach (var source in new[] { settings, settings["ContentPartFieldSettings"] as JsonObject })
         {
-            if (settings[key] is JsonValue value && value.TryGetValue<string>(out var text) &&
-                !string.IsNullOrWhiteSpace(text))
-                return text;
+            if (source is null) continue;
+
+            foreach (var key in new[] { "DisplayName", "Hint" })
+            {
+                if (source[key] is JsonValue value && value.TryGetValue<string>(out var text) &&
+                    !string.IsNullOrWhiteSpace(text))
+                    return text;
+            }
         }
 
         return fallback;
