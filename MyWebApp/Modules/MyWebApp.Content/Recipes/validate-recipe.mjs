@@ -65,7 +65,7 @@ const requiredUiFields = [
   "Phone", "Email", "Address",
   "CatalogEyebrow", "CatalogTitle", "CatalogDescription", "CatalogSearchPlaceholder", "CatalogAllCategories",
   "CatalogDetails", "CatalogSpecifications", "CatalogFaq", "CatalogOrderButton", "CatalogLoading", "CatalogEmpty",
-  "AuthWelcomeEyebrow", "AuthLoginTitle", "AuthLoginDescription", "AuthIdentifierLabel", "AuthPasswordLabel",
+  "AuthWelcomeEyebrow", "AuthLoginTitle", "AuthLoginDescription", "AuthIdentifierLabel", "AuthPasswordLabel", "AuthIdentifierPlaceholder",
   "AuthRememberLabel", "AuthLoginButton", "AuthLoggingIn", "AuthRegisterLink", "AuthChangePasswordLink",
   "AuthOrchardNote", "AuthRegisterTitle", "AuthRegisterDescription", "AuthDisplayNameLabel", "AuthUsernameLabel",
   "AuthPhoneLabel", "AuthEmailLabel", "AuthPasswordMinLabel", "AuthRegisterButton", "AuthRegistering",
