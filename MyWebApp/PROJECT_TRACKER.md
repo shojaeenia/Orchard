@@ -244,8 +244,8 @@
 
 ## پیگیری مرحله بعد — 2026-11-22
 - [x] TASK-095 — CI کامل و موفق؛ run: https://github.com/shojaeenia/Orchard/actions/runs/44987397850.
-- [ ] TASK-098 — بازبینی endpoint انجام شد: احراز هویت مشتری، اتصال به CustomerProfile و مالکیت سفارش بررسی شد؛ اصلاح مدیریت JSON نامعتبر MultiChoice و تکمیل اعتبارسنجی همچنان باقی است.
-- [ ] TASK-099 — بازبینی اولیه انجام شد؛ دو عدم‌تطابق شناسایی شد: Cascade FK در Migration اولیه در برابر Restrict در مدل SurveyResponse، و Required بودن OrchardUserId در mapping با وجود legacy nullable. اصلاح migration/mapping و تولید ModelSnapshot باقی است.
+- [x] TASK-098 — بازبینی endpoint انجام شد؛ احراز هویت/مالکیت CustomerProfile و سفارش بررسی شد؛ JSON نامعتبر، انتخاب خالی/تکراری/نامعتبر MultiChoice رد می‌شود و NPS به مقیاس استاندارد ۰ تا ۱۰ محدود شد.
+- [ ] TASK-099 — اصلاح nullable بودن OrchardUserId و هم‌ترازی FK SurveyResponse با Restrict در migration افزایشی commit شد؛ تولید/بازبینی ModelSnapshot و بررسی داده‌های orphan پیش از اجرا باقی است.
 - [ ] TASK-100 — تأیید مسیر فعال‌سازی OrchardCore.Users و Recipe افزایشی برای Tenant موجود؛ اجرای Recipe فقط پس از تأیید کاربر در محیط هدف.
 - [ ] TASK-101 — اجرای Migration و آزمون runtime فقط روی SQL Server آزمایشیِ مشخص و دارای backup/مجوز؛ هیچ دیتابیسی در این مرحله تغییر نکرده است.
 - **یادآوری:** موفقیت CI صرفاً build/publish را تأیید می‌کند؛ runtime، import Recipe و صحت Migration هنوز تأیید نشده‌اند.
