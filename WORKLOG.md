@@ -271,3 +271,9 @@
 - No SQL Server connection was made; no migration was applied and no database/history table was deleted.
 - Known limitation carried forward: EF `ModelSnapshot` is still absent. The migration class is source-level authored and must be validated by generating an idempotent SQL script and applying it to a disposable SQL Server database before production use.
 - CI validation is required to confirm compile/publish after this replacement; runtime/schema correctness is not claimed until that validation completes.
+
+
+### Migration script validation added to CI — 2026-11-22
+- The existing CI run for the new baseline has completed frontend checks and is currently restoring the .NET solution; final status is pending.
+- Next verification improvement: make CI install the matching EF Core CLI and generate an idempotent SQL migration script. This checks EF migration discovery/design-time creation and ensures the new migration can be scripted without connecting to SQL Server.
+- This still does not replace execution against a disposable SQL Server instance or supply the missing ModelSnapshot.
