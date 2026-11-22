@@ -209,3 +209,16 @@
 
 ## UI route note — 2026-11-21
 - NewCms admin is exposed at /management/ rather than /admin/ because Orchard Core reserves /Admin. The Orchard administration route remains unchanged.
+
+
+## Destination porting status — 2026-11-22
+
+- [x] PORT-001 — Create destination solution and port Orchard Core host, API, EF entities/DbContext, design-time factory, CAPTCHA service and source migrations.
+- [x] PORT-002 — Port Orchard content module, Manifest and both content Recipes.
+- [x] PORT-003 — Preserve source Project Tracker under `MyWebApp/PROJECT_TRACKER.md`.
+- [x] PORT-004 — Port the complete tracked `NewCms/` frontend into `MyWebApp/Frontend/`; keep legacy frontend excluded.
+- [ ] PORT-005 — Add destination CI and verify Next.js typecheck/static export plus .NET restore/build.
+- [ ] PORT-006 — Generate and review EF ModelSnapshot; validate migration chain and SQL Server mappings without applying to a live database.
+- [ ] PORT-007 — Review Recipe import, Orchard identity, role authorization, API integration and deployment/static-file paths.
+- **Destination commits:** backend/module `7b3e3fa1cda4c66277cb2f9a4f4dd0fa4909fa4e`; frontend `5ba82f308eee0ed019c5d96ac98dbed51cee5661`.
+- **Important:** source transfer is complete for the files listed above; builds, runtime tests, Recipe import and database migration remain unverified.
