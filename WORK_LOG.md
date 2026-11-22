@@ -95,3 +95,10 @@ No SQL table, row, or migration was deleted or modified during this work.
 - Updated `DATA_MIGRATION_AUDIT.md` with the final ownership contract and deployment steps.
 - **Validation limits:** Recipe JSON was parsed successfully during update. No SQL Server connection or OrchardCore Tenant was available; the SQL script was not executed and Recipe import/runtime tests were not possible. GitHub Actions status was not exposed by the repository status endpoint at the time of this log entry. Build/CI and smoke tests remain required before declaring deployment complete.
 - **No data import:** per user confirmation, the target system is empty; no SQL-to-Orchard data transfer or record matching was needed.
+
+
+### Final source consistency pass — 2026-11-22
+- Parsed the final Recipe JSON and verified version 2.4.0, the existing Product Content Type, and UnitPrice field presence. Product field display positions were normalized to unique sequential positions.
+- Verified source-level invariants: order DTO uses OrchardContentItemId; OperationalEndpoints contains no ProductId or SQL Product DbSet usage; homepage and order catalog query the Recipe's Product type; operational DbContext/entity files contain no SQL catalog DbSets/classes; NewCmsEndpoints no longer exposes product/catalog routes; the order form sends orchardContentItemId.
+- Hardened the SQL retirement script to drop any non-PK/non-unique indexes containing OrderItems.ProductId before dropping that column.
+- GitHub commit status endpoint returned no status checks for the latest source commit. Do not interpret this as a passing build. TASK-091 remains open until GitHub Actions reports a successful build/publish and the target environment passes smoke tests.
