@@ -63,9 +63,10 @@ function MediaPicker({ field, value, onChange }: {
   const [entries, setEntries] = useState<MediaEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const multiple = Boolean(field.settings?.Multiple);
-  const mediaTypes: string[] = field.settings?.MediaTypes || [];
-  const editor = String(field.settings?.Editor || "Standard");
+  const settings = getFieldSettings(field);
+  const multiple = Boolean(settings.Multiple);
+  const mediaTypes: string[] = settings.MediaTypes || [];
+  const editor = String(settings.Editor || "Standard");
   const paths: string[] = Array.isArray(value?.Paths) ? value.Paths : [];
   const mediaTexts: string[] = Array.isArray(value?.MediaTexts) ? value.MediaTexts : [];
   const allowMediaText = Boolean(settings.AllowMediaText);
@@ -156,8 +157,9 @@ function MediaPicker({ field, value, onChange }: {
 function ContentPicker({ field, value, definitions, onChange }: {
   field: FieldDefinition; value: any; definitions: ContentTypeDefinition[]; onChange: (next: any) => void;
 }) {
-  const allowed: string[] = field.settings?.DisplayedContentTypes || [];
-  const multiple = Boolean(field.settings?.Multiple);
+  const settings = getFieldSettings(field);
+  const allowed: string[] = settings.DisplayedContentTypes || [];
+  const multiple = Boolean(settings.Multiple);
   const [items, setItems] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
