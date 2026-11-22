@@ -94,10 +94,13 @@ public sealed class OrderItem
     public long Id { get; set; }
     public long CustomerOrderId { get; set; }
     public CustomerOrder Order { get; set; } = null!;
-    public int ProductId { get; set; }
-    public Product Product { get; set; } = null!;
+    // Immutable reference to the OrchardCore product at the time of order.
+    public string OrchardContentItemId { get; set; } = "";
     public string ProductCode { get; set; } = "";
     public string ProductName { get; set; } = "";
+    public string? ProductDescription { get; set; }
+    public decimal? UnitPrice { get; set; }
+    public string CurrencyCode { get; set; } = "IRR";
     public int Quantity { get; set; }
 }
 
