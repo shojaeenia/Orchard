@@ -172,3 +172,9 @@
 ### Current state before changes
 - Re-read current destination Work Log and inspected Program.cs, authentication endpoints, content module manifest/recipe, homepage, layout, package manifest and global styles.
 - Initial code changes are now prepared in Git objects; the next commit will include them and trigger CI. No database migration has been executed.
+
+
+### CI artifact quota adjustment — 2026-11-22
+- A prior run completed Next.js typecheck/static export and .NET restore/build/publish successfully, but failed only at `actions/upload-artifact` because the repository's GitHub Actions artifact storage quota was exhausted.
+- Removed artifact upload from the CI workflow; added a deterministic check that the published `MyWebApp.dll` exists. CI now validates build/publish without consuming artifact storage.
+- The newer CRM/Squadfree code commit is being validated in its own workflow run; its final result is not yet confirmed at this point.

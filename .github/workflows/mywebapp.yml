@@ -59,9 +59,5 @@ jobs:
       - name: Publish ASP.NET host
         run: dotnet publish MyWebApp/Server/MyWebApp.csproj --configuration Release --no-restore --output artifacts/MyWebApp -p:SkipFrontendBuild=true
 
-      - name: Upload publish artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MyWebApp
-          path: artifacts/MyWebApp
-          if-no-files-found: error
+      - name: Verify publish output
+        run: test -f artifacts/MyWebApp/MyWebApp.dll
