@@ -344,3 +344,23 @@
 - **ایمنی داده:** در این درخواست هیچ جدول یا داده‌ای حذف نشده است. حذف جدول‌های `Products` و وابستگان آن نیز تا تکمیل انتقال و آزمون end-to-end مجاز نیست.
 - **تست:** Recipe از نظر ساختار JSON در فرایند ویرایش parse شده است؛ اجرای Tenant، آزمون GraphQL، build .NET و build Next.js در این محیط اجرا نشده‌اند.
 
+
+
+## Request log — 2026-11-22
+
+### REQ-015 — تکمیل مدیریت پویای OrchardCore و ممیزی جداول legacy
+- **درخواست:** تکمیل کارهای باقی‌مانده شامل مدیریت پویا بر اساس Content Definitionها، حذف وابستگی UI به فهرست ثابت محتوا، انتقال مسئولیت محتوا به OrchardCore و بررسی حذف جدول‌های اضافی.
+- **وضعیت:** `In Progress` — API عمومی مدیریت پویا و رابط Next.js اضافه شده‌اند؛ ممیزی جداول انجام شده؛ مهاجرت داده و حذف SQL تا دسترسی به دیتابیس واقعی و تأیید row countها مسدود است.
+- [x] TASK-074 — ثبت شروع کار در `WORK_LOG.md` پیش از تغییرات.
+- [x] TASK-075 — افزودن API نقش‌محور `/api/cms/definitions` برای خواندن Content Type، Part، Field، Field Type و Settings مستقیماً از `IContentDefinitionManager`.
+- [x] TASK-076 — افزودن CRUD عمومی `/api/cms/items/{contentType}` بر پایه `IContentManager` و اعتبارسنجی نام Part/Field بر اساس Definition واقعی Orchard؛ بدون allowlist ثابت.
+- [x] TASK-077 — افزودن بخش «مدیریت پویای محتوا» به پنل Next.js؛ انتخاب Content Type، نمایش ساختار Part/Field، فهرست آیتم‌ها و فرم JSON مبتنی بر Schema برای ایجاد/ویرایش/انتشار/حذف.
+- [x] TASK-078 — حذف منوهای ثابت مدیریت گروه/محصول/اسلاید/تنظیمات از مسیر اصلی پنل؛ بخش‌های عملیاتی سفارش، مشتری و CRM حفظ شدند.
+- [x] TASK-079 — حذف مسیرهای CRUD دارای whitelist ثابت از `SiteContentEndpoints`؛ API عمومی جدید جایگزین شد.
+- [x] TASK-080 — ممیزی روابط جداول و ثبت تصمیم‌ها در `MyWebApp/DATA_MIGRATION_AUDIT.md`.
+- [ ] TASK-081 — Import داده‌های واقعی SQL به Orchard Content Itemها و مقایسه تعداد/Checksum؛ نیازمند اتصال و Backup دیتابیس هدف.
+- [ ] TASK-082 — تغییر سفارش‌گذاری از `ProductId` SQL به `OrchardContentItemId` همراه با حفظ Snapshot تاریخی اقلام سفارش.
+- [ ] TASK-083 — حذف جداول محتوایی فقط پس از استقرار نسخه سازگار، آزمون end-to-end و Migration تأییدشده.
+- [ ] TASK-084 — آزمون runtime API و UI روی Tenant واقعی و بررسی مجوزهای Administrator/SiteManager.
+- **تصمیم داده:** جدول‌های Products/ProductGroups و ProductSpecifications/ProductFaqs فعلاً حذف نمی‌شوند؛ `OrderItems.ProductId` به جدول Products وابسته است و ثبت سفارش فعلی همچنان محصول SQL را lookup می‌کند. CustomerFeedback نیز وابستگی CRM به CustomerProfiles و Orders دارد. HeroSlides و SiteSettings نامزد انتقال/حذف‌اند اما تا تأیید داده‌های زنده و مصرف‌کننده‌های runtime حفظ می‌شوند.
+- **عدم حذف داده:** در این مرحله هیچ جدول، رکورد یا Migration تخریبی SQL تغییر نکرده است.
