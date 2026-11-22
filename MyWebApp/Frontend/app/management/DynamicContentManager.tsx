@@ -325,9 +325,9 @@ export default function DynamicContentManager() {
         <button className="btn btn-primary" type="button" disabled={!selectedDefinition || busy} onClick={createItem}>＋ آیتم جدید</button>
       </div>
       <div className="table-wrap">
-        <table><thead><tr><th>عنوان</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <table><thead><tr><th>عنوان</th><th>زبان</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead>
           <tbody>{filteredItems.map(item => <tr key={item.ContentItemId}>
-            <td>{item.DisplayText || "بدون عنوان"}</td><td><code>{item.ContentItemId}</code></td>
+            <td>{item.DisplayText || "بدون عنوان"}</td><td>{item.LocalizationPart?.Culture || "—"}</td><td><code>{item.ContentItemId}</code></td>
             <td><span className={`status ${item.Published ? "green" : "orange"}`}>{item.Published ? "منتشرشده" : "پیش‌نویس"}</span></td>
             <td><button className="table-action" type="button" disabled={busy} onClick={() => editItem(item.ContentItemId)}>ویرایش</button>
               <button className="table-action danger" type="button" disabled={busy} onClick={() => deleteItem(item.ContentItemId)}>حذف</button></td>
