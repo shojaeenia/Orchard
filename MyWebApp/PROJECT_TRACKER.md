@@ -446,8 +446,8 @@
 ### REQ-025 — Recipe جامع و حذف محتوای ثابت صفحات فرانت‌اند
 - **وضعیت:** `In Progress`
 - [x] TASK-129 — بررسی Work Log، Recipe فعلی، Content Typeها/Content Itemها و صفحات طراحی‌شده در `Frontend/app/`.
-- [ ] TASK-130 — تکمیل Recipe با محتوای Seed برای همه بخش‌های نمایشی و تنظیمات متنی صفحات فرعی؛ حفظ `DefaultCulture=fa` و Localization سه‌زبانه.
-- [ ] TASK-131 — ایجاد مصرف‌کننده مشترک محتوای localized از OrchardCore و اتصال صفحات عمومی، کاتالوگ و صفحات حساب/سفارش به داده‌های CMS.
-- [ ] TASK-132 — حذف endpointهای منسوخ کاتالوگ از مسیرهای نمایشی، بدون انتقال داده‌های سفارش/مشتری/CRM از API عملیاتی.
-- [ ] TASK-133 — اعتبارسنجی JSON/TypeScript/Build و ثبت محدودیت‌های Import و runtime.
+- [x] TASK-130 — Recipe نسخه 2.5.2؛ 16 Content Type، 60 Content Item localized، 79 فیلد UI برای fa/en/ar؛ DefaultCulture=fa؛ دسته‌ها/دیدگاه‌ها/گالری و ارجاعات HomePage Seed شدند.
+- [x] TASK-131 — helper مشترک GraphQL ساخته شد؛ Home، کاتالوگ، ورود، ثبت‌نام، تغییر رمز، سفارش و پروفایل متن/برند را از OrchardCore می‌خوانند؛ داده‌های خصوصی/عملیاتی از API سرور می‌آیند.
+- [x] TASK-132 — صفحه کاتالوگ از endpointهای قدیمی SQL جدا و به GraphQL OrchardCore متصل شد؛ `/api/products` نیز به فرهنگ درخواست محدود شد تا سفارش زبان صحیح را نمایش دهد.
+- [ ] TASK-133 — اعتبارسنج Recipe و JSON بررسی شده؛ CI برای آخرین commit در حال اجراست. Import Recipe روی Tenant و smoke test مرورگر پس از استقرار باقی است.
 - **مرزبندی:** OrchardCore مالک Content Item، ترجمه، رسانه و متن UI است؛ API سرور MyWebApp مالک هویت، سفارش، اطلاعات مشتری، نظرسنجی و عملیات است. Next.js فقط UI و تعاملات client را اجرا می‌کند.
