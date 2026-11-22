@@ -287,3 +287,12 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **اعتبارسنجی:** سورس فایل‌های تغییرکرده مجدداً از GitHub خوانده شد و JSX/ساختار صفحه بازبینی شد. در این نشست محیط Node/.NET برای اجرای build در دسترس نبود؛ TypeScript build، .NET build، و تست مرورگر/Media permission روی Tenant واقعی انجام‌نشده و در TASK-151 باز است. بنابراین اجرای موفق runtime یا build ادعا نمی‌شود.
 - **محدودیت فعلی:** آپلود فایل از داخل modal اختصاصی پیاده‌سازی نشده؛ برای بارگذاری، لینک به صفحه رسمی Orchard Media باز می‌شود و پس از بازگشت، دکمه بازخوانی فهرست پوشه را به‌روز می‌کند. همچنین Editor=Attached نیازمند پیاده‌سازی جداگانه جریان رسمی Attached است.
 - **Commits:** فرم‌ساز 0a4f0046128bab5a91f493bf94611f46c1390145؛ استایل‌ها 8a1be640e507cdf61314a7aa3a66400e452db62d؛ حذف UI قدیمی 70828a75b311d8e826eda10a1b5e847ed30d29db؛ نمایش Culture و پیوند Media a850d75cd3c0bb07c77a70738dbdfc155718f3bd و 1a43d19605cff5bd29e996b68b92237b3a110d00.
+
+
+### اصلاحات تکمیلی پس از بازبینی CI و API رسمی Media — REQ-029
+- تنظیمات فیلدهای Orchard در پاسخ Definition داخل آبجکت‌های تو‌در‌توی نام‌دار قرار دارند؛ فرم‌ساز اصلاح شد تا MediaFieldSettings و ContentPickerFieldSettings و Required را از ساختار واقعی بخواند. نام نمایشی فیلد نیز از ContentPartFieldSettings.DisplayName خوانده می‌شود.
+- مسیر پوشه در DTO رسمی Orchard در DirectoryPath قرار دارد و FilePath فقط برای فایل است؛ ناوبری پوشه‌ها مطابق DTO واقعی اصلاح شد.
+- هنگام ساخت Content Item جدید، Partهای سیستمی بدون Content Field سفارشی دیگر با شیء خالی overwrite نمی‌شوند؛ فیلدهای ناشناخته نیز در ایجاد جدید به‌صورت داده خالی جعلی ارسال نمی‌شوند. این اصلاح از تخریب TitlePart/Partهای داخلی جلوگیری می‌کند.
+- Required در فرم پیش از ارسال کنترل می‌شود؛ Standard به شکل فهرست و Gallery به شکل شبکه تصویری نمایش داده می‌شود.
+- **CI:** اجرای 45050295112 روی commit 870a15f36f41ad033101db8e12d685c9dc7e21a1، TypeScript validation و static frontend build را با موفقیت گذرانده است؛ .NET build در زمان این ثبت هنوز در حال اجراست. اجرای نهایی روی آخرین commitهای UI و اصلاح ReadDisplayName نیز در صف/حال اجراست.
+- Commitهای تکمیلی: اصلاح مسیر رسانه b89e9ce82b2b2de04a5a0062aa29aadb73e00fea؛ حفظ Partهای داخلی 0567b877d2809e92ca504c567c4a2c8c532269a0؛ تنظیمات تو‌در‌تو 870a15f36f41ad033101db8e12d685c9dc7e21a1؛ نام نمایشی فیلد سمت API 5a2990620e1f3c7bcd05675df524069ea28c415f؛ اصلاحات نمایش Standard/Gallery b8b0b37f999f385485701bb45a686796effc930d.
