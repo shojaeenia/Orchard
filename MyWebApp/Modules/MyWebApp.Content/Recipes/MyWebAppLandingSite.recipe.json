@@ -4,7 +4,7 @@
   "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -678,6 +678,48 @@
             {
               "Name": "Testimonial",
               "PartName": "Testimonial",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductFaq",
+          "DisplayName": "پرسش متداول محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductFaq",
+              "PartName": "ProductFaq",
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "0"
@@ -1677,6 +1719,22 @@
                   ]
                 }
               }
+            },
+            {
+              "Name": "Faqs",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پرسش‌های متداول محصول با ترتیب دلخواه",
+                  "Position": "9"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "ProductFaq"
+                  ]
+                }
+              }
             }
           ]
         },
@@ -1792,6 +1850,45 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "امتیاز",
                   "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductFaq",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Question",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پرسش",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Answer",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پاسخ",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
@@ -2035,6 +2132,11 @@
             "Specifications": {
               "ContentItemIds": [
                 "productspecfa000000000000001"
+              ]
+            },
+            "Faqs": {
+              "ContentItemIds": [
+                "productfaqfa00000000000001"
               ]
             }
           }
@@ -2379,6 +2481,11 @@
               "ContentItemIds": [
                 "productspecen000000000000001"
               ]
+            },
+            "Faqs": {
+              "ContentItemIds": [
+                "productfaqen00000000000001"
+              ]
             }
           }
         },
@@ -2722,6 +2829,11 @@
               "ContentItemIds": [
                 "productspecar000000000000001"
               ]
+            },
+            "Faqs": {
+              "ContentItemIds": [
+                "productfaqar00000000000001"
+              ]
             }
           }
         },
@@ -2829,6 +2941,99 @@
             },
             "SeoDescription": {
               "Text": "حلول احترافية لأعمالك"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productfaqfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductFaq",
+          "DisplayText": "چگونه سفارش ثبت کنم؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "چگونه سفارش ثبت کنم؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-faq-main",
+            "Culture": "fa"
+          },
+          "ProductFaq": {
+            "Question": {
+              "Text": "چگونه سفارش ثبت کنم؟"
+            },
+            "Answer": {
+              "Text": "از طریق صفحه محصول و فرم ثبت سفارش می‌توانید درخواست خود را ارسال کنید."
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productfaqen00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductFaq",
+          "DisplayText": "How can I place an order?",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "How can I place an order?"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-faq-main",
+            "Culture": "en"
+          },
+          "ProductFaq": {
+            "Question": {
+              "Text": "How can I place an order?"
+            },
+            "Answer": {
+              "Text": "You can submit your request using the order form on the product page."
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productfaqar00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductFaq",
+          "DisplayText": "كيف يمكنني تقديم طلب؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "كيف يمكنني تقديم طلب؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-faq-main",
+            "Culture": "ar"
+          },
+          "ProductFaq": {
+            "Question": {
+              "Text": "كيف يمكنني تقديم طلب؟"
+            },
+            "Answer": {
+              "Text": "يمكنك إرسال طلبك من خلال نموذج الطلب في صفحة المنتج."
+            },
+            "DisplayOrder": {
+              "Text": "1"
             }
           }
         }
