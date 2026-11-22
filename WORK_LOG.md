@@ -190,3 +190,16 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **برنامه:** Recipe را با seedهای محتوای نمایشی/گواهی مشتری و فیلدهای متنی لازم برای صفحات توسعه می‌دهم؛ مصرف صفحات عمومی/کاتالوگ/احراز هویت/سفارش/پروفایل را از تنظیمات localized OrchardCore می‌خوانم. APIهای عملیاتی و داده‌های خصوصی کاربران همچنان از API سمت سرور می‌آیند. منطق احراز هویت، سفارش و CRM به Next منتقل نمی‌شود.
 - **اعتبارسنجی:** JSON Recipe، سازگاری فیلدها و mapping صفحات به‌صورت استاتیک بررسی می‌شود؛ Import روی Tenant و تست مرورگر واقعی در این محیط در دسترس نیست.
 - **وضعیت آغاز:** In Progress؛ این ثبت پیش از هر تغییر سورس انجام شد.
+
+
+### Implementation update — REQ-025 — 2026-11-22
+- Recipe `MyWebAppLandingSite.recipe.json` ارتقا یافت: نسخه `2.5.2`، حفظ `DefaultCulture=fa` و فرهنگ‌های `fa/en/ar`.
+- Recipe اکنون 16 Content Type و 60 Content Item نمونه localized دارد. برای هر سه فرهنگ، ProductCategory، Testimonial، GallerySection و TestimonialsSection اضافه شد؛ HomePage به بخش‌های گالری/دیدگاه‌ها ارجاع می‌دهد و Product به دسته‌بندی localized متصل است. ContentMessage عمداً Seed نمی‌شود چون داده عملیاتی واقعی مشتری است.
+- 79 فیلد متنی localized برای کاتالوگ، ورود/ثبت‌نام، تغییر رمز، سفارش و پروفایل به SiteConfiguration افزوده شد و برای هر سه فرهنگ مقداردهی شدند.
+- ایجاد `Frontend/lib/site-content.ts`: دریافت فرهنگ جاری از `/api/site/culture` و دریافت متن/برند از SiteConfiguration در GraphQL؛ عنوان سند و `lang/dir` نیز بر اساس محتوای OrchardCore تنظیم می‌شوند.
+- `/products` از APIهای قدیمی `/api/newcms/products` و `/api/newcms/product-groups` جدا شد و اکنون Product، دسته، تصویر، مشخصات و FAQ را از GraphQL OrchardCore می‌خواند.
+- صفحات `/login`, `/register`, `/change-password`, `/orders`, `/profile` به متن‌های localized در SiteConfiguration متصل شدند. داده‌های حساب، سفارش، کپچا، بازخورد و CRM همچنان از APIهای سرور دریافت می‌شوند.
+- `/api/products` اکنون Content Itemهای Product را بر اساس Culture درخواست سمت سرور فیلتر می‌کند تا فرم سفارش محصول زبان جاری را نشان دهد؛ قرارداد ثبت سفارش و مالکیت داده تغییر نکرد.
+- اعتبارسنج Recipe توسعه یافت تا DefaultCulture، زبان‌ها، Content Typeها، فیلدهای UI جدید، Seedهای هر Content Type و ارجاعات ContentPicker را بررسی کند. اجرای CI تا زمان ثبت این یادداشت هنوز نهایی نشده بود.
+- مدیریت OrchardCore (`/management`) همچنان پوسته مدیریتی ثابت دارد؛ این بخش رابط کاربری ابزار مدیریت است، نه محتوای عمومی وب‌سایت. فهرست و محتوای واقعی آن از Content Definition/Content Itemهای سرور خوانده می‌شود. سفارش‌ها و CRM نیز در API عملیاتی باقی می‌مانند.
+- **محدودیت اجرا:** Recipe روی Tenant واقعی Import نشده و GraphQL Queryهای کاتالوگ/صفحات فرعی در Tenant زنده و مرورگر کاربر smoke-test نشده‌اند؛ این مراحل پس از Import نسخه 2.5.2 لازم‌اند.
