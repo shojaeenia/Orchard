@@ -15,26 +15,37 @@ public static class OperationalEndpoints
 {
     public static IEndpointRouteBuilder MapOperationalEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/products", async ([Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
+        endpoints.MapGet("/api/products", async (
+            HttpContext context,
+            [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
         {
+            // Product names and descriptions are localized OrchardCore Content Items.
+            // Only return the version matching the active server-side request culture.
+            var culture = context.Features.Get<Microsoft.AspNetCore.Localization.IRequestCultureFeature>()?
+                .RequestCulture.UICulture.Name ?? "fa";
+            culture = culture.Split('-')[0];
             var items = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == "Product" && x.Published).ListAsync();
             var products = items.Select(item =>
             {
                 var root = JsonSerializer.SerializeToNode(item);
+                var itemCulture = root?["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? "fa";
+                if (!string.Equals(itemCulture, culture, StringComparison.OrdinalIgnoreCase)) return null;
                 var part = root?["Product"];
+                var name = Limit(item.DisplayText ?? (culture == "en" ? "Product" : "محصول"), 250);
                 return new
                 {
                     id = item.ContentItemId,
                     orchardContentItemId = item.ContentItemId,
                     code = ReadText(part, "SKU", 64) ?? "PRD-" + item.ContentItemId,
-                    nameFa = Limit(item.DisplayText ?? "محصول", 250),
-                    nameEn = Limit(item.DisplayText ?? "Product", 250),
+                    name,
+                    nameFa = name,
+                    nameEn = name,
                     description = ReadText(part, "Description", 4000) ?? ReadText(part, "Summary", 4000),
                     unitPrice = ReadDecimal(part, "UnitPrice"),
                     currencyCode = ReadText(part, "CurrencyCode", 8) ?? "IRR"
                 };
-            }).OrderBy(x => x.nameFa, StringComparer.Ordinal).ToList();
+            }).Where(x => x is not null).OrderBy(x => x!.name, StringComparer.Ordinal).ToList();
             return Results.Ok(products);
         });
 
