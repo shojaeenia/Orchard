@@ -439,3 +439,15 @@
 - [x] TASK-127 — اصلاح دسترسی اختیاری به SiteConfiguration؛ نبود تنظیمات/منو دیگر مانع نگاشت مستقل Hero/Product/Testimonial نمی‌شود. خطاهای HTTP و پردازش نیز در Console ثبت می‌شوند.
 - [ ] TASK-128 — GitHub Actions run `45039082221` در زمان ثبت، در حال اجرا بود؛ تأیید Build و آزمون runtime روی Tenant/مرورگر مقصد باقی است.
 - **مرزبندی:** هیچ تغییری در GraphQL schema/query، OrchardCore، Recipe، Localization سمت سرور یا دیتابیس موردنظر نیست.
+
+
+## Request log — 2026-11-22
+
+### REQ-025 — Recipe جامع و حذف محتوای ثابت صفحات فرانت‌اند
+- **وضعیت:** `In Progress`
+- [x] TASK-129 — بررسی Work Log، Recipe فعلی، Content Typeها/Content Itemها و صفحات طراحی‌شده در `Frontend/app/`.
+- [ ] TASK-130 — تکمیل Recipe با محتوای Seed برای همه بخش‌های نمایشی و تنظیمات متنی صفحات فرعی؛ حفظ `DefaultCulture=fa` و Localization سه‌زبانه.
+- [ ] TASK-131 — ایجاد مصرف‌کننده مشترک محتوای localized از OrchardCore و اتصال صفحات عمومی، کاتالوگ و صفحات حساب/سفارش به داده‌های CMS.
+- [ ] TASK-132 — حذف endpointهای منسوخ کاتالوگ از مسیرهای نمایشی، بدون انتقال داده‌های سفارش/مشتری/CRM از API عملیاتی.
+- [ ] TASK-133 — اعتبارسنجی JSON/TypeScript/Build و ثبت محدودیت‌های Import و runtime.
+- **مرزبندی:** OrchardCore مالک Content Item، ترجمه، رسانه و متن UI است؛ API سرور MyWebApp مالک هویت، سفارش، اطلاعات مشتری، نظرسنجی و عملیات است. Next.js فقط UI و تعاملات client را اجرا می‌کند.
