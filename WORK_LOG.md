@@ -252,3 +252,12 @@ No SQL table, row, or migration was deleted or modified during this work.
 
 ### وضعیت اولیه
 - در این مرحله هنوز هیچ فایل اجرایی/Recipe تغییر نکرده است.
+
+
+### Implementation update — REQ-028
+- [x] Recipe داده فارسی از نسخه 1.0.0 به 1.1.0 ارتقا یافت؛ دو HeroSlide جدید با شناسه‌های یکتا و متن/CTA/انیمیشن متفاوت اضافه شدند.
+- [x] HeroSection اکنون هر سه اسلاید را با ترتیب DisplayOrder برابر 1، 2 و 3 ارجاع می‌دهد؛ هر سه دارای LocalizationPart.Culture=fa هستند.
+- [x] تعداد کل داده‌های آزمایشی از 20 به 22 رسید؛ سایر 19 آیتم قبلی و تنظیمات Recipe دست‌نخورده باقی ماندند.
+- [x] Validator برای دقیقاً سه HeroSlide، یکتایی/سلامت ارجاع‌ها، فرهنگ fa، ترتیب نمایش و تطابق نام فیلدهای HeroSlide با Content Definition فعلی تقویت شد.
+- [x] بررسی ساختاری با خواندن مجدد دو Recipe انجام شد: 22 آیتم، 16 Content Type، سه اسلاید با ترتیب 1..3، همه ارجاعات سالم و همه فیلدهای HeroSlide تعریف‌شده در Recipe تنظیمات.
+- [ ] اجرای Node validator/CI و Import واقعی روی Tenant انجام نشده؛ نیازمند اجرای پروژه/محیط کاربر است. Recipe داده آزمایشی عملیات حذف آیتم‌های قدیمی Tenant را انجام نمی‌دهد.
