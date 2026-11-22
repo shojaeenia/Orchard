@@ -35,7 +35,25 @@ BEGIN
             CONSTRAINT DF_OrderItems_CurrencyCode DEFAULT N'IRR';
 
     IF COL_LENGTH(N'dbo.OrderItems', N'ProductId') IS NOT NULL
+    BEGIN
+        DECLARE @dropProductIdIndexes nvarchar(max) = N'';
+        SELECT @dropProductIdIndexes = @dropProductIdIndexes +
+            N'DROP INDEX ' + QUOTENAME(i.name) + N' ON dbo.OrderItems;'
+        FROM sys.indexes i
+        INNER JOIN sys.index_columns ic
+            ON ic.object_id = i.object_id AND ic.index_id = i.index_id
+        INNER JOIN sys.columns col
+            ON col.object_id = ic.object_id AND col.column_id = ic.column_id
+        WHERE i.object_id = OBJECT_ID(N'dbo.OrderItems')
+          AND i.is_primary_key = 0
+          AND i.is_unique_constraint = 0
+          AND col.name = N'ProductId';
+
+        IF LEN(@dropProductIdIndexes) > 0
+            EXEC sys.sp_executesql @dropProductIdIndexes;
+
         ALTER TABLE dbo.OrderItems DROP COLUMN ProductId;
+    END;
 END;
 
 IF OBJECT_ID(N'dbo.ProductFaqs', N'U') IS NOT NULL DROP TABLE dbo.ProductFaqs;
