@@ -90,3 +90,27 @@
 - Transfer only text files that can be read and verified. Defer binary/static assets and the large Next.js tree to separate batches.
 - After the first batch, verify destination paths and commit contents before proceeding.
 - No database migration will be executed. Build/test status remains unverified until actually run.
+
+
+## 2026-11-22 — First backend and Orchard module transfer committed
+
+### Completed transfer
+- Destination commit: `7b3e3fa1cda4c66277cb2f9a4f4dd0fa4909fa4e`.
+- Verified the committed destination tree through GitHub Git Trees API; all 21 expected files are present.
+- Added `MyWebApp/MyWebApp.sln` with host and module projects.
+- Ported backend host source into `MyWebApp/Server/`: API endpoints, EF entities/DbContext, design-time factory, migrations, local CAPTCHA service, Program.cs and project file.
+- Ported Orchard module into `MyWebApp/Modules/MyWebApp.Content/`: module manifest, project file and both recipes.
+- Copied source tracker to `MyWebApp/PROJECT_TRACKER.md`.
+- Updated project references and static frontend build paths for the planned sibling `Frontend/` directory.
+- Kept SQL connection strings as obvious placeholders; no credentials or live database access were introduced.
+
+### Verification and limitations
+- GitHub tree verification confirms repository contents only; no .NET or Next.js build has yet been run.
+- The EF ModelSnapshot remains absent in the source baseline and is still a known verification task.
+- The migration files were copied as source only; no SQL migration was executed.
+- The copied tracker retains historical source-project status and must be augmented with destination porting tasks as the frontend transfer progresses.
+
+### Next batch
+- Transfer the independent `NewCms/` tree into `MyWebApp/Frontend/`.
+- Preserve static export configuration and check all paths/API base assumptions against the sibling Server host.
+- Exclude the legacy `MyWebApp/frontend/` tree.
