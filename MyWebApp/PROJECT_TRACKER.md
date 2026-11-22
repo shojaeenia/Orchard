@@ -451,3 +451,12 @@
 - [x] TASK-132 — صفحه کاتالوگ از endpointهای قدیمی SQL جدا و به GraphQL OrchardCore متصل شد؛ `/api/products` نیز به فرهنگ درخواست محدود شد تا سفارش زبان صحیح را نمایش دهد.
 - [ ] TASK-133 — اعتبارسنج Recipe و JSON بررسی شده؛ CI برای آخرین commit در حال اجراست. Import Recipe روی Tenant و smoke test مرورگر پس از استقرار باقی است.
 - **مرزبندی:** OrchardCore مالک Content Item، ترجمه، رسانه و متن UI است؛ API سرور MyWebApp مالک هویت، سفارش، اطلاعات مشتری، نظرسنجی و عملیات است. Next.js فقط UI و تعاملات client را اجرا می‌کند.
+
+
+## REQ-026 — تفکیک Recipe تنظیمات و داده آزمایشی فارسی
+- [x] TASK-134 — بررسی تمام Recipeهای JSON ماژول MyWebApp.Content و ثبت وضعیت پیش از تغییر در Work Log.
+- [x] TASK-135 — ساخت Recipe مستقل تنظیمات و تعریف 16 Content Type بدون Seed کردن Content Item.
+- [x] TASK-136 — ساخت Recipe داده آزمایشی با 20 Content Item و Culture=fa؛ حفظ ارجاعات داخلی فارسی.
+- [x] TASK-137 — حذف سه Recipe قدیمی/تکراری و به‌روزرسانی validator و راهنمای Import.
+- [ ] TASK-138 — اجرای validator با Node، Import ترتیبی هر دو Recipe روی Tenant آزمایشی و تست GraphQL/runtime.
+- **ترتیب Import:** ابتدا `MyWebAppContentSettings` و سپس `MyWebAppTestDataFa`.
