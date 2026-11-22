@@ -66,3 +66,9 @@ No SQL table, row, or migration was deleted or modified during this work.
 - After restoring the temporary SQL order-catalog controls in the navigation, CI run `45012945036` had also passed TypeScript validation and static frontend build at the time of this log update; its .NET steps were still running. The change was limited to the frontend navigation.
 - A read-only SQL audit query was added at `MyWebApp/Data/Migrations/20261122_LegacyContentTableAudit.sql`; it reports table row counts and foreign-key dependencies without modifying the database.
 - No production database, Orchard Tenant, or live SQL data was accessed. No destructive SQL migration was created or executed.
+
+
+### Compatibility correction — 2026-11-22
+- A final frontend dependency audit found that `/orders` still loads products from `/api/newcms/products` and order submission still validates SQL `ProductId`. To avoid removing the ability to maintain the live order catalog, the existing Product Group and Product sections were restored in the navigation with explicit `(موقت)` labels. Hero Slides and Site Settings remain managed through the generic OrchardCore content manager.
+- The new OrchardCore content manager is the target for the published site catalogue, but the legacy SQL product list remains a separate order-entry compatibility source until TASK-082 changes the order contract and stores ContentItemId-based product snapshots.
+- CI run `45012945036` passed TypeScript validation, static frontend build, .NET solution build, and ASP.NET publish; EF CLI/migration-script steps were still running at the last check.
