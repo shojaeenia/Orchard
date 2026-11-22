@@ -4,7 +4,7 @@
   "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -2520,6 +2520,36 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "AuthIdentifierPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthIdentifierPlaceholder",
+                  "Position": "277"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersCaptchaAnswerPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersCaptchaAnswerPlaceholder",
+                  "Position": "278"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackOrderOptional",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackOrderOptional",
+                  "Position": "279"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -4137,6 +4167,15 @@
             },
             "ProfileNoFeedback": {
               "Text": "هنوز یادداشتی ثبت نشده است."
+            },
+            "AuthIdentifierPlaceholder": {
+              "Text": "example@email.com"
+            },
+            "OrdersCaptchaAnswerPlaceholder": {
+              "Text": "پاسخ کپچا"
+            },
+            "ProfileFeedbackOrderOptional": {
+              "Text": "بدون ارتباط با سفارش مشخص"
             }
           }
         },
@@ -4955,6 +4994,15 @@
             },
             "ProfileNoFeedback": {
               "Text": "No notes have been submitted yet."
+            },
+            "AuthIdentifierPlaceholder": {
+              "Text": "example@email.com"
+            },
+            "OrdersCaptchaAnswerPlaceholder": {
+              "Text": "CAPTCHA answer"
+            },
+            "ProfileFeedbackOrderOptional": {
+              "Text": "Not linked to a specific order"
             }
           }
         },
@@ -5773,6 +5821,15 @@
             },
             "ProfileNoFeedback": {
               "Text": "لم يتم إرسال ملاحظات بعد."
+            },
+            "AuthIdentifierPlaceholder": {
+              "Text": "name@example.com"
+            },
+            "OrdersCaptchaAnswerPlaceholder": {
+              "Text": "إجابة رمز التحقق"
+            },
+            "ProfileFeedbackOrderOptional": {
+              "Text": "بدون ربط بطلب محدد"
             }
           }
         },
