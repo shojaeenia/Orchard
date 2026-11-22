@@ -6,7 +6,7 @@ type FieldDefinition = { name: string; displayName: string; fieldType: string; s
 type PartDefinition = { name: string; settings: Record<string, any>; fields: FieldDefinition[] };
 type ContentTypeDefinition = { name: string; displayName: string; settings: Record<string, any>; parts: PartDefinition[] };
 type ContentItem = { ContentItemId: string; DisplayText?: string; ContentType: string; Published?: boolean; [key: string]: any };
-type MediaEntry = { name: string; filePath: string; url: string; mime: string; isDirectory: boolean; size: number };
+type MediaEntry = { name: string; filePath?: string; directoryPath?: string; url?: string; mime?: string; isDirectory: boolean; size: number };
 
 async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(url, {
@@ -131,7 +131,7 @@ function MediaPicker({ field, value, onChange }: {
           <button type="button" className="subtle-button" disabled={loading} onClick={() => void browse(folder)}>بازخوانی</button>\n          <a className="subtle-button" href="/Admin/Media" target="_blank" rel="noreferrer">مدیریت و بارگذاری در Orchard ↗</a>
         </div>
         {loading ? <p>در حال دریافت فهرست رسانه‌ها...</p> : <div className="dynamic-media-grid">
-          {entries.map(entry => <button type="button" key={entry.filePath} className="dynamic-media-choice" onClick={() => select(entry)}>
+          {entries.map(entry => <button type="button" key={entry.directoryPath || entry.filePath || entry.name} className="dynamic-media-choice" onClick={() => select(entry)}>
             {entry.isDirectory ? <span className="dynamic-media-icon">📁</span> : entry.mime?.startsWith("image/") ?
               <img src={entry.url} alt="" loading="lazy" /> : <span className="dynamic-media-icon">📄</span>}
             <span>{entry.name}</span>
