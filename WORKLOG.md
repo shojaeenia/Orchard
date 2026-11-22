@@ -246,3 +246,18 @@
 ### Investigation status
 - Pending: establish whether the application has completed Orchard setup, which tenant is receiving the request, whether the Admin feature is enabled, and whether the local process is serving the expected project/port.
 - Next: inspect the host configuration, module manifest, setup/tenant configuration and recipe activation path before proposing any code or database changes.
+
+
+## 2026-11-22 — EF Core migration scripts reported as failing; clean rebuild requested
+
+### User request
+- User reports that the migration scripts are producing errors and requests removal of the previous migration files and creation of a clean initial migration.
+
+### Safety and scope
+- First inspect every migration, DbContext mapping, project package version, and migration-related CI/build configuration.
+- Prior project notes state that no migration has been applied to a real database. This must be re-confirmed from available repository evidence; do not assume a database is empty or delete database migration history.
+- Rebuild the migration set only after identifying the exact source of script errors and confirming the intended baseline/schema.
+- No database commands, migration execution, or schema changes are authorized/performed as part of this repository cleanup.
+
+### Status
+- Investigation logged before migration-file changes. No migration file has been changed or deleted yet.
