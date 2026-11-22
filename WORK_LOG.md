@@ -136,3 +136,12 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **شواهد Schema از پاسخ Tenant:** فیلدهای تنظیمات، منو، Hero، Product و Testimonial از نوع `String` هستند؛ بنابراین باید بدون زیرانتخاب درخواست شوند. `sku` نیز روی نوع `Product` وجود ندارد. مسیرهای رسانه‌ای `media { files { url } }` و `poster/avatar/primaryImage` در این پاسخ خطای اعتبارسنجی گزارش نکرده‌اند و فعلاً دست‌نخورده می‌مانند.
 - **برنامه:** ابتدا ثبت لاگ و Tracker؛ سپس اصلاح Query و mapper برای دریافت String مستقیم، حذف `sku` نامعتبر، و حفظ خواندن سازگار با مقدار String و ساختار قدیمی `{ text }` در helper.
 - **محدودیت اعتبارسنجی:** این پاسخ فقط خطاهای اعتبارسنجی GraphQL است؛ پس از اصلاح سورس، اجرای واقعی Query روی Tenant و Build/CI همچنان لازم است.
+
+### اجرای اصلاح سورس — 2026-11-22
+- اصلاح شد: تمام selectionهای `{ text }` برای فیلدهای Scalar به درخواست مستقیم فیلد تبدیل شدند؛ `sku` از Query محصول حذف شد.
+- `textField` اکنون String مستقیم را می‌خواند و برای سازگاری، آبجکت دارای `text` را نیز پشتیبانی می‌کند.
+- mapping توضیحات Product به فیلدهای مستقیم `description/summary` اصلاح شد؛ ارجاع منسوخ `item.product` حذف شد.
+- selectionهای رسانه‌ای `media/poster/primaryImage/avatar { files { url } }` حفظ شدند؛ پاسخ Tenant برای آن‌ها خطایی گزارش نکرده بود.
+- بررسی استاتیک متن فایل پس از تغییر: صفر مورد `{ text }` باقی‌مانده، `sku` حذف شده، helper رشته مستقیم را پشتیبانی می‌کند، selection رسانه‌ای حفظ شده و ارجاع `item.product` وجود ندارد.
+- Commit سورس: `7d4d796d499a23f82a67c3117c77e3ec8d8ab238`.
+- **اعتبارسنجی محدود:** این بررسی، آزمون استاتیک سورس است؛ Build/CI و اجرای Query روی Tenant انجام نشده‌اند و باید پس از دریافت نسخه جدید بررسی شوند.
