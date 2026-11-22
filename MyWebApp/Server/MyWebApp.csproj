@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <!-- Build the independent NewCms static export and publish it from the ASP.NET host. -->
-  <Target Name="BuildNextJsFrontend" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+  <Target Name="BuildNextJsFrontend" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipFrontendBuild)' != 'true'">
     <Exec Command="npm install" WorkingDirectory="$(MSBuildProjectDirectory)/../Frontend" />
     <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)/../Frontend" />
     <RemoveDir Directories="$(MSBuildProjectDirectory)/wwwroot" />
