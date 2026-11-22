@@ -4,7 +4,7 @@
   "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -933,6 +933,578 @@
                     "SiteMenuItem"
                   ]
                 }
+              }
+            },
+            {
+              "Name": "NavHome",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavHome",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavAbout",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavAbout",
+                  "Position": "8"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavServices",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavServices",
+                  "Position": "9"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavProducts",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavProducts",
+                  "Position": "10"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavTestimonials",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavTestimonials",
+                  "Position": "11"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavContact",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavContact",
+                  "Position": "12"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "HeroCta",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "HeroCta",
+                  "Position": "13"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "About",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "About",
+                  "Position": "14"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutTitle",
+                  "Position": "15"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutText",
+                  "Position": "16"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Products",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Products",
+                  "Position": "17"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProductsTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProductsTitle",
+                  "Position": "18"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Contact",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Contact",
+                  "Position": "19"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ContactTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ContactTitle",
+                  "Position": "20"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ContactText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ContactText",
+                  "Position": "21"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Send",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Send",
+                  "Position": "22"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "More",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "More",
+                  "Position": "23"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutFeature1",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutFeature1",
+                  "Position": "24"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutFeature2",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutFeature2",
+                  "Position": "25"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Feature1",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Feature1",
+                  "Position": "26"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Feature2",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Feature2",
+                  "Position": "27"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Cta",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Cta",
+                  "Position": "28"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CtaText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CtaText",
+                  "Position": "29"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Footer",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Footer",
+                  "Position": "30"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MessageSent",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MessageSent",
+                  "Position": "31"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MessageError",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MessageError",
+                  "Position": "32"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ServicesEyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ServicesEyebrow",
+                  "Position": "33"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ServicesTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ServicesTitle",
+                  "Position": "34"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service1Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service1Title",
+                  "Position": "35"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service1Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service1Text",
+                  "Position": "36"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service2Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service2Title",
+                  "Position": "37"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service2Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service2Text",
+                  "Position": "38"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service3Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service3Title",
+                  "Position": "39"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service3Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service3Text",
+                  "Position": "40"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service4Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service4Title",
+                  "Position": "41"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service4Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service4Text",
+                  "Position": "42"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ApproachEyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ApproachEyebrow",
+                  "Position": "43"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ApproachTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ApproachTitle",
+                  "Position": "44"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ApproachText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ApproachText",
+                  "Position": "45"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CtaButton",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CtaButton",
+                  "Position": "46"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AddressLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AddressLabel",
+                  "Position": "47"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PhoneLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "PhoneLabel",
+                  "Position": "48"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "EmailLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "EmailLabel",
+                  "Position": "49"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NamePlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NamePlaceholder",
+                  "Position": "50"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "EmailPlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "EmailPlaceholder",
+                  "Position": "51"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PhonePlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "PhonePlaceholder",
+                  "Position": "52"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SubjectPlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "SubjectPlaceholder",
+                  "Position": "53"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MessagePlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MessagePlaceholder",
+                  "Position": "54"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "LoginLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "LoginLabel",
+                  "Position": "55"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersLabel",
+                  "Position": "56"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "QuickLinksLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "QuickLinksLabel",
+                  "Position": "57"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CustomerAccessLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CustomerAccessLabel",
+                  "Position": "58"
+                },
+                "TextFieldSettings": {}
               }
             }
           ]
@@ -2066,6 +2638,162 @@
             },
             "FooterText": {
               "Text": "وب‌سایت نمونه"
+            },
+            "NavHome": {
+              "Text": "خانه"
+            },
+            "NavAbout": {
+              "Text": "درباره ما"
+            },
+            "NavServices": {
+              "Text": "خدمات"
+            },
+            "NavProducts": {
+              "Text": "محصولات"
+            },
+            "NavTestimonials": {
+              "Text": "دیدگاه مشتریان"
+            },
+            "NavContact": {
+              "Text": "ارتباط با ما"
+            },
+            "HeroCta": {
+              "Text": "مشاهده محصولات"
+            },
+            "About": {
+              "Text": "درباره ما"
+            },
+            "AboutTitle": {
+              "Text": "نگاهی تازه به راهکارهای روزمره"
+            },
+            "AboutText": {
+              "Text": "ما با ترکیب تجربه، فناوری و شناخت نیاز مشتری، مسیر انتخاب و استفاده از محصولات را ساده‌تر می‌کنیم. هدف ما ساختن رابطه‌ای بلندمدت بر پایه کیفیت، شفافیت و پشتیبانی است."
+            },
+            "Products": {
+              "Text": "محصولات"
+            },
+            "ProductsTitle": {
+              "Text": "راهکارهایی برای نیازهای واقعی"
+            },
+            "Contact": {
+              "Text": "ارتباط با ما"
+            },
+            "ContactTitle": {
+              "Text": "بیایید گفتگو را شروع کنیم"
+            },
+            "ContactText": {
+              "Text": "برای دریافت مشاوره، اطلاعات بیشتر یا پیگیری درخواست خود با ما در ارتباط باشید."
+            },
+            "Send": {
+              "Text": "ارسال پیام"
+            },
+            "More": {
+              "Text": "اطلاعات بیشتر"
+            },
+            "AboutFeature1": {
+              "Text": "کیفیت و اعتماد"
+            },
+            "AboutFeature2": {
+              "Text": "پشتیبانی همراه"
+            },
+            "Feature1": {
+              "Text": "تعهد به استانداردهای حرفه‌ای"
+            },
+            "Feature2": {
+              "Text": "در تمام مراحل کنار شما هستیم"
+            },
+            "Cta": {
+              "Text": "برای قدم بعدی آماده‌اید؟"
+            },
+            "CtaText": {
+              "Text": "تیم ما آماده پاسخ‌گویی به پرسش‌های شماست."
+            },
+            "Footer": {
+              "Text": "تمام حقوق این وب‌سایت محفوظ است."
+            },
+            "MessageSent": {
+              "Text": "پیام شما با موفقیت ارسال شد."
+            },
+            "MessageError": {
+              "Text": "ارسال پیام انجام نشد."
+            },
+            "ServicesEyebrow": {
+              "Text": "خدمات ما"
+            },
+            "ServicesTitle": {
+              "Text": "از انتخاب تا پشتیبانی، همراه شما هستیم"
+            },
+            "Service1Title": {
+              "Text": "مشاوره و انتخاب"
+            },
+            "Service1Text": {
+              "Text": "شناخت نیاز و کمک به انتخاب راهکار متناسب با شرایط مشتری."
+            },
+            "Service2Title": {
+              "Text": "ارائه محصولات"
+            },
+            "Service2Text": {
+              "Text": "دسترسی به کاتالوگ محصولات، مشخصات و پاسخ پرسش‌های متداول."
+            },
+            "Service3Title": {
+              "Text": "ثبت و پیگیری سفارش"
+            },
+            "Service3Text": {
+              "Text": "ثبت چندمحصولی سفارش و مشاهده روند بررسی و تحویل در حساب مشتری."
+            },
+            "Service4Title": {
+              "Text": "ارتباط و تجربه مشتری"
+            },
+            "Service4Text": {
+              "Text": "ثبت بازخورد و سنجش رضایت و تجربه مشتری در تعاملات مختلف."
+            },
+            "ApproachEyebrow": {
+              "Text": "نگاه ما"
+            },
+            "ApproachTitle": {
+              "Text": "فناوری، وقتی ارزشمند است که زندگی را ساده‌تر کند."
+            },
+            "ApproachText": {
+              "Text": "راهکارهای دقیق، تجربه‌ای روان و ارتباطی ماندگار."
+            },
+            "CtaButton": {
+              "Text": "ثبت سفارش"
+            },
+            "AddressLabel": {
+              "Text": "آدرس"
+            },
+            "PhoneLabel": {
+              "Text": "تلفن"
+            },
+            "EmailLabel": {
+              "Text": "ایمیل"
+            },
+            "NamePlaceholder": {
+              "Text": "نام شما"
+            },
+            "EmailPlaceholder": {
+              "Text": "ایمیل"
+            },
+            "PhonePlaceholder": {
+              "Text": "شماره تماس"
+            },
+            "SubjectPlaceholder": {
+              "Text": "موضوع پیام"
+            },
+            "MessagePlaceholder": {
+              "Text": "متن پیام شما..."
+            },
+            "LoginLabel": {
+              "Text": "ورود / ثبت‌نام"
+            },
+            "OrdersLabel": {
+              "Text": "سفارش کالا"
+            },
+            "QuickLinksLabel": {
+              "Text": "دسترسی سریع"
+            },
+            "CustomerAccessLabel": {
+              "Text": "دسترسی مشتریان"
             }
           }
         },
@@ -2414,6 +3142,162 @@
             },
             "FooterText": {
               "Text": "Sample Business"
+            },
+            "NavHome": {
+              "Text": "Home"
+            },
+            "NavAbout": {
+              "Text": "About"
+            },
+            "NavServices": {
+              "Text": "Services"
+            },
+            "NavProducts": {
+              "Text": "Products"
+            },
+            "NavTestimonials": {
+              "Text": "Testimonials"
+            },
+            "NavContact": {
+              "Text": "Contact"
+            },
+            "HeroCta": {
+              "Text": "Explore products"
+            },
+            "About": {
+              "Text": "ABOUT US"
+            },
+            "AboutTitle": {
+              "Text": "A fresh perspective on everyday solutions"
+            },
+            "AboutText": {
+              "Text": "We combine experience, technology and customer insight to make choosing and using products simpler. Our goal is to build long-term relationships based on quality, transparency and support."
+            },
+            "Products": {
+              "Text": "PRODUCTS"
+            },
+            "ProductsTitle": {
+              "Text": "Solutions for real-world needs"
+            },
+            "Contact": {
+              "Text": "CONTACT US"
+            },
+            "ContactTitle": {
+              "Text": "Let's start a conversation"
+            },
+            "ContactText": {
+              "Text": "Get in touch for consultation, more information or request follow-up."
+            },
+            "Send": {
+              "Text": "Send message"
+            },
+            "More": {
+              "Text": "Learn more"
+            },
+            "AboutFeature1": {
+              "Text": "Quality and trust"
+            },
+            "AboutFeature2": {
+              "Text": "Support that stays"
+            },
+            "Feature1": {
+              "Text": "Committed to professional standards"
+            },
+            "Feature2": {
+              "Text": "We are with you at every step"
+            },
+            "Cta": {
+              "Text": "Ready for the next step?"
+            },
+            "CtaText": {
+              "Text": "Our team is ready to answer your questions."
+            },
+            "Footer": {
+              "Text": "All rights reserved."
+            },
+            "MessageSent": {
+              "Text": "Your message has been sent."
+            },
+            "MessageError": {
+              "Text": "The message could not be sent."
+            },
+            "ServicesEyebrow": {
+              "Text": "OUR SERVICES"
+            },
+            "ServicesTitle": {
+              "Text": "A complete customer journey"
+            },
+            "Service1Title": {
+              "Text": "Consultation"
+            },
+            "Service1Text": {
+              "Text": "Understand customer needs and identify the right solution."
+            },
+            "Service2Title": {
+              "Text": "Product portfolio"
+            },
+            "Service2Text": {
+              "Text": "Explore products, specifications and answers to common questions."
+            },
+            "Service3Title": {
+              "Text": "Order management"
+            },
+            "Service3Text": {
+              "Text": "Place multi-item orders and follow their status from the customer portal."
+            },
+            "Service4Title": {
+              "Text": "Customer care"
+            },
+            "Service4Text": {
+              "Text": "Capture feedback and measure customer satisfaction across interactions."
+            },
+            "ApproachEyebrow": {
+              "Text": "OUR APPROACH"
+            },
+            "ApproachTitle": {
+              "Text": "Technology matters when it makes life simpler."
+            },
+            "ApproachText": {
+              "Text": "Thoughtful solutions, smooth experiences and lasting relationships."
+            },
+            "CtaButton": {
+              "Text": "Place an order"
+            },
+            "AddressLabel": {
+              "Text": "Address"
+            },
+            "PhoneLabel": {
+              "Text": "Phone"
+            },
+            "EmailLabel": {
+              "Text": "Email"
+            },
+            "NamePlaceholder": {
+              "Text": "Your name"
+            },
+            "EmailPlaceholder": {
+              "Text": "Email"
+            },
+            "PhonePlaceholder": {
+              "Text": "Phone"
+            },
+            "SubjectPlaceholder": {
+              "Text": "Subject"
+            },
+            "MessagePlaceholder": {
+              "Text": "Your message..."
+            },
+            "LoginLabel": {
+              "Text": "Login / Register"
+            },
+            "OrdersLabel": {
+              "Text": "Place an order"
+            },
+            "QuickLinksLabel": {
+              "Text": "Quick links"
+            },
+            "CustomerAccessLabel": {
+              "Text": "Customer access"
             }
           }
         },
@@ -2762,6 +3646,162 @@
             },
             "FooterText": {
               "Text": "شركة تجريبية"
+            },
+            "NavHome": {
+              "Text": "الرئيسية"
+            },
+            "NavAbout": {
+              "Text": "من نحن"
+            },
+            "NavServices": {
+              "Text": "الخدمات"
+            },
+            "NavProducts": {
+              "Text": "المنتجات"
+            },
+            "NavTestimonials": {
+              "Text": "آراء العملاء"
+            },
+            "NavContact": {
+              "Text": "اتصل بنا"
+            },
+            "HeroCta": {
+              "Text": "استكشف المنتجات"
+            },
+            "About": {
+              "Text": "من نحن"
+            },
+            "AboutTitle": {
+              "Text": "رؤية جديدة للحلول اليومية"
+            },
+            "AboutText": {
+              "Text": "نجمع بين الخبرة والتقنية وفهم احتياجات العملاء لتسهيل اختيار المنتجات واستخدامها. هدفنا بناء علاقات طويلة الأمد تقوم على الجودة والشفافية والدعم."
+            },
+            "Products": {
+              "Text": "المنتجات"
+            },
+            "ProductsTitle": {
+              "Text": "حلول تلبي الاحتياجات الحقيقية"
+            },
+            "Contact": {
+              "Text": "تواصل معنا"
+            },
+            "ContactTitle": {
+              "Text": "لنبدأ الحوار"
+            },
+            "ContactText": {
+              "Text": "تواصلوا معنا للاستشارة أو لمزيد من المعلومات أو لمتابعة طلباتكم."
+            },
+            "Send": {
+              "Text": "إرسال الرسالة"
+            },
+            "More": {
+              "Text": "اعرف المزيد"
+            },
+            "AboutFeature1": {
+              "Text": "الجودة والثقة"
+            },
+            "AboutFeature2": {
+              "Text": "دعم مستمر"
+            },
+            "Feature1": {
+              "Text": "ملتزمون بالمعايير المهنية"
+            },
+            "Feature2": {
+              "Text": "نرافقكم في كل خطوة"
+            },
+            "Cta": {
+              "Text": "هل أنتم مستعدون للخطوة التالية؟"
+            },
+            "CtaText": {
+              "Text": "فريقنا مستعد للإجابة عن استفساراتكم."
+            },
+            "Footer": {
+              "Text": "جميع الحقوق محفوظة."
+            },
+            "MessageSent": {
+              "Text": "تم إرسال رسالتكم بنجاح."
+            },
+            "MessageError": {
+              "Text": "تعذر إرسال الرسالة."
+            },
+            "ServicesEyebrow": {
+              "Text": "خدماتنا"
+            },
+            "ServicesTitle": {
+              "Text": "من الاختيار إلى الدعم، نحن معكم"
+            },
+            "Service1Title": {
+              "Text": "الاستشارة والاختيار"
+            },
+            "Service1Text": {
+              "Text": "فهم احتياجات العملاء ومساعدتهم في اختيار الحل المناسب."
+            },
+            "Service2Title": {
+              "Text": "مجموعة المنتجات"
+            },
+            "Service2Text": {
+              "Text": "تصفح المنتجات ومواصفاتها وإجابات الأسئلة الشائعة."
+            },
+            "Service3Title": {
+              "Text": "إدارة الطلبات"
+            },
+            "Service3Text": {
+              "Text": "تقديم طلبات متعددة المنتجات ومتابعة حالتها من حساب العميل."
+            },
+            "Service4Title": {
+              "Text": "رعاية العملاء"
+            },
+            "Service4Text": {
+              "Text": "تسجيل الملاحظات وقياس رضا العملاء وتجربتهم في مختلف التفاعلات."
+            },
+            "ApproachEyebrow": {
+              "Text": "نهجنا"
+            },
+            "ApproachTitle": {
+              "Text": "تكون التقنية ذات قيمة عندما تجعل الحياة أسهل."
+            },
+            "ApproachText": {
+              "Text": "حلول مدروسة وتجارب سلسة وعلاقات مستدامة."
+            },
+            "CtaButton": {
+              "Text": "اطلب الآن"
+            },
+            "AddressLabel": {
+              "Text": "العنوان"
+            },
+            "PhoneLabel": {
+              "Text": "الهاتف"
+            },
+            "EmailLabel": {
+              "Text": "البريد الإلكتروني"
+            },
+            "NamePlaceholder": {
+              "Text": "اسمك"
+            },
+            "EmailPlaceholder": {
+              "Text": "البريد الإلكتروني"
+            },
+            "PhonePlaceholder": {
+              "Text": "رقم الهاتف"
+            },
+            "SubjectPlaceholder": {
+              "Text": "موضوع الرسالة"
+            },
+            "MessagePlaceholder": {
+              "Text": "نص رسالتك..."
+            },
+            "LoginLabel": {
+              "Text": "تسجيل الدخول / إنشاء حساب"
+            },
+            "OrdersLabel": {
+              "Text": "طلب منتج"
+            },
+            "QuickLinksLabel": {
+              "Text": "روابط سريعة"
+            },
+            "CustomerAccessLabel": {
+              "Text": "بوابة العملاء"
             }
           }
         },
