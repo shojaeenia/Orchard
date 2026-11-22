@@ -297,3 +297,14 @@
 - **اعتبارسنجی:** `MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs`
 - **چک‌لیست Tenant:** `MyWebApp/Modules/MyWebApp.Content/Recipes/TENANT-VERIFICATION.md`
 - **محدودیت صریح:** اجرای واقعی Recipe و build ماژول انجام نشده؛ فقط اعتبارسنجی ساختاری/رابطه‌ای منبع انجام شده است.
+
+
+## Request log — 2026-11-22
+
+### REQ-019 — رفع خطای Build ماژول MyWebApp.Content
+- **گزارش:** خطای CS0246 برای `GraphQLContentOptions` در `Startup.cs`؛ پروژه اصلی هم ۱۴ هشدار Build دارد.
+- **تشخیص اولیه:** namespace صحیح `OrchardCore.ContentManagement.GraphQL.Options` و package لازم `OrchardCore.ContentManagement.GraphQL` نسخه 3.0.1 است؛ package فعلی `OrchardCore.Apis.GraphQL` به‌تنهایی کافی نیست.
+- [x] TASK-117 — بررسی Work Log/Tracker و ثبت خطا پیش از تغییر.
+- [ ] TASK-118 — افزودن reference پکیج GraphQL ContentManagement نسخه 3.0.1 و اصلاح namespace.
+- [ ] TASK-119 — بررسی CI/Build ماژول و رفع خطاهای باقی‌مانده؛ هشدارهای پروژه اصلی باید جداگانه تحلیل شوند.
+- **ایمنی:** هیچ Tenant، Recipe، دیتابیس یا Migration تغییر نمی‌کند.
