@@ -161,7 +161,7 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
         });
         modelBuilder.Entity<SurveyResponse>(b =>
         {
-            b.Property(x => x.OrchardUserId).HasMaxLength(256).IsRequired();
+            b.Property(x => x.OrchardUserId).HasMaxLength(256);
             b.Property(x => x.Channel).HasMaxLength(32).IsRequired();
             b.HasIndex(x => new { x.CustomerSurveyId, x.CustomerProfileId, x.SubmittedUtc });
             b.HasOne(x => x.Survey).WithMany(x => x.Responses).HasForeignKey(x => x.CustomerSurveyId).OnDelete(DeleteBehavior.Restrict);
