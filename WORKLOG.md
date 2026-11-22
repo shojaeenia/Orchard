@@ -25,3 +25,19 @@
 - Do not claim GraphQL/Localization/Media Gallery are enabled or working until verified against Orchard Core 3.0.1 and an actual tenant.
 - Recipe must be idempotent/re-runnable where practical and must not embed external media URLs as if they were Orchard-managed assets.
 - Seed media requires either included Orchard media files with correct media import steps or explicit post-import upload instructions; never fabricate media file paths.
+
+
+### Initial trilingual headless Recipe committed — 2026-11-22
+- Replaced the legacy `MyWebAppLandingSite.recipe.json` with version 2.0.0 for Orchard Core 3.0.1.
+- Recipe enables Orchard GraphQL (`OrchardCore.Apis.GraphQL`), Content Localization, Culture Picker, Media, Content Fields, and required content-management features.
+- Configured cultures `fa`, `en`, and `ar`, with Persian as the default culture.
+- Added anonymous `ExecuteGraphQL` permission so the public Next.js renderer can query published CMS content. This permission is intentionally limited to GraphQL execution; the public API must still be reviewed for exposed content types and fields before production.
+- Defined 14 Orchard content types: HomePage, SiteConfiguration, SiteMenuItem, HeroSection, HeroSlide, AboutSection, ProductShowcaseSection, GallerySection, TestimonialsSection, ContactSection, ProductCategory, Product, ProductSpecification, and Testimonial.
+- Seeded 27 localized content items across the three cultures: site configuration, homepage, hero section/slide, about section, product showcase, contact section, sample product, and product specification.
+- Product primary image and gallery are Orchard MediaFields; the gallery uses the Gallery editor. Hero media and poster are Orchard MediaFields, with image/video selection and CMS-managed animation/display settings. No manually-entered media URL fields are defined.
+- Section order, selected slides, selected products, and product specifications use Orchard ContentPickerFields so the editor controls relationships and ordering.
+- Recipe JSON was parsed successfully before commit. Commits: `a614434ce7f21450761e6e91f260d81a569bc745` (recipe replacement), `4d2e9e83d3a77e939394302814295eab96f7b437` (localized homepage/product routes).
+- Important limitation: this is source/JSON validation only. The Recipe has not yet been executed against an Orchard tenant. Media fields are provisioned but left unselected because no real business images/videos were supplied; upload assets through Orchard Media Gallery and select them in the fields.
+- No custom SQL tables or existing migrations have been dropped or altered in this step. Product/order foreign-key migration and the removal of CMS-owned tables require a separate data-safe refactor.
+- Next audit/refactor: migrate public products, product groups/specifications/FAQs, hero slides, and site settings from EF tables/API endpoints to Orchard Content Items; retain transactional orders/order history and survey responses/answers as operational data where appropriate. Review whether customer profile and survey definitions should use Orchard user/content capabilities before retaining their custom tables.
+- Next.js currently uses static export. To support CMS edits without rebuilding the site, the frontend must fetch GraphQL at runtime from browser-side components (or switch away from static export). Static data must not remain duplicated in Next.js.
