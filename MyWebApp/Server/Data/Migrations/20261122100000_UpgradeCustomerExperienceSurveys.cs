@@ -43,6 +43,12 @@ public sealed class UpgradeCustomerExperienceSurveys : Migration
                 FollowUpPromptFa nvarchar(500) NULL,
                 FollowUpPromptEn nvarchar(500) NULL;
 
+            -- Align the pre-existing cascade relationship with the current EF model:
+            -- survey responses are retained/restricted rather than cascaded away on survey deletion.
+            ALTER TABLE dbo.SurveyResponses DROP CONSTRAINT FK_SurveyResponses_Surveys_CustomerSurveyId;
+            ALTER TABLE dbo.SurveyResponses ADD CONSTRAINT FK_SurveyResponses_Surveys_CustomerSurveyId
+                FOREIGN KEY (CustomerSurveyId) REFERENCES dbo.Surveys(Id) ON DELETE NO ACTION;
+
             ALTER TABLE dbo.SurveyResponses ADD
                 CustomerProfileId int NULL,
                 CustomerOrderId bigint NULL,
@@ -75,6 +81,9 @@ public sealed class UpgradeCustomerExperienceSurveys : Migration
             DROP INDEX IX_SurveyResponses_CustomerSurveyId_CustomerProfileId_SubmittedUtc ON dbo.SurveyResponses;
             ALTER TABLE dbo.SurveyResponses DROP CONSTRAINT FK_SurveyResponses_Orders_CustomerOrderId;
             ALTER TABLE dbo.SurveyResponses DROP CONSTRAINT FK_SurveyResponses_CustomerProfiles_CustomerProfileId;
+            ALTER TABLE dbo.SurveyResponses DROP CONSTRAINT FK_SurveyResponses_Surveys_CustomerSurveyId;
+            ALTER TABLE dbo.SurveyResponses ADD CONSTRAINT FK_SurveyResponses_Surveys_CustomerSurveyId
+                FOREIGN KEY (CustomerSurveyId) REFERENCES dbo.Surveys(Id) ON DELETE CASCADE;
             ALTER TABLE dbo.SurveyAnswers DROP CONSTRAINT DF_SurveyAnswers_AnswerValue;
             ALTER TABLE dbo.SurveyAnswers DROP COLUMN AnswerValue, NumericValue, TextValue;
             ALTER TABLE dbo.SurveyResponses DROP CONSTRAINT DF_SurveyResponses_Channel;
