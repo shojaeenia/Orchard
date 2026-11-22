@@ -416,3 +416,12 @@
 
 - [x] TASK-096 — Query و mapping صفحه اصلی اصلاح شد؛ commit: `7d4d796d499a23f82a67c3117c77e3ec8d8ab238`.
 - [ ] TASK-097 — Build/CI و اجرای Query روی Tenant واقعی؛ هنوز انجام نشده است.
+
+
+### REQ-023 — بازبینی خطای تکرارشده Product.sku در GraphQL
+- **گزارش:** Tenant همچنان `Cannot query field 'sku' on type 'Product'` برمی‌گرداند.
+- **یافته پیش از اصلاح:** فایل فعلی `Frontend/app/page.tsx` در شاخه main هنوز `sku` را درخواست می‌کرد، با وجود اینکه REQ-022 آن را حذف‌شده ثبت کرده بود.
+- [x] TASK-130 — ثبت Work Log و Tracker پیش از اصلاح سورس و بازبینی نسخه جاری فایل.
+- [ ] TASK-131 — حذف `sku` از Query فعال و بررسی عدم وابستگی mapper به آن.
+- [ ] TASK-132 — کاربر Build/CI و اجرای مجدد Query روی Tenant را تأیید کند.
+- **محدودیت:** فقط اصلاح و بررسی استاتیک مخزن؛ runtime و CI در این نشست اجرا نشده‌اند.
