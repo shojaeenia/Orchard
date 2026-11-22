@@ -38,7 +38,6 @@
 - Record architecture decisions, porting steps, and verification outcomes in this Work Log before/while implementing them.
 - No destination application files have yet been created in this step.
 
-
 ## 2026-11-21 — Audit of supplied newcms source branch
 
 ### Source revision inspected
@@ -78,18 +77,16 @@
 - This audit and porting plan are recorded before the first application-code transfer.
 - Destination currently contains only this `WORKLOG.md`; no application files have been copied yet.
 
+## 2026-11-22 — Resume porting: prepare controlled first transfer batch
 
-## 2026-11-21 — Start of source port into MyWebApp
+### Pre-work status
+- Re-read the destination Work Log before making repository changes.
+- Source baseline remains pinned to `ehs-erp/feature/newcms` at `2cf2d341aa71d84e0a40afa679375ab7cb0a9e05`.
+- The previous bulk-transfer attempt did not create destination application files; no transfer is claimed from that attempt.
 
-### Transfer scope
-- Port the version-aligned Orchard backend and `MyWebApp.Content` module from the inspected source branch.
-- Port the independent `NewCms/` frontend as the destination Next.js frontend; do not bring over the legacy `MyWebApp/frontend/` as the active UI.
-- Keep the destination layout under `MyWebApp/`: solution at the root, backend host under `Server/`, Orchard module under `Modules/MyWebApp.Content/`, and Next.js app under `Frontend/`.
-- Adapt project references, frontend build target, static export path and CI workflow to the destination layout; preserve Orchard `/Admin` and NewCms `/management/`.
-- Copy the source project tracker into the destination project as `MyWebApp/PROJECT_TRACKER.md` for task continuity; keep this root `WORKLOG.md` as the destination repository's authoritative development log.
-
-### Safety and validation
-- Source contains no solution file, so create a new `MyWebApp.sln`.
-- Source log says latest NewCms TypeScript/.NET builds, API tests and SQL migration verification are pending; do not represent them as passed.
-- Do not execute/apply SQL migrations during the source transfer.
-- Do not copy any source secrets; keep connection strings as placeholders and use environment/secret configuration.
+### This work session
+- Begin with a deliberately small, auditable first batch: inspect and transfer the backend host's project/configuration/entry-point and core data/security files, plus the source tracker.
+- Every destination path will be mapped under `MyWebApp/Server/` or `MyWebApp/`; source paths remain unchanged in provenance notes.
+- Transfer only text files that can be read and verified. Defer binary/static assets and the large Next.js tree to separate batches.
+- After the first batch, verify destination paths and commit contents before proceeding.
+- No database migration will be executed. Build/test status remains unverified until actually run.
