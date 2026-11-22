@@ -240,3 +240,15 @@ No SQL table, row, or migration was deleted or modified during this work.
 - [x] اعتبارسنجی استاتیک پس از اصلاح: دو JSON معتبر؛ 16 Content Type؛ 249 تعریف فیلد؛ صفر FieldName خالی/مفقود؛ 20 داده fa؛ صفر ارجاع ContentPicker شکسته.
 - [ ] اجرای واقعی Node validator/CI و تست مجدد Query روی Tenant در دسترس این نشست نبود؛ پس از دریافت commit و استقرار باید دوباره Query اجرا شود.
 - **Commitهای اصلاح:** Recipe: `32cf76f98a79c2fae1a7709c8f77f278d2699343`؛ Validator: `cbd7f8a5238e525d78dae3d6e6db88e7960f60f3`.
+
+
+## 2026-11-22 — REQ-028: تکمیل سه اسلاید Hero در داده آزمایشی فارسی
+
+### شروع کار و بررسی پیش از تغییر
+- **درخواست:** Recipe داده آزمایشی فارسی باید سه اسلاید Hero بسازد و با آخرین Recipe تنظیمات/Content Definition همخوان باشد؛ سایر داده‌های آزمایشی فعلی حفظ شوند.
+- **بررسی:** ابتدا Work Log و Project Tracker خوانده شدند. Recipe فعلی 20 Content Item داشت اما فقط یک `HeroSlide` می‌ساخت و `HeroSection.Slides` نیز فقط همان شناسه را ارجاع می‌داد.
+- **مرجع سازگاری:** Content Definition فعلی `HeroSlide` شامل فیلدهای TextField و MediaField مشخص است؛ تعریف نوع محتوا و localization در Recipe تنظیمات باقی می‌ماند و در این درخواست تغییر نمی‌کند.
+- **برنامه:** افزودن دو HeroSlide فارسی با شناسه‌های یکتا و مقادیر متمایز، اتصال هر سه به HeroSection، تقویت Validator برای تعداد/نوع/ترتیب ارجاعات و ثبت نتیجه در هر دو لاگ.
+
+### وضعیت اولیه
+- در این مرحله هنوز هیچ فایل اجرایی/Recipe تغییر نکرده است.
