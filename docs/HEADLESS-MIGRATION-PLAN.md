@@ -1,97 +1,66 @@
-# Orchard-first Headless CMS Migration Plan
+# Orchard-first Headless CMS — implementation plan
 
 Date: 2026-11-22
-Status: Audit complete; implementation staged and not yet applied.
+Status: Canonical Recipe v2.1.0 committed; structural validation passed. Disposable-tenant runtime verification is still pending.
 
-## 1. Target architecture
+## User clarification: new system, no legacy data
 
-- Orchard Core 3.0.1 is the authoritative store for public website content, page composition, localization, media, navigation, products, categories, specifications, FAQs, hero slides, testimonials, and site configuration.
-- Orchard Content Localization owns the fa/en/ar variants. The frontend must not maintain a parallel translation dictionary for authored site content.
-- Orchard Media owns image/video assets. Content fields must use MediaField/Media Gallery rather than user-entered URLs or JSON URL arrays.
-- Orchard GraphQL is the public content delivery API. Next.js is a renderer/theme only: layout components and presentation behavior are code; page structure, text, ordering, and content come from Orchard.
-- SQL Server via MyWebAppDbContext remains for transactional and CRM records: CustomerProfile, Orders, OrderItems, OrderStatusHistory, CustomerFeedback, SurveyResponses, SurveyAnswers, and (until a deliberate CRM workflow redesign) Survey/SurveyQuestion definitions.
+The user confirmed there is no existing business/content data to migrate. Therefore:
+- Do not create a legacy data import/mapping process.
+- Do not retain SQL Products/ProductGroups/ProductSpecifications/ProductFaqs/HeroSlides/SiteSettings for backward compatibility.
+- Once the Recipe is verified on a disposable tenant, simplify the initial SQL schema and EF model directly.
+- Orders remain in SQL, but OrderItem must reference Orchard Product by ProductContentItemId (string) from the first clean schema. Preserve immutable ProductCode and ProductName snapshots, plus any agreed price/variant snapshots. Do not create a SQL Product FK/table.
+- Customer identity remains Orchard Core Identity; customer profile, order, status history, feedback, and survey response records remain SQL operational data where they are needed.
 
-## 2. Repository audit findings
+## Canonical Orchard content types
 
-### Content ownership conflicts
-- Entities.cs and MyWebAppDbContext.cs currently define SQL ProductGroup, Product, ProductSpecification, ProductFaq, HeroSlide, and SiteSetting.
-- NewCmsEndpoints exposes public product, product group, hero slide, and site settings endpoints directly from those SQL tables, and provides CRUD endpoints for the same entities.
-- The current landing page calls /api/newcms/hero-slides, /api/newcms/products, /api/newcms/site-settings/{language}, and /api/site/home. It contains hardcoded fallback slides and authored Persian/English copy for navigation, about, services, contact, CTA, and footer.
-- Frontend currently has static export enabled and does not query GraphQL. Its visible language switch supports fa/en only.
-- OperationalEndpoints also queries Orchard SiteProduct content, then mirrors content into SQL Products. Order creation still accepts numeric ProductId and requires the SQL Products row. This projection is a compatibility bridge, not a final single-source-of-truth design.
-- SiteContentEndpoints contains a separate SiteProduct/HeroSlide/LandingPage/Testimonial content API path and currently writes plain text MediaUrl/ImageUrl/JSON URL fields. This must be reconciled with the newer Recipe's Product/ProductCategory/ProductSpecification/HeroSlide and Orchard MediaField definitions before either path is treated as canonical.
-- The current Recipe has not been imported into a real Orchard tenant. JSON parsing alone does not prove ContentDefinition/ContentPicker/MediaField/GraphQL behavior.
+The Recipe is the single source of truth for public website content definitions:
+- HomePage, SiteConfiguration, SiteMenuItem
+- HeroSection, HeroSlide
+- AboutSection, ProductShowcaseSection, GallerySection, TestimonialsSection, ContactSection
+- ProductCategory, Product, ProductSpecification, ProductFaq, Testimonial
+- ContactMessage (inbound form submissions; excluded from public GraphQL schema)
 
-### Transactional coupling
-- OrderItem currently has a required FK to SQL Product and stores ProductCode/ProductName snapshots.
-- New order creation reads SQL Products by integer IDs; the UI and API are coupled to that identity.
-- Order history already stores product name/code snapshots. Those snapshots must remain immutable and readable even after the CMS product is renamed, unpublished, or deleted.
-- SurveyAnswers references SurveyQuestions by SQL FK; SurveyResponse references Survey by SQL FK. Survey definitions therefore cannot be dropped without first designing durable question/survey version snapshots and updating response validation/reporting.
+Localized website content uses Orchard Content Localization for fa, en, and ar. The Recipe seeds a sample localized homepage, sections, product, specification, and FAQ for each culture.
 
-## 3. Ownership decisions
+## Orchard Media ownership
 
-| Data | Target owner | Notes |
-|---|---|---|
-| Home page composition and sections | Orchard Content Items | CMS controls section selection/order |
-| Navigation and site configuration | Orchard Content Items | localized fa/en/ar |
-| Products, categories, specifications, FAQs | Orchard Content Items | localized content; Orchard media fields |
-| Hero slides and testimonials | Orchard Content Items | media references, order and publication managed in Orchard |
-| Media and galleries | Orchard Media | no manually authored URLs |
-| Customer identity and credentials | Orchard Core Identity | already the target identity provider |
-| Customer profile | SQL initially | operational CRM data; reassess Orchard custom user settings separately |
-| Orders, order items, status history | SQL | transactional and auditable |
-| Customer feedback | SQL | customer/order relationship and CRM workflow |
-| Survey/SurveyQuestion definitions | SQL initially | retain until versioned definition snapshot strategy is implemented |
-| SurveyResponse/SurveyAnswer | SQL | immutable operational responses |
+All authored media references must be Orchard MediaField values:
+- Single image: MediaField, Multiple=false, Editor=Standard.
+- Multi-image album: MediaField, Multiple=true, Editor=Gallery.
+- Hero media: MediaField, MediaTypes=[Image, Video]; poster: single-image MediaField.
+- Product primary image and gallery, category image, site logo/favicon, About image/gallery, GallerySection images, testimonial avatar all use MediaFields.
+- No manually authored ImageUrl, MediaUrl, PosterUrl, ImagesJson, GalleryJson, or similar URL-array fields are part of canonical Content Parts.
+- Standard and Gallery editors select existing Orchard Media Library assets through the Media Picker; Gallery supports visual ordering.
 
-## 4. Safe OrderItem transition
+## GraphQL exposure and privacy
 
-Do not drop Products or change ProductId in place.
+- Orchard GraphQL is enabled; Anonymous has ExecuteGraphQL for public published content.
+- ContactMessage contains personal data and is hidden from GraphQL schema through GraphQLContentOptions.
+- The disposable tenant must verify the generated schema and prove ContactMessage is not queryable anonymously.
+- Do not expose order, customer, CRM, internal notes, or unpublished content through public GraphQL.
+- Review query depth/complexity and anonymous content visibility before production.
 
-1. Keep the existing ProductId FK nullable-compatible during transition; preserve every existing product row and order snapshot.
-2. Add nullable ProductContentItemId to OrderItem (indexed, no FK into Orchard's private database tables).
-3. Add an explicit legacy ProductId mapping to Orchard ContentItemId. Never infer mapping from display names.
-4. For new orders, validate that the selected ContentItemId refers to a published Product, then snapshot stable SKU/code, localized display name, and any price/variant data required by the business into OrderItem.
-5. Existing orders retain their ProductId and original ProductName/ProductCode snapshots. New orders may have ProductContentItemId and null ProductId after the API/UI cutover.
-6. Update order history/admin/customer DTOs to display snapshots first and optionally link to the current CMS product.
-7. Only after verifying all existing order items have durable snapshots and all clients use ContentItemId may the legacy Product FK/table be retired in a later migration.
+## Recipe validation and tenant test
 
-## 5. Required implementation sequence
+- Recipe version: 2.1.0.
+- Content types: 16.
+- Localized seed content items: 30.
+- Orchard MediaFields: 11.
+- validate-recipe.mjs checks feature activation, required content types/fields, MediaField editor rules, no legacy media URL fields, localized seed data, unique content IDs, and ContentPicker references.
+- TENANT-VERIFICATION.md contains the disposable tenant import and verification checklist.
+- Source-level JSON and relationship checks passed in this work session.
+- Runtime tenant execution has NOT been performed: repository access does not provide a running disposable tenant or its database/admin session.
 
-### Phase A — schema and Recipe convergence
-- Choose one canonical set of Orchard content types. Prefer the new trilingual Recipe types: HomePage, SiteConfiguration, SiteMenuItem, HeroSection/HeroSlide, AboutSection, ProductShowcaseSection, ContactSection, ProductCategory, Product, ProductSpecification, Testimonial, and supporting sections.
-- Remove or adapt conflicting SiteProduct/LandingPage definitions and APIs only after all frontend/admin consumers have been ported.
-- Convert every image/video/gallery field to Orchard MediaField with appropriate media type/editor.
-- Validate ContentPicker field JSON and localized content relationships using an actual disposable tenant.
+## Next implementation sequence
 
-### Phase B — content APIs and admin ownership
-- Stop SQL CRUD for CMS-owned entities once the Orchard editor workflow is proven.
-- Use Orchard's native content management UI for public content editing; do not duplicate it with SQL CRUD screens.
-- Keep SQL order and CRM endpoints separate and authenticated as currently required.
-- Add a controlled migration/import utility for legacy SQL content. It must be repeatable, idempotent, log source IDs to destination ContentItemIds, and never delete source rows during import.
+1. Import Recipe v2.1.0 into a disposable Orchard Core 3.0.1 tenant and complete the checklist.
+2. After the tenant passes, remove SQL-owned public content entities/endpoints from the clean initial EF model and migration: Products, ProductGroups, ProductSpecifications, ProductFaqs, HeroSlides, SiteSettings.
+3. Keep operational tables: CustomerProfiles, Orders, OrderItems, OrderStatusHistory, CustomerFeedback, Surveys, SurveyQuestions, SurveyResponses, SurveyAnswers (review CRM scope separately).
+4. Change clean OrderItem schema to ProductContentItemId (string) plus immutable product snapshots; validate published Orchard Product before accepting an order.
+5. Remove/deactivate legacy content CRUD endpoints that accept media URLs or store duplicate product/slide/site settings data.
+6. Switch Next.js from hardcoded/REST content to GraphQL runtime rendering by culture. Use a component registry only for presentation; page sections, copy, order, media, and product content come from Orchard.
 
-### Phase C — GraphQL renderer
-- Introduce a typed GraphQL client and query published page composition by culture.
-- Runtime-fetch GraphQL data; static export is incompatible with fresh CMS edits unless a browser-side runtime fetch is used. Prefer server rendering/dynamic routes if the deployment host supports a persistent Next.js server; otherwise retain static export but fetch GraphQL in client components.
-- Render sections through a registry of presentation components keyed by CMS section/content type. The registry contains no authored site copy or business data.
-- Route locale handling: fa (RTL), en (LTR), ar (RTL), with CMS localized route/content resolution and culture-aware metadata.
-- Remove hardcoded fallback slide/copy arrays. If CMS content is unavailable, render a neutral empty/error state rather than sample business content.
+## Safety / status
 
-### Phase D — order integration
-- Switch product selection from SQL integer IDs to Orchard ContentItemIds only after the additive migration and compatibility release.
-- Preserve ProductCode/ProductName snapshots for every order item.
-- Test unpublished/deleted/renamed products, legacy orders, and concurrent order submission before retiring the compatibility mapping.
-
-## 6. Security and validation gates
-
-- Review anonymous ExecuteGraphQL permissions and restrict public access to published, intended content types/fields only.
-- Do not expose customer, order, CRM, internal notes, or unpublished content through GraphQL.
-- Do not execute Recipe or EF migrations against a configured/live database without explicit environment approval and backup.
-- Current source-level audit does not confirm runtime GraphQL, localization, media gallery, Recipe import, or database behavior.
-- Build/typecheck and disposable-tenant import are mandatory before production rollout.
-
-## 7. Current status
-
-- Completed: repository and endpoint audit; content-vs-operational ownership decisions; safe OrderItem transition design.
-- Not done: no SQL/Orchard tenant was changed, no content data was imported, no tables or migrations were removed, and no GraphQL frontend cutover was committed.
-- Blocking verification: actual Orchard tenant/GraphQL schema and deployment mode are not available from repository source alone.
+No SQL database or Orchard tenant has been changed. No production or legacy data exists to migrate per user clarification. The tenant import and runtime GraphQL/media picker checks remain a required gate; do not mark them complete until performed against a real disposable tenant.
