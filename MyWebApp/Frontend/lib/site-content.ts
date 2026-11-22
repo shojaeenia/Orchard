@@ -59,5 +59,10 @@ export async function loadSiteContent(): Promise<SiteContent> {
   if (!item) throw new Error(`No published SiteConfiguration exists for culture '${culture}'.`);
   const content: Record<string, string> = {};
   for (const field of fields) content[field] = readText(item[field]);
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = culture;
+    document.documentElement.dir = culture === "en" ? "ltr" : "rtl";
+    document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
+  }
   return { ...content, culture };
 }
