@@ -1748,6 +1748,17 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "ExperienceYears",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "سال تجربه",
+                  "Position": "180"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -3112,6 +3123,9 @@
             },
             "WorkTogetherLabel": {
               "Text": "بیایید با هم همکاری کنیم"
+            },
+            "ExperienceYears": {
+              "Text": "10+"
             }
           }
         },
@@ -3692,6 +3706,9 @@
             },
             "WorkTogetherLabel": {
               "Text": "LET'S WORK TOGETHER"
+            },
+            "ExperienceYears": {
+              "Text": "10+"
             }
           }
         },
@@ -4272,6 +4289,9 @@
             },
             "WorkTogetherLabel": {
               "Text": "لنعمل معاً"
+            },
+            "ExperienceYears": {
+              "Text": "10+"
             }
           }
         },
