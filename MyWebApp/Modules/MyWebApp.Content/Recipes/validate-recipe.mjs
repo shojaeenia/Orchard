@@ -56,7 +56,11 @@ const requiredUiFields = [
   "Service2Title", "Service2Text", "Service3Title", "Service3Text", "Service4Title", "Service4Text",
   "ProductsTitle", "ContactTitle", "ContactText", "Send", "More", "Cta", "CtaText",
   "MessageSent", "MessageError", "NamePlaceholder", "EmailPlaceholder", "PhonePlaceholder",
-  "SubjectPlaceholder", "MessagePlaceholder"
+  "SubjectPlaceholder", "MessagePlaceholder", "ExperienceLabel", "AdminLabel", "AccountLabel",
+  "LoginLabel", "OrderHistoryLabel", "ProductDetailsLabel", "FooterManagementLabel", "BackToTopLabel",
+  "MenuLabel", "TestimonialsTitle", "ProductsEmpty", "TestimonialsEmpty", "WorkTogetherLabel",
+  "Phone", "SecondaryPhone", "Email", "Address", "WhatsAppUrl", "InstagramUrl", "TelegramUrl",
+  "LinkedInUrl", "FacebookUrl", "XUrl"
 ];
 for (const fieldName of requiredUiFields) {
   assert(siteConfigurationPart?.ContentPartFieldDefinitionRecords?.some(x => x.Name === fieldName),
