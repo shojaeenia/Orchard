@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Modules/MyWebApp.Content/MyWebApp.Content.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="OrchardCore.Application.Cms.Targets" Version="3.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Build the independent NewCms static export and publish it from the ASP.NET host. -->
+  <Target Name="BuildNextJsFrontend" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)/../Frontend" />
+    <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)/../Frontend" />
+    <RemoveDir Directories="$(MSBuildProjectDirectory)/wwwroot" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)/wwwroot" />
+    <ItemGroup>
+      <NextStaticFiles Include="$(MSBuildProjectDirectory)/../Frontend/out/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(NextStaticFiles)" DestinationFiles="@(NextStaticFiles->'$(MSBuildProjectDirectory)/wwwroot/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>

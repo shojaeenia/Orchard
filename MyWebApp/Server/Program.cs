@@ -1,0 +1,85 @@
+using Microsoft.EntityFrameworkCore;
+using MyWebApp.Api;
+using MyWebApp.Data;
+using MyWebApp.Security;
+using System.Threading.RateLimiting;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Orchard Core remains the single identity, CMS, role and cookie-authentication provider.
+builder.Services.AddOrchardCms();
+builder.Services.AddHttpClient();
+builder.Services.AddSingleton<ILocalCaptchaService, LocalCaptchaService>();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = async (context, cancellationToken) =>
+    {
+        context.HttpContext.Response.ContentType = "application/json";
+        await context.HttpContext.Response.WriteAsJsonAsync(
+            new { error = "تعداد درخواست‌ها بیش از حد مجاز است. چند دقیقه بعد دوباره تلاش کنید." },
+            cancellationToken);
+    };
+    options.AddPolicy("captcha-challenge", context =>
+        RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 12, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
+    options.AddPolicy("captcha-submit", context =>
+        RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(5), QueueLimit = 0, AutoReplenishment = true }));
+});
+
+var connectionString = builder.Configuration.GetConnectionString("MyWebApp")
+    ?? throw new InvalidOperationException("Connection string 'MyWebApp' is missing. Configure ConnectionStrings:MyWebApp.");
+
+builder.Services.AddDbContext<MyWebAppDbContext>(options => options.UseSqlServer(connectionString));
+
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseRateLimiter();
+
+app.Use(async (context, next) =>
+{
+    if (string.Equals(context.Request.Path.Value?.TrimEnd('/'), "/ui", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Redirect("/", permanent: true);
+        return;
+    }
+    await next();
+});
+
+// Reject cross-origin state-changing API requests; do not enable permissive CORS.
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api") &&
+        (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method) ||
+         HttpMethods.IsPatch(context.Request.Method) || HttpMethods.IsDelete(context.Request.Method)))
+    {
+        var origin = context.Request.Headers["Origin"].ToString();
+        if (!string.IsNullOrEmpty(origin) &&
+            (!Uri.TryCreate(origin, UriKind.Absolute, out var parsedOrigin) ||
+             !string.Equals(parsedOrigin.Host, context.Request.Host.Host, StringComparison.OrdinalIgnoreCase)))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
+    }
+    await next();
+});
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.UseOrchardCore();
+
+app.MapAuthEndpoints();
+app.MapOperationalEndpoints();
+app.MapNewCmsEndpoints();
+app.MapSiteContentEndpoints();
+
+app.Run();

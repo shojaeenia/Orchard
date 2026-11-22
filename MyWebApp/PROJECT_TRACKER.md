@@ -1,0 +1,211 @@
+
+
+## Request log — 2026-11-15
+
+### REQ-006 — ایجاد جداول عملیاتی MyWebApp و نگهداری Work Log
+- **درخواست کاربر:** ساخت جداول موردنیاز MyWebApp بر مبنای پیاده‌سازی فعلی OrchardCore و ذخیره/به‌روزرسانی Work Log طبق توافق قبلی.
+- **وضعیت:** `In Progress` — فایل migration در مخزن ثبت شده؛ ایجاد واقعی جداول در SQL Server هنوز انجام نشده است.
+- **مبنای طراحی:** Orchard Core مالک جداول CMS، کاربران، رمزها، نقش‌ها و کوکی‌های احراز هویت است. جداول عملیاتی تحت مالکیت `MyWebAppDbContext` و اتصال `ConnectionStrings:MyWebApp` هستند.
+- **تسک‌ها:**
+  - [x] `TASK-014` — بررسی README، WORK_LOG، مدل‌ها، DbContext، APIها و ماژول محتوای Orchard.
+  - [x] `TASK-015` — افزودن migration اولیه برای جداول عملیاتی و کلیدها/ایندکس‌ها.
+  - [x] `TASK-016` — ثبت نتیجه و محدودیت‌ها در WORK_LOG.md.
+  - [ ] `TASK-017` — رفع تعارض Roslyn در EF design-time tooling و تولید/تأیید ModelSnapshot.
+  - [ ] `TASK-018` — اجرای migration روی SQL Server آزمایشیِ مورد تأیید و بررسی جداول/قیود.
+- **جداول migration:** `Products`, `CustomerProfiles`, `Orders`, `OrderItems`, `OrderStatusHistory`, `Surveys`, `SurveyQuestions`, `SurveyResponses`, `SurveyAnswers`.
+- **Work Log:** لاگ توسعه در فایل ریشه‌ی `WORK_LOG.md` نسخه‌بندی می‌شود؛ وضعیت درخواست‌ها و تسک‌ها در همین `PROJECT_TRACKER.md` ثبت می‌شود. این‌ها با داده‌های عملیاتی برنامه اشتباه گرفته نمی‌شوند.
+- **فایل جدید:** `MyWebApp/Data/Migrations/20261115150000_InitialOperationalSchema.cs`
+- **وضعیت تست و اجرا:** build، تست و اجرای SQL انجام نشده‌اند. رشته اتصال موجود placeholder است؛ هیچ دیتابیسی تغییر نکرده است.
+- **مانع:** طبق WORK_LOG، تولید migration با EF CLI به‌دلیل ناسازگاری نسخه‌های Roslyn/Workspaces متوقف بوده است. migration فعلی به‌صورت فایل source افزوده شده و باید پس از رفع تعارض، از نظر مدل و snapshot بازبینی شود.
+
+
+## Request log — 2026-11-17
+
+### REQ-007 — انتقال صفحه اصلی به ریشه و ارتقای طراحی و کاتالوگ محصول
+- **درخواست کاربر:** نمایش صفحه اصلی در `/` به‌جای `/ui`؛ طراحی الهام‌گرفته از The Frequency Architect؛ افکت تصویری Hero با الهام از SISA؛ مشخصات اختصاصی و چند تصویر برای هر کالا.
+- **وضعیت:** `In Progress` — تغییرات کد و Recipe ثبت شده‌اند؛ Build و تست مرورگر هنوز اجرا نشده است.
+- **مسیر ریشه:** حذف `basePath: "/ui"` و کپی خروجی static export به `MyWebApp/wwwroot` به‌جای `wwwroot/ui`؛ مسیر قدیمی `/ui` و `/ui/` با redirect دائمی به `/` هدایت می‌شود. مسیرهای API زیر `/api` باقی می‌مانند.
+- **طراحی:** چیدمان روایی/Editorial و فضای تنفس از مرجع اول؛ Hero فناوری‌محور با افکت انتزاعی متحرک اختصاصی؛ رعایت `prefers-reduced-motion`.
+- **مدل محصول OrchardCore:** فیلدهای `Description`، `ImagesJson` و `SpecificationsJson` به `SiteProduct` افزوده شدند؛ `ImageUrl` قدیمی برای سازگاری حفظ شده است.
+- **رابط محصول:** پنجره جزئیات، گالری تصاویر، thumbnail، پیمایش تصاویر و فهرست مشخصات.
+- **عدم نیاز به migration SQL:** کاتالوگ عمومی در ContentItemهای OrchardCore ذخیره می‌شود، نه در جدول عملیاتی `Products`.
+- **تست‌ها:** npm build، dotnet build، import recipe و بررسی route ریشه هنوز انجام نشده است.
+- **گام بعدی:** اجرای buildها، بررسی مسیر `/` و API، و واردکردن Recipe در tenant آزمایشی OrchardCore.
+
+- [x] `TASK-019` — حذف Next.js `basePath=/ui` و انتشار خروجی در ریشه `wwwroot`.
+- [x] `TASK-020` — redirect دائمی مسیرهای قدیمی `/ui` و `/ui/` به `/`.
+- [x] `TASK-021` — افزودن فیلدهای چندتصویری/مشخصات به Recipe و نمایش گالری/جزئیات محصول.
+- [ ] `TASK-022` — اجرای npm build و dotnet publish و بررسی UI و Recipe در OrchardCore.
+
+
+## Request log — 2026-11-17
+
+### REQ-008 — جداسازی پنل مدیریت سایت، پروفایل، ورود و انتخاب زبان
+- **درخواست کاربر:** پنل مدیریت سایت در `/adminpage` مستقل از پنل OrchardCore؛ پروفایل در `/profile`؛ انتخاب زبان و ورود در منوی بالا؛ لینک تنظیمات در پنل سایت برای رفتن به مدیریت OrchardCore.
+- **وضعیت:** `In Progress` — صفحات و منو پیاده‌سازی و ثبت شده‌اند؛ build و آزمون واقعی احراز هویت باقی است.
+- [x] `TASK-023` — صفحه ورود `/login` با استفاده از API احراز هویت OrchardCore.
+- [x] `TASK-024` — صفحه پروفایل `/profile` با استفاده از API پروفایل و خروج.
+- [x] `TASK-025` — صفحه مستقل مدیریت سایت `/adminpage` با کنترل نقش و داشبورد.
+- [x] `TASK-026` — بخش تنظیمات پنل سایت با لینک به مسیر مدیریت OrchardCore یعنی `/Admin`.
+- [x] `TASK-027` — افزودن انتخاب زبان FA/EN و لینک ورود/پروفایل/مدیریت به هدر.
+- [ ] `TASK-028` — اجرای npm build و dotnet publish و بررسی مسیرها، ورود، نقش‌ها و دسترسی‌ها.
+- **نکته زبان:** در این مرحله انتخاب زبان برچسب‌های منو و جهت/زبان سند را تغییر می‌دهد؛ ترجمه کامل متن‌های سایت نیازمند محتوای انگلیسی در OrchardCore و localization سایر اجزاست.
+- **نکته دسترسی:** دسترسی پنل سایت و API داشبورد برای نقش‌های `Administrator` و `SiteManager` تعریف شده است؛ نقش‌های واقعی Tenant باید در محیط مقصد بررسی شوند.
+- **جداسازی Orchard:** مسیر پیش‌فرض `/Admin` دست‌نخورده باقی می‌ماند و فقط از Settings پنل سایت لینک می‌شود.
+
+
+## Request log — 2026-11-17
+
+### REQ-009 — فونت محلی و بازطراحی محسوس صفحه اصلی
+- **درخواست کاربر:** حذف دریافت Vazirmatn از Google Fonts و بارگذاری محلی؛ نزدیک‌شدن واقعی UI به زبان بصری The Frequency Architect و استفاده از جهت هنری بخش اول SISA برای Hero.
+- **وضعیت:** `In Progress` — تغییرات CSS/دارایی فونت/لینک‌ها ثبت شده‌اند؛ build و بررسی مرورگر هنوز باقی است.
+- [x] TASK-029 — حذف Google Fonts و استفاده از فایل‌های WOFF2 محلی در frontend/public/fonts/webfonts.
+- [x] TASK-030 — بازطراحی Hero و کل سیستم بصری صفحه با فضای Editorial/Architectural و انیمیشن اختصاصی coin/rings.
+- [x] TASK-031 — اصلاح لینک Footer از مسیر قدیمی /ui/ به /.
+- [ ] TASK-032 — اجرای npm build، dotnet publish و بررسی واقعی desktop/mobile در مرورگر.
+- **دارایی فونت:** پنج وزن موجود در مخزن (400، 500، 600، 700، 800) استفاده شده‌اند؛ برای وزن‌های مستقل 100، 200، 300 و 900 فایل باینری در مخزن موجود نبود.
+- **محدودیت تأیید:** تا اجرای build و مشاهده سایت منتشرشده، اعمال موفق در مرورگر تأییدشده محسوب نمی‌شود.
+
+
+## Request log — 2026-11-17
+
+### REQ-010 — ارتقای حرفه‌ای صفحه اصلی، جزئیات محصول، FAQ و مدیریت اسلایدها
+- **وضعیت:** `In Progress` — کد و Recipe ثبت شده‌اند؛ build، import Recipe و تست واقعی باقی است.
+- [x] TASK-033 — پروفایل نداشتن مدیران و انتقال آنان به /adminpage.
+- [x] TASK-034 — بازطراحی صفحه اصلی و انتخاب زبان.
+- [x] TASK-035 — صفحه جزئیات محصول سازگار با Static Export.
+- [x] TASK-036 — FAQ مستقل برای هر محصول.
+- [x] TASK-037 — اسلایدر چنداسلایدی قابل مدیریت از OrchardCore با افکت‌های متفاوت.
+- [x] TASK-038 — میانبرهای مدیریت محتوا در داشبورد.
+- [ ] TASK-039 — npm build، dotnet build/publish، import recipe و تست نقش/مرورگر.
+- **روش مدیریت اسلاید:** OrchardCore > Content Items > HeroSlide؛ ایجاد/حذف Content Item، انتشار/لغو انتشار و مرتب‌سازی با DisplayOrder.
+- **تست نشده:** مسیر دقیق فیلتر ContentItems، build و رفتار مرورگر هنوز تأیید نشده است.
+
+- **Recipe ارتقا برای Tenant موجود:** `MyWebApp.Content/Recipes/MyWebAppSlidesAndProductFaqUpgrade.recipe.json`؛ فقط HeroSlide و FaqJson و سه اسلاید اولیه را اضافه می‌کند و از ایجاد مجدد LandingPage/محصولات نمونه جلوگیری می‌کند.
+
+## Request log — 2026-11-17
+
+### REQ-011 — تبدیل داشبورد به فضای مدیریت مستقل سایت
+- **درخواست:** ادامه توسعه پنل /adminpage و جایگزینی داشبورد صرفاً لینک‌محور با ابزارهای مدیریتی داخل سایت.
+- **وضعیت:** In Progress — فضای مدیریتی و APIهای اولیه سفارش‌ها و پیام‌ها پیاده‌سازی شده‌اند؛ build و آزمون tenant باقی است.
+- [x] TASK-040 — بازطراحی /adminpage با منوی داخلی واکنش‌گرا و بخش‌های نمای کلی، سفارش‌ها، پیام‌ها، مشتریان و محتوای سایت.
+- [x] TASK-041 — توسعه فهرست سفارش‌ها با اقلام، اطلاعات مشتری و تغییر وضعیت از پنل.
+- [x] TASK-042 — ثبت تاریخچه هر تغییر وضعیت سفارش با کاربر مدیر، وضعیت قبلی/جدید و زمان.
+- [x] TASK-043 — افزودن صندوق پیام‌های ارتباط با ما با خواندن پیام‌های ContactMessage ذخیره‌شده در OrchardCore.
+- [x] TASK-044 — نمایش فهرست مشتریان و دسترسی به ابزار محتوایی OrchardCore.
+- [ ] TASK-045 — اجرای npm build و dotnet build/publish و رفع خطاهای احتمالی.
+- [ ] TASK-046 — آزمون APIها با نقش Administrator و SiteManager و آزمون پیام‌های Draft در OrchardCore.
+- [ ] TASK-047 — توسعه CRUD داخلی محصولات و اسلایدها در صورت تثبیت مسیرهای مدیریتی OrchardCore و مدل ذخیره‌سازی.
+- **مرزبندی داده:** سفارش/مشتری/تاریخچه در SQL Server عملیاتی؛ پیام‌ها/محصولات/اسلایدها در OrchardCore. در این مرحله فرم ویرایش محتوای Orchard هنوز در خود پنل ساخته نشده و لینک‌های CMS حفظ شده‌اند.
+
+## Request log — 2026-11-17
+
+### REQ-012 — بازطراحی مطابق Yummy / Logis / Strategy و تکمیل ابزارهای پنل مدیریت
+- **درخواست:** صفحه اصلی مطابق Yummy، بخش درباره ما مطابق Logis، جزئیات محصول مطابق Strategy و تکمیل مدیریت محصولات/اسلایدها/پیام‌ها در پنل داخلی.
+- **وضعیت:** In Progress — طراحی و قابلیت‌های CRUD در کد ثبت شده‌اند؛ build نهایی و آزمون Tenant واقعی باقی است.
+- [x] TASK-048 — بازبینی ساختار سه مرجع ارائه‌شده و استخراج الگوهای چیدمان متناسب با RTL.
+- [x] TASK-049 — بازطراحی Header/Hero/کارت‌های محصولات و سیستم رنگی صفحه اصلی با رویکرد Yummy.
+- [x] TASK-050 — بازطراحی About با تصویر بزرگ، متن، مزیت‌ها و آمار به سبک Logis.
+- [x] TASK-051 — بازطراحی صفحه محصول به سبک Portfolio Details شامل گالری، پنل اطلاعات، توضیحات، مشخصات و FAQ.
+- [x] TASK-052 — API نقش‌محور برای ایجاد/ویرایش/انتشار/حذف SiteProduct و HeroSlide از طریق IContentManager.
+- [x] TASK-053 — فرم‌های داخلی پنل برای مدیریت محصولات، گالری تصاویر، مشخصات و FAQ.
+- [x] TASK-054 — فرم داخلی مدیریت اسلایدها، متن‌ها، CTA، تصویر/ویدئو و ترتیب نمایش.
+- [x] TASK-055 — وضعیت پیام‌ها: خوانده‌نشده، خوانده‌شده و بایگانی؛ همراه با فیلد Orchard و API نقش‌محور.
+- [ ] TASK-056 — تأیید GitHub Actions Build/Publish روی آخرین commit (رفع خطاهای escape در TS/C# ثبت شده؛ run شماره 44060266886 در حال اجرا است).
+- [ ] TASK-057 — import Recipe افزایشی روی Tenant موجود و آزمون CRUD/انتشار/حذف محتوای Orchard.
+- [ ] TASK-058 — آزمون دستی مرورگر در اندازه‌های Desktop/Mobile و بررسی کامل RTL و فرم‌ها.
+- **مرجع‌ها:** Yummy برای ساختار صفحه اصلی؛ Logis برای About؛ Strategy Portfolio Details برای صفحه جزئیات. پیاده‌سازی جدید کدنویسی اختصاصی است و فایل/تصویر قالب تجاری کپی نشده است.
+- **نکته Tenant موجود:** پس از انتشار، Recipe افزایشی MyWebAppSlidesAndProductFaqUpgrade.recipe.json باید یک بار import شود تا فیلد AdminStatus به ContactMessage اضافه گردد.
+- **عدم تغییر SQL:** مدل عملیاتی SQL و migrationها تغییر نکرده‌اند؛ داده‌های محصولات/اسلایدها/پیام‌ها در OrchardCore باقی مانده‌اند.
+
+
+### پیگیری Build — 2026-11-17
+- [x] رفع رشته `\\n` ناخواسته در importهای `adminpage/page.tsx` و بدنه `SiteContentEndpoints.cs`.
+- [ ] تأیید اجرای کامل Build/Publish در GitHub Actions؛ run: https://github.com/shojaeenia/ehs-erp/actions/runs/44060266886.
+
+
+## Request log — 2026-11-17
+
+### REQ-013 — بازسازی ساختار Yummy، نقشه نشان، گالری Orchard و نظرسنجی امن
+- **درخواست:** نزدیک شدن کامل‌تر ساختار و ظاهر سایت به Yummy؛ انتخاب موقعیت نقشه نشان در پنل؛ انتخاب تمام تصاویر از گالری OrchardCore؛ ویزارد برای لیست‌های JSON؛ صفحه مستقل ثبت نظر با کپچا و توقف نمایش ۲۴ ساعته پس از موفقیت.
+- **وضعیت:** پیاده‌سازی کد ثبت شده؛ تأیید Build، تنظیم کلیدهای سرویس و آزمون Tenant/مرورگر باقی است.
+- [x] TASK-059 — بازآرایی صفحه عمومی با ترتیب Hero، About، Why Us، Menu/Products، دعوت به ثبت نظر، Gallery و Contact و استایل واکنش‌گرای Yummy-inspired.
+- [x] TASK-060 — افزودن Neshan MapLibre به Contact و انتخاب نقطه با کلیک/Drag marker در پنل مدیریت؛ ذخیره مختصات در LandingPage.
+- [x] TASK-061 — افزودن MediaFieldهای Orchard برای تصویر About، گالری صفحه، اسلایدها و تصاویر محصولات؛ حذف ورودی URL/JSON تصویر از فرم سفارشی و ارجاع به ویرایشگر بومی Orchard.
+- [x] TASK-062 — تبدیل مشخصات و FAQ محصول از JSON خام به ویزارد افزودن/حذف/ویرایش آیتم‌ها.
+- [x] TASK-063 — صفحه عمومی `/survey/`، ثبت ناشناس پاسخ، اعتبارسنجی سمت سرور Cloudflare Turnstile و کوکی HttpOnly برای مخفی‌سازی فرم و دعوت به مدت ۲۴ ساعت.
+- [x] TASK-064 — تأیید نهایی GitHub Actions Build/Publish؛ run شماره 44066455143 با نتیجه success و Artifact بارگذاری‌شده.
+- [ ] TASK-065 — اجرای Recipe افزایشی روی Tenant موجود و آزمون انتخاب MediaField از گالری OrchardCore و نمایش مسیرها در فرانت‌اند.
+- [ ] TASK-066 — آزمون مرورگر Desktop/Mobile، انتخاب نقطه نشان، کپچا، ارسال فرم و cooldown پس از تنظیم کلیدها.
+- **کلیدهای لازم:** GitHub Actions Secret با نام `NESHAN_WEB_KEY` (کلید Web محدودشده به دامنه سایت)، و تنظیمات runtime با نام‌های `Captcha__Turnstile__SiteKey` و `Captcha__Turnstile__SecretKey`. برای build محلی `NEXT_PUBLIC_NESHAN_WEB_KEY` لازم است.
+- **Recipeها:** `MyWebAppLandingSite.recipe.json` نسخه 1.2.0 و `MyWebAppSlidesAndProductFaqUpgrade.recipe.json` نسخه 1.1.0.
+- **عدم تغییر SQL:** نقشه و تصاویر در Content Fields اورچارد ذخیره می‌شوند؛ مدل عملیاتی SQL و migrationها تغییر نکرده‌اند.
+
+
+### وضعیت Build و آخرین اصلاحات — 2026-11-17
+- آخرین commit کد: `34ac1d8f46b321c44e03ce9c6b1aaad07ea54049`.
+- GitHub Actions run: `44065325344` — در صف اجرا؛ هنوز نتیجه Build/Publish در دسترس نیست.
+- تصاویر پیش‌فرض خارجی از Recipeها حذف شده‌اند؛ فرانت‌اند برای تصاویر فقط MediaFieldهای OrchardCore را می‌خواند.
+- کپچا پس از mount شدن فرم نظرسنجی render می‌شود و نقشه نشان در پنل با تغییر مختصات بدون بازسازی نقشه به‌روزرسانی می‌شود.
+
+- [x] TASK-067 — افزودن اسلایدر Testimonials مشابه Yummy با مدیریت متن/نام/سمت/امتیاز/آواتار در OrchardCore و مخفی‌سازی CTA در دوره cooldown.
+- **Recipe نهایی:** `MyWebAppLandingSite.recipe.json` نسخه 1.3.0 و `MyWebAppSlidesAndProductFaqUpgrade.recipe.json` نسخه 1.2.0.
+- **Build قبلی:** run `44066098578` با موفقیت از Publish Next.js و .NET عبور کرد و Artifact را بارگذاری کرد؛ اجرای جدید بعد از اصلاح CTA و ثبت لاگ‌ها باید تأیید شود.
+
+- **آخرین commit کد/مستندات:** `6b23612eb424663412abdb3b9f360259e5fd6690`.
+- **آخرین CI:** [run 44066455143](https://github.com/shojaeenia/ehs-erp/actions/runs/44066455143) در حال اجرا؛ run قبلی `44066098578` برای Build/Publish و Artifact موفق بود.
+
+- **CI نهایی:** [Build/Publish موفق — run 44066455143](https://github.com/shojaeenia/ehs-erp/actions/runs/44066455143).
+- **Commit نهایی تغییرات کد و لاگ:** `6b23612eb424663412abdb3b9f360259e5fd6690`. به‌روزرسانی Tracker در commit بعدی ثبت شد.
+
+
+## Request log — 2026-11-17
+
+### REQ-014 — ثبت سفارش مشتری، وضعیت سفارش و تقویم جلالی
+- **درخواست:** امکان ثبت سفارش چندمحصولی برای هر مشتری، انتخاب تعداد هر کالا، توضیحات، نمایش شماره سفارش، تاریخ شمسی، مدیریت وضعیت سفارش و کپچا؛ پس از ثبت موفق، محدودیت ۱۵ دقیقه‌ای برای سفارش بعدی (نه ۲۴ ساعت).
+- **وضعیت:** پیاده‌سازی کد و Migration افزایشی ثبت شده؛ Build/Publish و اجرای Migration و آزمون Tenant واقعی باقی است.
+- [x] TASK-068 — افزودن صفحه /orders/ برای انتخاب چند محصول، تعداد مستقل، توضیحات و نمایش شماره سفارش.
+- [x] TASK-069 — اعتبارسنجی کپچای Cloudflare Turnstile در سمت سرور برای هر ثبت سفارش.
+- [x] TASK-070 — محدودیت ۱۵ دقیقه‌ای ثبت مجدد بر اساس CustomerProfile در SQL Server، مستقل از نظرسنجی.
+- [x] TASK-071 — اتصال محصولات منتشرشده OrchardCore به کاتالوگ عملیاتی سفارش و نمایش جزئیات اقلام.
+- [x] TASK-072 — نمایش تاریخ شمسی در صفحه مشتری و جدول مدیریت؛ ارائه تاریخچه تغییر وضعیت و توضیحات عمومی.
+- [x] TASK-073 — افزودن لینک سفارش‌ها به منوی سایت و Migration افزایشی 20261117120000_AddCustomerOrderCooldown.
+- [ ] TASK-074 — اجرای GitHub Actions Build/Publish و رفع خطاهای احتمالی.
+- [ ] TASK-075 — اجرای Migration روی SQL Server آزمایشی و آزمون ثبت سفارش/کپچا/قفل ۱۵ دقیقه‌ای در Tenant واقعی.
+- **نکته تنظیمات:** برای کپچا همان تنظیمات runtime موجود لازم است: Captcha__Turnstile__SiteKey و Captcha__Turnstile__SecretKey. کلیدها نباید در مخزن ثبت شوند.
+- **نکته محصولات:** endpoint عمومی /api/products، محتوای منتشرشده SiteProduct در OrchardCore را به جدول عملیاتی Products همگام می‌کند؛ برای نمایش محصولات در فرم سفارش، محصولات باید Published باشند.
+
+
+## TASK-070 — کپچای داخلی و مستقل از سرویس خارجی
+- [x] سرویس کپچای محاسباتی سمت سرور با توکن تصادفی، انقضای پنج‌دقیقه‌ای و مصرف یک‌باره.
+- [x] جایگزینی اعتبارسنجی Cloudflare در ثبت سفارش و نظرسنجی با اعتبارسنجی محلی.
+- [x] افزودن API عمومی دریافت چالش و حفظ مسیر قدیمی نظرسنجی به‌عنوان alias سازگاری.
+- [x] جایگزینی ویجت خارجی در صفحات سفارش و نظرسنجی با پرسش/پاسخ داخلی و ارسال token/answer.
+- [x] محدودسازی نرخ صدور چالش و ثبت پاسخ بر اساس IP.
+- [x] تأیید Build کامل .NET و Next.js در GitHub Actions؛ اجرای موفق `44072711115` و تولید artifact با نام `MyWebApp`.
+
+
+## Request log — 2026-11-21
+
+### REQ-015 — ایجاد NewCms مستقل و تکمیل معماری عملیاتی/مدیریتی
+- **درخواست کاربر:** frontend جدید NewCms بدون تغییر frontend قبلی؛ ثبت Work Log پیش از شروع کار؛ توسعه مدل‌های SQL مستقل، Migration، APIها و پنل مدیریت برای گروه/محصول/مشخصات/FAQ، سفارش و وضعیت، پروفایل مشتری، بازخورد CRM، Hero چندرسانه‌ای و تنظیمات تماس/شبکه‌های اجتماعی.
+- **وضعیت:** In Progress — نسخه اولیه UI و Workflow مستقل در feature/newcms ثبت شده‌اند؛ ثبت اولیه Work Log در این commit انجام می‌شود. طراحی مدل، Migration، API و CRUD هنوز شروع نشده‌اند.
+- **Commit نسخه اولیه UI:** 70ba21799cf1f2ed70150e1186c05cf890647080.
+- **Commit Workflow:** 2ce27136b400d00ee7b86a8281a6ef274d99aabf.
+- [x] TASK-076 — بررسی وجود Work Log و Project Tracker؛ استفاده از فایل‌های ریشه موجود به‌جای ایجاد لاگ موازی.
+- [x] TASK-077 — ثبت مستند نسخه اولیه NewCms، معماری هدف، محدودیت‌ها و وضعیت CI در WORK_LOG.
+- [x] TASK-078 — ثبت REQ-015 و برنامه مراحل در PROJECT_TRACKER.
+- [x] TASK-079 — بازبینی کامل مدل/DbContext/Migration موجود و طراحی مدل نهایی بدون جداول تکراری.
+- [x] TASK-080 — افزودن مدل گروه محصول، مشخصات ساختاریافته، FAQ، HeroSlide، تنظیمات سایت و بازخورد CRM؛ تکمیل مدل‌ها و DbContext.
+- [ ] TASK-081 — Migration منبع SQL و هم‌ترازی mappingها افزوده شد؛ ModelSnapshot، build و بررسی سازگاری SQL Server باقی است.
+- [x] TASK-082 — افزودن APIهای عمومی و محافظت‌شده با کنترل مالکیت مشتری و نقش‌های مدیر؛ build/runtime verification باقی است.
+- [x] TASK-083 — اتصال endpointهای موجود Login/Register/Change Password به Orchard Core Identity؛ افزودن شماره موبایل ثبت‌نام و API تکمیل پروفایل. UI و آزمون باقی است.
+- [x] TASK-084 — UI مدیریت API-connected برای گروه/محصول/مشخصات/FAQ، سفارش و وضعیت، مشتریان، بازخورد CRM، Hero، تنظیمات و پیام‌های تماس پیاده‌سازی شد؛ آزمون باقی است.
+- [x] TASK-085 — اتصال صفحه اصلی، کاتالوگ، حساب، ورود/ثبت‌نام/تغییر رمز، سفارش و پنل مدیریت به APIها؛ ترجمه/بازبینی کامل انگلیسی و آزمون باقی است.
+- [ ] TASK-086 — اجرای TypeScript/Next.js/.NET build، تست API و بررسی Migration؛ در انتظار اجرای واقعی CI. هنوز تأیید نشده است.
+- **مرزبندی داده:** Orchard Core مالک کاربران/Identity، نقش‌ها و محتوای CMS است. اطلاعات تراکنشی و CRM در جداول SQL مستقل و تحت DbContext عملیاتی نگهداری می‌شود. هیچ ContentItem به‌عنوان جایگزین جدول عملیاتی استفاده نمی‌شود.
+- **قاعده:** قبل از هر مرحله توسعه، Work Log و Tracker به‌روزرسانی می‌شوند. MyWebApp/frontend و شاخه main نباید تغییر کنند.
+
+
+## UI route note — 2026-11-21
+- NewCms admin is exposed at /management/ rather than /admin/ because Orchard Core reserves /Admin. The Orchard administration route remains unchanged.
