@@ -22,57 +22,49 @@ export default function HomePage(){
     const query=`query SiteConfiguration($culture: String!) {
       siteConfiguration(where: { localization: { culture: $culture } }) {
         localization { culture }
-        siteConfiguration {
-          brandName { text } tagline { text } phone { text } secondaryPhone { text } email { text } address { text }
-          headerMenu { contentItems { ... on SiteMenuItem { siteMenuItem { label { text } url { text } target { text } } } } }
-          whatsAppUrl { text } instagramUrl { text } telegramUrl { text } linkedInUrl { text } facebookUrl { text } xUrl { text } footerText { text }
-          navHome { text } navAbout { text } navServices { text } navProducts { text } navTestimonials { text } navContact { text }
-          heroCta { text } about { text } aboutTitle { text } aboutText { text } products { text } productsTitle { text }
-          contact { text } contactTitle { text } contactText { text } send { text } more { text }
-          aboutFeature1 { text } aboutFeature2 { text } feature1 { text } feature2 { text } cta { text } ctaText { text }
-          messageSent { text } messageError { text } servicesEyebrow { text } servicesTitle { text }
-          service1Title { text } service1Text { text } service2Title { text } service2Text { text }
-          service3Title { text } service3Text { text } service4Title { text } service4Text { text }
-          approachEyebrow { text } approachTitle { text } approachText { text } ctaButton { text }
-          addressLabel { text } phoneLabel { text } emailLabel { text } namePlaceholder { text } emailPlaceholder { text }
-          phonePlaceholder { text } subjectPlaceholder { text } messagePlaceholder { text } loginLabel { text }
-          ordersLabel { text } quickLinksLabel { text } customerAccessLabel { text }
-          experienceLabel { text } experienceYears { text } adminLabel { text } accountLabel { text } orderHistoryLabel { text } productDetailsLabel { text }
-          footerManagementLabel { text } backToTopLabel { text } menuLabel { text } testimonialsTitle { text } productsEmpty { text }
-          testimonialsEmpty { text } workTogetherLabel { text }
-        }
+        brandName { text } tagline { text } phone { text } secondaryPhone { text } email { text } address { text }
+        headerMenu { contentItems { ... on SiteMenuItem { label { text } url { text } target { text } } } }
+        whatsAppUrl { text } instagramUrl { text } telegramUrl { text } linkedInUrl { text } facebookUrl { text } xUrl { text } footerText { text }
+        navHome { text } navAbout { text } navServices { text } navProducts { text } navTestimonials { text } navContact { text }
+        heroCta { text } about { text } aboutTitle { text } aboutText { text } products { text } productsTitle { text }
+        contact { text } contactTitle { text } contactText { text } send { text } more { text }
+        aboutFeature1 { text } aboutFeature2 { text } feature1 { text } feature2 { text } cta { text } ctaText { text }
+        messageSent { text } messageError { text } servicesEyebrow { text } servicesTitle { text }
+        service1Title { text } service1Text { text } service2Title { text } service2Text { text }
+        service3Title { text } service3Text { text } service4Title { text } service4Text { text }
+        approachEyebrow { text } approachTitle { text } approachText { text } ctaButton { text }
+        addressLabel { text } phoneLabel { text } emailLabel { text } namePlaceholder { text } emailPlaceholder { text }
+        phonePlaceholder { text } subjectPlaceholder { text } messagePlaceholder { text } loginLabel { text }
+        ordersLabel { text } quickLinksLabel { text } customerAccessLabel { text }
+        experienceLabel { text } experienceYears { text } adminLabel { text } accountLabel { text } orderHistoryLabel { text } productDetailsLabel { text }
+        footerManagementLabel { text } backToTopLabel { text } menuLabel { text } testimonialsTitle { text } productsEmpty { text }
+        testimonialsEmpty { text } workTogetherLabel { text }
       }
       heroSlide(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        heroSlide {
-          eyebrow { text } title { text } subtitle { text } description { text }
-          mediaType { text } displayMode { text } animation { text } transitionEffect { text }
-          textPosition { text } animationDuration { text } overlayOpacity { text } autoplay { text }
-          displayOrder { text } primaryButtonLabel { text } primaryButtonUrl { text }
-          secondaryButtonLabel { text } secondaryButtonUrl { text }
-          media { files { url } } poster { files { url } }
-        }
+        eyebrow { text } title { text } subtitle { text } description { text }
+        mediaType { text } displayMode { text } animation { text } transitionEffect { text }
+        textPosition { text } animationDuration { text } overlayOpacity { text } autoplay { text }
+        displayOrder { text } primaryButtonLabel { text } primaryButtonUrl { text }
+        secondaryButtonLabel { text } secondaryButtonUrl { text }
+        media { files { url } } poster { files { url } }
       }
       product(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        product {
-          sku { text } summary { text } description { text } badge { text } displayOrder { text }
-          primaryImage { files { url } }
-        }
+        sku { text } summary { text } description { text } badge { text } displayOrder { text }
+        primaryImage { files { url } }
       }
       testimonial(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        testimonial {
-          customerName { text } role { text } quote { text } rating { text } displayOrder { text }
-          avatar { files { url } }
-        }
+        customerName { text } role { text } quote { text } rating { text } displayOrder { text }
+        avatar { files { url } }
       }
     }`;
     const result=await fetch("/api/graphql",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,variables:{culture:selected}})});
     if(result.ok){
       const payload=await result.json();
       const data=payload.data;
-      const config=data?.siteConfiguration?.[0]?.siteConfiguration;
+      const config=data?.siteConfiguration?.[0];
       if(config){
         const mapped:Record<string,string>={};
         for(const [key,value] of Object.entries(config))mapped[key]=textField(value);
@@ -80,9 +72,9 @@ export default function HomePage(){
           navHome:mapped.navHome,navAbout:mapped.navAbout,navServices:mapped.navServices,navProducts:mapped.navProducts,navTestimonials:mapped.navTestimonials,navContact:mapped.navContact,heroCta:mapped.heroCta,about:mapped.about,aboutTitle:mapped.aboutTitle,aboutText:mapped.aboutText,products:mapped.products,productsTitle:mapped.productsTitle,contact:mapped.contact,contactTitle:mapped.contactTitle,contactText:mapped.contactText,send:mapped.send,more:mapped.more,aboutFeature1:mapped.aboutFeature1,aboutFeature2:mapped.aboutFeature2,feature1:mapped.feature1,feature2:mapped.feature2,cta:mapped.cta,ctaText:mapped.ctaText,messageSent:mapped.messageSent,messageError:mapped.messageError,servicesEyebrow:mapped.servicesEyebrow,servicesTitle:mapped.servicesTitle,service1Title:mapped.service1Title,service1Text:mapped.service1Text,service2Title:mapped.service2Title,service2Text:mapped.service2Text,service3Title:mapped.service3Title,service3Text:mapped.service3Text,service4Title:mapped.service4Title,service4Text:mapped.service4Text,approachEyebrow:mapped.approachEyebrow,approachTitle:mapped.approachTitle,approachText:mapped.approachText,ctaButton:mapped.ctaButton,addressLabel:mapped.addressLabel,phoneLabel:mapped.phoneLabel,emailLabel:mapped.emailLabel,namePlaceholder:mapped.namePlaceholder,emailPlaceholder:mapped.emailPlaceholder,phonePlaceholder:mapped.phonePlaceholder,subjectPlaceholder:mapped.subjectPlaceholder,messagePlaceholder:mapped.messagePlaceholder,loginLabel:mapped.loginLabel,ordersLabel:mapped.ordersLabel,quickLinksLabel:mapped.quickLinksLabel,customerAccessLabel:mapped.customerAccessLabel,experienceLabel:mapped.experienceLabel,experienceYears:mapped.experienceYears,adminLabel:mapped.adminLabel,accountLabel:mapped.accountLabel,orderHistoryLabel:mapped.orderHistoryLabel,productDetailsLabel:mapped.productDetailsLabel,footerManagementLabel:mapped.footerManagementLabel,backToTopLabel:mapped.backToTopLabel,menuLabel:mapped.menuLabel,testimonialsTitle:mapped.testimonialsTitle,productsEmpty:mapped.productsEmpty,testimonialsEmpty:mapped.testimonialsEmpty,workTogetherLabel:mapped.workTogetherLabel});
       }
       const menuItems=config.headerMenu?.contentItems||[];
-      setNavigation(menuItems.map((item:any)=>({label:textField(item.siteMenuItem?.label),url:textField(item.siteMenuItem?.url),target:textField(item.siteMenuItem?.target)})).filter((item:NavigationItem)=>item.label&&item.url));
+      setNavigation(menuItems.map((item:any)=>({label:textField(item.label),url:textField(item.url),target:textField(item.target)})).filter((item:NavigationItem)=>item.label&&item.url));
       const slidesFromCms=(data?.heroSlide||[]).map((item:any,index:number)=>{
-        const h=item.heroSlide||{};const media=h.media?.files?.[0]?.url||"";
+        const h=item;const media=h.media?.files?.[0]?.url||"";
         return {id:index+1,eyebrowFa:textField(h.eyebrow),eyebrowEn:textField(h.eyebrow),eyebrowAr:textField(h.eyebrow),
           titleLine1Fa:textField(h.title),titleLine1En:textField(h.title),titleLine1Ar:textField(h.title),
           titleLine2Fa:textField(h.subtitle),titleLine2En:textField(h.subtitle),titleLine2Ar:textField(h.subtitle),
@@ -95,11 +87,11 @@ export default function HomePage(){
       }).sort((a:any,b:any)=>a.displayOrder-b.displayOrder);
       setSlides(slidesFromCms);setActiveSlide(0);
       const productsFromCms=(data?.product||[]).map((item:any)=>({id:item.contentItemId,nameFa:item.displayText,nameEn:item.displayText,nameAr:item.displayText,
-        descriptionFa:textField(item.product?.description)||textField(item.product?.summary),descriptionEn:textField(item.product?.description)||textField(item.product?.summary),
-        descriptionAr:textField(item.product?.description)||textField(item.product?.summary),imageUrl:item.product?.primaryImage?.files?.[0]?.url||""}));
+        descriptionFa:textField(item.description)||textField(item.summary),descriptionEn:textField(item.product?.description)||textField(item.product?.summary),
+        descriptionAr:textField(item.product?.description)||textField(item.product?.summary),imageUrl:item.primaryImage?.files?.[0]?.url||""}));
       setProducts(productsFromCms);
       const testimonialsFromCms=(data?.testimonial||[]).map((item:any)=>({id:item.contentItemId,displayText:item.displayText,content:{Testimonial:{
-        Quote:{Text:textField(item.testimonial?.quote)},CustomerName:{Text:textField(item.testimonial?.customerName)},CustomerRole:{Text:textField(item.testimonial?.role)}}}}));
+        Quote:{Text:textField(item.quote)},CustomerName:{Text:textField(item.customerName)},CustomerRole:{Text:textField(item.role)}}}}));
       setTestimonials(testimonialsFromCms);
     }
   }).catch(()=>{});
