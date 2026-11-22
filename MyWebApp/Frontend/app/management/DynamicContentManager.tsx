@@ -291,6 +291,22 @@ export default function DynamicContentManager() {
   async function saveItem(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
+      for (const part of selectedDefinition?.parts || []) {
+        for (const field of part.fields) {
+          if (!field.settings?.Required) continue;
+          const value = content[part.name]?.[field.name];
+          const isEmpty = field.fieldType === "MediaField" ? !(value?.Paths?.length) :
+            field.fieldType === "ContentPickerField" ? !(value?.ContentItemIds?.length) :
+            field.fieldType === "BooleanField" ? value?.Value === undefined :
+            field.fieldType === "NumericField" ? value?.Value === null || value?.Value === undefined :
+            field.fieldType === "LinkField" ? !value?.Url :
+            field.fieldType === "HtmlField" ? !value?.Html?.trim() :
+            field.fieldType === "MarkdownField" ? !value?.Markdown?.trim() :
+            field.fieldType === "DateTimeField" ? !value?.Value :
+            !value?.Text?.trim();
+          if (isEmpty) throw new Error("فیلد الزامی «" + (field.displayName || field.name) + "» در بخش «" + part.name + "» تکمیل نشده است.");
+        }
+      }
       const payload = { displayText, content, published };
       const url = `/api/cms/items/${encodeURIComponent(contentType)}${selectedId ? `/${encodeURIComponent(selectedId)}` : ""}`;
       await request(url, { method: selectedId ? "PUT" : "POST", body: JSON.stringify(payload) });
