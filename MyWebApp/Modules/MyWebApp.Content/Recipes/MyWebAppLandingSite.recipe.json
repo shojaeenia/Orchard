@@ -1,94 +1,250 @@
 {
   "name": "MyWebAppLandingSite",
-  "displayName": "محتوای نمونه صفحه اصلی MyWebApp",
-  "description": "ایجاد ساختار قابل ویرایش صفحه اصلی، محصولات و پیام‌های تماس برای نمایش در رابط Next.js. شامل فیلدهای انتخاب رسانه از گالری OrchardCore و تنظیمات مختصات نقشه نشان. شامل نوع محتوای Testimonial برای نمایش دیدگاه‌های تأییدشده مشتریان. فعال‌سازی Feature کاربران Orchard Core برای ورود و ثبت‌نام مشتریان.",
+  "displayName": "وب‌سایت Headless سه‌زبانه MyWebApp",
+  "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
-  "website": "https://github.com/shojaeenia/ehs-erp",
-  "version": "1.4.0",
+  "website": "https://github.com/shojaeenia/Orchard",
+  "version": "2.0.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
-    "LandingPage",
-    "Content"
+    "Headless",
+    "GraphQL",
+    "fa",
+    "en",
+    "ar"
   ],
   "steps": [
     {
       "name": "feature",
       "enable": [
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
         "OrchardCore.ContentFields",
-        "OrchardCore.Recipes",
+        "OrchardCore.Title",
+        "OrchardCore.Autoroute",
         "OrchardCore.Media",
-        "OrchardCore.Users"
+        "OrchardCore.ContentLocalization",
+        "OrchardCore.ContentLocalization.ContentCulturePicker",
+        "OrchardCore.Localization",
+        "OrchardCore.Apis.GraphQL",
+        "OrchardCore.Users",
+        "OrchardCore.Roles",
+        "OrchardCore.Recipes"
       ],
       "disable": []
+    },
+    {
+      "name": "settings",
+      "LocalizationSettings": {
+        "DefaultCulture": "fa",
+        "SupportedCultures": [
+          "fa",
+          "en",
+          "ar"
+        ],
+        "FallBackToParentCulture": true
+      },
+      "ContentCulturePickerSettings": {
+        "RedirectToHomepage": false,
+        "SetCookie": true
+      },
+      "ContentRequestCultureProviderSettings": {
+        "SetCookie": true
+      }
+    },
+    {
+      "name": "roles",
+      "Roles": [
+        {
+          "Name": "Anonymous",
+          "PermissionBehavior": "Add",
+          "Permissions": [
+            "ExecuteGraphQL"
+          ]
+        }
+      ]
     },
     {
       "name": "ContentDefinition",
       "ContentTypes": [
         {
-          "Name": "LandingPage",
-          "DisplayName": "محتوای صفحه اصلی",
+          "Name": "HomePage",
+          "DisplayName": "صفحه اصلی",
           "Settings": {
             "ContentTypeSettings": {
               "Creatable": true,
               "Listable": true,
               "Draftable": true,
-              "Versionable": true
+              "Versionable": true,
+              "Securable": true
             }
           },
           "ContentTypePartDefinitionRecords": [
             {
-              "Name": "LandingPage",
-              "PartName": "LandingPage",
+              "Name": "HomePage",
+              "PartName": "HomePage",
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": true
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
           ]
         },
         {
-          "Name": "SiteProduct",
-          "DisplayName": "محصول وب‌سایت",
+          "Name": "SiteConfiguration",
+          "DisplayName": "تنظیمات سایت",
           "Settings": {
             "ContentTypeSettings": {
               "Creatable": true,
               "Listable": true,
               "Draftable": true,
-              "Versionable": true
+              "Versionable": true,
+              "Securable": true
             }
           },
           "ContentTypePartDefinitionRecords": [
             {
-              "Name": "SiteProduct",
-              "PartName": "SiteProduct",
+              "Name": "SiteConfiguration",
+              "PartName": "SiteConfiguration",
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
                 }
               }
             }
           ]
         },
         {
-          "Name": "ContactMessage",
-          "DisplayName": "پیام تماس",
+          "Name": "SiteMenuItem",
+          "DisplayName": "آیتم منو",
           "Settings": {
             "ContentTypeSettings": {
               "Creatable": true,
               "Listable": true,
               "Draftable": true,
-              "Versionable": true
+              "Versionable": true,
+              "Securable": true
             }
           },
           "ContentTypePartDefinitionRecords": [
             {
-              "Name": "ContactMessage",
-              "PartName": "ContactMessage",
+              "Name": "SiteMenuItem",
+              "PartName": "SiteMenuItem",
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroSection",
+          "DisplayName": "بخش اسلایدر اصلی",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "HeroSection",
+              "PartName": "HeroSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
                 }
               }
             }
@@ -96,13 +252,14 @@
         },
         {
           "Name": "HeroSlide",
-          "DisplayName": "اسلاید صفحه اصلی",
+          "DisplayName": "اسلاید",
           "Settings": {
             "ContentTypeSettings": {
               "Creatable": true,
               "Listable": true,
               "Draftable": true,
-              "Versionable": true
+              "Versionable": true,
+              "Securable": true
             }
           },
           "ContentTypePartDefinitionRecords": [
@@ -112,6 +269,388 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutSection",
+          "DisplayName": "بخش درباره ما",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "AboutSection",
+              "PartName": "AboutSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductShowcaseSection",
+          "DisplayName": "بخش نمایش محصولات",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductShowcaseSection",
+              "PartName": "ProductShowcaseSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "GallerySection",
+          "DisplayName": "بخش گالری",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "GallerySection",
+              "PartName": "GallerySection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "TestimonialsSection",
+          "DisplayName": "بخش نظرات مشتریان",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "TestimonialsSection",
+              "PartName": "TestimonialsSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactSection",
+          "DisplayName": "بخش ارتباط با ما",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ContactSection",
+              "PartName": "ContactSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductCategory",
+          "DisplayName": "دسته‌بندی محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductCategory",
+              "PartName": "ProductCategory",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Product",
+          "DisplayName": "محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Product",
+              "PartName": "Product",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductSpecification",
+          "DisplayName": "مشخصه محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductSpecification",
+              "PartName": "ProductSpecification",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
                 }
               }
             }
@@ -125,7 +664,8 @@
               "Creatable": true,
               "Listable": true,
               "Draftable": true,
-              "Versionable": true
+              "Versionable": true,
+              "Securable": true
             }
           },
           "ContentTypePartDefinitionRecords": [
@@ -137,418 +677,262 @@
                   "Position": "0"
                 }
               }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
             }
           ]
         }
       ],
       "ContentParts": [
         {
-          "Name": "LandingPage",
+          "Name": "HomePage",
+          "Settings": {},
           "ContentPartFieldDefinitionRecords": [
             {
-              "Name": "HeroEyebrow",
-              "FieldName": "TextField",
+              "Name": "Sections",
+              "FieldName": "ContentPickerField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "متن بالای عنوان",
+                  "DisplayName": "ترتیب و بخش‌های صفحه",
                   "Position": "0"
                 },
-                "TextFieldSettings": {}
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "HeroSection",
+                    "AboutSection",
+                    "ProductShowcaseSection",
+                    "GallerySection",
+                    "TestimonialsSection",
+                    "ContactSection"
+                  ]
+                }
               }
             },
             {
-              "Name": "HeroTitle",
+              "Name": "SeoTitle",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان اصلی",
+                  "DisplayName": "عنوان SEO",
                   "Position": "1"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "HeroDescription",
+              "Name": "SeoDescription",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "توضیح اصلی",
+                  "DisplayName": "توضیحات SEO",
                   "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
-            },
-            {
-              "Name": "HeroPrimaryLabel",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن دکمه اصلی",
-                  "Position": "3"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroPrimaryUrl",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "لینک دکمه اصلی",
-                  "Position": "4"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroSecondaryLabel",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن دکمه دوم",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroSecondaryUrl",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "لینک دکمه دوم",
-                  "Position": "6"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroMediaType",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "نوع رسانه (image یا video)",
-                  "Position": "7"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroMediaUrl",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "آدرس تصویر یا ویدئو",
-                  "Position": "8"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroMediaAlt",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن جایگزین رسانه",
-                  "Position": "9"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutEyebrow",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان کوچک درباره ما",
-                  "Position": "10"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutTitle",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان درباره ما",
-                  "Position": "11"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutBody",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن درباره ما",
-                  "Position": "12"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutImageUrl",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "آدرس تصویر درباره ما",
-                  "Position": "13"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutStat1Value",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "مقدار شاخص اول",
-                  "Position": "14"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutStat1Label",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان شاخص اول",
-                  "Position": "15"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutStat2Value",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "مقدار شاخص دوم",
-                  "Position": "16"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutStat2Label",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان شاخص دوم",
-                  "Position": "17"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ContactTitle",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان ارتباط",
-                  "Position": "18"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ContactDescription",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "توضیح ارتباط",
-                  "Position": "19"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ContactEmail",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ایمیل",
-                  "Position": "20"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ContactPhone",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تلفن",
-                  "Position": "21"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ContactAddress",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "نشانی",
-                  "Position": "22"
-                },
-                "TextFieldSettings": {}
-              }
-            },
+            }
+          ]
+        },
+        {
+          "Name": "SiteConfiguration",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
             {
               "Name": "BrandName",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "نام برند",
-                  "Position": "23"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "BrandTagline",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "شعار برند",
-                  "Position": "24"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutMedia",
-              "FieldName": "MediaField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تصویر درباره ما",
-                  "Position": "25"
-                },
-                "MediaFieldSettings": {
-                  "Required": false,
-                  "Multiple": false
-                }
-              }
-            },
-            {
-              "Name": "GalleryMedia",
-              "FieldName": "MediaField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "گالری تصاویر صفحه",
-                  "Position": "26"
-                },
-                "MediaFieldSettings": {
-                  "Required": false,
-                  "Multiple": true
-                }
-              }
-            },
-            {
-              "Name": "MapLatitude",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عرض جغرافیایی نقشه",
-                  "Position": "27"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MapLongitude",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "طول جغرافیایی نقشه",
-                  "Position": "28"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MapZoom",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "بزرگ‌نمایی نقشه",
-                  "Position": "29"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MapLabel",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان نشانگر نقشه",
-                  "Position": "30"
-                },
-                "TextFieldSettings": {}
-              }
-            }
-          ],
-          "Settings": {}
-        },
-        {
-          "Name": "SiteProduct",
-          "ContentPartFieldDefinitionRecords": [
-            {
-              "Name": "Category",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "دسته‌بندی",
                   "Position": "0"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "Summary",
+              "Name": "Tagline",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "خلاصه محصول",
+                  "DisplayName": "شعار برند",
                   "Position": "1"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "ImageUrl",
+              "Name": "Logo",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لوگوی سایت",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Favicon",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آیکون سایت",
+                  "Position": "3"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "HeaderMenu",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "منوی سربرگ",
+                  "Position": "4"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "SiteMenuItem"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "FooterText",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "آدرس تصویر",
+                  "DisplayName": "متن پاورقی",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FooterLinks",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوندهای پاورقی",
+                  "Position": "6"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "SiteMenuItem"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteMenuItem",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Label",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان لینک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Url",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آدرس لینک",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Target",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نحوه بازشدن",
                   "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "Badge",
+              "Name": "ContentTarget",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "صفحه مقصد",
+                  "Position": "3"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "DisplayedContentTypes": [
+                    "HomePage"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "برچسب محصول",
-                  "Position": "3"
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "DisplayOrder",
+              "Name": "Title",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "ترتیب نمایش",
-                  "Position": "4"
+                  "DisplayName": "عنوان بخش",
+                  "Position": "1"
                 },
                 "TextFieldSettings": {}
               }
@@ -558,161 +942,33 @@
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "توضیحات کامل محصول",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ImagesJson",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "آرایه تصاویر محصول (JSON)",
-                  "Position": "6"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "SpecificationsJson",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "مشخصات محصول (JSON)",
-                  "Position": "7"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "FaqJson",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "پرسش‌های متداول محصول (JSON)",
-                  "Position": "8"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "PrimaryMedia",
-              "FieldName": "MediaField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تصویر اصلی محصول",
-                  "Position": "9"
-                },
-                "MediaFieldSettings": {
-                  "Required": false,
-                  "Multiple": false
-                }
-              }
-            },
-            {
-              "Name": "ProductGallery",
-              "FieldName": "MediaField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "گالری تصاویر محصول",
-                  "Position": "10"
-                },
-                "MediaFieldSettings": {
-                  "Required": false,
-                  "Multiple": true
-                }
-              }
-            }
-          ],
-          "Settings": {}
-        },
-        {
-          "Name": "ContactMessage",
-          "ContentPartFieldDefinitionRecords": [
-            {
-              "Name": "Name",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "نام",
-                  "Position": "0"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Email",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ایمیل",
-                  "Position": "1"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Phone",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تلفن",
+                  "DisplayName": "توضیح بخش",
                   "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "Subject",
-              "FieldName": "TextField",
+              "Name": "Slides",
+              "FieldName": "ContentPickerField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "موضوع",
+                  "DisplayName": "اسلایدها با ترتیب دلخواه",
                   "Position": "3"
                 },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Message",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن پیام",
-                  "Position": "4"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "SubmittedUtc",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "زمان دریافت",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AdminStatus",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "وضعیت بررسی مدیر",
-                  "Position": "6"
-                },
-                "TextFieldSettings": {}
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "HeroSlide"
+                  ]
+                }
               }
             }
-          ],
-          "Settings": {}
+          ]
         },
         {
           "Name": "HeroSlide",
+          "Settings": {},
           "ContentPartFieldDefinitionRecords": [
             {
               "Name": "Eyebrow",
@@ -730,7 +986,301 @@
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان اسلاید",
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Subtitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "زیرعنوان",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Media",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر یا ویدئوی اصلی",
+                  "Position": "4"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image",
+                    "Video"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Poster",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر پیش‌نمایش ویدئو",
+                  "Position": "5"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "MediaType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع رسانه: image یا video",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayMode",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نحوه نمایش: cover یا contain",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Animation",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "انیمیشن ورود: fade/slide/zoom/none",
+                  "Position": "8"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AnimationDuration",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مدت انیمیشن بر حسب ms",
+                  "Position": "9"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TransitionEffect",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "افکت انتقال اسلاید",
+                  "Position": "10"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OverlayOpacity",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شفافیت لایه روی رسانه",
+                  "Position": "11"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TextPosition",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "موقعیت متن",
+                  "Position": "12"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Autoplay",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پخش خودکار ویدئو: true/false",
+                  "Position": "13"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PrimaryButtonLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن دکمه اصلی",
+                  "Position": "14"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PrimaryButtonUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لینک دکمه اصلی",
+                  "Position": "15"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SecondaryButtonLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن دکمه دوم",
+                  "Position": "16"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SecondaryButtonUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لینک دکمه دوم",
+                  "Position": "17"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Body",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن درباره ما",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Image",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر اصلی",
+                  "Position": "3"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Gallery",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "گالری تصاویر درباره ما",
+                  "Position": "4"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": true,
+                  "Editor": "Gallery",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductShowcaseSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
                   "Position": "1"
                 },
                 "TextFieldSettings": {}
@@ -741,160 +1291,303 @@
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "توضیح اسلاید",
+                  "DisplayName": "توضیحات",
                   "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "PrimaryLabel",
+              "Name": "Layout",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "متن دکمه اصلی",
+                  "DisplayName": "چیدمان: grid/carousel/list",
                   "Position": "3"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "PrimaryUrl",
-              "FieldName": "TextField",
+              "Name": "Products",
+              "FieldName": "ContentPickerField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "لینک دکمه اصلی",
+                  "DisplayName": "محصولات منتخب با ترتیب",
                   "Position": "4"
                 },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "SecondaryLabel",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن دکمه دوم",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "SecondaryUrl",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "لینک دکمه دوم",
-                  "Position": "6"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaType",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "نوع رسانه (image یا video)",
-                  "Position": "7"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaUrl",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "آدرس تصویر یا ویدئو",
-                  "Position": "8"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaAlt",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن جایگزین رسانه",
-                  "Position": "9"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "DisplayOrder",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ترتیب نمایش",
-                  "Position": "10"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "HeroMedia",
-              "FieldName": "MediaField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "رسانه اسلاید",
-                  "Position": "11"
-                },
-                "MediaFieldSettings": {
-                  "Required": false,
-                  "Multiple": false
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Product"
+                  ]
                 }
               }
             }
-          ],
-          "Settings": {}
+          ]
         },
         {
-          "Name": "Testimonial",
+          "Name": "GallerySection",
           "Settings": {},
           "ContentPartFieldDefinitionRecords": [
             {
-              "Name": "Quote",
+              "Name": "Title",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "متن نظر مشتری",
+                  "DisplayName": "عنوان گالری",
                   "Position": "0"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "CustomerName",
+              "Name": "Description",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "نام مشتری",
+                  "DisplayName": "توضیحات",
                   "Position": "1"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "CustomerRole",
+              "Name": "Images",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آلبوم تصاویر",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": true,
+                  "Editor": "Gallery",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "TestimonialsSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "سمت یا عنوان مشتری",
+                  "DisplayName": "عنوان",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Testimonials",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نظرات منتخب",
+                  "Position": "2"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Testimonial"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Email",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ایمیل",
                   "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
             },
             {
-              "Name": "Rating",
+              "Name": "Phone",
               "FieldName": "TextField",
               "Settings": {
                 "ContentPartFieldSettings": {
-                  "DisplayName": "امتیاز از ۱ تا ۵",
+                  "DisplayName": "تلفن",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Address",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نشانی",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MapLatitude",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عرض جغرافیایی",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MapLongitude",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "طول جغرافیایی",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MapZoom",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "بزرگ‌نمایی نقشه",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductCategory",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات دسته",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Image",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر دسته",
+                  "Position": "1"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Product",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "SKU",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "کد محصول",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Summary",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "خلاصه",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات کامل",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Badge",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "برچسب",
                   "Position": "3"
                 },
                 "TextFieldSettings": {}
@@ -907,6 +1600,163 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "ترتیب نمایش",
                   "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Category",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "دسته‌بندی",
+                  "Position": "5"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "DisplayedContentTypes": [
+                    "ProductCategory"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "PrimaryImage",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر پیش‌فرض محصول",
+                  "Position": "6"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Gallery",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آلبوم تصاویر محصول",
+                  "Position": "7"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": true,
+                  "Editor": "Gallery",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Specifications",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مشخصات فنی با ترتیب دلخواه",
+                  "Position": "8"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "ProductSpecification"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductSpecification",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Label",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان مشخصه",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Value",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مقدار",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Unit",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "واحد",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Testimonial",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "CustomerName",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام مشتری",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Role",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "سمت یا عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Quote",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن نظر",
+                  "Position": "2"
                 },
                 "TextFieldSettings": {}
               }
@@ -917,12 +1767,27 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "تصویر مشتری",
-                  "Position": "5"
+                  "Position": "3"
                 },
                 "MediaFieldSettings": {
                   "Required": false,
-                  "Multiple": false
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
                 }
+              }
+            },
+            {
+              "Name": "Rating",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "امتیاز",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
               }
             }
           ]
@@ -931,240 +1796,531 @@
     },
     {
       "name": "content",
-      "data": [
+      "Data": [
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "siteconfigfa000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "LandingPage",
-          "DisplayText": "صفحه اصلی وب‌سایت",
+          "ContentType": "SiteConfiguration",
+          "DisplayText": "وب‌سایت نمونه",
           "Latest": true,
           "Published": true,
-          "LandingPage": {
-            "HeroEyebrow": {
-              "Text": "راهکارهای هوشمند برای رشد کسب‌وکار"
-            },
-            "HeroTitle": {
-              "Text": "تجربه‌ای متفاوت، برای آینده‌ای روشن‌تر"
-            },
-            "HeroDescription": {
-              "Text": "ما فناوری، طراحی و تجربه را کنار هم می‌آوریم تا مسیر رشد کسب‌وکار شما ساده‌تر، سریع‌تر و ماندگارتر شود."
-            },
-            "HeroPrimaryLabel": {
-              "Text": "مشاهده محصولات"
-            },
-            "HeroPrimaryUrl": {
-              "Text": "#products"
-            },
-            "HeroSecondaryLabel": {
-              "Text": "درباره مجموعه"
-            },
-            "HeroSecondaryUrl": {
-              "Text": "#about"
-            },
-            "HeroMediaType": {
-              "Text": "image"
-            },
-            "HeroMediaUrl": {
-              "Text": ""
-            },
-            "HeroMediaAlt": {
-              "Text": "فضای کاری مدرن و روشن"
-            },
-            "AboutEyebrow": {
-              "Text": "داستان ما"
-            },
-            "AboutTitle": {
-              "Text": "ایده‌های بزرگ، با اجرای دقیق ساخته می‌شوند."
-            },
-            "AboutBody": {
-              "Text": "ما باور داریم بهترین راهکارها از شناخت عمیق نیازها شروع می‌شوند. تیم ما با ترکیب تخصص، خلاقیت و تعهد، تجربه‌ای قابل اعتماد برای مشتریان می‌سازد؛ از اولین گفتگو تا پشتیبانی پس از ارائه راهکار."
-            },
-            "AboutImageUrl": {
-              "Text": ""
-            },
-            "AboutStat1Value": {
-              "Text": "۱۰+"
-            },
-            "AboutStat1Label": {
-              "Text": "سال تجربه تیمی"
-            },
-            "AboutStat2Value": {
-              "Text": "۱۲۰+"
-            },
-            "AboutStat2Label": {
-              "Text": "پروژه و همکاری"
-            },
-            "ContactTitle": {
-              "Text": "بیایید درباره ایده شما صحبت کنیم"
-            },
-            "ContactDescription": {
-              "Text": "برای دریافت مشاوره، پرسیدن سؤال یا شروع یک همکاری، پیام خود را برای ما بفرستید."
-            },
-            "ContactEmail": {
-              "Text": "hello@example.com"
-            },
-            "ContactPhone": {
-              "Text": "+98 21 0000 0000"
-            },
-            "ContactAddress": {
-              "Text": "تهران، ایران"
-            },
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "وب‌سایت نمونه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-config-main",
+            "Culture": "fa"
+          },
+          "SiteConfiguration": {
             "BrandName": {
-              "Text": "نُوا"
+              "Text": "وب‌سایت نمونه"
             },
-            "BrandTagline": {
-              "Text": "فناوری در خدمت ایده‌های بزرگ"
+            "Tagline": {
+              "Text": "راهکارهای حرفه‌ای برای کسب‌وکار شما"
+            },
+            "FooterText": {
+              "Text": "وب‌سایت نمونه"
             }
           }
         },
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "heroslidefa000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "SiteProduct",
-          "DisplayText": "راهکار یکپارچه سازمانی",
+          "ContentType": "HeroSlide",
+          "DisplayText": "کسب‌وکار شما، یک گام جلوتر",
           "Latest": true,
           "Published": true,
-          "SiteProduct": {
-            "Category": {
-              "Text": "راهکارها"
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "کسب‌وکار شما، یک گام جلوتر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-slide-main",
+            "Culture": "fa"
+          },
+          "HeroSlide": {
+            "Eyebrow": {
+              "Text": "به دنیای ما خوش آمدید"
             },
-            "Summary": {
-              "Text": "راهکاری برای مدیریت یکپارچه فرایندها و داده‌های کسب‌وکار."
+            "Title": {
+              "Text": "کسب‌وکار شما، یک گام جلوتر"
             },
-            "ImageUrl": {
+            "Subtitle": {
+              "Text": "راهکارهای هوشمند برای رشد پایدار"
+            },
+            "Description": {
+              "Text": "راهکارهای هوشمند برای رشد پایدار"
+            },
+            "MediaType": {
+              "Text": "image"
+            },
+            "DisplayMode": {
+              "Text": "cover"
+            },
+            "Animation": {
+              "Text": "fade"
+            },
+            "AnimationDuration": {
+              "Text": "800"
+            },
+            "TransitionEffect": {
+              "Text": "fade"
+            },
+            "OverlayOpacity": {
+              "Text": "35"
+            },
+            "TextPosition": {
+              "Text": "center"
+            },
+            "Autoplay": {
+              "Text": "false"
+            }
+          }
+        },
+        {
+          "ContentItemId": "herosectionfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSection",
+          "DisplayText": "کسب‌وکار شما، یک گام جلوتر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "کسب‌وکار شما، یک گام جلوتر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-section-main",
+            "Culture": "fa"
+          },
+          "HeroSection": {
+            "Eyebrow": {
+              "Text": "به دنیای ما خوش آمدید"
+            },
+            "Title": {
+              "Text": "کسب‌وکار شما، یک گام جلوتر"
+            },
+            "Description": {
+              "Text": "راهکارهای هوشمند برای رشد پایدار"
+            },
+            "Slides": {
+              "ContentItemIds": [
+                "heroslidefa000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "aboutsectionfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutSection",
+          "DisplayText": "درباره ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "درباره ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-section-main",
+            "Culture": "fa"
+          },
+          "AboutSection": {
+            "Title": {
+              "Text": "درباره ما"
+            },
+            "Body": {
+              "Text": "ما با تکیه بر تجربه، کیفیت و نوآوری، در کنار کسب‌وکار شما هستیم."
+            }
+          }
+        },
+        {
+          "ContentItemId": "productspecfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductSpecification",
+          "DisplayText": "ویژگی",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ویژگی"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-spec-main",
+            "Culture": "fa"
+          },
+          "ProductSpecification": {
+            "Label": {
+              "Text": "ویژگی"
+            },
+            "Value": {
+              "Text": "کیفیت ممتاز"
+            },
+            "Unit": {
               "Text": ""
             },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productfa0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Product",
+          "DisplayText": "محصول نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "محصول نمونه"
+          },
+          "AutoroutePart": {
+            "Path": "products/sample-product",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-main",
+            "Culture": "fa"
+          },
+          "Product": {
+            "SKU": {
+              "Text": "SAMPLE-001"
+            },
+            "Summary": {
+              "Text": "راهکاری قابل اعتماد برای نیازهای حرفه‌ای شما"
+            },
+            "Description": {
+              "Text": "این محصول نمونه است و اطلاعات آن از پنل مدیریت Orchard Core قابل ویرایش است."
+            },
             "Badge": {
-              "Text": "محبوب"
+              "Text": "نمونه"
             },
             "DisplayOrder": {
               "Text": "1"
             },
-            "Description": {
-              "Text": ""
-            },
-            "ImagesJson": {
-              "Text": "[\"https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=85\"]"
-            },
-            "SpecificationsJson": {
-              "Text": "[{\"name\":\"نوع راهکار\",\"value\":\"قابل پیکربندی\"},{\"name\":\"پشتیبانی\",\"value\":\"مستمر\"}]"
-            },
-            "FaqJson": {
-              "Text": "[{\"question\":\"این محصول برای چه کسب‌وکارهایی مناسب است؟\",\"answer\":\"این راهکار بر اساس نیاز و فرایندهای هر کسب‌وکار قابل بررسی و پیکربندی است.\"},{\"question\":\"آیا امکان سفارشی‌سازی وجود دارد؟\",\"answer\":\"بله، جزئیات پیاده‌سازی و امکانات بر اساس نیاز پروژه قابل تعریف است.\"},{\"question\":\"چگونه می‌توانم مشاوره دریافت کنم؟\",\"answer\":\"از طریق فرم تماس سایت درخواست خود را ارسال کنید تا کارشناسان با شما هماهنگ کنند.\"}]"
+            "Specifications": {
+              "ContentItemIds": [
+                "productspecfa000000000000001"
+              ]
             }
           }
         },
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "productsectionfa0000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "SiteProduct",
-          "DisplayText": "تجربه دیجیتال مشتری",
+          "ContentType": "ProductShowcaseSection",
+          "DisplayText": "محصولات ما",
           "Latest": true,
           "Published": true,
-          "SiteProduct": {
-            "Category": {
-              "Text": "راهکارها"
-            },
-            "Summary": {
-              "Text": "طراحی تجربه‌ای ساده و دلنشین در تمام نقاط تماس با مشتری."
-            },
-            "ImageUrl": {
-              "Text": ""
-            },
-            "Badge": {
-              "Text": "ویژه"
-            },
-            "DisplayOrder": {
-              "Text": "2"
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "محصولات ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "products-section-main",
+            "Culture": "fa"
+          },
+          "ProductShowcaseSection": {
+            "Title": {
+              "Text": "محصولات ما"
             },
             "Description": {
-              "Text": ""
+              "Text": "راهکاری قابل اعتماد برای نیازهای حرفه‌ای شما"
             },
-            "ImagesJson": {
-              "Text": "[\"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85\"]"
+            "Layout": {
+              "Text": "grid"
             },
-            "SpecificationsJson": {
-              "Text": "[{\"name\":\"نوع راهکار\",\"value\":\"قابل پیکربندی\"},{\"name\":\"پشتیبانی\",\"value\":\"مستمر\"}]"
-            },
-            "FaqJson": {
-              "Text": "[{\"question\":\"این محصول برای چه کسب‌وکارهایی مناسب است؟\",\"answer\":\"این راهکار بر اساس نیاز و فرایندهای هر کسب‌وکار قابل بررسی و پیکربندی است.\"},{\"question\":\"آیا امکان سفارشی‌سازی وجود دارد؟\",\"answer\":\"بله، جزئیات پیاده‌سازی و امکانات بر اساس نیاز پروژه قابل تعریف است.\"},{\"question\":\"چگونه می‌توانم مشاوره دریافت کنم؟\",\"answer\":\"از طریق فرم تماس سایت درخواست خود را ارسال کنید تا کارشناسان با شما هماهنگ کنند.\"}]"
+            "Products": {
+              "ContentItemIds": [
+                "productfa0000000000000001"
+              ]
             }
           }
         },
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "contactsectionfa0000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "SiteProduct",
-          "DisplayText": "تحلیل و هوشمندسازی",
+          "ContentType": "ContactSection",
+          "DisplayText": "با ما در ارتباط باشید",
           "Latest": true,
           "Published": true,
-          "SiteProduct": {
-            "Category": {
-              "Text": "راهکارها"
-            },
-            "Summary": {
-              "Text": "تبدیل داده‌ها به بینش‌های روشن برای تصمیم‌های بهتر."
-            },
-            "ImageUrl": {
-              "Text": ""
-            },
-            "Badge": {
-              "Text": "جدید"
-            },
-            "DisplayOrder": {
-              "Text": "3"
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "با ما در ارتباط باشید"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "contact-section-main",
+            "Culture": "fa"
+          },
+          "ContactSection": {
+            "Title": {
+              "Text": "با ما در ارتباط باشید"
             },
             "Description": {
-              "Text": ""
-            },
-            "ImagesJson": {
-              "Text": "[\"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85\"]"
-            },
-            "SpecificationsJson": {
-              "Text": "[{\"name\":\"نوع راهکار\",\"value\":\"قابل پیکربندی\"},{\"name\":\"پشتیبانی\",\"value\":\"مستمر\"}]"
-            },
-            "FaqJson": {
-              "Text": "[{\"question\":\"این محصول برای چه کسب‌وکارهایی مناسب است؟\",\"answer\":\"این راهکار بر اساس نیاز و فرایندهای هر کسب‌وکار قابل بررسی و پیکربندی است.\"},{\"question\":\"آیا امکان سفارشی‌سازی وجود دارد؟\",\"answer\":\"بله، جزئیات پیاده‌سازی و امکانات بر اساس نیاز پروژه قابل تعریف است.\"},{\"question\":\"چگونه می‌توانم مشاوره دریافت کنم؟\",\"answer\":\"از طریق فرم تماس سایت درخواست خود را ارسال کنید تا کارشناسان با شما هماهنگ کنند.\"}]"
+              "Text": "با ما در ارتباط باشید"
             }
           }
         },
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "homepagefa0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePage",
+          "DisplayText": "وب‌سایت نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "وب‌سایت نمونه"
+          },
+          "AutoroutePart": {
+            "Path": "",
+            "SetHomepage": true,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "home-page-main",
+            "Culture": "fa"
+          },
+          "HomePage": {
+            "Sections": {
+              "ContentItemIds": [
+                "herosectionfa00000000000001",
+                "aboutsectionfa0000000000001",
+                "productsectionfa0000000000001",
+                "contactsectionfa0000000000001"
+              ]
+            },
+            "SeoTitle": {
+              "Text": "وب‌سایت نمونه"
+            },
+            "SeoDescription": {
+              "Text": "راهکارهای حرفه‌ای برای کسب‌وکار شما"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteconfigen000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteConfiguration",
+          "DisplayText": "Sample Business",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Sample Business"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-config-main",
+            "Culture": "en"
+          },
+          "SiteConfiguration": {
+            "BrandName": {
+              "Text": "Sample Business"
+            },
+            "Tagline": {
+              "Text": "Professional solutions for your business"
+            },
+            "FooterText": {
+              "Text": "Sample Business"
+            }
+          }
+        },
+        {
+          "ContentItemId": "heroslideen000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "HeroSlide",
-          "DisplayText": "راهکارهایی برای آینده هوشمند",
+          "DisplayText": "Move your business forward",
           "Latest": true,
           "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Move your business forward"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-slide-main",
+            "Culture": "en"
+          },
           "HeroSlide": {
             "Eyebrow": {
-              "Text": "فناوری، تجربه و نوآوری"
+              "Text": "Welcome to our world"
             },
             "Title": {
-              "Text": "راهکارهای هوشمند برای رشد کسب‌وکار"
+              "Text": "Move your business forward"
+            },
+            "Subtitle": {
+              "Text": "Smart solutions for sustainable growth"
             },
             "Description": {
-              "Text": "با ابزارهای یکپارچه و تجربه‌ای ساده، مسیر رشد و تحول دیجیتال را هموار کنید."
-            },
-            "PrimaryLabel": {
-              "Text": "مشاهده محصولات"
-            },
-            "PrimaryUrl": {
-              "Text": "#products"
-            },
-            "SecondaryLabel": {
-              "Text": "درباره ما"
-            },
-            "SecondaryUrl": {
-              "Text": "#about"
+              "Text": "Smart solutions for sustainable growth"
             },
             "MediaType": {
               "Text": "image"
             },
-            "MediaUrl": {
-              "Text": ""
+            "DisplayMode": {
+              "Text": "cover"
             },
-            "MediaAlt": {
-              "Text": "راهکارهایی برای آینده هوشمند"
+            "Animation": {
+              "Text": "fade"
+            },
+            "AnimationDuration": {
+              "Text": "800"
+            },
+            "TransitionEffect": {
+              "Text": "fade"
+            },
+            "OverlayOpacity": {
+              "Text": "35"
+            },
+            "TextPosition": {
+              "Text": "center"
+            },
+            "Autoplay": {
+              "Text": "false"
+            }
+          }
+        },
+        {
+          "ContentItemId": "herosectionen00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSection",
+          "DisplayText": "Move your business forward",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Move your business forward"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-section-main",
+            "Culture": "en"
+          },
+          "HeroSection": {
+            "Eyebrow": {
+              "Text": "Welcome to our world"
+            },
+            "Title": {
+              "Text": "Move your business forward"
+            },
+            "Description": {
+              "Text": "Smart solutions for sustainable growth"
+            },
+            "Slides": {
+              "ContentItemIds": [
+                "heroslideen000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "aboutsectionen0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutSection",
+          "DisplayText": "About us",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "About us"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-section-main",
+            "Culture": "en"
+          },
+          "AboutSection": {
+            "Title": {
+              "Text": "About us"
+            },
+            "Body": {
+              "Text": "We combine experience, quality and innovation to help your business grow."
+            }
+          }
+        },
+        {
+          "ContentItemId": "productspecen000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductSpecification",
+          "DisplayText": "Feature",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Feature"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-spec-main",
+            "Culture": "en"
+          },
+          "ProductSpecification": {
+            "Label": {
+              "Text": "Feature"
+            },
+            "Value": {
+              "Text": "Premium quality"
+            },
+            "Unit": {
+              "Text": ""
             },
             "DisplayOrder": {
               "Text": "1"
@@ -1172,88 +2328,501 @@
           }
         },
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "producten0000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "HeroSlide",
-          "DisplayText": "تجربه‌ای متفاوت",
+          "ContentType": "Product",
+          "DisplayText": "Sample product",
           "Latest": true,
           "Published": true,
-          "HeroSlide": {
-            "Eyebrow": {
-              "Text": "طراحی متناسب با نیاز شما"
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Sample product"
+          },
+          "AutoroutePart": {
+            "Path": "products/sample-product",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-main",
+            "Culture": "en"
+          },
+          "Product": {
+            "SKU": {
+              "Text": "SAMPLE-001"
             },
-            "Title": {
-              "Text": "هر ایده، فرصتی برای ساختن بهتر"
+            "Summary": {
+              "Text": "A reliable solution for your professional needs"
             },
             "Description": {
-              "Text": "از شناخت مسئله تا اجرای راهکار، در تمام مسیر کنار شما هستیم."
+              "Text": "This is sample content. Edit all product information in Orchard Core."
             },
-            "PrimaryLabel": {
-              "Text": "مشاهده محصولات"
-            },
-            "PrimaryUrl": {
-              "Text": "#products"
-            },
-            "SecondaryLabel": {
-              "Text": "درباره ما"
-            },
-            "SecondaryUrl": {
-              "Text": "#about"
-            },
-            "MediaType": {
-              "Text": "image"
-            },
-            "MediaUrl": {
-              "Text": ""
-            },
-            "MediaAlt": {
-              "Text": "تجربه‌ای متفاوت"
+            "Badge": {
+              "Text": "Sample"
             },
             "DisplayOrder": {
-              "Text": "2"
+              "Text": "1"
+            },
+            "Specifications": {
+              "ContentItemIds": [
+                "productspecen000000000000001"
+              ]
             }
           }
         },
         {
-          "ContentItemId": "[js:uuid()]",
+          "ContentItemId": "productsectionen0000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "HeroSlide",
-          "DisplayText": "تصمیم‌گیری مبتنی بر داده",
+          "ContentType": "ProductShowcaseSection",
+          "DisplayText": "Our products",
           "Latest": true,
           "Published": true,
-          "HeroSlide": {
-            "Eyebrow": {
-              "Text": "داده به بینش تبدیل می‌شود"
-            },
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Our products"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "products-section-main",
+            "Culture": "en"
+          },
+          "ProductShowcaseSection": {
             "Title": {
-              "Text": "نگاهی روشن‌تر به آینده کسب‌وکار"
+              "Text": "Our products"
             },
             "Description": {
-              "Text": "داده‌ها را به تصمیم‌های دقیق‌تر و عملکردی اثربخش‌تر تبدیل کنید."
+              "Text": "A reliable solution for your professional needs"
             },
-            "PrimaryLabel": {
-              "Text": "مشاهده محصولات"
+            "Layout": {
+              "Text": "grid"
             },
-            "PrimaryUrl": {
-              "Text": "#products"
+            "Products": {
+              "ContentItemIds": [
+                "producten0000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "contactsectionen0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ContactSection",
+          "DisplayText": "Get in touch",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Get in touch"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "contact-section-main",
+            "Culture": "en"
+          },
+          "ContactSection": {
+            "Title": {
+              "Text": "Get in touch"
             },
-            "SecondaryLabel": {
-              "Text": "درباره ما"
+            "Description": {
+              "Text": "Get in touch"
+            }
+          }
+        },
+        {
+          "ContentItemId": "homepageen0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePage",
+          "DisplayText": "Sample Business",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Sample Business"
+          },
+          "AutoroutePart": {
+            "Path": "",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "home-page-main",
+            "Culture": "en"
+          },
+          "HomePage": {
+            "Sections": {
+              "ContentItemIds": [
+                "herosectionen00000000000001",
+                "aboutsectionen0000000000001",
+                "productsectionen0000000000001",
+                "contactsectionen0000000000001"
+              ]
             },
-            "SecondaryUrl": {
-              "Text": "#about"
+            "SeoTitle": {
+              "Text": "Sample Business"
+            },
+            "SeoDescription": {
+              "Text": "Professional solutions for your business"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteconfigar000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteConfiguration",
+          "DisplayText": "شركة تجريبية",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "شركة تجريبية"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-config-main",
+            "Culture": "ar"
+          },
+          "SiteConfiguration": {
+            "BrandName": {
+              "Text": "شركة تجريبية"
+            },
+            "Tagline": {
+              "Text": "حلول احترافية لأعمالك"
+            },
+            "FooterText": {
+              "Text": "شركة تجريبية"
+            }
+          }
+        },
+        {
+          "ContentItemId": "heroslidear000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSlide",
+          "DisplayText": "ارتقِ بأعمالك إلى الأمام",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ارتقِ بأعمالك إلى الأمام"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-slide-main",
+            "Culture": "ar"
+          },
+          "HeroSlide": {
+            "Eyebrow": {
+              "Text": "مرحباً بكم في عالمنا"
+            },
+            "Title": {
+              "Text": "ارتقِ بأعمالك إلى الأمام"
+            },
+            "Subtitle": {
+              "Text": "حلول ذكية لنمو مستدام"
+            },
+            "Description": {
+              "Text": "حلول ذكية لنمو مستدام"
             },
             "MediaType": {
               "Text": "image"
             },
-            "MediaUrl": {
+            "DisplayMode": {
+              "Text": "cover"
+            },
+            "Animation": {
+              "Text": "fade"
+            },
+            "AnimationDuration": {
+              "Text": "800"
+            },
+            "TransitionEffect": {
+              "Text": "fade"
+            },
+            "OverlayOpacity": {
+              "Text": "35"
+            },
+            "TextPosition": {
+              "Text": "center"
+            },
+            "Autoplay": {
+              "Text": "false"
+            }
+          }
+        },
+        {
+          "ContentItemId": "herosectionar00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSection",
+          "DisplayText": "ارتقِ بأعمالك إلى الأمام",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ارتقِ بأعمالك إلى الأمام"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-section-main",
+            "Culture": "ar"
+          },
+          "HeroSection": {
+            "Eyebrow": {
+              "Text": "مرحباً بكم في عالمنا"
+            },
+            "Title": {
+              "Text": "ارتقِ بأعمالك إلى الأمام"
+            },
+            "Description": {
+              "Text": "حلول ذكية لنمو مستدام"
+            },
+            "Slides": {
+              "ContentItemIds": [
+                "heroslidear000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "aboutsectionar0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutSection",
+          "DisplayText": "من نحن",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "من نحن"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-section-main",
+            "Culture": "ar"
+          },
+          "AboutSection": {
+            "Title": {
+              "Text": "من نحن"
+            },
+            "Body": {
+              "Text": "نجمع بين الخبرة والجودة والابتكار لمساعدة أعمالكم على النمو."
+            }
+          }
+        },
+        {
+          "ContentItemId": "productspecar000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductSpecification",
+          "DisplayText": "الميزة",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "الميزة"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-spec-main",
+            "Culture": "ar"
+          },
+          "ProductSpecification": {
+            "Label": {
+              "Text": "الميزة"
+            },
+            "Value": {
+              "Text": "جودة ممتازة"
+            },
+            "Unit": {
               "Text": ""
             },
-            "MediaAlt": {
-              "Text": "تصمیم‌گیری مبتنی بر داده"
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productar0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Product",
+          "DisplayText": "منتج تجريبي",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "منتج تجريبي"
+          },
+          "AutoroutePart": {
+            "Path": "products/sample-product",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-main",
+            "Culture": "ar"
+          },
+          "Product": {
+            "SKU": {
+              "Text": "SAMPLE-001"
+            },
+            "Summary": {
+              "Text": "حل موثوق لاحتياجاتك المهنية"
+            },
+            "Description": {
+              "Text": "هذا محتوى تجريبي ويمكن تعديل جميع معلومات المنتج من لوحة Orchard Core."
+            },
+            "Badge": {
+              "Text": "تجريبي"
             },
             "DisplayOrder": {
-              "Text": "3"
+              "Text": "1"
+            },
+            "Specifications": {
+              "ContentItemIds": [
+                "productspecar000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "productsectionar0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductShowcaseSection",
+          "DisplayText": "منتجاتنا",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "منتجاتنا"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "products-section-main",
+            "Culture": "ar"
+          },
+          "ProductShowcaseSection": {
+            "Title": {
+              "Text": "منتجاتنا"
+            },
+            "Description": {
+              "Text": "حل موثوق لاحتياجاتك المهنية"
+            },
+            "Layout": {
+              "Text": "grid"
+            },
+            "Products": {
+              "ContentItemIds": [
+                "productar0000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "contactsectionar0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ContactSection",
+          "DisplayText": "تواصل معنا",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "تواصل معنا"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "contact-section-main",
+            "Culture": "ar"
+          },
+          "ContactSection": {
+            "Title": {
+              "Text": "تواصل معنا"
+            },
+            "Description": {
+              "Text": "تواصل معنا"
+            }
+          }
+        },
+        {
+          "ContentItemId": "homepagear0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePage",
+          "DisplayText": "شركة تجريبية",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "شركة تجريبية"
+          },
+          "AutoroutePart": {
+            "Path": "",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "home-page-main",
+            "Culture": "ar"
+          },
+          "HomePage": {
+            "Sections": {
+              "ContentItemIds": [
+                "herosectionar00000000000001",
+                "aboutsectionar0000000000001",
+                "productsectionar0000000000001",
+                "contactsectionar0000000000001"
+              ]
+            },
+            "SeoTitle": {
+              "Text": "شركة تجريبية"
+            },
+            "SeoDescription": {
+              "Text": "حلول احترافية لأعمالك"
             }
           }
         }
