@@ -573,6 +573,9 @@
             },
             "Autoplay": {
               "Text": "false"
+            },
+            "DisplayOrder": {
+              "Text": "1"
             }
           }
         },
