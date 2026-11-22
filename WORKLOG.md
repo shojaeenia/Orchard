@@ -102,3 +102,13 @@
 - Runtime limitation: no reachable disposable Orchard tenant, admin session, or database configuration is available through the connected GitHub repository. Recipe import, GraphQL runtime schema query, media picker interaction, and module build are therefore NOT verified. Do not mark tenant test complete.
 - Existing legacy SQL/REST content CRUD endpoints have not yet been removed; they are to be retired in the clean-schema/API cutover after the Recipe passes the disposable tenant test. Avoid claiming that the entire application has already switched off those legacy routes.
 - Commits: Recipe FAQ `49e22a6f6fe0630a97d8318781dc1f615071af32`; validator `b71567da5cb65519ed22e6e8f4a4a14c7ea66689` / fix `23412430253596e53bae1ea43d9e06264300624e`; ContactMessage `0abb13267ea336792015d347db5b141e5c359b8d`; ordering fields `3bc30ee9f04a940b06eafe56fc5a7980667538e3`; validator update `8220b2f590017dfa38bda2bd7bfb2e57b982026e`; module GraphQL config `7c19695a5d161a8aba421e7c207a34af54f9ac1b` and `ebddcd833bb6500c148ebee7d13c3efd58cb1ca8`; tenant checklist `0db9c1f87e7de8010ae3aaf698cacff22cdf6fbb`; clean-system plan `b6a8a930720446a3017390e6a0c7656a379150c4`.
+
+
+## 2026-11-22 — رفع خطای Build ماژول GraphQL (REQ-019)
+
+### گزارش خطای کاربر
+- Build ماژول `MyWebApp.Content` روی `.NET 10` با خطای CS0246 در `Startup.cs:12` متوقف شده است: نوع `GraphQLContentOptions` یافت نمی‌شود؛ پروژه اصلی نیز ۱۴ هشدار گزارش کرده است.
+- پیش از اصلاح، فایل Work Log و Project Tracker بررسی شدند.
+- بررسی مستندات و سورس Orchard Core 3.0.1 نشان داد namespace صحیح نوع `OrchardCore.ContentManagement.GraphQL.Options` است و پیاده‌سازی آن در پکیج `OrchardCore.ContentManagement.GraphQL` قرار دارد؛ ارجاع فعلی `OrchardCore.Apis.GraphQL` به‌تنهایی برای این نوع کافی نیست.
+- دامنه اصلاح برنامه‌ریزی‌شده: افزودن package reference نسخه همسان 3.0.1 و اصلاح using؛ بدون تغییر Recipe، Tenant، دیتابیس یا Migration.
+- وضعیت آزمون پیش از اصلاح: فقط خطای گزارش‌شده توسط کاربر در دسترس است؛ build محلی در محیط این اتصال اجرا نشده است.
