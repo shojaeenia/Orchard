@@ -127,3 +127,12 @@ No SQL table, row, or migration was deleted or modified during this work.
 - Fragment مربوط به SiteMenuItem فیلدهای label/url/target را مستقیم می‌خواند.
 - mapping داده‌های پاسخ نیز از ساختار تو‌در‌توی اشتباه به ساختار مستقیم تغییر کرد.
 - **عدم تغییر:** هیچ Recipe، دیتابیس، Migration یا محتوای Tenant تغییر داده نشده است.
+
+
+## 2026-11-22 — REQ-022: اصلاح نوع فیلدهای GraphQL صفحه اصلی
+
+### شروع کار
+- **گزارش کاربر:** پاسخ کامل GraphQL شامل 213 خطای اعتبارسنجی است؛ فیلدهای متنی با selection set اشتباه `{ text }` درخواست شده‌اند.
+- **شواهد Schema از پاسخ Tenant:** فیلدهای تنظیمات، منو، Hero، Product و Testimonial از نوع `String` هستند؛ بنابراین باید بدون زیرانتخاب درخواست شوند. `sku` نیز روی نوع `Product` وجود ندارد. مسیرهای رسانه‌ای `media { files { url } }` و `poster/avatar/primaryImage` در این پاسخ خطای اعتبارسنجی گزارش نکرده‌اند و فعلاً دست‌نخورده می‌مانند.
+- **برنامه:** ابتدا ثبت لاگ و Tracker؛ سپس اصلاح Query و mapper برای دریافت String مستقیم، حذف `sku` نامعتبر، و حفظ خواندن سازگار با مقدار String و ساختار قدیمی `{ text }` در helper.
+- **محدودیت اعتبارسنجی:** این پاسخ فقط خطاهای اعتبارسنجی GraphQL است؛ پس از اصلاح سورس، اجرای واقعی Query روی Tenant و Build/CI همچنان لازم است.
