@@ -130,3 +130,22 @@
 - Review API path/origin assumptions and frontend export settings.
 - Verify the final repository tree and inspect build logs before claiming compilation success.
 - No database migration has been executed.
+
+
+## 2026-11-22 — Destination CI added and first verification started
+
+### CI workflow
+- Added `.github/workflows/mywebapp.yml` to run Next.js install/typecheck/static export, stage the exported files into the ASP.NET host, then restore/build/publish the .NET solution.
+- Added a `SkipFrontendBuild` MSBuild property so CI can validate the frontend once and avoid a duplicate Next.js build during .NET compilation.
+- CI is triggered by application/module/frontend changes and workflow changes; documentation-only Work Log updates do not trigger redundant builds.
+
+### First observed CI result
+- Workflow run #2: https://github.com/shojaeenia/Orchard/actions/runs/44983269540
+- Completed successfully so far: checkout, .NET setup, Node setup, npm install, TypeScript validation, Next.js static build and staging into Server/wwwroot.
+- .NET restore is still in progress at the time of this log entry; .NET build/publish and artifact upload have not yet been confirmed.
+- Repository tree verification returned 39 tracked files and confirmed all 16 NewCms frontend files plus the workflow are present.
+
+### Current limits
+- No successful .NET build is claimed yet.
+- No EF ModelSnapshot has been generated.
+- No SQL migration or Recipe import has been run.
