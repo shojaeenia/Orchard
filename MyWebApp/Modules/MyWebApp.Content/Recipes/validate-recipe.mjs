@@ -24,7 +24,7 @@ for (const required of [
   "HomePage", "SiteConfiguration", "SiteMenuItem", "HeroSection", "HeroSlide",
   "AboutSection", "ProductShowcaseSection", "GallerySection", "TestimonialsSection",
   "ContactSection", "ProductCategory", "Product", "ProductSpecification",
-  "ProductFaq", "Testimonial"
+  "ProductFaq", "Testimonial", "ContactMessage"
 ]) assert(typeNames.has(required), `Missing Content Type: ${required}`);
 
 const fields = (definitions.ContentParts ?? []).flatMap(part =>
