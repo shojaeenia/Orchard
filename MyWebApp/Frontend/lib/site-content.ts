@@ -6,7 +6,7 @@ const fields = [
   "catalogAllCategories", "catalogDetails", "catalogSpecifications", "catalogFaq",
   "catalogOrderButton", "catalogLoading", "catalogEmpty",
   "authWelcomeEyebrow", "authLoginTitle", "authLoginDescription", "authIdentifierLabel",
-  "authPasswordLabel", "authRememberLabel", "authLoginButton", "authLoggingIn",
+  "authPasswordLabel", "authIdentifierPlaceholder", "authRememberLabel", "authLoginButton", "authLoggingIn",
   "authRegisterLink", "authChangePasswordLink", "authOrchardNote", "authRegisterTitle",
   "authRegisterDescription", "authDisplayNameLabel", "authUsernameLabel", "authPhoneLabel",
   "authEmailLabel", "authPasswordMinLabel", "authRegisterButton", "authRegistering",
@@ -15,13 +15,13 @@ const fields = [
   "authSavePassword", "authSaving", "authBackProfile",
   "ordersEyebrow", "ordersTitle", "ordersDescription", "ordersAccountLink",
   "ordersLoadingProducts", "ordersQuantity", "ordersNote", "ordersCaptchaHint",
-  "ordersCaptchaRefresh", "ordersSubmit", "ordersSubmitting", "ordersSelectAtLeastOne",
+  "ordersCaptchaRefresh", "ordersCaptchaAnswerPlaceholder", "ordersSubmit", "ordersSubmitting", "ordersSelectAtLeastOne",
   "ordersWaitMessage",
   "profileEyebrow", "profileTitle", "profileDescription", "profileChangePassword",
   "profileNewOrder", "profileCustomerInfo", "profileName", "profileEmail", "profilePhone",
   "profileAddressFa", "profileAddressEn", "profileSave", "profileOrderHistory",
   "profileOrderHistoryDesc", "profileSurveyTitle", "profileSurveyDesc", "profileFeedbackTitle",
-  "profileFeedbackDesc", "profileFeedbackPlaceholder", "profileFeedbackSubmit",
+  "profileFeedbackDesc", "profileFeedbackPlaceholder", "profileFeedbackSubmit", "profileFeedbackOrderOptional",
   "profileNoOrders", "profileNoSurveys", "profileNoFeedback"
 ] as const;
 
