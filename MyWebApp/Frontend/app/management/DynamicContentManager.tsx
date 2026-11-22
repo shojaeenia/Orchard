@@ -47,7 +47,11 @@ function emptyContent(definition: ContentTypeDefinition | undefined) {
   ]));
 }
 
-function getFieldSettings(field: FieldDefinition): Record<string, any> {\n  return field.settings?.[field.fieldType + "Settings"] || {};\n}\n\nfunction readValue(value: any, key: string, fallback: any = "") {
+function getFieldSettings(field: FieldDefinition): Record<string, any> {
+  return field.settings?.[field.fieldType + "Settings"] || {};
+}
+
+function readValue(value: any, key: string, fallback: any = "") {
   return value && value[key] !== undefined && value[key] !== null ? value[key] : fallback;
 }
 
