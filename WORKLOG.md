@@ -206,3 +206,15 @@
 - Do not run SQL migrations or import Recipes into a live/unknown tenant.
 - Do not claim runtime verification based on CI.
 - ModelSnapshot is still not present in the destination tree and remains an explicit verification blocker.
+
+
+### Pre-runtime audit findings — 2026-11-22
+- CI run #8 was independently inspected at job/step level; every frontend and .NET restore/build/publish step completed successfully.
+- The customer survey endpoint is located at `MyWebApp/Server/Api/CustomerSurveyEndpoints.cs`; its customer APIs require authentication and resolve the current CustomerProfile from the Orchard user ID. Submitted orders are checked against that same customer profile, and the AfterOrderDelivered trigger checks delivered status.
+- Migration review found two schema/model consistency issues to correct before any SQL execution:
+  1. The initial migration creates `FK_SurveyResponses_Surveys_CustomerSurveyId` with cascade delete, while the current EF mapping specifies Restrict/NO ACTION.
+  2. `SurveyResponse.OrchardUserId` is nullable for preserved legacy responses, but the current DbContext mapping marks it required.
+- The survey response endpoint also deserializes customer-supplied MultiChoice JSON without catching malformed JSON; malformed input can become a server error rather than a validation response.
+- The EF ModelSnapshot is absent. This prevents treating the migration chain as fully design-time verified, even though the current migrations compile.
+- Planned corrections: align the EF mapping with legacy nullability, explicitly change the existing survey-response FK to NO ACTION in the incremental migration (and reverse it in Down), and validate MultiChoice payloads without allowing malformed JSON to escape as an exception.
+- No database, tenant, or Recipe was modified. These are source-level audit findings only.
