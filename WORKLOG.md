@@ -218,3 +218,15 @@
 - The EF ModelSnapshot is absent. This prevents treating the migration chain as fully design-time verified, even though the current migrations compile.
 - Planned corrections: align the EF mapping with legacy nullability, explicitly change the existing survey-response FK to NO ACTION in the incremental migration (and reverse it in Down), and validate MultiChoice payloads without allowing malformed JSON to escape as an exception.
 - No database, tenant, or Recipe was modified. These are source-level audit findings only.
+
+
+### Survey/migration source corrections committed — 2026-11-22
+- Updated EF mapping so `SurveyResponse.OrchardUserId` remains nullable, matching the entity and preserved legacy response rows; new authenticated submissions still populate it.
+- Updated the incremental migration to replace the initial survey-response-to-survey cascade FK with NO ACTION, matching the current EF DeleteBehavior.Restrict mapping; the Down migration restores the original cascade relationship.
+- Hardened MultiChoice answer parsing: malformed JSON now returns HTTP 400, empty/duplicate/unknown selections are rejected, and NPS questions are constrained to the standard 0–10 scale used by the CRM NPS calculation.
+- Source changes are committed in:
+  - `330a53ee17afa52e38c64d82a8adc51f8a551e8b` (nullable legacy user mapping)
+  - `4d8129e4aa2f29052febce327aea142ea9c5ddd4` (migration FK behavior)
+  - `df2f08029ae66cf92bbd0548f770d373de6fb0a7` (survey input validation)
+- CI run #12 is validating the migration change: https://github.com/shojaeenia/Orchard/actions/runs/44991310729. Final result is pending at this log update.
+- Remaining blockers: no EF ModelSnapshot; no database preflight for existing orphan SurveyAnswers; no test SQL Server/tenant runtime access. Migration has not been executed.
