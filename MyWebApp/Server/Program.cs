@@ -82,6 +82,7 @@ app.UseOrchardCore();
 
 app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizationOptions> localizationOptions) =>
 {
+    context.Response.Headers.CacheControl = "no-store";
     var requestCulture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture;
     var currentCulture = requestCulture?.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
     var supportedCultures = localizationOptions.Value.SupportedUICultures?
