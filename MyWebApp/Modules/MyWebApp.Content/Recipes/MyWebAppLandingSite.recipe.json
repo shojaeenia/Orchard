@@ -4,7 +4,7 @@
   "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -1760,6 +1760,766 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "CatalogEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogEyebrow",
+                  "Position": "201"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogTitle",
+                  "Position": "202"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogDescription",
+                  "Position": "203"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogSearchPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogSearchPlaceholder",
+                  "Position": "204"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogAllCategories",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogAllCategories",
+                  "Position": "205"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogDetails",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogDetails",
+                  "Position": "206"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogSpecifications",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogSpecifications",
+                  "Position": "207"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogFaq",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogFaq",
+                  "Position": "208"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogOrderButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogOrderButton",
+                  "Position": "209"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogLoading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogLoading",
+                  "Position": "210"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogEmpty",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogEmpty",
+                  "Position": "211"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthWelcomeEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthWelcomeEyebrow",
+                  "Position": "212"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoginTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoginTitle",
+                  "Position": "213"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoginDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoginDescription",
+                  "Position": "214"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthIdentifierLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthIdentifierLabel",
+                  "Position": "215"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthPasswordLabel",
+                  "Position": "216"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRememberLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRememberLabel",
+                  "Position": "217"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoginButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoginButton",
+                  "Position": "218"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoggingIn",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoggingIn",
+                  "Position": "219"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterLink",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterLink",
+                  "Position": "220"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthChangePasswordLink",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthChangePasswordLink",
+                  "Position": "221"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthOrchardNote",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthOrchardNote",
+                  "Position": "222"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterTitle",
+                  "Position": "223"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterDescription",
+                  "Position": "224"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthDisplayNameLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthDisplayNameLabel",
+                  "Position": "225"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthUsernameLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthUsernameLabel",
+                  "Position": "226"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthPhoneLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthPhoneLabel",
+                  "Position": "227"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthEmailLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthEmailLabel",
+                  "Position": "228"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthPasswordMinLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthPasswordMinLabel",
+                  "Position": "229"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterButton",
+                  "Position": "230"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegistering",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegistering",
+                  "Position": "231"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthAlreadyRegistered",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthAlreadyRegistered",
+                  "Position": "232"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthChangeTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthChangeTitle",
+                  "Position": "233"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthChangeDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthChangeDescription",
+                  "Position": "234"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthCurrentPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthCurrentPasswordLabel",
+                  "Position": "235"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthNewPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthNewPasswordLabel",
+                  "Position": "236"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthConfirmPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthConfirmPasswordLabel",
+                  "Position": "237"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthSavePassword",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthSavePassword",
+                  "Position": "238"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthSaving",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthSaving",
+                  "Position": "239"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthBackProfile",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthBackProfile",
+                  "Position": "240"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersEyebrow",
+                  "Position": "241"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersTitle",
+                  "Position": "242"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersDescription",
+                  "Position": "243"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersAccountLink",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersAccountLink",
+                  "Position": "244"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersLoadingProducts",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersLoadingProducts",
+                  "Position": "245"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersQuantity",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersQuantity",
+                  "Position": "246"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersNote",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersNote",
+                  "Position": "247"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersCaptchaHint",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersCaptchaHint",
+                  "Position": "248"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersCaptchaRefresh",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersCaptchaRefresh",
+                  "Position": "249"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersSubmit",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersSubmit",
+                  "Position": "250"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersSubmitting",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersSubmitting",
+                  "Position": "251"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersSelectAtLeastOne",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersSelectAtLeastOne",
+                  "Position": "252"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersWaitMessage",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersWaitMessage",
+                  "Position": "253"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileEyebrow",
+                  "Position": "254"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileTitle",
+                  "Position": "255"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileDescription",
+                  "Position": "256"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileChangePassword",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileChangePassword",
+                  "Position": "257"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNewOrder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNewOrder",
+                  "Position": "258"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileCustomerInfo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileCustomerInfo",
+                  "Position": "259"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileName",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileName",
+                  "Position": "260"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileEmail",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileEmail",
+                  "Position": "261"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfilePhone",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfilePhone",
+                  "Position": "262"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileAddressFa",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileAddressFa",
+                  "Position": "263"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileAddressEn",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileAddressEn",
+                  "Position": "264"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileSave",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileSave",
+                  "Position": "265"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileOrderHistory",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileOrderHistory",
+                  "Position": "266"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileOrderHistoryDesc",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileOrderHistoryDesc",
+                  "Position": "267"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileSurveyTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileSurveyTitle",
+                  "Position": "268"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileSurveyDesc",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileSurveyDesc",
+                  "Position": "269"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackTitle",
+                  "Position": "270"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackDesc",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackDesc",
+                  "Position": "271"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackPlaceholder",
+                  "Position": "272"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackSubmit",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackSubmit",
+                  "Position": "273"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNoOrders",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNoOrders",
+                  "Position": "274"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNoSurveys",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNoSurveys",
+                  "Position": "275"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNoFeedback",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNoFeedback",
+                  "Position": "276"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -3149,6 +3909,234 @@
             },
             "ExperienceYears": {
               "Text": "10+"
+            },
+            "CatalogEyebrow": {
+              "Text": "فهرست محصولات"
+            },
+            "CatalogTitle": {
+              "Text": "محصولات ما"
+            },
+            "CatalogDescription": {
+              "Text": "محصول موردنظر خود را انتخاب کنید و مشخصات و پرسش‌های متداول آن را بررسی کنید."
+            },
+            "CatalogSearchPlaceholder": {
+              "Text": "جست‌وجوی محصول..."
+            },
+            "CatalogAllCategories": {
+              "Text": "همه دسته‌ها"
+            },
+            "CatalogDetails": {
+              "Text": "مشاهده مشخصات"
+            },
+            "CatalogSpecifications": {
+              "Text": "مشخصات فنی"
+            },
+            "CatalogFaq": {
+              "Text": "پرسش‌های متداول"
+            },
+            "CatalogOrderButton": {
+              "Text": "درخواست / ثبت سفارش"
+            },
+            "CatalogLoading": {
+              "Text": "در حال دریافت محصولات..."
+            },
+            "CatalogEmpty": {
+              "Text": "محصولی با این مشخصات پیدا نشد."
+            },
+            "AuthWelcomeEyebrow": {
+              "Text": "خوش آمدید"
+            },
+            "AuthLoginTitle": {
+              "Text": "ورود به حساب کاربری"
+            },
+            "AuthLoginDescription": {
+              "Text": "برای ادامه، اطلاعات حساب خود را وارد کنید."
+            },
+            "AuthIdentifierLabel": {
+              "Text": "ایمیل یا نام کاربری"
+            },
+            "AuthPasswordLabel": {
+              "Text": "رمز عبور"
+            },
+            "AuthRememberLabel": {
+              "Text": "مرا به خاطر بسپار"
+            },
+            "AuthLoginButton": {
+              "Text": "ورود به حساب"
+            },
+            "AuthLoggingIn": {
+              "Text": "در حال ورود..."
+            },
+            "AuthRegisterLink": {
+              "Text": "ایجاد حساب کاربری"
+            },
+            "AuthChangePasswordLink": {
+              "Text": "تغییر رمز عبور"
+            },
+            "AuthOrchardNote": {
+              "Text": "ورود از طریق حساب مرکزی OrchardCore انجام می‌شود."
+            },
+            "AuthRegisterTitle": {
+              "Text": "ساخت حساب کاربری"
+            },
+            "AuthRegisterDescription": {
+              "Text": "حساب شما برای ورود به خدمات و ثبت سفارش ایجاد می‌شود."
+            },
+            "AuthDisplayNameLabel": {
+              "Text": "نام و نام خانوادگی"
+            },
+            "AuthUsernameLabel": {
+              "Text": "نام کاربری"
+            },
+            "AuthPhoneLabel": {
+              "Text": "شماره موبایل"
+            },
+            "AuthEmailLabel": {
+              "Text": "ایمیل"
+            },
+            "AuthPasswordMinLabel": {
+              "Text": "رمز عبور (حداقل ۸ کاراکتر)"
+            },
+            "AuthRegisterButton": {
+              "Text": "ثبت‌نام"
+            },
+            "AuthRegistering": {
+              "Text": "در حال ثبت..."
+            },
+            "AuthAlreadyRegistered": {
+              "Text": "قبلاً ثبت‌نام کرده‌اید؟ ورود"
+            },
+            "AuthChangeTitle": {
+              "Text": "تغییر رمز عبور"
+            },
+            "AuthChangeDescription": {
+              "Text": "رمز فعلی و رمز جدید خود را وارد کنید."
+            },
+            "AuthCurrentPasswordLabel": {
+              "Text": "رمز عبور فعلی"
+            },
+            "AuthNewPasswordLabel": {
+              "Text": "رمز عبور جدید"
+            },
+            "AuthConfirmPasswordLabel": {
+              "Text": "تکرار رمز جدید"
+            },
+            "AuthSavePassword": {
+              "Text": "ذخیره رمز جدید"
+            },
+            "AuthSaving": {
+              "Text": "در حال ذخیره..."
+            },
+            "AuthBackProfile": {
+              "Text": "بازگشت به حساب کاربری"
+            },
+            "OrdersEyebrow": {
+              "Text": "درخواست سفارش"
+            },
+            "OrdersTitle": {
+              "Text": "ثبت سفارش محصولات"
+            },
+            "OrdersDescription": {
+              "Text": "چند محصول را انتخاب کنید و تعداد هرکدام را مشخص کنید."
+            },
+            "OrdersAccountLink": {
+              "Text": "حساب کاربری"
+            },
+            "OrdersLoadingProducts": {
+              "Text": "در حال دریافت فهرست محصولات..."
+            },
+            "OrdersQuantity": {
+              "Text": "تعداد"
+            },
+            "OrdersNote": {
+              "Text": "توضیحات سفارش"
+            },
+            "OrdersCaptchaHint": {
+              "Text": "اعتبار هر کپچا پنج دقیقه و یک‌بار مصرف است."
+            },
+            "OrdersCaptchaRefresh": {
+              "Text": "کپچای جدید"
+            },
+            "OrdersSubmit": {
+              "Text": "ثبت نهایی سفارش"
+            },
+            "OrdersSubmitting": {
+              "Text": "در حال ثبت سفارش..."
+            },
+            "OrdersSelectAtLeastOne": {
+              "Text": "حداقل یک محصول انتخاب کنید."
+            },
+            "OrdersWaitMessage": {
+              "Text": "برای سفارش بعدی باید {minutes} دقیقه دیگر صبر کنید."
+            },
+            "ProfileEyebrow": {
+              "Text": "ارتباط با مشتری"
+            },
+            "ProfileTitle": {
+              "Text": "پرونده مشتری و تجربه همکاری"
+            },
+            "ProfileDescription": {
+              "Text": "اطلاعات تماس، سفارش‌ها، بازخوردها و نظرسنجی‌های مرتبط با تعاملات شما."
+            },
+            "ProfileChangePassword": {
+              "Text": "تغییر رمز عبور"
+            },
+            "ProfileNewOrder": {
+              "Text": "ثبت سفارش"
+            },
+            "ProfileCustomerInfo": {
+              "Text": "اطلاعات مشتری"
+            },
+            "ProfileName": {
+              "Text": "نام و نام خانوادگی"
+            },
+            "ProfileEmail": {
+              "Text": "ایمیل (مدیریت در حساب کاربری)"
+            },
+            "ProfilePhone": {
+              "Text": "شماره موبایل"
+            },
+            "ProfileAddressFa": {
+              "Text": "نشانی فارسی"
+            },
+            "ProfileAddressEn": {
+              "Text": "نشانی انگلیسی"
+            },
+            "ProfileSave": {
+              "Text": "ذخیره اطلاعات"
+            },
+            "ProfileOrderHistory": {
+              "Text": "تاریخچه سفارش‌ها"
+            },
+            "ProfileOrderHistoryDesc": {
+              "Text": "وضعیت‌ها و پیام‌های مدیر را دنبال کنید."
+            },
+            "ProfileSurveyTitle": {
+              "Text": "نظرسنجی‌های مرتبط با تجربه شما"
+            },
+            "ProfileSurveyDesc": {
+              "Text": "پرسش‌نامه‌ها بر اساس سفارش یا رویداد ارتباط با مشتری نمایش داده می‌شوند."
+            },
+            "ProfileFeedbackTitle": {
+              "Text": "ثبت یادداشت یا درخواست پشتیبانی"
+            },
+            "ProfileFeedbackDesc": {
+              "Text": "این بخش برای توضیح آزاد مشتری است و از نظرسنجی‌های امتیازی جداست."
+            },
+            "ProfileFeedbackPlaceholder": {
+              "Text": "توضیحات، درخواست یا پیگیری خود را بنویسید..."
+            },
+            "ProfileFeedbackSubmit": {
+              "Text": "ثبت یادداشت"
+            },
+            "ProfileNoOrders": {
+              "Text": "هنوز سفارشی ثبت نشده است."
+            },
+            "ProfileNoSurveys": {
+              "Text": "در حال حاضر نظرسنجی فعالی برای حساب شما وجود ندارد."
+            },
+            "ProfileNoFeedback": {
+              "Text": "هنوز یادداشتی ثبت نشده است."
             }
           }
         },
@@ -3359,8 +4347,14 @@
               "ContentItemIds": [
                 "productfaqfa00000000000001"
               ]
+            },
+            "Category": {
+              "ContentItemIds": [
+                "productcategoryfa000000000001"
+              ]
             }
-          }
+          },
+          "ProductCategory": {}
         },
         {
           "ContentItemId": "productsectionfa0000000000001",
@@ -3458,7 +4452,8 @@
                 "herosectionfa00000000000001",
                 "aboutsectionfa0000000000001",
                 "productsectionfa0000000000001",
-                "contactsectionfa0000000000001"
+                "contactsectionfa0000000000001",
+                "gallerysectionfa00000000001"
               ]
             },
             "SeoTitle": {
@@ -3732,6 +4727,234 @@
             },
             "ExperienceYears": {
               "Text": "10+"
+            },
+            "CatalogEyebrow": {
+              "Text": "PRODUCT CATALOG"
+            },
+            "CatalogTitle": {
+              "Text": "Our Products"
+            },
+            "CatalogDescription": {
+              "Text": "Explore our products, specifications and frequently asked questions."
+            },
+            "CatalogSearchPlaceholder": {
+              "Text": "Search products..."
+            },
+            "CatalogAllCategories": {
+              "Text": "All categories"
+            },
+            "CatalogDetails": {
+              "Text": "View details"
+            },
+            "CatalogSpecifications": {
+              "Text": "Specifications"
+            },
+            "CatalogFaq": {
+              "Text": "Frequently asked questions"
+            },
+            "CatalogOrderButton": {
+              "Text": "Request / Place an order"
+            },
+            "CatalogLoading": {
+              "Text": "Loading products..."
+            },
+            "CatalogEmpty": {
+              "Text": "No products found."
+            },
+            "AuthWelcomeEyebrow": {
+              "Text": "WELCOME BACK"
+            },
+            "AuthLoginTitle": {
+              "Text": "Sign in to your account"
+            },
+            "AuthLoginDescription": {
+              "Text": "Enter your account details to continue."
+            },
+            "AuthIdentifierLabel": {
+              "Text": "Email or username"
+            },
+            "AuthPasswordLabel": {
+              "Text": "Password"
+            },
+            "AuthRememberLabel": {
+              "Text": "Remember me"
+            },
+            "AuthLoginButton": {
+              "Text": "Sign in"
+            },
+            "AuthLoggingIn": {
+              "Text": "Signing in..."
+            },
+            "AuthRegisterLink": {
+              "Text": "Create an account"
+            },
+            "AuthChangePasswordLink": {
+              "Text": "Change password"
+            },
+            "AuthOrchardNote": {
+              "Text": "Authentication is handled by OrchardCore."
+            },
+            "AuthRegisterTitle": {
+              "Text": "Create your account"
+            },
+            "AuthRegisterDescription": {
+              "Text": "Create an account to access services and place orders."
+            },
+            "AuthDisplayNameLabel": {
+              "Text": "Full name"
+            },
+            "AuthUsernameLabel": {
+              "Text": "Username"
+            },
+            "AuthPhoneLabel": {
+              "Text": "Mobile number"
+            },
+            "AuthEmailLabel": {
+              "Text": "Email"
+            },
+            "AuthPasswordMinLabel": {
+              "Text": "Password (at least 8 characters)"
+            },
+            "AuthRegisterButton": {
+              "Text": "Register"
+            },
+            "AuthRegistering": {
+              "Text": "Creating account..."
+            },
+            "AuthAlreadyRegistered": {
+              "Text": "Already registered? Sign in"
+            },
+            "AuthChangeTitle": {
+              "Text": "Change password"
+            },
+            "AuthChangeDescription": {
+              "Text": "Enter your current and new password."
+            },
+            "AuthCurrentPasswordLabel": {
+              "Text": "Current password"
+            },
+            "AuthNewPasswordLabel": {
+              "Text": "New password"
+            },
+            "AuthConfirmPasswordLabel": {
+              "Text": "Confirm new password"
+            },
+            "AuthSavePassword": {
+              "Text": "Save new password"
+            },
+            "AuthSaving": {
+              "Text": "Saving..."
+            },
+            "AuthBackProfile": {
+              "Text": "Back to profile"
+            },
+            "OrdersEyebrow": {
+              "Text": "ORDER REQUEST"
+            },
+            "OrdersTitle": {
+              "Text": "Place an order"
+            },
+            "OrdersDescription": {
+              "Text": "Select products and specify quantities."
+            },
+            "OrdersAccountLink": {
+              "Text": "My account"
+            },
+            "OrdersLoadingProducts": {
+              "Text": "Loading product list..."
+            },
+            "OrdersQuantity": {
+              "Text": "Quantity"
+            },
+            "OrdersNote": {
+              "Text": "Order notes"
+            },
+            "OrdersCaptchaHint": {
+              "Text": "Each CAPTCHA is valid for five minutes and can be used once."
+            },
+            "OrdersCaptchaRefresh": {
+              "Text": "New CAPTCHA"
+            },
+            "OrdersSubmit": {
+              "Text": "Submit order"
+            },
+            "OrdersSubmitting": {
+              "Text": "Submitting order..."
+            },
+            "OrdersSelectAtLeastOne": {
+              "Text": "Select at least one product."
+            },
+            "OrdersWaitMessage": {
+              "Text": "Please wait {minutes} more minutes before placing another order."
+            },
+            "ProfileEyebrow": {
+              "Text": "CUSTOMER RELATIONSHIP"
+            },
+            "ProfileTitle": {
+              "Text": "Customer profile and experience"
+            },
+            "ProfileDescription": {
+              "Text": "Your contact details, orders, feedback and related surveys."
+            },
+            "ProfileChangePassword": {
+              "Text": "Change password"
+            },
+            "ProfileNewOrder": {
+              "Text": "New order"
+            },
+            "ProfileCustomerInfo": {
+              "Text": "Customer information"
+            },
+            "ProfileName": {
+              "Text": "Full name"
+            },
+            "ProfileEmail": {
+              "Text": "Email (managed by your account)"
+            },
+            "ProfilePhone": {
+              "Text": "Mobile number"
+            },
+            "ProfileAddressFa": {
+              "Text": "Address (Persian)"
+            },
+            "ProfileAddressEn": {
+              "Text": "Address (English)"
+            },
+            "ProfileSave": {
+              "Text": "Save changes"
+            },
+            "ProfileOrderHistory": {
+              "Text": "Order history"
+            },
+            "ProfileOrderHistoryDesc": {
+              "Text": "Track order statuses and administrator messages."
+            },
+            "ProfileSurveyTitle": {
+              "Text": "Surveys about your experience"
+            },
+            "ProfileSurveyDesc": {
+              "Text": "Surveys are shown based on orders or customer interactions."
+            },
+            "ProfileFeedbackTitle": {
+              "Text": "Send a note or support request"
+            },
+            "ProfileFeedbackDesc": {
+              "Text": "Use this area for a note or support request, separate from scored surveys."
+            },
+            "ProfileFeedbackPlaceholder": {
+              "Text": "Write your note, request or follow-up..."
+            },
+            "ProfileFeedbackSubmit": {
+              "Text": "Submit note"
+            },
+            "ProfileNoOrders": {
+              "Text": "No orders have been placed yet."
+            },
+            "ProfileNoSurveys": {
+              "Text": "There are no active surveys for your account."
+            },
+            "ProfileNoFeedback": {
+              "Text": "No notes have been submitted yet."
             }
           }
         },
@@ -3942,8 +5165,14 @@
               "ContentItemIds": [
                 "productfaqen00000000000001"
               ]
+            },
+            "Category": {
+              "ContentItemIds": [
+                "productcategoryen000000000001"
+              ]
             }
-          }
+          },
+          "ProductCategory": {}
         },
         {
           "ContentItemId": "productsectionen0000000000001",
@@ -4041,7 +5270,8 @@
                 "herosectionen00000000000001",
                 "aboutsectionen0000000000001",
                 "productsectionen0000000000001",
-                "contactsectionen0000000000001"
+                "contactsectionen0000000000001",
+                "gallerysectionen00000000001"
               ]
             },
             "SeoTitle": {
@@ -4315,6 +5545,234 @@
             },
             "ExperienceYears": {
               "Text": "10+"
+            },
+            "CatalogEyebrow": {
+              "Text": "كتالوج المنتجات"
+            },
+            "CatalogTitle": {
+              "Text": "منتجاتنا"
+            },
+            "CatalogDescription": {
+              "Text": "تصفح منتجاتنا ومواصفاتها والأسئلة الشائعة."
+            },
+            "CatalogSearchPlaceholder": {
+              "Text": "ابحث عن منتج..."
+            },
+            "CatalogAllCategories": {
+              "Text": "كل الفئات"
+            },
+            "CatalogDetails": {
+              "Text": "عرض التفاصيل"
+            },
+            "CatalogSpecifications": {
+              "Text": "المواصفات"
+            },
+            "CatalogFaq": {
+              "Text": "الأسئلة الشائعة"
+            },
+            "CatalogOrderButton": {
+              "Text": "طلب / تقديم طلب"
+            },
+            "CatalogLoading": {
+              "Text": "جارٍ تحميل المنتجات..."
+            },
+            "CatalogEmpty": {
+              "Text": "لم يتم العثور على منتجات."
+            },
+            "AuthWelcomeEyebrow": {
+              "Text": "مرحباً بعودتك"
+            },
+            "AuthLoginTitle": {
+              "Text": "تسجيل الدخول إلى حسابك"
+            },
+            "AuthLoginDescription": {
+              "Text": "أدخل بيانات حسابك للمتابعة."
+            },
+            "AuthIdentifierLabel": {
+              "Text": "البريد الإلكتروني أو اسم المستخدم"
+            },
+            "AuthPasswordLabel": {
+              "Text": "كلمة المرور"
+            },
+            "AuthRememberLabel": {
+              "Text": "تذكرني"
+            },
+            "AuthLoginButton": {
+              "Text": "تسجيل الدخول"
+            },
+            "AuthLoggingIn": {
+              "Text": "جارٍ تسجيل الدخول..."
+            },
+            "AuthRegisterLink": {
+              "Text": "إنشاء حساب"
+            },
+            "AuthChangePasswordLink": {
+              "Text": "تغيير كلمة المرور"
+            },
+            "AuthOrchardNote": {
+              "Text": "تتم المصادقة عبر OrchardCore."
+            },
+            "AuthRegisterTitle": {
+              "Text": "إنشاء حسابك"
+            },
+            "AuthRegisterDescription": {
+              "Text": "أنشئ حساباً للوصول إلى الخدمات وتقديم الطلبات."
+            },
+            "AuthDisplayNameLabel": {
+              "Text": "الاسم الكامل"
+            },
+            "AuthUsernameLabel": {
+              "Text": "اسم المستخدم"
+            },
+            "AuthPhoneLabel": {
+              "Text": "رقم الهاتف المحمول"
+            },
+            "AuthEmailLabel": {
+              "Text": "البريد الإلكتروني"
+            },
+            "AuthPasswordMinLabel": {
+              "Text": "كلمة المرور (٨ أحرف على الأقل)"
+            },
+            "AuthRegisterButton": {
+              "Text": "إنشاء الحساب"
+            },
+            "AuthRegistering": {
+              "Text": "جارٍ إنشاء الحساب..."
+            },
+            "AuthAlreadyRegistered": {
+              "Text": "لديك حساب بالفعل؟ تسجيل الدخول"
+            },
+            "AuthChangeTitle": {
+              "Text": "تغيير كلمة المرور"
+            },
+            "AuthChangeDescription": {
+              "Text": "أدخل كلمة المرور الحالية والجديدة."
+            },
+            "AuthCurrentPasswordLabel": {
+              "Text": "كلمة المرور الحالية"
+            },
+            "AuthNewPasswordLabel": {
+              "Text": "كلمة المرور الجديدة"
+            },
+            "AuthConfirmPasswordLabel": {
+              "Text": "تأكيد كلمة المرور الجديدة"
+            },
+            "AuthSavePassword": {
+              "Text": "حفظ كلمة المرور الجديدة"
+            },
+            "AuthSaving": {
+              "Text": "جارٍ الحفظ..."
+            },
+            "AuthBackProfile": {
+              "Text": "العودة إلى الملف الشخصي"
+            },
+            "OrdersEyebrow": {
+              "Text": "طلب شراء"
+            },
+            "OrdersTitle": {
+              "Text": "تقديم طلب"
+            },
+            "OrdersDescription": {
+              "Text": "اختر المنتجات وحدد الكميات."
+            },
+            "OrdersAccountLink": {
+              "Text": "حسابي"
+            },
+            "OrdersLoadingProducts": {
+              "Text": "جارٍ تحميل قائمة المنتجات..."
+            },
+            "OrdersQuantity": {
+              "Text": "الكمية"
+            },
+            "OrdersNote": {
+              "Text": "ملاحظات الطلب"
+            },
+            "OrdersCaptchaHint": {
+              "Text": "صلاحية رمز التحقق خمس دقائق ولمرة واحدة."
+            },
+            "OrdersCaptchaRefresh": {
+              "Text": "رمز تحقق جديد"
+            },
+            "OrdersSubmit": {
+              "Text": "تأكيد الطلب"
+            },
+            "OrdersSubmitting": {
+              "Text": "جارٍ إرسال الطلب..."
+            },
+            "OrdersSelectAtLeastOne": {
+              "Text": "اختر منتجاً واحداً على الأقل."
+            },
+            "OrdersWaitMessage": {
+              "Text": "يرجى الانتظار {minutes} دقيقة قبل تقديم طلب آخر."
+            },
+            "ProfileEyebrow": {
+              "Text": "علاقة العملاء"
+            },
+            "ProfileTitle": {
+              "Text": "ملف العميل وتجربة التعاون"
+            },
+            "ProfileDescription": {
+              "Text": "بيانات الاتصال والطلبات والملاحظات والاستبيانات المرتبطة بتفاعلاتك."
+            },
+            "ProfileChangePassword": {
+              "Text": "تغيير كلمة المرور"
+            },
+            "ProfileNewOrder": {
+              "Text": "طلب جديد"
+            },
+            "ProfileCustomerInfo": {
+              "Text": "معلومات العميل"
+            },
+            "ProfileName": {
+              "Text": "الاسم الكامل"
+            },
+            "ProfileEmail": {
+              "Text": "البريد الإلكتروني (يُدار من حسابك)"
+            },
+            "ProfilePhone": {
+              "Text": "رقم الهاتف"
+            },
+            "ProfileAddressFa": {
+              "Text": "العنوان بالفارسية"
+            },
+            "ProfileAddressEn": {
+              "Text": "العنوان بالإنجليزية"
+            },
+            "ProfileSave": {
+              "Text": "حفظ التغييرات"
+            },
+            "ProfileOrderHistory": {
+              "Text": "سجل الطلبات"
+            },
+            "ProfileOrderHistoryDesc": {
+              "Text": "تابع حالات الطلبات ورسائل الإدارة."
+            },
+            "ProfileSurveyTitle": {
+              "Text": "استبيانات حول تجربتك"
+            },
+            "ProfileSurveyDesc": {
+              "Text": "تظهر الاستبيانات بناءً على الطلبات أو تفاعلات العملاء."
+            },
+            "ProfileFeedbackTitle": {
+              "Text": "إرسال ملاحظة أو طلب دعم"
+            },
+            "ProfileFeedbackDesc": {
+              "Text": "استخدم هذا القسم للملاحظات وطلبات الدعم بعيداً عن الاستبيانات التقييمية."
+            },
+            "ProfileFeedbackPlaceholder": {
+              "Text": "اكتب ملاحظتك أو طلبك أو استفسارك..."
+            },
+            "ProfileFeedbackSubmit": {
+              "Text": "إرسال الملاحظة"
+            },
+            "ProfileNoOrders": {
+              "Text": "لم يتم تقديم أي طلب بعد."
+            },
+            "ProfileNoSurveys": {
+              "Text": "لا توجد استبيانات نشطة لحسابك حالياً."
+            },
+            "ProfileNoFeedback": {
+              "Text": "لم يتم إرسال ملاحظات بعد."
             }
           }
         },
@@ -4525,8 +5983,14 @@
               "ContentItemIds": [
                 "productfaqar00000000000001"
               ]
+            },
+            "Category": {
+              "ContentItemIds": [
+                "productcategoryar000000000001"
+              ]
             }
-          }
+          },
+          "ProductCategory": {}
         },
         {
           "ContentItemId": "productsectionar0000000000001",
@@ -4624,7 +6088,8 @@
                 "herosectionar00000000000001",
                 "aboutsectionar0000000000001",
                 "productsectionar0000000000001",
-                "contactsectionar0000000000001"
+                "contactsectionar0000000000001",
+                "gallerysectionar00000000001"
               ]
             },
             "SeoTitle": {
@@ -5283,6 +6748,276 @@
             },
             "Target": {
               "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productcategoryfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductCategory",
+          "DisplayText": "دسته‌بندی عمومی",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "دسته‌بندی عمومی"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-category-main",
+            "Culture": "fa"
+          },
+          "ProductCategory": {
+            "Description": {
+              "Text": "مجموعه محصولات عمومی"
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Testimonial",
+          "DisplayText": "مشتری نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "مشتری نمونه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonial-sample-main",
+            "Culture": "fa"
+          },
+          "Testimonial": {
+            "CustomerName": {
+              "Text": "مشتری نمونه"
+            },
+            "Role": {
+              "Text": "مدیر خرید"
+            },
+            "Quote": {
+              "Text": "تجربه همکاری حرفه‌ای و پاسخ‌گویی دقیق، انتخاب و پیگیری محصولات را برای ما ساده‌تر کرد."
+            },
+            "Rating": {
+              "Text": "5"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "gallerysectionfa00000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "GallerySection",
+          "DisplayText": "گالری تصاویر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "گالری تصاویر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "gallery-section-main",
+            "Culture": "fa"
+          },
+          "GallerySection": {
+            "Title": {
+              "Text": "گالری تصاویر"
+            },
+            "Description": {
+              "Text": "تصاویر منتخب مجموعه"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productcategoryen000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductCategory",
+          "DisplayText": "General category",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "General category"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-category-main",
+            "Culture": "en"
+          },
+          "ProductCategory": {
+            "Description": {
+              "Text": "General product collection"
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialen000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Testimonial",
+          "DisplayText": "Sample customer",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Sample customer"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonial-sample-main",
+            "Culture": "en"
+          },
+          "Testimonial": {
+            "CustomerName": {
+              "Text": "Sample customer"
+            },
+            "Role": {
+              "Text": "Purchasing manager"
+            },
+            "Quote": {
+              "Text": "A professional experience and responsive support made product selection and follow-up much easier for us."
+            },
+            "Rating": {
+              "Text": "5"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "gallerysectionen00000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "GallerySection",
+          "DisplayText": "Image gallery",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Image gallery"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "gallery-section-main",
+            "Culture": "en"
+          },
+          "GallerySection": {
+            "Title": {
+              "Text": "Image gallery"
+            },
+            "Description": {
+              "Text": "Selected images from our collection"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productcategoryar000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductCategory",
+          "DisplayText": "فئة عامة",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "فئة عامة"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-category-main",
+            "Culture": "ar"
+          },
+          "ProductCategory": {
+            "Description": {
+              "Text": "مجموعة المنتجات العامة"
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialar000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Testimonial",
+          "DisplayText": "عميل نموذجي",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "عميل نموذجي"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonial-sample-main",
+            "Culture": "ar"
+          },
+          "Testimonial": {
+            "CustomerName": {
+              "Text": "عميل نموذجي"
+            },
+            "Role": {
+              "Text": "مدير المشتريات"
+            },
+            "Quote": {
+              "Text": "تجربة احترافية ودعم سريع سهّلا علينا اختيار المنتجات ومتابعتها."
+            },
+            "Rating": {
+              "Text": "5"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "gallerysectionar00000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "GallerySection",
+          "DisplayText": "معرض الصور",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "معرض الصور"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "gallery-section-main",
+            "Culture": "ar"
+          },
+          "GallerySection": {
+            "Title": {
+              "Text": "معرض الصور"
+            },
+            "Description": {
+              "Text": "صور مختارة من مجموعتنا"
             }
           }
         }
