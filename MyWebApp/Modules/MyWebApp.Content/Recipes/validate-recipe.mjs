@@ -7,6 +7,9 @@ const recipe = JSON.parse(await readFile(file, "utf8"));
 assert.equal(recipe.name, "MyWebAppLandingSite");
 
 const steps = recipe.steps ?? [];
+const localizationSettings = steps.find(x => x.name === "settings")?.LocalizationSettings;
+assert.equal(localizationSettings?.DefaultCulture, "fa", "DefaultCulture must be Persian (fa)");
+assert.deepEqual([...(localizationSettings?.SupportedCultures ?? [])].sort(), ["ar", "en", "fa"], "Expected fa/en/ar cultures");
 const features = steps.find(x => x.name === "feature")?.enable ?? [];
 for (const feature of [
   "OrchardCore.Contents",
@@ -59,7 +62,22 @@ const requiredUiFields = [
   "SubjectPlaceholder", "MessagePlaceholder", "ExperienceLabel", "AdminLabel", "AccountLabel",
   "LoginLabel", "OrderHistoryLabel", "ProductDetailsLabel", "FooterManagementLabel", "BackToTopLabel",
   "MenuLabel", "TestimonialsTitle", "ProductsEmpty", "TestimonialsEmpty", "WorkTogetherLabel", "ExperienceYears",
-  "Phone", "Email", "Address"
+  "Phone", "Email", "Address",
+  "CatalogEyebrow", "CatalogTitle", "CatalogDescription", "CatalogSearchPlaceholder", "CatalogAllCategories",
+  "CatalogDetails", "CatalogSpecifications", "CatalogFaq", "CatalogOrderButton", "CatalogLoading", "CatalogEmpty",
+  "AuthWelcomeEyebrow", "AuthLoginTitle", "AuthLoginDescription", "AuthIdentifierLabel", "AuthPasswordLabel",
+  "AuthRememberLabel", "AuthLoginButton", "AuthLoggingIn", "AuthRegisterLink", "AuthChangePasswordLink",
+  "AuthOrchardNote", "AuthRegisterTitle", "AuthRegisterDescription", "AuthDisplayNameLabel", "AuthUsernameLabel",
+  "AuthPhoneLabel", "AuthEmailLabel", "AuthPasswordMinLabel", "AuthRegisterButton", "AuthRegistering",
+  "AuthAlreadyRegistered", "AuthChangeTitle", "AuthChangeDescription", "AuthCurrentPasswordLabel",
+  "AuthNewPasswordLabel", "AuthConfirmPasswordLabel", "AuthSavePassword", "AuthSaving", "AuthBackProfile",
+  "OrdersEyebrow", "OrdersTitle", "OrdersDescription", "OrdersAccountLink", "OrdersLoadingProducts",
+  "OrdersQuantity", "OrdersNote", "OrdersCaptchaHint", "OrdersCaptchaRefresh", "OrdersSubmit", "OrdersSubmitting",
+  "OrdersSelectAtLeastOne", "OrdersWaitMessage", "ProfileEyebrow", "ProfileTitle", "ProfileDescription",
+  "ProfileChangePassword", "ProfileNewOrder", "ProfileCustomerInfo", "ProfileName", "ProfileEmail", "ProfilePhone",
+  "ProfileAddressFa", "ProfileAddressEn", "ProfileSave", "ProfileOrderHistory", "ProfileOrderHistoryDesc",
+  "ProfileSurveyTitle", "ProfileSurveyDesc", "ProfileFeedbackTitle", "ProfileFeedbackDesc",
+  "ProfileFeedbackPlaceholder", "ProfileFeedbackSubmit", "ProfileNoOrders", "ProfileNoSurveys", "ProfileNoFeedback"
 ];
 for (const fieldName of requiredUiFields) {
   assert(siteConfigurationPart?.ContentPartFieldDefinitionRecords?.some(x => x.Name === fieldName),
@@ -86,6 +104,10 @@ function visit(value, key = "") {
 content.forEach(item => visit(item));
 
 const locales = new Set(content.map(x => x.LocalizationPart.Culture));
+for (const typeName of typeNames) {
+  if (typeName === "ContactMessage") continue; // Operational messages must never be seeded as public sample data.
+  assert(content.some(x => x.ContentType === typeName), `Missing localized seed items for Content Type: ${typeName}`);
+}
 for (const culture of ["fa", "en", "ar"]) assert(locales.has(culture), `Missing seed locale: ${culture}`);
 for (const config of content.filter(x => x.ContentType === "SiteConfiguration")) {
   const menuIds = config.SiteConfiguration?.HeaderMenu?.ContentItemIds ?? [];
