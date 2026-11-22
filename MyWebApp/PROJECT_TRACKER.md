@@ -235,7 +235,7 @@
 - [x] TASK-092 — حذف endpointهای عمومی/ناشناس نظرسنجی و CAPTCHA/cooldown مرتبط؛ داده‌های Legacy حفظ و از CRM جدید جدا شده‌اند.
 - [x] TASK-093 — اصلاح sticky header، scroll-away برای top strip، تم translucent light در اسکرول و min-height:100vh برای سکشن‌های صفحه اصلی.
 - [x] TASK-094 — نزدیک‌سازی صفحه اصلی به ساختار/هویت Squadfree با Services، Portfolio/Products و Testimonials.
-- [ ] TASK-095 — تأیید اجرای CI برای commit جدید؛ TypeScript و static build در run #5 و #6 موفق بوده‌اند، .NET restore هنوز در حال اجراست.
+- [ ] TASK-095 — تأیید اجرای CI برای commit جدید؛ TypeScript و static build در run #5 موفق بوده‌اند؛ run #5 یک خطای compile در مدل/اعتبارسنجی survey پیدا کرد که اصلاح و در commit بعدی ثبت شد. نتیجه CI اصلاحیه جدید در انتظار است.
 - [ ] TASK-096 — آزمون runtime روی Tenant واقعی، فعال‌سازی OrchardCore.Users و تست ورود/ثبت‌نام و سناریوهای CRM.
 - [ ] TASK-097 — بازبینی ModelSnapshot و Migration chain؛ اجرای SQL فقط روی دیتابیس آزمایشی با مجوز صریح.
 - **Recipe مخصوص Tenant موجود:** `MyWebAppUsersFeatureUpgrade`. از اجرای مجدد Recipe اصلی Landing Site روی Tenant فعال خودداری کنید تا محتوای موجود تکراری نشود.

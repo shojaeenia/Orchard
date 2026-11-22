@@ -117,8 +117,8 @@ public sealed class OrderStatusHistory
 public sealed class CustomerFeedback
 {
     public long Id { get; set; }
-    public int? CustomerProfileId { get; set; }
-    public CustomerProfile? Customer { get; set; }
+    public int CustomerProfileId { get; set; }
+    public CustomerProfile Customer { get; set; } = null!;
     public long? CustomerOrderId { get; set; }
     public CustomerOrder? Order { get; set; }
     public string Comment { get; set; } = "";
@@ -221,8 +221,8 @@ public sealed class SurveyResponse
     public long Id { get; set; }
     public long CustomerSurveyId { get; set; }
     public CustomerSurvey Survey { get; set; } = null!;
-    public int CustomerProfileId { get; set; }
-    public CustomerProfile Customer { get; set; } = null!;
+    public int? CustomerProfileId { get; set; }
+    public CustomerProfile? Customer { get; set; }
     public long? CustomerOrderId { get; set; }
     public CustomerOrder? Order { get; set; }
     public string? OrchardUserId { get; set; }

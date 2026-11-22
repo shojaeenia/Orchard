@@ -89,7 +89,7 @@ public static class CustomerSurveyEndpoints
                     q.TextFa.Length > 1000 || q.TextEn.Length > 1000 ||
                     !allowedTypes.Contains(q.QuestionType) ||
                     q.ScaleMin < 0 || q.ScaleMax > 10 || q.ScaleMax <= q.ScaleMin ||
-                    (q.Options?.Count ?? 0) > 30 || (q.Options ?? Array.Empty<string>()).Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 180) ||
+                    (q.Options?.Count ?? 0) > 30 || (q.Options ?? new List<string>()).Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 180) ||
                     (q.QuestionType is "SingleChoice" or "MultiChoice" && (q.Options?.Count ?? 0) == 0))
                     return Results.BadRequest(new { error = $"پرسش شماره {i + 1} معتبر نیست." });
 

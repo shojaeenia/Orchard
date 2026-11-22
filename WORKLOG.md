@@ -178,3 +178,10 @@
 - A prior run completed Next.js typecheck/static export and .NET restore/build/publish successfully, but failed only at `actions/upload-artifact` because the repository's GitHub Actions artifact storage quota was exhausted.
 - Removed artifact upload from the CI workflow; added a deterministic check that the published `MyWebApp.dll` exists. CI now validates build/publish without consuming artifact storage.
 - The newer CRM/Squadfree code commit is being validated in its own workflow run; its final result is not yet confirmed at this point.
+
+
+### CI finding and correction — 2026-11-22
+- Run #5 confirmed npm install, TypeScript validation and Next.js static export succeeded.
+- .NET compilation exposed two model/API issues: a List<string>/string[] null-coalescing type mismatch in survey question option validation, and the nullable legacy customer foreign key had been applied to CustomerFeedback instead of SurveyResponse.
+- Corrected the collection fallback, restored CustomerFeedback's required CustomerProfile relationship, and made only the legacy-compatible SurveyResponse.CustomerProfileId nullable to preserve old anonymous rows while the new API still requires an authenticated CustomerProfile.
+- The latest code correction is committed separately; its CI result is pending. The previous failing run is not represented as a successful build.
