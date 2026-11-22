@@ -34,7 +34,7 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
         });
         modelBuilder.Entity<OrderItem>(b =>
         {
-            b.Property(x => x.OrchardContentItemId).HasMaxLength(256).IsRequired();
+            b.Property(x => x.OrchardContentItemId).HasMaxLength(256);
             b.HasIndex(x => x.OrchardContentItemId);
             b.Property(x => x.ProductCode).HasMaxLength(64).IsRequired();
             b.Property(x => x.ProductName).HasMaxLength(250).IsRequired();
