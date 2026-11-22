@@ -140,7 +140,7 @@ function MediaPicker({ field, value, onChange }: {
           <button type="button" className="subtle-button" disabled={loading} onClick={() => void browse("")}>ریشه</button>
           <button type="button" className="subtle-button" disabled={loading} onClick={() => void browse(folder)}>بازخوانی</button>\n          <a className="subtle-button" href="/Admin/Media" target="_blank" rel="noreferrer">مدیریت و بارگذاری در Orchard ↗</a>
         </div>
-        {loading ? <p>در حال دریافت فهرست رسانه‌ها...</p> : <div className="dynamic-media-grid">
+        {loading ? <p>در حال دریافت فهرست رسانه‌ها...</p> : <div className={"dynamic-media-grid " + (editor.toLowerCase() === "gallery" ? "gallery" : "standard")}>
           {entries.map(entry => <button type="button" key={entry.directoryPath || entry.filePath || entry.name} className="dynamic-media-choice" onClick={() => select(entry)}>
             {entry.isDirectory ? <span className="dynamic-media-icon">📁</span> : entry.mime?.startsWith("image/") ?
               <img src={entry.url} alt="" loading="lazy" /> : <span className="dynamic-media-icon">📄</span>}
