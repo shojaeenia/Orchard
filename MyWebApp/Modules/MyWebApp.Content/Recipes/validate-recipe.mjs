@@ -63,6 +63,27 @@ assert.equal(configs.length, 1, "Expected exactly one fa SiteConfiguration");
 const home = items.find(x => x.ContentType === "HomePage");
 assert(home, "fa HomePage is missing");
 assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa HomePage");
+const heroSlides = items.filter(x => x.ContentType === "HeroSlide");
+assert.equal(heroSlides.length, 3, "Expected exactly three fa HeroSlide items");
+const heroSection = items.find(x => x.ContentType === "HeroSection");
+assert(heroSection, "fa HeroSection is missing");
+const heroSlideIds = heroSection.HeroSection?.Slides?.ContentItemIds ?? [];
+assert.equal(heroSlideIds.length, 3, "HeroSection must reference exactly three slides");
+assert.equal(new Set(heroSlideIds).size, 3, "HeroSection slide references must be unique");
+for (const [index, id] of heroSlideIds.entries()) {
+  const slide = items.find(x => x.ContentItemId === id);
+  assert(slide, `Broken HeroSlide reference: ${id}`);
+  assert.equal(slide.ContentType, "HeroSlide", `Hero reference is not a HeroSlide: ${id}`);
+  assert.equal(slide.LocalizationPart?.Culture, "fa", `Non-fa HeroSlide: ${id}`);
+  assert.equal(slide.HeroSlide?.DisplayOrder?.Text, String(index + 1), `Unexpected HeroSlide order: ${id}`);
+}
+const heroDefinition = definitions.ContentParts.find(x => x.Name === "HeroSlide");
+const heroFieldNames = new Set((heroDefinition?.ContentPartFieldDefinitionRecords ?? []).map(x => x.Name));
+for (const slide of heroSlides) {
+  for (const fieldName of Object.keys(slide.HeroSlide ?? {})) {
+    assert(heroFieldNames.has(fieldName), `HeroSlide field is not defined in settings Recipe: ${fieldName}`);
+  }
+}
 const menuIds = configs[0].SiteConfiguration?.HeaderMenu?.ContentItemIds ?? [];
 assert.equal(menuIds.length, 6, "Expected six fa navigation items");
 for (const id of menuIds) assert.equal(items.find(x => x.ContentItemId === id)?.ContentType, "SiteMenuItem");
