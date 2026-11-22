@@ -34,3 +34,12 @@
 
 ### Data safety
 No SQL table, row, or migration was deleted or modified during this work.
+
+
+## 2026-11-22 — REQ-015: schema-driven OrchardCore content manager
+
+### Start log
+- **Request:** complete the remaining work: generic OrchardCore content-definition/item management in Next.js, remove fixed content-type allowlists from CMS operations, audit legacy SQL tables, and safely migrate/remove only when proven safe.
+- **Pre-change checks:** confirmed the management UI still uses hard-coded content sections and fixed NewCms endpoints; Orchard content endpoints still whitelist content types. Confirmed operational SQL entities have FK dependencies (Orders -> CustomerProfiles; OrderItems -> Products; ProductSpecifications/ProductFaqs -> Products; CustomerFeedback -> CustomerProfiles and optionally Orders; survey responses/answers -> CRM/customer/order/question).
+- **Plan:** add role-protected generic Content Definition and Content Item endpoints based on `IContentDefinitionManager` and `IContentManager`; add a schema-driven section to the management UI while retaining operational order/customer/CRM sections; audit legacy tables and create no destructive migration until data and FK references are fully migrated.
+- **Status:** In Progress. No database changes or table deletions.
