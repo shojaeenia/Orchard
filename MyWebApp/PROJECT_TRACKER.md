@@ -460,3 +460,10 @@
 - [x] TASK-137 — حذف سه Recipe قدیمی/تکراری و به‌روزرسانی validator و راهنمای Import.
 - [ ] TASK-138 — اجرای validator با Node، Import ترتیبی هر دو Recipe روی Tenant آزمایشی و تست GraphQL/runtime.
 - **ترتیب Import:** ابتدا `MyWebAppContentSettings` و سپس `MyWebAppTestDataFa`.
+
+
+## REQ-027 — رفع خطای ساخت GraphQL Schema
+- [x] TASK-139 — بررسی Work Log/Tracker و Recipe فعال؛ شناسایی 79 تعریف TextField بدون FieldName.
+- [ ] TASK-140 — افزودن FieldName صحیح به تمام تعریف‌های ناقص و سخت‌گیری Validator.
+- [ ] TASK-141 — اجرای validator/Build و اجرای مجدد Query روی Tenant واقعی.
+- **علت:** فیلد FieldName=null در ContentPartFieldDefinition باعث ArgumentNullException در OrchardCore.ContentFields.GraphQL می‌شود.
