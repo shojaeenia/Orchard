@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
+using Microsoft.Extensions.Options;
 using MyWebApp.Api;
 using MyWebApp.Data;
 using MyWebApp.Security;
@@ -76,6 +79,21 @@ app.Use(async (context, next) =>
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseOrchardCore();
+
+app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizationOptions> localizationOptions) =>
+{
+    var requestCulture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture;
+    var currentCulture = requestCulture?.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+    var supportedCultures = localizationOptions.Value.SupportedUICultures?
+        .Select(culture => culture.Name)
+        .ToArray() ?? [];
+
+    return Results.Ok(new
+    {
+        culture = currentCulture,
+        supportedCultures
+    });
+});
 
 app.MapAuthEndpoints();
 app.MapOperationalEndpoints();
