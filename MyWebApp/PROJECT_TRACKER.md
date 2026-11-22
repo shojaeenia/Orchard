@@ -224,3 +224,19 @@
 - **Important:** source transfer is complete for the files listed above; builds, runtime tests, Recipe import and database migration remain unverified.
 
 - [x] TASK-097 — حذف endpointهای عمومی/ناشناس نظرسنجی و CAPTCHA/کول‌داون مرتبط؛ داده‌های قبلی به‌صورت Legacy حفظ و از جریان CRM جدید جدا شدند.
+
+
+## REQ-016 — اصلاح Identity، نظرسنجی CRM و بازطراحی Squadfree
+- [x] TASK-087 — حذف وابستگی مستقیم Login/Register به IUserService و استفاده از UserManager برای عملیات Identity.
+- [x] TASK-088 — افزودن Feature شناسه OrchardCore.Users به Recipe اصلی و Recipe افزایشی برای Tenant موجود.
+- [x] TASK-089 — مدل مشتری‌محور CRM با شاخص‌های NPS/CSAT/CES، انواع پرسش، گزینه‌ها، مقیاس و triggerهای Manual/Periodic/AfterOrderDelivered.
+- [x] TASK-090 — Migration افزایشی برای ارتقای جداول Survey موجود؛ حفظ داده‌های قبلی، آرشیو نظرسنجی‌های عمومی قبلی به‌صورت LEGACY و افزودن اتصال CustomerProfile/Order. Migration اجرا نشده است.
+- [x] TASK-091 — APIهای احراز هویت‌شده مشتری و مدیر، پنل CRM برای ساخت نظرسنجی و فرم پاسخ در پروفایل مشتری.
+- [x] TASK-092 — حذف endpointهای عمومی/ناشناس نظرسنجی و CAPTCHA/cooldown مرتبط؛ داده‌های Legacy حفظ و از CRM جدید جدا شده‌اند.
+- [x] TASK-093 — اصلاح sticky header، scroll-away برای top strip، تم translucent light در اسکرول و min-height:100vh برای سکشن‌های صفحه اصلی.
+- [x] TASK-094 — نزدیک‌سازی صفحه اصلی به ساختار/هویت Squadfree با Services، Portfolio/Products و Testimonials.
+- [ ] TASK-095 — تأیید اجرای CI برای commit جدید؛ TypeScript و static build در run #5 و #6 موفق بوده‌اند، .NET restore هنوز در حال اجراست.
+- [ ] TASK-096 — آزمون runtime روی Tenant واقعی، فعال‌سازی OrchardCore.Users و تست ورود/ثبت‌نام و سناریوهای CRM.
+- [ ] TASK-097 — بازبینی ModelSnapshot و Migration chain؛ اجرای SQL فقط روی دیتابیس آزمایشی با مجوز صریح.
+- **Recipe مخصوص Tenant موجود:** `MyWebAppUsersFeatureUpgrade`. از اجرای مجدد Recipe اصلی Landing Site روی Tenant فعال خودداری کنید تا محتوای موجود تکراری نشود.
+- **CI:** اجرای قبلی .NET Build/Publish موفق بود اما upload artifact به‌علت quota GitHub شکست خورد؛ upload حذف و به‌جای آن بررسی وجود DLL اضافه شده است.
