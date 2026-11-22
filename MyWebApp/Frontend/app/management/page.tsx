@@ -2,7 +2,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DynamicContentManager from "./DynamicContentManager";
 
-type Section = "overview" | "content" | "groups" | "products" | "orders" | "customers" | "feedback" | "surveys" | "slides" | "settings" | "messages";
+type Section = "overview" | "content" | "orders" | "customers" | "feedback" | "surveys" | "messages";
 type Group = { id:number; code:string; nameFa:string; nameEn:string; descriptionFa?:string; descriptionEn?:string; displayOrder:number; isActive:boolean };
 type Spec = { labelFa:string; labelEn:string; valueFa:string; valueEn:string; displayOrder:number };
 type Faq = { questionFa:string; questionEn:string; answerFa:string; answerEn:string; displayOrder:number };
@@ -10,7 +10,7 @@ type Product = { id:number; code:string; productGroupId:number|null; groupNameFa
 type Slide = { id:number; eyebrowFa:string; eyebrowEn:string; titleLine1Fa:string; titleLine1En:string; titleLine2Fa:string; titleLine2En:string; bodyFa:string; bodyEn:string; primaryLabelFa?:string; primaryLabelEn?:string; primaryUrl?:string; secondaryLabelFa?:string; secondaryLabelEn?:string; secondaryUrl?:string; mediaType:string; mediaUrl:string; posterUrl?:string; mediaAltFa:string; mediaAltEn:string; overlayPosition:string; effect:string; displayOrder:number; isPublished:boolean };
 type Setting = { id:number; languageCode:string; siteName:string; tagline?:string; phone?:string; secondaryPhone?:string; email?:string; address?:string; whatsAppUrl?:string; instagramUrl?:string; telegramUrl?:string; linkedInUrl?:string; facebookUrl?:string; xUrl?:string; footerText?:string };
 const sections:{id:Section;label:string;icon:string}[]=[
- {id:"overview",label:"نمای کلی",icon:"⌂"},{id:"content",label:"مدیریت پویای محتوا",icon:"◫"},{id:"groups",label:"گروه‌های کاتالوگ سفارش (موقت)",icon:"▦"},{id:"products",label:"محصولات سفارش (موقت)",icon:"◈"},
+ {id:"overview",label:"نمای کلی",icon:"⌂"},{id:"content",label:"مدیریت پویای محتوا",icon:"◫"},
  {id:"orders",label:"سفارش‌ها و وضعیت",icon:"▤"},{id:"customers",label:"مشتریان",icon:"♙"},{id:"feedback",label:"بازخوردهای مشتریان",icon:"✉"},{id:"surveys",label:"نظرسنجی‌های CRM",icon:"◎"},
  {id:"messages",label:"پیام‌های تماس",icon:"☷"}
 ];
