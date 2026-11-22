@@ -286,9 +286,14 @@
 ### REQ-018 — یکپارچه‌سازی Recipe و MediaField در سیستم جدید
 - **توضیح کاربر:** سیستم جدید است و داده قبلی برای مهاجرت وجود ندارد؛ برنامه مهاجرت داده‌های قدیمی لازم نیست.
 - **وضعیت:** In Progress — Work Log پیش از تغییر کد به‌روزرسانی شد.
-- [ ] TASK-112 — یکپارچه‌سازی Content Typeها در Recipe نهایی، از جمله FAQ محصول و روابط آن.
-- [ ] TASK-113 — اطمینان از MediaField استاندارد برای رسانه تکی و MediaField Gallery برای آلبوم‌ها؛ حذف هر نوع URL دستی.
-- [ ] TASK-114 — اعتبارسنجی ماشینی Recipe و افزودن تست تکرارپذیر.
-- [ ] TASK-115 — اجرای Recipe روی Tenant آزمایشی و بررسی Content Types، Localization، GraphQL و Media picker (وابسته به دسترسی واقعی به Tenant).
-- [ ] TASK-116 — پس از تأیید Recipe، پاک‌سازی schema اولیه SQL از جداول محتوایی غیرعملیاتی و نگه‌داشتن جداول سفارش/CRM.
+- [x] TASK-112 — یکپارچه‌سازی Content Typeها در Recipe نهایی؛ FAQ محصول و ContactMessage اضافه و DisplayOrder اسلاید/نظر تکمیل شد.
+- [x] TASK-113 — تمام ۱۱ فیلد رسانه در Recipe از MediaField استفاده می‌کنند؛ فیلدهای چندرسانه‌ای Gallery editor دارند و هیچ URL/JSON دستی در Content Partها نیست.
+- [x] TASK-114 — validator تکرارپذیر اضافه و ساختار Recipe/شناسه‌ها/روابط/locale/media بررسی شد؛ بدون خطای ساختاری.
+- [ ] TASK-115 — اجرای Recipe روی Tenant آزمایشی و بررسی Content Types، Localization، GraphQL و Media picker؛ **مسدود به‌دلیل نبود Tenant قابل‌دسترسی/نشست Admin در این محیط**.
+- [ ] TASK-116 — پس از تأیید Recipe، پاک‌سازی clean schema از جداول محتوایی SQL و تغییر OrderItem به ContentItemId + snapshot؛ چون سیستم جدید است هیچ data migration لازم نیست.
 - **ایمنی:** هیچ دیتابیس یا Tenant در این مرحله تغییر نکرده است.
+
+- **Recipe:** `MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppLandingSite.recipe.json` نسخه `2.1.0`؛ ۱۶ Content Type و ۳۰ seed item سه‌زبانه.
+- **اعتبارسنجی:** `MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs`
+- **چک‌لیست Tenant:** `MyWebApp/Modules/MyWebApp.Content/Recipes/TENANT-VERIFICATION.md`
+- **محدودیت صریح:** اجرای واقعی Recipe و build ماژول انجام نشده؛ فقط اعتبارسنجی ساختاری/رابطه‌ای منبع انجام شده است.
