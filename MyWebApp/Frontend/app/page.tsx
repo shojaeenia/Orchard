@@ -61,9 +61,11 @@ export default function HomePage(){
       }
     }`;
     const result=await fetch("/api/graphql",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,variables:{culture:selected}})});
-    if(result.ok){
+    if(!result.ok)throw new Error(`GraphQL request failed with HTTP ${result.status}`);
+    {
       const payload=await result.json();
-      const data=payload.data;
+      if(payload?.errors?.length)console.error("OrchardCore GraphQL returned errors:",payload.errors);
+      const data=payload?.data||{};
       const config=data?.siteConfiguration?.[0];
       if(config){
         const mapped:Record<string,string>={};
@@ -71,7 +73,7 @@ export default function HomePage(){
         setSettings({siteName:mapped.brandName||"",tagline:mapped.tagline,phone:mapped.phone,secondaryPhone:mapped.secondaryPhone,email:mapped.email,address:mapped.address,whatsAppUrl:mapped.whatsAppUrl,instagramUrl:mapped.instagramUrl,telegramUrl:mapped.telegramUrl,linkedInUrl:mapped.linkedInUrl,facebookUrl:mapped.facebookUrl,xUrl:mapped.xUrl,footerText:mapped.footerText,
           navHome:mapped.navHome,navAbout:mapped.navAbout,navServices:mapped.navServices,navProducts:mapped.navProducts,navTestimonials:mapped.navTestimonials,navContact:mapped.navContact,heroCta:mapped.heroCta,about:mapped.about,aboutTitle:mapped.aboutTitle,aboutText:mapped.aboutText,products:mapped.products,productsTitle:mapped.productsTitle,contact:mapped.contact,contactTitle:mapped.contactTitle,contactText:mapped.contactText,send:mapped.send,more:mapped.more,aboutFeature1:mapped.aboutFeature1,aboutFeature2:mapped.aboutFeature2,feature1:mapped.feature1,feature2:mapped.feature2,cta:mapped.cta,ctaText:mapped.ctaText,messageSent:mapped.messageSent,messageError:mapped.messageError,servicesEyebrow:mapped.servicesEyebrow,servicesTitle:mapped.servicesTitle,service1Title:mapped.service1Title,service1Text:mapped.service1Text,service2Title:mapped.service2Title,service2Text:mapped.service2Text,service3Title:mapped.service3Title,service3Text:mapped.service3Text,service4Title:mapped.service4Title,service4Text:mapped.service4Text,approachEyebrow:mapped.approachEyebrow,approachTitle:mapped.approachTitle,approachText:mapped.approachText,ctaButton:mapped.ctaButton,addressLabel:mapped.addressLabel,phoneLabel:mapped.phoneLabel,emailLabel:mapped.emailLabel,namePlaceholder:mapped.namePlaceholder,emailPlaceholder:mapped.emailPlaceholder,phonePlaceholder:mapped.phonePlaceholder,subjectPlaceholder:mapped.subjectPlaceholder,messagePlaceholder:mapped.messagePlaceholder,loginLabel:mapped.loginLabel,ordersLabel:mapped.ordersLabel,quickLinksLabel:mapped.quickLinksLabel,customerAccessLabel:mapped.customerAccessLabel,experienceLabel:mapped.experienceLabel,experienceYears:mapped.experienceYears,adminLabel:mapped.adminLabel,accountLabel:mapped.accountLabel,orderHistoryLabel:mapped.orderHistoryLabel,productDetailsLabel:mapped.productDetailsLabel,footerManagementLabel:mapped.footerManagementLabel,backToTopLabel:mapped.backToTopLabel,menuLabel:mapped.menuLabel,testimonialsTitle:mapped.testimonialsTitle,productsEmpty:mapped.productsEmpty,testimonialsEmpty:mapped.testimonialsEmpty,workTogetherLabel:mapped.workTogetherLabel});
       }
-      const menuItems=config.headerMenu?.contentItems||[];
+      const menuItems=config?.headerMenu?.contentItems||[];
       setNavigation(menuItems.map((item:any)=>({label:textField(item.label),url:textField(item.url),target:textField(item.target)})).filter((item:NavigationItem)=>item.label&&item.url));
       const slidesFromCms=(data?.heroSlide||[]).map((item:any,index:number)=>{
         const h=item;const media=h.media?.files?.[0]?.url||"";
@@ -94,7 +96,7 @@ export default function HomePage(){
         Quote:{Text:textField(item.quote)},CustomerName:{Text:textField(item.customerName)},CustomerRole:{Text:textField(item.role)}}}}));
       setTestimonials(testimonialsFromCms);
     }
-  }).catch(()=>{});
+  }).catch(error=>console.error("Failed to load homepage content from OrchardCore.",error));
   fetch("/api/auth/me",{credentials:"include"}).then(r=>r.ok?r.json():null).then(u=>{if(u)setAccount((u.roles||[]).some((x:string)=>["Administrator","SiteManager"].includes(x))?"admin":"customer");}).catch(()=>{});
  },[]);
  useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=rtl?"rtl":"ltr";},[language,rtl]);
