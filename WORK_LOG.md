@@ -43,3 +43,18 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **Pre-change checks:** confirmed the management UI still uses hard-coded content sections and fixed NewCms endpoints; Orchard content endpoints still whitelist content types. Confirmed operational SQL entities have FK dependencies (Orders -> CustomerProfiles; OrderItems -> Products; ProductSpecifications/ProductFaqs -> Products; CustomerFeedback -> CustomerProfiles and optionally Orders; survey responses/answers -> CRM/customer/order/question).
 - **Plan:** add role-protected generic Content Definition and Content Item endpoints based on `IContentDefinitionManager` and `IContentManager`; add a schema-driven section to the management UI while retaining operational order/customer/CRM sections; audit legacy tables and create no destructive migration until data and FK references are fully migrated.
 - **Status:** In Progress. No database changes or table deletions.
+
+
+### Implementation update — 2026-11-22
+- Added `MyWebApp/Server/Api/OrchardContentManagementEndpoints.cs`:
+  - `GET /api/cms/definitions` returns live Content Type / Part / Field definitions and settings from `IContentDefinitionManager`.
+  - `GET /api/cms/items/{contentType}` and `GET /api/cms/items/{contentType}/{id}` read Orchard Content Items.
+  - `POST`, `PUT`, and `DELETE /api/cms/items/{contentType}[/{id}]` use `IContentManager`; access is restricted to Administrator and SiteManager.
+  - The API validates supplied part names and custom field names against the selected Orchard Definition, caps payload size, and supports draft/published state.
+- Registered the generic endpoint in `Program.cs`.
+- Added `MyWebApp/Frontend/app/management/DynamicContentManager.tsx` and mounted it in `/management`. The page obtains the content schema from Orchard, lists types and fields, and provides generic item create/edit/publish/remove operations.
+- Removed the fixed Products / Groups / Hero Slides / Site Settings navigation entries from the management UI; order, customer, feedback, survey, and contact-message operations remain separate.
+- Removed the old fixed allowlist CRUD routes from `SiteContentEndpoints`; the generic API now owns content-item management.
+- Added `MyWebApp/DATA_MIGRATION_AUDIT.md` with table-by-table dependency findings and a safe migration sequence.
+- CI observation: the first .NET build reported an ambiguous `ISession` reference in the new endpoint. Corrected it to `YesSql.ISession`. The subsequent run `45012650974` passed TypeScript validation and static frontend build; .NET build was still running at the last check.
+- **Still blocked:** no target SQL Server connection or database backup was supplied to this repository session, so live row counts, content import, runtime API tests, and destructive table cleanup cannot be performed safely.
