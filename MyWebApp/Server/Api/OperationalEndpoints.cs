@@ -94,11 +94,6 @@ public static class OperationalEndpoints
             return Results.Ok(orders);
         }).RequireAuthorization();
 
-        endpoints.MapGet("/api/surveys", async (MyWebAppDbContext db) => Results.Ok(
-            await db.Surveys.AsNoTracking().Where(x => x.IsPublished).OrderByDescending(x => x.CreatedUtc)
-                .Select(x => new { x.Id, x.TitleFa, x.TitleEn, questions = x.Questions.OrderBy(q => q.SortOrder)
-                    .Select(q => new { q.Id, q.TextFa, q.TextEn, q.IsRequired }) }).ToListAsync()));
-
         endpoints.MapPost("/api/orders", async Task<IResult> (
             CreateOrderRequest request, ClaimsPrincipal user, MyWebAppDbContext db,
             ILocalCaptchaService captcha) =>
@@ -146,57 +141,11 @@ public static class OperationalEndpoints
             .AllowAnonymous().RequireRateLimiting("captcha-challenge");
 
         // Compatibility alias for clients using the previous survey CAPTCHA route.
-        endpoints.MapGet("/api/surveys/captcha", (ILocalCaptchaService captcha) => Results.Ok(captcha.Create()))
-            .AllowAnonymous().RequireRateLimiting("captcha-challenge");
-
-        endpoints.MapGet("/api/surveys/status", (HttpContext context) =>
-            Results.Ok(new { canRespond = !context.Request.Cookies.ContainsKey("mywebapp-survey-cooldown") })).AllowAnonymous();
-
-        endpoints.MapPost("/api/surveys/{surveyId:long}/responses", async Task<IResult> (
-            long surveyId, SubmitSurveyRequest request, ClaimsPrincipal user, MyWebAppDbContext db,
-            ILocalCaptchaService captcha, HttpContext context) =>
-        {
-            if (context.Request.Cookies.ContainsKey("mywebapp-survey-cooldown"))
-                return Results.StatusCode(StatusCodes.Status429TooManyRequests);
-
-            if (!string.IsNullOrWhiteSpace(request.Website))
-                return Results.Accepted();
-
-            if (!captcha.Validate(request.CaptchaToken, request.CaptchaAnswer))
-                return Results.BadRequest(new { error = "پاسخ کپچا اشتباه است یا اعتبار آن تمام شده است. کپچای تازه دریافت کنید." });
-
-            var survey = await db.Surveys.Include(x => x.Questions).SingleOrDefaultAsync(x => x.Id == surveyId && x.IsPublished);
-            if (survey is null) return Results.NotFound();
-            if (request.Answers is null || request.Answers.Count == 0)
-                return Results.BadRequest(new { error = "حداقل یک پاسخ لازم است." });
-            var questionMap = survey.Questions.ToDictionary(x => x.Id);
-            if (request.Answers.Any(x => !questionMap.ContainsKey(x.QuestionId) || string.IsNullOrWhiteSpace(x.Answer) || x.Answer.Length > 4000))
-                return Results.BadRequest(new { error = "پاسخ‌ها نامعتبر هستند." });
-            var suppliedIds = request.Answers.Select(x => x.QuestionId).ToHashSet();
-            if (survey.Questions.Any(x => x.IsRequired && !suppliedIds.Contains(x.Id)))
-                return Results.BadRequest(new { error = "پاسخ به همه پرسش‌های الزامی ضروری است." });
-
-            var response = new SurveyResponse
-            {
-                CustomerSurveyId = surveyId,
-                OrchardUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value,
-                Answers = request.Answers.Select(x => new SurveyAnswer { SurveyQuestionId = x.QuestionId, Answer = x.Answer.Trim() }).ToList()
-            };
-            db.SurveyResponses.Add(response);
-            await db.SaveChangesAsync();
-            context.Response.Cookies.Append("mywebapp-survey-cooldown", "1", new CookieOptions
-            {
-                HttpOnly = true, Secure = context.Request.IsHttps, SameSite = SameSiteMode.Lax,
-                IsEssential = true, Path = "/", MaxAge = TimeSpan.FromDays(1)
-            });
-            return Results.Created($"/api/surveys/{surveyId}/responses/{response.Id}", new { response.Id, response.SubmittedUtc, cooldownHours = 24 });
-        }).AllowAnonymous().RequireRateLimiting("captcha-submit");
-
         var admin = endpoints.MapGroup("/api/admin").RequireAuthorization(policy => policy.RequireRole("Administrator", "SiteManager"));
         admin.MapGet("/overview", async (MyWebAppDbContext db) => Results.Ok(new {
             products = await db.Products.CountAsync(), customers = await db.CustomerProfiles.CountAsync(),
             orders = await db.Orders.CountAsync(), openOrders = await db.Orders.CountAsync(x => x.Status != OrderStatus.Delivered && x.Status != OrderStatus.Cancelled && x.Status != OrderStatus.Rejected),
-            surveys = await db.Surveys.CountAsync()
+            surveys = await db.Surveys.CountAsync(x => x.MetricType != "LEGACY")
         }));
         admin.MapGet("/customers", async (MyWebAppDbContext db) => Results.Ok(await db.CustomerProfiles.AsNoTracking()
             .OrderByDescending(x => x.CreatedUtc).Select(x => new { x.Id, x.DisplayName, x.Email, x.PhoneNumber, x.CreatedUtc }).Take(200).ToListAsync()));
@@ -237,6 +186,4 @@ public static class OperationalEndpoints
     public sealed record ProfileUpdateRequest(string DisplayName, string? AddressFa, string? AddressEn);
     public sealed record CreateOrderRequest(List<CreateOrderItem> Items, string? CustomerNote, string? CaptchaToken, string? CaptchaAnswer);
     public sealed record CreateOrderItem(int ProductId, int Quantity);
-    public sealed record SubmitSurveyRequest(List<SubmitSurveyAnswer>? Answers, string? CaptchaToken, string? CaptchaAnswer, string? Website);
-    public sealed record SubmitSurveyAnswer(long QuestionId, string Answer);
 }

@@ -222,3 +222,5 @@
 - [ ] PORT-007 — Review Recipe import, Orchard identity, role authorization, API integration and deployment/static-file paths.
 - **Destination commits:** backend/module `7b3e3fa1cda4c66277cb2f9a4f4dd0fa4909fa4e`; frontend `5ba82f308eee0ed019c5d96ac98dbed51cee5661`.
 - **Important:** source transfer is complete for the files listed above; builds, runtime tests, Recipe import and database migration remain unverified.
+
+- [x] TASK-097 — حذف endpointهای عمومی/ناشناس نظرسنجی و CAPTCHA/کول‌داون مرتبط؛ داده‌های قبلی به‌صورت Legacy حفظ و از جریان CRM جدید جدا شدند.

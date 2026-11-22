@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using MyWebApp.Data;
 using OrchardCore.Users;
 using OrchardCore.Users.Models;
-using OrchardCore.Users.Services;
 
 namespace MyWebApp.Api;
 
@@ -19,7 +18,6 @@ public static class AuthEndpoints
             "/login",
             async Task<IResult> (
                 LoginRequest request,
-                [FromServices] IUserService users,
                 [FromServices] UserManager<IUser> userManager,
                 [FromServices] SignInManager<IUser> signInManager
             ) =>
@@ -35,7 +33,7 @@ public static class AuthEndpoints
 
                 var identifier = request.Identifier.Trim();
                 var user = await userManager.FindByEmailAsync(identifier)
-                    ?? await users.GetUserAsync(identifier);
+                    ?? await userManager.FindByNameAsync(identifier);
 
                 if (user is null)
                 {
@@ -67,7 +65,6 @@ public static class AuthEndpoints
             "/register",
             async Task<IResult> (
                 RegisterRequest request,
-                [FromServices] IUserService users,
                 [FromServices] UserManager<IUser> userManager,
                 [FromServices] MyWebAppDbContext db
             ) =>
@@ -83,26 +80,19 @@ public static class AuthEndpoints
                     });
                 }
 
-                var errors = new List<string>();
-                var newUser = await users.RegisterAsync(
-                    new RegisterUserForm
-                    {
-                        UserName = request.UserName.Trim(),
-                        Email = request.Email.Trim(),
-                        Password = request.Password
-                    },
-                    (key, message) => errors.Add($"{key}: {message}")
-                );
-
-                if (newUser is null || errors.Count > 0)
+                var newUser = new User
+                {
+                    UserName = request.UserName.Trim(),
+                    Email = request.Email.Trim()
+                };
+                var createResult = await userManager.CreateAsync(newUser, request.Password);
+                if (!createResult.Succeeded)
                 {
                     return Results.ValidationProblem(
-                        new Dictionary<string, string[]>
-                        {
-                            ["registration"] = errors.Count == 0
-                                ? ["ثبت‌نام توسط تنظیمات Orchard پذیرفته نشد."]
-                                : errors.ToArray()
-                        }
+                        createResult.Errors
+                            .GroupBy(error => error.Code)
+                            .ToDictionary(group => group.Key,
+                                group => group.Select(error => error.Description).ToArray())
                     );
                 }
 

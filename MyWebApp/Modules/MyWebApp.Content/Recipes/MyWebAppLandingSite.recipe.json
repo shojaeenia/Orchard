@@ -1,10 +1,10 @@
 {
   "name": "MyWebAppLandingSite",
   "displayName": "محتوای نمونه صفحه اصلی MyWebApp",
-  "description": "ایجاد ساختار قابل ویرایش صفحه اصلی، محصولات و پیام‌های تماس برای نمایش در رابط Next.js. شامل فیلدهای انتخاب رسانه از گالری OrchardCore و تنظیمات مختصات نقشه نشان. شامل نوع محتوای Testimonial برای نمایش دیدگاه‌های تأییدشده مشتریان.",
+  "description": "ایجاد ساختار قابل ویرایش صفحه اصلی، محصولات و پیام‌های تماس برای نمایش در رابط Next.js. شامل فیلدهای انتخاب رسانه از گالری OrchardCore و تنظیمات مختصات نقشه نشان. شامل نوع محتوای Testimonial برای نمایش دیدگاه‌های تأییدشده مشتریان. فعال‌سازی Feature کاربران Orchard Core برای ورود و ثبت‌نام مشتریان.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/ehs-erp",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -17,7 +17,8 @@
       "enable": [
         "OrchardCore.ContentFields",
         "OrchardCore.Recipes",
-        "OrchardCore.Media"
+        "OrchardCore.Media",
+        "OrchardCore.Users"
       ],
       "disable": []
     },

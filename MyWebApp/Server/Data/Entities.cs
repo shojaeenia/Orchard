@@ -117,8 +117,8 @@ public sealed class OrderStatusHistory
 public sealed class CustomerFeedback
 {
     public long Id { get; set; }
-    public int CustomerProfileId { get; set; }
-    public CustomerProfile Customer { get; set; } = null!;
+    public int? CustomerProfileId { get; set; }
+    public CustomerProfile? Customer { get; set; }
     public long? CustomerOrderId { get; set; }
     public CustomerOrder? Order { get; set; }
     public string Comment { get; set; } = "";
@@ -178,10 +178,21 @@ public sealed class SiteSetting
 public sealed class CustomerSurvey
 {
     public long Id { get; set; }
+    public string Code { get; set; } = "";
     public string TitleFa { get; set; } = "";
     public string TitleEn { get; set; } = "";
+    public string? DescriptionFa { get; set; }
+    public string? DescriptionEn { get; set; }
+    // CRM instrument: NPS, CSAT, CES or CUSTOM.
+    public string MetricType { get; set; } = "CUSTOM";
+    // Manual, AfterOrderDelivered or Periodic.
+    public string TriggerEvent { get; set; } = "Manual";
     public bool IsPublished { get; set; }
+    public bool AllowMultipleResponses { get; set; }
+    public DateTime? StartsUtc { get; set; }
+    public DateTime? EndsUtc { get; set; }
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
     public List<SurveyQuestion> Questions { get; set; } = [];
     public List<SurveyResponse> Responses { get; set; } = [];
 }
@@ -193,8 +204,16 @@ public sealed class SurveyQuestion
     public CustomerSurvey Survey { get; set; } = null!;
     public string TextFa { get; set; } = "";
     public string TextEn { get; set; } = "";
+    // Nps, Csat, Ces, Rating, SingleChoice, MultiChoice, YesNo or Text.
+    public string QuestionType { get; set; } = "Text";
+    public string? MetricKey { get; set; }
+    public string? OptionsJson { get; set; }
+    public int ScaleMin { get; set; } = 1;
+    public int ScaleMax { get; set; } = 5;
     public int SortOrder { get; set; }
     public bool IsRequired { get; set; }
+    public string? FollowUpPromptFa { get; set; }
+    public string? FollowUpPromptEn { get; set; }
 }
 
 public sealed class SurveyResponse
@@ -202,7 +221,13 @@ public sealed class SurveyResponse
     public long Id { get; set; }
     public long CustomerSurveyId { get; set; }
     public CustomerSurvey Survey { get; set; } = null!;
+    public int CustomerProfileId { get; set; }
+    public CustomerProfile Customer { get; set; } = null!;
+    public long? CustomerOrderId { get; set; }
+    public CustomerOrder? Order { get; set; }
     public string? OrchardUserId { get; set; }
+    public string Channel { get; set; } = "CustomerPortal";
+    public int? CompletionDurationSeconds { get; set; }
     public DateTime SubmittedUtc { get; set; } = DateTime.UtcNow;
     public List<SurveyAnswer> Answers { get; set; } = [];
 }
@@ -213,5 +238,8 @@ public sealed class SurveyAnswer
     public long SurveyResponseId { get; set; }
     public SurveyResponse Response { get; set; } = null!;
     public long SurveyQuestionId { get; set; }
-    public string Answer { get; set; } = "";
+    public SurveyQuestion Question { get; set; } = null!;
+    public string AnswerValue { get; set; } = "";
+    public decimal? NumericValue { get; set; }
+    public string? TextValue { get; set; }
 }

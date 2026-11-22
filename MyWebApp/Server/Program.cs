@@ -81,5 +81,6 @@ app.MapAuthEndpoints();
 app.MapOperationalEndpoints();
 app.MapNewCmsEndpoints();
 app.MapSiteContentEndpoints();
+app.MapCustomerSurveyEndpoints();
 
 app.Run();
