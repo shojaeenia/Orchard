@@ -122,6 +122,7 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
 app.MapAuthEndpoints();
 app.MapOperationalEndpoints();
 app.MapNewCmsEndpoints();
+app.MapOrchardContentManagementEndpoints();
 app.MapSiteContentEndpoints();
 app.MapCustomerSurveyEndpoints();
 
