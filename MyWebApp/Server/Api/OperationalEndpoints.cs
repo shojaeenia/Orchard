@@ -27,12 +27,12 @@ public static class OperationalEndpoints
                 {
                     id = item.ContentItemId,
                     orchardContentItemId = item.ContentItemId,
-                    code = ReadText(part, "SKU") ?? "PRD-" + item.ContentItemId,
-                    nameFa = item.DisplayText ?? "محصول",
-                    nameEn = item.DisplayText ?? "Product",
-                    description = ReadText(part, "Description") ?? ReadText(part, "Summary"),
+                    code = ReadText(part, "SKU", 64) ?? "PRD-" + item.ContentItemId,
+                    nameFa = Limit(item.DisplayText ?? "محصول", 250),
+                    nameEn = Limit(item.DisplayText ?? "Product", 250),
+                    description = ReadText(part, "Description", 4000) ?? ReadText(part, "Summary", 4000),
                     unitPrice = ReadDecimal(part, "UnitPrice"),
-                    currencyCode = ReadText(part, "CurrencyCode") ?? "IRR"
+                    currencyCode = ReadText(part, "CurrencyCode", 8) ?? "IRR"
                 };
             }).OrderBy(x => x.nameFa, StringComparer.Ordinal).ToList();
             return Results.Ok(products);
@@ -127,11 +127,11 @@ public static class OperationalEndpoints
                     return new OrderItem
                     {
                         OrchardContentItemId = item.OrchardContentItemId,
-                        ProductCode = ReadText(productPart, "SKU") ?? "PRD-" + item.OrchardContentItemId,
-                        ProductName = displayName,
-                        ProductDescription = ReadText(productPart, "Description") ?? ReadText(productPart, "Summary"),
+                        ProductCode = ReadText(productPart, "SKU", 64) ?? "PRD-" + item.OrchardContentItemId,
+                        ProductName = Limit(displayName, 250),
+                        ProductDescription = ReadText(productPart, "Description", 4000) ?? ReadText(productPart, "Summary", 4000),
                         UnitPrice = ReadDecimal(productPart, "UnitPrice"),
-                        CurrencyCode = ReadText(productPart, "CurrencyCode") ?? "IRR",
+                        CurrencyCode = ReadText(productPart, "CurrencyCode", 8) ?? "IRR",
                         Quantity = item.Quantity
                     };
                 }).ToList()
@@ -193,11 +193,15 @@ public static class OperationalEndpoints
     public sealed record ProfileUpdateRequest(string DisplayName, string? AddressFa, string? AddressEn);
     public sealed record CreateOrderRequest(List<CreateOrderItem> Items, string? CustomerNote, string? CaptchaToken, string? CaptchaAnswer);
     public sealed record CreateOrderItem(string OrchardContentItemId, int Quantity);
-    private static string? ReadText(System.Text.Json.Nodes.JsonNode? part, string field)
+    private static string? ReadText(System.Text.Json.Nodes.JsonNode? part, string field, int maxLength = 4000)
     {
         var node = part?[field];
-        return node?["Text"]?.GetValue<string>() ?? node?["Value"]?.GetValue<string>();
+        var value = node?["Text"]?.GetValue<string>() ?? node?["Value"]?.GetValue<string>();
+        return string.IsNullOrWhiteSpace(value) ? null : Limit(value.Trim(), maxLength);
     }
+
+    private static string Limit(string value, int maxLength) =>
+        value.Length <= maxLength ? value : value[..maxLength];
 
     private static decimal? ReadDecimal(System.Text.Json.Nodes.JsonNode? part, string field)
     {
