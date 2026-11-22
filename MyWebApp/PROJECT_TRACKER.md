@@ -263,3 +263,17 @@
 - [x] TASK-103 — جایگزینی زنجیره قبلی با Migration اولیه واحد.
 - [ ] TASK-104 — تأیید CI و تولید idempotent SQL script.
 - [ ] TASK-105 — تولید/اعتبارسنجی EF ModelSnapshot و آزمون روی دیتابیس آزمایشی.
+
+
+## Request log — 2026-11-22
+
+### REQ-017 — ممیزی و هم‌راستاسازی مهاجرت به Orchard-first Headless CMS
+- **درخواست:** اجرای گام بعدی پیشنهادی؛ انتقال مالکیت محتوای عمومی و چیدمان سایت به Orchard Core، حفظ SQL برای عملیات و CRM، و تبدیل Next.js به Renderer متصل به GraphQL با پشتیبانی fa/en/ar.
+- **وضعیت:** In Progress — Work Log و Tracker پیش از تغییر کد به‌روزرسانی شدند؛ ممیزی وابستگی‌ها آغاز شده است.
+- [x] TASK-106 — خواندن Work Log و Tracker و ثبت دامنه/محدودیت‌های ایمنی قبل از تغییر.
+- [ ] TASK-107 — ردیابی وابستگی Product/Group/Specification/FAQ/HeroSlide/SiteSetting و API/Frontend.
+- [ ] TASK-108 — طراحی انتقال امن OrderItem به ContentItemId همراه snapshot مستقل از چرخه عمر محصول.
+- [ ] TASK-109 — ممیزی Survey definition در برابر SurveyResponse/SurveyAnswer و CustomerProfile.
+- [ ] TASK-110 — طراحی/پیاده‌سازی GraphQL runtime renderer و routeهای سه‌زبانه بدون محتوای ثابت در Next.js.
+- [ ] TASK-111 — build/typecheck و بررسی Recipe/GraphQL/Localization؛ آزمون tenant و دیتابیس فقط در محیط واقعی و با مجوز.
+- **ایمنی:** هیچ دیتابیس یا tenant اجرا/تغییر داده نشده؛ حذف جدول یا Migration تا اثبات مسیر مهاجرت و سازگاری ممنوع است.
