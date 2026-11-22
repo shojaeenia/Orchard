@@ -8,7 +8,7 @@ NewCms is a Next.js 15 presentation layer. It owns the visual theme, responsive 
 - Static production export: `npm run build` (output: `out/`)
 
 ## Routes
-- Public homepage: `/`
+- Public homepage: `/` (Persian default), `/en/` (English), `/ar/` (Arabic)
 - Product catalog: `/products/`
 - Customer orders: `/orders/`
 - Customer account and CRM notes: `/profile/`
