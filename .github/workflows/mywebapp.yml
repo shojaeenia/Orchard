@@ -33,8 +33,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: MyWebApp/Frontend/package.json
 
       - name: Install frontend dependencies
         working-directory: MyWebApp/Frontend
