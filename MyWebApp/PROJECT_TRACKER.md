@@ -269,11 +269,13 @@
 
 ### REQ-017 — ممیزی و هم‌راستاسازی مهاجرت به Orchard-first Headless CMS
 - **درخواست:** اجرای گام بعدی پیشنهادی؛ انتقال مالکیت محتوای عمومی و چیدمان سایت به Orchard Core، حفظ SQL برای عملیات و CRM، و تبدیل Next.js به Renderer متصل به GraphQL با پشتیبانی fa/en/ar.
-- **وضعیت:** In Progress — Work Log و Tracker پیش از تغییر کد به‌روزرسانی شدند؛ ممیزی وابستگی‌ها آغاز شده است.
+- **وضعیت:** In Progress — ممیزی و طرح مهاجرت امن تکمیل و در docs/HEADLESS-MIGRATION-PLAN.md ثبت شد؛ اجرای cutover نیازمند همسان‌سازی Recipe و تأیید Tenant آزمایشی است.
 - [x] TASK-106 — خواندن Work Log و Tracker و ثبت دامنه/محدودیت‌های ایمنی قبل از تغییر.
-- [ ] TASK-107 — ردیابی وابستگی Product/Group/Specification/FAQ/HeroSlide/SiteSetting و API/Frontend.
-- [ ] TASK-108 — طراحی انتقال امن OrderItem به ContentItemId همراه snapshot مستقل از چرخه عمر محصول.
-- [ ] TASK-109 — ممیزی Survey definition در برابر SurveyResponse/SurveyAnswer و CustomerProfile.
+- [x] TASK-107 — ردیابی وابستگی Product/Group/Specification/FAQ/HeroSlide/SiteSetting و API/Frontend؛ ناسازگاری دو مدل SQL/Orchard و REST/GraphQL مستند شد.
+- [x] TASK-108 — طراحی انتقال افزایشی OrderItem به ContentItemId با حفظ ProductId قدیمی و snapshot نام/کد برای سفارش‌های موجود.
+- [x] TASK-109 — ممیزی CRM؛ Survey/SurveyQuestion فعلاً به‌دلیل FK و منطق اعتبارسنجی در SQL می‌مانند؛ Response/Answer عملیاتی باقی می‌مانند.
 - [ ] TASK-110 — طراحی/پیاده‌سازی GraphQL runtime renderer و routeهای سه‌زبانه بدون محتوای ثابت در Next.js.
 - [ ] TASK-111 — build/typecheck و بررسی Recipe/GraphQL/Localization؛ آزمون tenant و دیتابیس فقط در محیط واقعی و با مجوز.
 - **ایمنی:** هیچ دیتابیس یا tenant اجرا/تغییر داده نشده؛ حذف جدول یا Migration تا اثبات مسیر مهاجرت و سازگاری ممنوع است.
+
+- **مستند طرح:** `docs/HEADLESS-MIGRATION-PLAN.md`؛ هیچ جدول/داده/Recipe اجرایی تغییر نکرده است.
