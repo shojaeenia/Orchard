@@ -1,58 +1,63 @@
-# SQL content-table migration audit
+# Final SQL / OrchardCore ownership audit
 
-Date: 2026-11-22  
-Scope: `MyWebAppDbContext` entities, API references, operational order workflow, and OrchardCore Recipe content definitions.
+Updated: 2026-11-22  
+Request: REQ-016  
+Status: code refactor committed; database execution and live Tenant verification remain deployment checks.
 
-## Decision
+## Final ownership
 
-**No destructive SQL migration is safe to run from repository-only access.** The repository does not provide a confirmed live SQL Server connection or a data inventory, and several content-oriented tables are still referenced by operational order workflows. Do not drop tables until the staged migration below is completed against a backup of the target database.
+- OrchardCore / YesSQL owns all website content, including the existing `Product` and `ProductCategory` Content Types, product specifications, product FAQs, media, localization, hero content, and site settings.
+- SQL Server / `MyWebAppDbContext` owns operational data only: customer profiles, orders, order items, order status history, customer feedback, surveys, survey questions, survey responses, and survey answers.
+- Next.js consumes OrchardCore-backed APIs and does not define a second product catalog.
 
-## Table-by-table audit
+## Order contract
 
-| SQL table / entity | Current role and code dependency | Decision |
-|---|---|---|
-| `ProductGroups` / `ProductGroup` | Referenced by `Products.ProductGroupId`; public/admin NewCms endpoints still query it. | Retain until product catalogue and its API are fully moved to OrchardCore. |
-| `Products` / `Product` | Product listing and order submission still query SQL products; `OrderItems.ProductId` has a restrictive FK to it. | **Must retain now.** First migrate product identities/content and change order submission to use Orchard ContentItemId while preserving historical product name/code snapshots. |
-| `ProductSpecifications` / `ProductSpecification` | Child rows of SQL Products; Orchard Recipe already defines `ProductSpecification` content type. | Candidate for migration to Orchard; retain until row counts, content mapping, and references are verified. |
-| `ProductFaqs` / `ProductFaq` | Child rows of SQL Products; Orchard Recipe already defines `ProductFaq` content type. | Candidate for migration to Orchard; retain until row counts and mappings are verified. |
-| `HeroSlides` / `HeroSlide` | Legacy SQL entity/API exists; Orchard Recipe defines `HeroSlide` and current site content is read through Orchard. | Candidate for retirement after importing any live SQL rows and confirming no deployed client still calls the legacy endpoint. |
-| `SiteSettings` / `SiteSetting` | Legacy SQL entity/API exists; Orchard Recipe defines `SiteConfiguration`. | Candidate for retirement after importing language-specific settings and checking runtime consumers. |
-| `CustomerFeedback` / `CustomerFeedback` | CRM notes tied to `CustomerProfiles` and optionally `Orders`; operational data. | Retain in SQL unless a deliberate CRM migration preserves both relationships. |
-| `CustomerProfiles` | Identity-linked customer profile referenced by orders, feedback, and survey responses. | Retain. |
-| `Orders`, `OrderItems`, `OrderStatusHistory` | Transactional order, item snapshots, status and audit trail. | Retain in SQL. |
-| `Surveys`, `SurveyQuestions`, `SurveyResponses`, `SurveyAnswers` | Operational CRM measurement and response records with FK relationships. | Retain in SQL. |
+New order requests use:
 
-## Confirmed dependencies
+```json
+{
+  "items": [
+    {
+      "orchardContentItemId": "the-Orchard-ContentItemId",
+      "quantity": 2
+    }
+  ],
+  "customerNote": "optional",
+  "captchaToken": "…",
+  "captchaAnswer": "…"
+}
+```
 
-- `Products.ProductGroupId` references `ProductGroups`.
-- `ProductSpecifications.ProductId` and `ProductFaqs.ProductId` reference `Products`.
-- `OrderItems.ProductId` references `Products` with `DeleteBehavior.Restrict`; order creation also looks up the selected SQL product to capture its code and name.
-- `CustomerFeedback.CustomerProfileId` references `CustomerProfiles`; `CustomerOrderId` optionally references `Orders`.
-- `Orders.CustomerProfileId` references `CustomerProfiles`.
-- Survey responses reference surveys, customer profiles, and optionally orders; answers reference responses and questions.
+The server verifies every ID against a currently published OrchardCore `Product` Content Item. It then stores an immutable order-line snapshot in SQL: OrchardContentItemId (nullable for legacy historical rows), ProductCode, ProductName, ProductDescription, UnitPrice, CurrencyCode, and Quantity. Order history is rendered from these snapshots and does not depend on the current Orchard product.
 
-## Target OrchardCore content definitions already present in Recipe
+## Recipe
 
-The Recipe defines `ProductCategory`, `Product`, `ProductSpecification`, `ProductFaq`, `HeroSlide`, and `SiteConfiguration` among other content types. These are the migration targets for catalogue and site configuration data. OrchardCore remains the source of truth for site content and localization; Next.js is a renderer and schema-driven management UI.
+The primary Recipe remains `MyWebAppLandingSite.recipe.json`, version `2.4.0`. It reuses the existing `Product` Content Type and adds `UnitPrice` (NumericField) and `CurrencyCode` (TextField) to its existing `Product` part. No parallel Product Content Type is introduced.
 
-## Required safe migration sequence
+## SQL retirement
 
-1. Back up the target SQL database and record row counts, null counts, FK metadata, and representative records for every candidate table.
-2. Import `ProductCategory`, `Product`, `ProductSpecification`, `ProductFaq`, `HeroSlide`, and `SiteConfiguration` records into OrchardCore with an idempotent mapping table from legacy SQL IDs to Orchard ContentItemIds.
-3. Update order creation to accept an Orchard ContentItemId and persist immutable product code/name/price/description snapshots on each order item. Preserve historical SQL ProductId references until a reviewed compatibility migration is applied.
-4. Update product listing and checkout to read published Orchard Product items; validate selected IDs against published Orchard content.
-5. Import legacy HeroSlide and SiteSettings rows and verify public pages use Orchard values on all supported cultures.
-6. Compare source/target row counts and field-level checksums; test order creation, old-order rendering, catalog edits, media, localization, and admin CRUD.
-7. Deploy a compatibility release, observe usage, then generate and review an EF migration to remove only proven-unused tables and relationships. Do not use `EnsureDeleted`, manual DROP scripts, or remove FK-backed tables in advance.
+The old SQL catalog/site-content entities were removed from `MyWebAppDbContext` and the C# operational entity model:
+- ProductGroups
+- Products
+- ProductSpecifications
+- ProductFaqs
+- HeroSlides
+- SiteSettings
 
-## Current status
+The order-line ProductId property and SQL Product FK were removed from the EF model. The SQL deployment script is:
 
-- Generic role-protected Orchard Content Definition and Content Item API: implemented in `/api/cms`.
-- Next.js dynamic content management section: implemented and added to `/management`; fixed content-specific navigation entries have been replaced by the dynamic section. Operational order/customer/CRM sections remain separate.
-- Fixed allowlist content CRUD routes in `SiteContentEndpoints`: removed; the generic API uses the actual Orchard definitions.
-- Data migration and destructive SQL cleanup: blocked pending access to a target database backup, live row counts, and runtime verification. No SQL table or row was deleted.
+`MyWebApp/Server/Data/Migrations/20261122_FinalizeOrchardCatalog.sql`
 
+It adds the order snapshot/reference columns, removes the legacy ProductId FK/column, and drops only the retired content tables. It does not delete Orders, OrderItems, customers, feedback, or survey data. Existing ProductName/ProductCode snapshots are retained. OrchardContentItemId is nullable to preserve any historical order line that cannot be linked to an Orchard item.
 
-## Temporary compatibility note
+**Deployment:** back up the target database, run the SQL script once, then deploy the matching application build. The user reports the database is empty, so no import/reconciliation step is required. This editing session had no connection to the target SQL Server and did not execute the script.
 
-The order-entry page still calls `/api/newcms/products`, and `POST /api/orders` still validates SQL `ProductId` values before persisting order-line snapshots. Therefore the existing SQL product/group admin controls remain available as explicitly temporary compatibility controls in `/management`. The new OrchardCore content manager is the target for the actual site catalogue; the SQL catalog controls must not be removed until order creation and historical order rendering have been migrated to Orchard ContentItemIds and verified.
+## Remaining verification (not new feature work)
+
+1. Import Recipe 2.4.0 into the target OrchardCore Tenant and verify the Product fields.
+2. Run the SQL retirement script on the target SQL Server after backup.
+3. Run GitHub Actions build/publish and confirm EF tooling compatibility.
+4. Smoke-test product listing, a multi-item order, and historical order rendering.
+5. Confirm no runtime callers remain for retired `/api/newcms/admin/product*`, slide, or site-settings routes.
+
+No additional product features are planned after these checks. Only deployment validation and bug fixes remain.
