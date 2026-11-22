@@ -47,7 +47,7 @@ function emptyContent(definition: ContentTypeDefinition | undefined) {
   ]));
 }
 
-function readValue(value: any, key: string, fallback: any = "") {
+function getFieldSettings(field: FieldDefinition): Record<string, any> {\n  return field.settings?.[field.fieldType + "Settings"] || {};\n}\n\nfunction readValue(value: any, key: string, fallback: any = "") {
   return value && value[key] !== undefined && value[key] !== null ? value[key] : fallback;
 }
 
@@ -64,7 +64,7 @@ function MediaPicker({ field, value, onChange }: {
   const editor = String(field.settings?.Editor || "Standard");
   const paths: string[] = Array.isArray(value?.Paths) ? value.Paths : [];
   const mediaTexts: string[] = Array.isArray(value?.MediaTexts) ? value.MediaTexts : [];
-  const allowMediaText = Boolean(field.settings?.AllowMediaText);
+  const allowMediaText = Boolean(settings.AllowMediaText);
 
   const matchesType = (entry: MediaEntry) => {
     if (!mediaTypes.length) return true;
@@ -201,7 +201,7 @@ function FieldEditor({ field, value, definitions, onChange }: {
 }) {
   const type = field.fieldType;
   const label = field.displayName || field.name;
-  const required = Boolean(field.settings?.Required);
+  const required = Boolean(getFieldSettings(field).Required);
   if (type === "TextField") return <label className="admin-field"><span>{label}{required ? " *" : ""}</span>
     <input required={required} value={readValue(value, "Text")} onChange={e => onChange({ ...value, Text: e.target.value })} /></label>;
   if (type === "NumericField") return <label className="admin-field"><span>{label}{required ? " *" : ""}</span>
@@ -293,7 +293,7 @@ export default function DynamicContentManager() {
     try {
       for (const part of selectedDefinition?.parts || []) {
         for (const field of part.fields) {
-          if (!field.settings?.Required) continue;
+          if (!getFieldSettings(field).Required) continue;
           const value = content[part.name]?.[field.name];
           const isEmpty = field.fieldType === "MediaField" ? !(value?.Paths?.length) :
             field.fieldType === "ContentPickerField" ? !(value?.ContentItemIds?.length) :
