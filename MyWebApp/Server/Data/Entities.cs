@@ -37,7 +37,7 @@ public sealed class OrderItem
     public long CustomerOrderId { get; set; }
     public CustomerOrder Order { get; set; } = null!;
     // Immutable reference to the OrchardCore product at the time of order.
-    public string OrchardContentItemId { get; set; } = "";
+    public string? OrchardContentItemId { get; set; }
     public string ProductCode { get; set; } = "";
     public string ProductName { get; set; } = "";
     public string? ProductDescription { get; set; }
