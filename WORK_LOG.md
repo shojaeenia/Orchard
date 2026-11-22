@@ -203,3 +203,24 @@ No SQL table, row, or migration was deleted or modified during this work.
 - اعتبارسنج Recipe توسعه یافت تا DefaultCulture، زبان‌ها، Content Typeها، فیلدهای UI جدید، Seedهای هر Content Type و ارجاعات ContentPicker را بررسی کند. اجرای CI تا زمان ثبت این یادداشت هنوز نهایی نشده بود.
 - مدیریت OrchardCore (`/management`) همچنان پوسته مدیریتی ثابت دارد؛ این بخش رابط کاربری ابزار مدیریت است، نه محتوای عمومی وب‌سایت. فهرست و محتوای واقعی آن از Content Definition/Content Itemهای سرور خوانده می‌شود. سفارش‌ها و CRM نیز در API عملیاتی باقی می‌مانند.
 - **محدودیت اجرا:** Recipe روی Tenant واقعی Import نشده و GraphQL Queryهای کاتالوگ/صفحات فرعی در Tenant زنده و مرورگر کاربر smoke-test نشده‌اند؛ این مراحل پس از Import نسخه 2.5.2 لازم‌اند.
+
+
+## 2026-11-22 — REQ-026: تفکیک Recipe تنظیمات محتوا از داده آزمایشی فارسی
+
+### شروع کار
+- **درخواست:** بازبینی فایل‌های JSON ماژول‌ها؛ نگه‌داشتن یک فایل برای تنظیمات/تعریف محتوا و یک فایل جدا برای داده آزمایشی با Culture=fa؛ حذف Recipeهای تکراری و غیرضروری.
+- **بررسی پیش از تغییر:** در ماژول MyWebApp.Content سه Recipe JSON وجود داشت. Recipe اصلی نسخه 2.5.2 تنظیمات، 16 Content Type و 60 Content Item در سه فرهنگ fa/en/ar را مخلوط کرده بود؛ دو Recipe افزایشی قدیمی نیز بخشی از تعریف‌ها/داده‌های قبلی را تکرار می‌کردند.
+- **برنامه:** تفکیک feature/settings/roles/ContentDefinition از content؛ نگه‌داشتن فقط 20 آیتم نمونه فارسی در فایل دوم؛ حفظ validator و مستند تست Tenant؛ حذف Recipeهای superseded.
+
+### تغییرات
+- ایجاد `MyWebAppContentSettings.recipe.json`: Featureها، LocalizationSettings با DefaultCulture=fa و SupportedCultures=fa/en/ar، نقش Anonymous با مجوزهای GraphQL و تمام 16 Content Type/Part/Field؛ بدون Content Item.
+- ایجاد `MyWebAppTestData.fa.recipe.json`: فقط 20 Content Item با `LocalizationPart.Culture=fa` و ارجاعات داخلی همگی به آیتم‌های فارسی.
+- حذف `MyWebAppLandingSite.recipe.json`، `MyWebAppSlidesAndProductFaqUpgrade.recipe.json` و `MyWebAppUsersFeatureUpgrade.recipe.json` به‌عنوان Recipeهای قدیمی/تکراری.
+- بازنویسی `validate-recipe.mjs` برای اعتبارسنجی دو Recipe جدید، DefaultCulture، فهرست Content Typeها، تفکیک تنظیمات از داده، فرهنگ fa، ارجاعات ContentPicker و اتصال HomeRoute به HomePage فارسی.
+- به‌روزرسانی `TENANT-VERIFICATION.md` با ترتیب Import جدید: ابتدا تنظیمات و سپس داده فارسی.
+
+### اعتبارسنجی و محدودیت
+- هر دو فایل JSON از مخزن دوباره خوانده و parse شدند.
+- بررسی ساختاری: 16 Content Type، صفر Content Item در Recipe تنظیمات، 20 آیتم در Recipe داده، تنها فرهنگ fa، بدون Content Type فاقد داده نمونه (به‌جز ContactMessage عملیاتی)، بدون ارجاع شکسته و HomeRoute منطبق با HomePage فارسی.
+- اجرای Node validator، Import روی Tenant واقعی، GraphQL runtime و آزمون مرورگر در این نشست انجام نشده‌اند؛ این موارد پس از checkout و اجرای محیط پروژه باید تأیید شوند.
+- **ترتیب اجرا:** `MyWebAppContentSettings` سپس `MyWebAppTestDataFa`. اجرای Recipe دوم بدون Recipe اول پشتیبانی نمی‌شود.
