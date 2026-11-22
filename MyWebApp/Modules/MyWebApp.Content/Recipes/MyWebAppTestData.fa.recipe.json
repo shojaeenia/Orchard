@@ -4,7 +4,7 @@
   "description": "فقط Content Itemهای نمونه با Culture=fa. ابتدا MyWebAppContentSettings را اجرا کنید.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -607,7 +607,9 @@
             },
             "Slides": {
               "ContentItemIds": [
-                "heroslidefa000000000000001"
+                "heroslidefa000000000000001",
+                "heroslidefa000000000000002",
+                "heroslidefa000000000000003"
               ]
             }
           }
@@ -1179,6 +1181,152 @@
               "ContentItemIds": [
                 "testimonialfa000000000001"
               ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "heroslidefa000000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSlide",
+          "DisplayText": "انتخابی هوشمند برای آینده‌ای بهتر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "انتخابی هوشمند برای آینده‌ای بهتر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-slides-main",
+            "Culture": "fa"
+          },
+          "HeroSlide": {
+            "Eyebrow": {
+              "Text": "راهکار متناسب با نیاز شما"
+            },
+            "Title": {
+              "Text": "انتخابی هوشمند برای آینده‌ای بهتر"
+            },
+            "Subtitle": {
+              "Text": "کیفیت، سادگی و پشتیبانی در کنار شماست"
+            },
+            "Description": {
+              "Text": "از میان راهکارهای متنوع، گزینه‌ای متناسب با نیاز کسب‌وکار خود انتخاب کنید."
+            },
+            "MediaType": {
+              "Text": "image"
+            },
+            "DisplayMode": {
+              "Text": "cover"
+            },
+            "Animation": {
+              "Text": "slide"
+            },
+            "AnimationDuration": {
+              "Text": "800"
+            },
+            "TransitionEffect": {
+              "Text": "slide"
+            },
+            "OverlayOpacity": {
+              "Text": "40"
+            },
+            "TextPosition": {
+              "Text": "right"
+            },
+            "Autoplay": {
+              "Text": "false"
+            },
+            "PrimaryButtonLabel": {
+              "Text": "مشاهده محصولات"
+            },
+            "PrimaryButtonUrl": {
+              "Text": "#products"
+            },
+            "SecondaryButtonLabel": {
+              "Text": "درباره ما"
+            },
+            "SecondaryButtonUrl": {
+              "Text": "#about"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "heroslidefa000000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSlide",
+          "DisplayText": "از ایده تا نتیجه، همراه شما هستیم",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "از ایده تا نتیجه، همراه شما هستیم"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-slides-main",
+            "Culture": "fa"
+          },
+          "HeroSlide": {
+            "Eyebrow": {
+              "Text": "همراه مطمئن مسیر رشد"
+            },
+            "Title": {
+              "Text": "از ایده تا نتیجه، همراه شما هستیم"
+            },
+            "Subtitle": {
+              "Text": "تجربه‌ای روان از انتخاب تا پشتیبانی"
+            },
+            "Description": {
+              "Text": "برای دریافت مشاوره و شروع همکاری، با تیم ما در ارتباط باشید."
+            },
+            "MediaType": {
+              "Text": "image"
+            },
+            "DisplayMode": {
+              "Text": "cover"
+            },
+            "Animation": {
+              "Text": "zoom"
+            },
+            "AnimationDuration": {
+              "Text": "800"
+            },
+            "TransitionEffect": {
+              "Text": "fade"
+            },
+            "OverlayOpacity": {
+              "Text": "30"
+            },
+            "TextPosition": {
+              "Text": "left"
+            },
+            "Autoplay": {
+              "Text": "false"
+            },
+            "PrimaryButtonLabel": {
+              "Text": "ارتباط با ما"
+            },
+            "PrimaryButtonUrl": {
+              "Text": "#contact"
+            },
+            "SecondaryButtonLabel": {
+              "Text": "ثبت سفارش"
+            },
+            "SecondaryButtonUrl": {
+              "Text": "#orders"
+            },
+            "DisplayOrder": {
+              "Text": "3"
             }
           }
         }
