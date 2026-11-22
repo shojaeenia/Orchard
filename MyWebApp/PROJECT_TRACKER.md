@@ -249,3 +249,17 @@
 - [ ] TASK-100 — تأیید مسیر فعال‌سازی OrchardCore.Users و Recipe افزایشی برای Tenant موجود؛ اجرای Recipe فقط پس از تأیید کاربر در محیط هدف.
 - [ ] TASK-101 — اجرای Migration و آزمون runtime فقط روی SQL Server آزمایشیِ مشخص و دارای backup/مجوز؛ هیچ دیتابیسی در این مرحله تغییر نکرده است.
 - **یادآوری:** موفقیت CI صرفاً build/publish را تأیید می‌کند؛ runtime، import Recipe و صحت Migration هنوز تأیید نشده‌اند.
+
+## Request log — 2026-11-22
+
+### REQ-013 — بازسازی Migrationهای EF Core از ابتدا
+- **درخواست:** حذف Migrationهای قبلی که اسکریپت‌هایشان خطا می‌دهند و ساخت یک Migration اولیه تمیز و هماهنگ با مدل فعلی.
+- **وضعیت:** In Progress — چهار Migration قبلی حذف و یک Migration اولیه واحد جایگزین شده است؛ CI و تولید اسکریپت SQL و آزمون دیتابیس آزمایشی باقی است.
+- **فایل جدید:** `MyWebApp/Server/Data/Migrations/20261122110000_InitialOperationalSchema.cs`.
+- **دامنه:** فقط جداول عملیاتی MyWebApp تحت مالکیت `MyWebAppDbContext`؛ هیچ Recipe یا جدول داخلی OrchardCore تغییر نمی‌کند.
+- **ایمنی:** هیچ دیتابیسی متصل یا تغییر داده نشده و جدول تاریخچه Migration حذف نشده است.
+- **مانع باقی‌مانده:** `MyWebAppDbContextModelSnapshot` در مخزن وجود ندارد؛ تا تولید/اعتبارسنجی Snapshot و اجرای اسکریپت روی SQL Server دورریختنی، Migration برای محیط عملیاتی تأییدشده نیست.
+- [x] TASK-102 — بررسی زنجیره قبلی، مدل جاری و روابط/ایندکس‌ها.
+- [x] TASK-103 — جایگزینی زنجیره قبلی با Migration اولیه واحد.
+- [ ] TASK-104 — تأیید CI و تولید idempotent SQL script.
+- [ ] TASK-105 — تولید/اعتبارسنجی EF ModelSnapshot و آزمون روی دیتابیس آزمایشی.
