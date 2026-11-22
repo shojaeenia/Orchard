@@ -33,6 +33,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate Orchard localization recipe
+        run: node MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs
+
       - name: Install frontend dependencies
         working-directory: MyWebApp/Frontend
         run: npm install
