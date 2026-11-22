@@ -1,0 +1,70 @@
+name: MyWebApp CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "MyWebApp/**"
+      - ".github/workflows/mywebapp.yml"
+      - "WORKLOG.md"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "MyWebApp/**"
+      - ".github/workflows/mywebapp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: MyWebApp/Frontend/package.json
+
+      - name: Install frontend dependencies
+        working-directory: MyWebApp/Frontend
+        run: npm install
+
+      - name: TypeScript validation
+        working-directory: MyWebApp/Frontend
+        run: npm run typecheck
+
+      - name: Build static frontend
+        working-directory: MyWebApp/Frontend
+        run: npm run build
+
+      - name: Stage static frontend for ASP.NET host
+        run: |
+          mkdir -p MyWebApp/Server/wwwroot
+          cp -a MyWebApp/Frontend/out/. MyWebApp/Server/wwwroot/
+
+      - name: Restore .NET solution
+        run: dotnet restore MyWebApp/MyWebApp.sln
+
+      - name: Build .NET solution
+        run: dotnet build MyWebApp/MyWebApp.sln --configuration Release --no-restore -p:SkipFrontendBuild=true
+
+      - name: Publish ASP.NET host
+        run: dotnet publish MyWebApp/Server/MyWebApp.csproj --configuration Release --no-restore --output artifacts/MyWebApp -p:SkipFrontendBuild=true
+
+      - name: Upload publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyWebApp
+          path: artifacts/MyWebApp
+          if-no-files-found: error
