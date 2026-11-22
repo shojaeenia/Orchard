@@ -1,0 +1,1188 @@
+{
+  "name": "MyWebAppTestDataFa",
+  "displayName": "داده‌های آزمایشی فارسی MyWebApp",
+  "description": "فقط Content Itemهای نمونه با Culture=fa. ابتدا MyWebAppContentSettings را اجرا کنید.",
+  "author": "MyWebApp",
+  "website": "https://github.com/shojaeenia/Orchard",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "tags": [
+    "MyWebApp",
+    "TestData",
+    "fa"
+  ],
+  "steps": [
+    {
+      "name": "content",
+      "Data": [
+        {
+          "ContentItemId": "siteconfigfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteConfiguration",
+          "DisplayText": "وب‌سایت نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "وب‌سایت نمونه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-config-main",
+            "Culture": "fa"
+          },
+          "SiteConfiguration": {
+            "BrandName": {
+              "Text": "وب‌سایت نمونه"
+            },
+            "Tagline": {
+              "Text": "راهکارهای حرفه‌ای برای کسب‌وکار شما"
+            },
+            "FooterText": {
+              "Text": "وب‌سایت نمونه"
+            },
+            "NavHome": {
+              "Text": "خانه"
+            },
+            "NavAbout": {
+              "Text": "درباره ما"
+            },
+            "NavServices": {
+              "Text": "خدمات"
+            },
+            "NavProducts": {
+              "Text": "محصولات"
+            },
+            "NavTestimonials": {
+              "Text": "دیدگاه مشتریان"
+            },
+            "NavContact": {
+              "Text": "ارتباط با ما"
+            },
+            "HeroCta": {
+              "Text": "مشاهده محصولات"
+            },
+            "About": {
+              "Text": "درباره ما"
+            },
+            "AboutTitle": {
+              "Text": "نگاهی تازه به راهکارهای روزمره"
+            },
+            "AboutText": {
+              "Text": "ما با ترکیب تجربه، فناوری و شناخت نیاز مشتری، مسیر انتخاب و استفاده از محصولات را ساده‌تر می‌کنیم. هدف ما ساختن رابطه‌ای بلندمدت بر پایه کیفیت، شفافیت و پشتیبانی است."
+            },
+            "Products": {
+              "Text": "محصولات"
+            },
+            "ProductsTitle": {
+              "Text": "راهکارهایی برای نیازهای واقعی"
+            },
+            "Contact": {
+              "Text": "ارتباط با ما"
+            },
+            "ContactTitle": {
+              "Text": "بیایید گفتگو را شروع کنیم"
+            },
+            "ContactText": {
+              "Text": "برای دریافت مشاوره، اطلاعات بیشتر یا پیگیری درخواست خود با ما در ارتباط باشید."
+            },
+            "Send": {
+              "Text": "ارسال پیام"
+            },
+            "More": {
+              "Text": "اطلاعات بیشتر"
+            },
+            "AboutFeature1": {
+              "Text": "کیفیت و اعتماد"
+            },
+            "AboutFeature2": {
+              "Text": "پشتیبانی همراه"
+            },
+            "Feature1": {
+              "Text": "تعهد به استانداردهای حرفه‌ای"
+            },
+            "Feature2": {
+              "Text": "در تمام مراحل کنار شما هستیم"
+            },
+            "Cta": {
+              "Text": "برای قدم بعدی آماده‌اید؟"
+            },
+            "CtaText": {
+              "Text": "تیم ما آماده پاسخ‌گویی به پرسش‌های شماست."
+            },
+            "Footer": {
+              "Text": "تمام حقوق این وب‌سایت محفوظ است."
+            },
+            "MessageSent": {
+              "Text": "پیام شما با موفقیت ارسال شد."
+            },
+            "MessageError": {
+              "Text": "ارسال پیام انجام نشد."
+            },
+            "ServicesEyebrow": {
+              "Text": "خدمات ما"
+            },
+            "ServicesTitle": {
+              "Text": "از انتخاب تا پشتیبانی، همراه شما هستیم"
+            },
+            "Service1Title": {
+              "Text": "مشاوره و انتخاب"
+            },
+            "Service1Text": {
+              "Text": "شناخت نیاز و کمک به انتخاب راهکار متناسب با شرایط مشتری."
+            },
+            "Service2Title": {
+              "Text": "ارائه محصولات"
+            },
+            "Service2Text": {
+              "Text": "دسترسی به کاتالوگ محصولات، مشخصات و پاسخ پرسش‌های متداول."
+            },
+            "Service3Title": {
+              "Text": "ثبت و پیگیری سفارش"
+            },
+            "Service3Text": {
+              "Text": "ثبت چندمحصولی سفارش و مشاهده روند بررسی و تحویل در حساب مشتری."
+            },
+            "Service4Title": {
+              "Text": "ارتباط و تجربه مشتری"
+            },
+            "Service4Text": {
+              "Text": "ثبت بازخورد و سنجش رضایت و تجربه مشتری در تعاملات مختلف."
+            },
+            "ApproachEyebrow": {
+              "Text": "نگاه ما"
+            },
+            "ApproachTitle": {
+              "Text": "فناوری، وقتی ارزشمند است که زندگی را ساده‌تر کند."
+            },
+            "ApproachText": {
+              "Text": "راهکارهای دقیق، تجربه‌ای روان و ارتباطی ماندگار."
+            },
+            "CtaButton": {
+              "Text": "ثبت سفارش"
+            },
+            "AddressLabel": {
+              "Text": "آدرس"
+            },
+            "PhoneLabel": {
+              "Text": "تلفن"
+            },
+            "EmailLabel": {
+              "Text": "ایمیل"
+            },
+            "NamePlaceholder": {
+              "Text": "نام شما"
+            },
+            "EmailPlaceholder": {
+              "Text": "ایمیل"
+            },
+            "PhonePlaceholder": {
+              "Text": "شماره تماس"
+            },
+            "SubjectPlaceholder": {
+              "Text": "موضوع پیام"
+            },
+            "MessagePlaceholder": {
+              "Text": "متن پیام شما..."
+            },
+            "LoginLabel": {
+              "Text": "ورود / ثبت‌نام"
+            },
+            "OrdersLabel": {
+              "Text": "سفارش کالا"
+            },
+            "QuickLinksLabel": {
+              "Text": "دسترسی سریع"
+            },
+            "CustomerAccessLabel": {
+              "Text": "دسترسی مشتریان"
+            },
+            "HeaderMenu": {
+              "ContentItemIds": [
+                "sitemenufa01000000000000",
+                "sitemenufa02000000000000",
+                "sitemenufa03000000000000",
+                "sitemenufa04000000000000",
+                "sitemenufa05000000000000",
+                "sitemenufa06000000000000"
+              ]
+            },
+            "Phone": {
+              "Text": "+98 21 1234 5678"
+            },
+            "SecondaryPhone": {
+              "Text": ""
+            },
+            "Email": {
+              "Text": "info@example.com"
+            },
+            "Address": {
+              "Text": "تهران، خیابان نمونه، پلاک ۱۲"
+            },
+            "WhatsAppUrl": {
+              "Text": ""
+            },
+            "InstagramUrl": {
+              "Text": ""
+            },
+            "TelegramUrl": {
+              "Text": ""
+            },
+            "LinkedInUrl": {
+              "Text": ""
+            },
+            "FacebookUrl": {
+              "Text": ""
+            },
+            "XUrl": {
+              "Text": ""
+            },
+            "ExperienceLabel": {
+              "Text": "سال تجربه و اعتماد"
+            },
+            "AdminLabel": {
+              "Text": "مدیریت"
+            },
+            "AccountLabel": {
+              "Text": "حساب کاربری"
+            },
+            "OrderHistoryLabel": {
+              "Text": "پیگیری سفارش و توضیحات"
+            },
+            "ProductDetailsLabel": {
+              "Text": "جزئیات محصول"
+            },
+            "FooterManagementLabel": {
+              "Text": "مدیریت سایت"
+            },
+            "BackToTopLabel": {
+              "Text": "بازگشت به بالا"
+            },
+            "MenuLabel": {
+              "Text": "منو"
+            },
+            "TestimonialsTitle": {
+              "Text": "آنچه مشتریان درباره تجربه خود می‌گویند"
+            },
+            "ProductsEmpty": {
+              "Text": "محصولات پس از انتشار در مدیریت محتوا در این بخش نمایش داده می‌شوند."
+            },
+            "TestimonialsEmpty": {
+              "Text": "دیدگاه‌های تأییدشده مشتریان پس از انتشار در این بخش نمایش داده می‌شوند."
+            },
+            "WorkTogetherLabel": {
+              "Text": "بیایید با هم همکاری کنیم"
+            },
+            "ExperienceYears": {
+              "Text": "10+"
+            },
+            "CatalogEyebrow": {
+              "Text": "فهرست محصولات"
+            },
+            "CatalogTitle": {
+              "Text": "محصولات ما"
+            },
+            "CatalogDescription": {
+              "Text": "محصول موردنظر خود را انتخاب کنید و مشخصات و پرسش‌های متداول آن را بررسی کنید."
+            },
+            "CatalogSearchPlaceholder": {
+              "Text": "جست‌وجوی محصول..."
+            },
+            "CatalogAllCategories": {
+              "Text": "همه دسته‌ها"
+            },
+            "CatalogDetails": {
+              "Text": "مشاهده مشخصات"
+            },
+            "CatalogSpecifications": {
+              "Text": "مشخصات فنی"
+            },
+            "CatalogFaq": {
+              "Text": "پرسش‌های متداول"
+            },
+            "CatalogOrderButton": {
+              "Text": "درخواست / ثبت سفارش"
+            },
+            "CatalogLoading": {
+              "Text": "در حال دریافت محصولات..."
+            },
+            "CatalogEmpty": {
+              "Text": "محصولی با این مشخصات پیدا نشد."
+            },
+            "AuthWelcomeEyebrow": {
+              "Text": "خوش آمدید"
+            },
+            "AuthLoginTitle": {
+              "Text": "ورود به حساب کاربری"
+            },
+            "AuthLoginDescription": {
+              "Text": "برای ادامه، اطلاعات حساب خود را وارد کنید."
+            },
+            "AuthIdentifierLabel": {
+              "Text": "ایمیل یا نام کاربری"
+            },
+            "AuthPasswordLabel": {
+              "Text": "رمز عبور"
+            },
+            "AuthRememberLabel": {
+              "Text": "مرا به خاطر بسپار"
+            },
+            "AuthLoginButton": {
+              "Text": "ورود به حساب"
+            },
+            "AuthLoggingIn": {
+              "Text": "در حال ورود..."
+            },
+            "AuthRegisterLink": {
+              "Text": "ایجاد حساب کاربری"
+            },
+            "AuthChangePasswordLink": {
+              "Text": "تغییر رمز عبور"
+            },
+            "AuthOrchardNote": {
+              "Text": "ورود از طریق حساب مرکزی OrchardCore انجام می‌شود."
+            },
+            "AuthRegisterTitle": {
+              "Text": "ساخت حساب کاربری"
+            },
+            "AuthRegisterDescription": {
+              "Text": "حساب شما برای ورود به خدمات و ثبت سفارش ایجاد می‌شود."
+            },
+            "AuthDisplayNameLabel": {
+              "Text": "نام و نام خانوادگی"
+            },
+            "AuthUsernameLabel": {
+              "Text": "نام کاربری"
+            },
+            "AuthPhoneLabel": {
+              "Text": "شماره موبایل"
+            },
+            "AuthEmailLabel": {
+              "Text": "ایمیل"
+            },
+            "AuthPasswordMinLabel": {
+              "Text": "رمز عبور (حداقل ۸ کاراکتر)"
+            },
+            "AuthRegisterButton": {
+              "Text": "ثبت‌نام"
+            },
+            "AuthRegistering": {
+              "Text": "در حال ثبت..."
+            },
+            "AuthAlreadyRegistered": {
+              "Text": "قبلاً ثبت‌نام کرده‌اید؟ ورود"
+            },
+            "AuthChangeTitle": {
+              "Text": "تغییر رمز عبور"
+            },
+            "AuthChangeDescription": {
+              "Text": "رمز فعلی و رمز جدید خود را وارد کنید."
+            },
+            "AuthCurrentPasswordLabel": {
+              "Text": "رمز عبور فعلی"
+            },
+            "AuthNewPasswordLabel": {
+              "Text": "رمز عبور جدید"
+            },
+            "AuthConfirmPasswordLabel": {
+              "Text": "تکرار رمز جدید"
+            },
+            "AuthSavePassword": {
+              "Text": "ذخیره رمز جدید"
+            },
+            "AuthSaving": {
+              "Text": "در حال ذخیره..."
+            },
+            "AuthBackProfile": {
+              "Text": "بازگشت به حساب کاربری"
+            },
+            "OrdersEyebrow": {
+              "Text": "درخواست سفارش"
+            },
+            "OrdersTitle": {
+              "Text": "ثبت سفارش محصولات"
+            },
+            "OrdersDescription": {
+              "Text": "چند محصول را انتخاب کنید و تعداد هرکدام را مشخص کنید."
+            },
+            "OrdersAccountLink": {
+              "Text": "حساب کاربری"
+            },
+            "OrdersLoadingProducts": {
+              "Text": "در حال دریافت فهرست محصولات..."
+            },
+            "OrdersQuantity": {
+              "Text": "تعداد"
+            },
+            "OrdersNote": {
+              "Text": "توضیحات سفارش"
+            },
+            "OrdersCaptchaHint": {
+              "Text": "اعتبار هر کپچا پنج دقیقه و یک‌بار مصرف است."
+            },
+            "OrdersCaptchaRefresh": {
+              "Text": "کپچای جدید"
+            },
+            "OrdersSubmit": {
+              "Text": "ثبت نهایی سفارش"
+            },
+            "OrdersSubmitting": {
+              "Text": "در حال ثبت سفارش..."
+            },
+            "OrdersSelectAtLeastOne": {
+              "Text": "حداقل یک محصول انتخاب کنید."
+            },
+            "OrdersWaitMessage": {
+              "Text": "برای سفارش بعدی باید {minutes} دقیقه دیگر صبر کنید."
+            },
+            "ProfileEyebrow": {
+              "Text": "ارتباط با مشتری"
+            },
+            "ProfileTitle": {
+              "Text": "پرونده مشتری و تجربه همکاری"
+            },
+            "ProfileDescription": {
+              "Text": "اطلاعات تماس، سفارش‌ها، بازخوردها و نظرسنجی‌های مرتبط با تعاملات شما."
+            },
+            "ProfileChangePassword": {
+              "Text": "تغییر رمز عبور"
+            },
+            "ProfileNewOrder": {
+              "Text": "ثبت سفارش"
+            },
+            "ProfileCustomerInfo": {
+              "Text": "اطلاعات مشتری"
+            },
+            "ProfileName": {
+              "Text": "نام و نام خانوادگی"
+            },
+            "ProfileEmail": {
+              "Text": "ایمیل (مدیریت در حساب کاربری)"
+            },
+            "ProfilePhone": {
+              "Text": "شماره موبایل"
+            },
+            "ProfileAddressFa": {
+              "Text": "نشانی فارسی"
+            },
+            "ProfileAddressEn": {
+              "Text": "نشانی انگلیسی"
+            },
+            "ProfileSave": {
+              "Text": "ذخیره اطلاعات"
+            },
+            "ProfileOrderHistory": {
+              "Text": "تاریخچه سفارش‌ها"
+            },
+            "ProfileOrderHistoryDesc": {
+              "Text": "وضعیت‌ها و پیام‌های مدیر را دنبال کنید."
+            },
+            "ProfileSurveyTitle": {
+              "Text": "نظرسنجی‌های مرتبط با تجربه شما"
+            },
+            "ProfileSurveyDesc": {
+              "Text": "پرسش‌نامه‌ها بر اساس سفارش یا رویداد ارتباط با مشتری نمایش داده می‌شوند."
+            },
+            "ProfileFeedbackTitle": {
+              "Text": "ثبت یادداشت یا درخواست پشتیبانی"
+            },
+            "ProfileFeedbackDesc": {
+              "Text": "این بخش برای توضیح آزاد مشتری است و از نظرسنجی‌های امتیازی جداست."
+            },
+            "ProfileFeedbackPlaceholder": {
+              "Text": "توضیحات، درخواست یا پیگیری خود را بنویسید..."
+            },
+            "ProfileFeedbackSubmit": {
+              "Text": "ثبت یادداشت"
+            },
+            "ProfileNoOrders": {
+              "Text": "هنوز سفارشی ثبت نشده است."
+            },
+            "ProfileNoSurveys": {
+              "Text": "در حال حاضر نظرسنجی فعالی برای حساب شما وجود ندارد."
+            },
+            "ProfileNoFeedback": {
+              "Text": "هنوز یادداشتی ثبت نشده است."
+            },
+            "AuthIdentifierPlaceholder": {
+              "Text": "example@email.com"
+            },
+            "OrdersCaptchaAnswerPlaceholder": {
+              "Text": "پاسخ کپچا"
+            },
+            "ProfileFeedbackOrderOptional": {
+              "Text": "بدون ارتباط با سفارش مشخص"
+            }
+          }
+        },
+        {
+          "ContentItemId": "heroslidefa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSlide",
+          "DisplayText": "کسب‌وکار شما، یک گام جلوتر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "کسب‌وکار شما، یک گام جلوتر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-slide-main",
+            "Culture": "fa"
+          },
+          "HeroSlide": {
+            "Eyebrow": {
+              "Text": "به دنیای ما خوش آمدید"
+            },
+            "Title": {
+              "Text": "کسب‌وکار شما، یک گام جلوتر"
+            },
+            "Subtitle": {
+              "Text": "راهکارهای هوشمند برای رشد پایدار"
+            },
+            "Description": {
+              "Text": "راهکارهای هوشمند برای رشد پایدار"
+            },
+            "MediaType": {
+              "Text": "image"
+            },
+            "DisplayMode": {
+              "Text": "cover"
+            },
+            "Animation": {
+              "Text": "fade"
+            },
+            "AnimationDuration": {
+              "Text": "800"
+            },
+            "TransitionEffect": {
+              "Text": "fade"
+            },
+            "OverlayOpacity": {
+              "Text": "35"
+            },
+            "TextPosition": {
+              "Text": "center"
+            },
+            "Autoplay": {
+              "Text": "false"
+            }
+          }
+        },
+        {
+          "ContentItemId": "herosectionfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HeroSection",
+          "DisplayText": "کسب‌وکار شما، یک گام جلوتر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "کسب‌وکار شما، یک گام جلوتر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "hero-section-main",
+            "Culture": "fa"
+          },
+          "HeroSection": {
+            "Eyebrow": {
+              "Text": "به دنیای ما خوش آمدید"
+            },
+            "Title": {
+              "Text": "کسب‌وکار شما، یک گام جلوتر"
+            },
+            "Description": {
+              "Text": "راهکارهای هوشمند برای رشد پایدار"
+            },
+            "Slides": {
+              "ContentItemIds": [
+                "heroslidefa000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "aboutsectionfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutSection",
+          "DisplayText": "درباره ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "درباره ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-section-main",
+            "Culture": "fa"
+          },
+          "AboutSection": {
+            "Title": {
+              "Text": "درباره ما"
+            },
+            "Body": {
+              "Text": "ما با تکیه بر تجربه، کیفیت و نوآوری، در کنار کسب‌وکار شما هستیم."
+            }
+          }
+        },
+        {
+          "ContentItemId": "productspecfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductSpecification",
+          "DisplayText": "ویژگی",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ویژگی"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-spec-main",
+            "Culture": "fa"
+          },
+          "ProductSpecification": {
+            "Label": {
+              "Text": "ویژگی"
+            },
+            "Value": {
+              "Text": "کیفیت ممتاز"
+            },
+            "Unit": {
+              "Text": ""
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productfa0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Product",
+          "DisplayText": "محصول نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "محصول نمونه"
+          },
+          "AutoroutePart": {
+            "Path": "fa/products/sample-product",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-main",
+            "Culture": "fa"
+          },
+          "Product": {
+            "SKU": {
+              "Text": "SAMPLE-001"
+            },
+            "Summary": {
+              "Text": "راهکاری قابل اعتماد برای نیازهای حرفه‌ای شما"
+            },
+            "Description": {
+              "Text": "این محصول نمونه است و اطلاعات آن از پنل مدیریت Orchard Core قابل ویرایش است."
+            },
+            "Badge": {
+              "Text": "نمونه"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            },
+            "Specifications": {
+              "ContentItemIds": [
+                "productspecfa000000000000001"
+              ]
+            },
+            "Faqs": {
+              "ContentItemIds": [
+                "productfaqfa00000000000001"
+              ]
+            },
+            "Category": {
+              "ContentItemIds": [
+                "productcategoryfa000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "productsectionfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductShowcaseSection",
+          "DisplayText": "محصولات ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "محصولات ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "products-section-main",
+            "Culture": "fa"
+          },
+          "ProductShowcaseSection": {
+            "Title": {
+              "Text": "محصولات ما"
+            },
+            "Description": {
+              "Text": "راهکاری قابل اعتماد برای نیازهای حرفه‌ای شما"
+            },
+            "Layout": {
+              "Text": "grid"
+            },
+            "Products": {
+              "ContentItemIds": [
+                "productfa0000000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "contactsectionfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ContactSection",
+          "DisplayText": "با ما در ارتباط باشید",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "با ما در ارتباط باشید"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "contact-section-main",
+            "Culture": "fa"
+          },
+          "ContactSection": {
+            "Title": {
+              "Text": "با ما در ارتباط باشید"
+            },
+            "Description": {
+              "Text": "با ما در ارتباط باشید"
+            }
+          }
+        },
+        {
+          "ContentItemId": "homepagefa0000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePage",
+          "DisplayText": "وب‌سایت نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "وب‌سایت نمونه"
+          },
+          "AutoroutePart": {
+            "Path": "",
+            "SetHomepage": true,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "home-page-main",
+            "Culture": "fa"
+          },
+          "HomePage": {
+            "Sections": {
+              "ContentItemIds": [
+                "herosectionfa00000000000001",
+                "aboutsectionfa0000000000001",
+                "productsectionfa0000000000001",
+                "contactsectionfa0000000000001",
+                "gallerysectionfa00000000001",
+                "testimonialssectionfa000000001"
+              ]
+            },
+            "SeoTitle": {
+              "Text": "وب‌سایت نمونه"
+            },
+            "SeoDescription": {
+              "Text": "راهکارهای حرفه‌ای برای کسب‌وکار شما"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productfaqfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductFaq",
+          "DisplayText": "چگونه سفارش ثبت کنم؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "چگونه سفارش ثبت کنم؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "sample-product-faq-main",
+            "Culture": "fa"
+          },
+          "ProductFaq": {
+            "Question": {
+              "Text": "چگونه سفارش ثبت کنم؟"
+            },
+            "Answer": {
+              "Text": "از طریق صفحه محصول و فرم ثبت سفارش می‌توانید درخواست خود را ارسال کنید."
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa01000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "خانه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "خانه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-1",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "خانه"
+            },
+            "Url": {
+              "Text": "#home"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa02000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "درباره ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "درباره ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-2",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "درباره ما"
+            },
+            "Url": {
+              "Text": "#about"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa03000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "خدمات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "خدمات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-3",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "خدمات"
+            },
+            "Url": {
+              "Text": "#services"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa04000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "محصولات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "محصولات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-4",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "محصولات"
+            },
+            "Url": {
+              "Text": "#products"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa05000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "دیدگاه مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "دیدگاه مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-5",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "دیدگاه مشتریان"
+            },
+            "Url": {
+              "Text": "#testimonials"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa06000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "ارتباط با ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ارتباط با ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-6",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "ارتباط با ما"
+            },
+            "Url": {
+              "Text": "#contact"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "productcategoryfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ProductCategory",
+          "DisplayText": "دسته‌بندی عمومی",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "دسته‌بندی عمومی"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-category-main",
+            "Culture": "fa"
+          },
+          "ProductCategory": {
+            "Description": {
+              "Text": "مجموعه محصولات عمومی"
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Testimonial",
+          "DisplayText": "مشتری نمونه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "مشتری نمونه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonial-sample-main",
+            "Culture": "fa"
+          },
+          "Testimonial": {
+            "CustomerName": {
+              "Text": "مشتری نمونه"
+            },
+            "Role": {
+              "Text": "مدیر خرید"
+            },
+            "Quote": {
+              "Text": "تجربه همکاری حرفه‌ای و پاسخ‌گویی دقیق، انتخاب و پیگیری محصولات را برای ما ساده‌تر کرد."
+            },
+            "Rating": {
+              "Text": "5"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "gallerysectionfa00000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "GallerySection",
+          "DisplayText": "گالری تصاویر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "گالری تصاویر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "gallery-section-main",
+            "Culture": "fa"
+          },
+          "GallerySection": {
+            "Title": {
+              "Text": "گالری تصاویر"
+            },
+            "Description": {
+              "Text": "تصاویر منتخب مجموعه"
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialssectionfa000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "TestimonialsSection",
+          "DisplayText": "دیدگاه مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "دیدگاه مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonials-section-main",
+            "Culture": "fa"
+          },
+          "TestimonialsSection": {
+            "Title": {
+              "Text": "دیدگاه مشتریان"
+            },
+            "Description": {
+              "Text": "تجربه و رضایت مشتریان"
+            },
+            "Testimonials": {
+              "ContentItemIds": [
+                "testimonialfa000000000001"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
