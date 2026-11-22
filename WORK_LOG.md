@@ -154,3 +154,9 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **بازبینی شاخه main پیش از تغییر:** برخلاف ثبت قبلی REQ-022، نسخه فعلی `MyWebApp/Frontend/app/page.tsx` هنوز selection شامل `sku` دارد. بنابراین نتیجه ثبت‌شده قبلی با محتوای فعلی شاخه هم‌خوان نیست؛ علت این مغایرت بدون بررسی تاریخچه بیشتر فرض نمی‌شود.
 - **دامنه اصلاح:** ابتدا ثبت این گزارش؛ سپس حذف `sku` از Query فعال و بازبینی mapper برای اطمینان از عدم وابستگی به آن. هیچ فیلد دیگری بدون خطای Schema حذف نمی‌شود.
 - **اعتبارسنجی:** فقط بررسی استاتیک فایل و diff در این محیط؛ Build/CI و اجرای مجدد Query روی Tenant بر عهده کاربر/محیط اجراست.
+
+### نتیجه اصلاح — 2026-11-22
+- حذف شد: فیلد `sku` از selection مربوط به `product` در Query فعال `page.tsx`.
+- بررسی استاتیک نسخه تازه‌خوانی‌شده از شاخه main: هیچ رخداد `sku` در فایل باقی نمانده است؛ selectionهای `summary`, `description`, `badge`, `displayOrder` و `primaryImage` حفظ شده‌اند.
+- Commit سورس: `83a0e483a4669a9a96a4e8f29b2ff57116858988`.
+- **تأیید نشده:** Build/CI و اجرای Query روی Tenant واقعی؛ این موارد باید پس از دریافت آخرین commit اجرا شوند.
