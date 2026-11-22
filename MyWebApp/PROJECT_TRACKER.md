@@ -317,12 +317,14 @@
 - **وضعیت:** In Progress — بخش اصلی Localization صفحه عمومی پیاده‌سازی شده؛ CI و آزمون Tenant واقعی باقی است و سایر routeها/چیدمان پویا مرحله بعد هستند.
 - [x] TASK-120 — خواندن Work Log/Tracker و ممیزی Recipe، صفحه اصلی Next.js، layout و مدل فعلی Localization.
 - [x] TASK-121 — تکمیل Recipe نسخه 2.2.0: فیلدهای localized برای UI/contact/social، منوی Orchard با شش آیتم در هر culture، و 48 seed item سه‌زبانه؛ validator نیز برای این ساختار گسترش یافت.
-- [x] TASK-122 — افزودن /api/site/culture سمت سرور؛ حذف language toggle مستقل و اتصال انتخاب زبان به ContentCulturePicker؛ lang/dir از Culture پاسخ سرور مشتق می‌شود.
+- [x] TASK-122 — افزودن /api/site/culture سمت سرور؛ حذف language toggle مستقل و اتصال انتخاب زبان به ContentCulturePicker؛ lang/dir از Culture پاسخ سرور مشتق می‌شود. مسیرهای static /en و /ar نیز اضافه شدند و Culture سرور مسیر را با SupportedUICultures اعتبارسنجی و cookie استاندارد را تنظیم می‌کند.
 - [x] TASK-123 — انتقال homepage labels، navigation، HeroSlide، Product، Testimonial و SiteConfiguration به Orchard GraphQL؛ حذف copy dictionary و REST content calls قدیمی از صفحه اصلی.
-- [ ] TASK-124 — تکمیل CI/typecheck/build و اجرای validator؛ Workflow برای آخرین تغییر در حال اجراست. آزمون واقعی GraphQL و Culture Picker روی Tenant آزمایشی همچنان لازم است.
+- [ ] TASK-124 — اجرای Recipe validator در CI موفق شد؛ typecheck/build در Workflowهای متوالی هنوز در حال اجرا/تأیید است. آزمون واقعی GraphQL و Culture Picker روی Tenant آزمایشی همچنان لازم است.
 - [ ] TASK-125 — انتقال localization و داده CMS به routeهای catalog/orders/profile/login/register/management و اعمال ترتیب/چیدمان بخش‌های صفحه از HomePage.Sections؛ این موارد خارج از pass فعلی هستند.
 - **محدودیت معماری فعلی:** Frontend روی Next.js 15 با static export میزبانی می‌شود؛ homepage runtime GraphQL را از همان ASP.NET/Orchard origin مصرف می‌کند. Query و Culture Picker باید با schema واقعی Orchard 3.0.1 در Tenant بررسی شوند.
 - **ایمنی:** هیچ Tenant، دیتابیس، Migration یا داده عملیاتی تغییر نکرده است.
 
 
 - **Commits / اجرای CI برای REQ-020:** Recipe a46de36 / 54b8704 / 3e614a6 / 5e53a96 / 91ccdb6; server culture aa2aaef / 7e0c7a4; homepage GraphQL/UI f42f32e / b60614c / 692a44f / 9245651 / f805ea3; validator b1336f8 / 198c498 / ac4d185; CI bb08961; README 545bdda. Work Log result entry committed as 4ce06f9.
+
+- **Locale route commits:** en `39a9e6f`, ar `01987a4`, server validation/cookie `e7e51ab`, route forwarding `5e8f57e`, README `3c434cb`; Work Log supplemental entry `d71c99d`.
