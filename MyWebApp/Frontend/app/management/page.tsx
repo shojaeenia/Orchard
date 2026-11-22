@@ -2,7 +2,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DynamicContentManager from "./DynamicContentManager";
 
-type Section = "overview" | "content" | "orders" | "customers" | "feedback" | "surveys" | "messages";
+type Section = "overview" | "content" | "groups" | "products" | "orders" | "customers" | "feedback" | "surveys" | "slides" | "settings" | "messages";
 type Group = { id:number; code:string; nameFa:string; nameEn:string; descriptionFa?:string; descriptionEn?:string; displayOrder:number; isActive:boolean };
 type Spec = { labelFa:string; labelEn:string; valueFa:string; valueEn:string; displayOrder:number };
 type Faq = { questionFa:string; questionEn:string; answerFa:string; answerEn:string; displayOrder:number };
