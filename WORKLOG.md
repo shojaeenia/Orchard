@@ -122,3 +122,29 @@
 - تأیید Build هنوز انجام نشده است: اتصال GitHub در این محیط امکان اجرای dotnet build ندارد و برای commit اصلاح نیز Workflow run قابل‌مشاهده‌ای برنگشت. بنابراین خطای CS0246 از نظر منبع اصلاح شده، اما نتیجه Build باید روی سیستم توسعه تأیید شود.
 - ۱۴ هشدار پروژه اصلی از گزارش فعلی قابل تشخیص نیستند؛ برای تحلیل دقیق باید متن کامل Warningها (کد، فایل و شماره خط) ارائه شود.
 - هیچ تغییری در Recipe، Tenant، SQL Server، دیتابیس یا Migration انجام نشد.
+
+
+## 2026-11-22 — Orchard-owned localization and presentation-only Next.js (REQ-020)
+
+### User clarification and approved scope
+- User reiterates the agreed architecture: localization, culture selection, translations, public content, and page composition belong to Orchard Core/server; Next.js is only the visual theme/renderer.
+- The user approved implementation ("پس انجام دهید").
+- Before implementation, WORKLOG.md and MyWebApp/PROJECT_TRACKER.md were read. The canonical Recipe and frontend source were inspected.
+- Initial audit confirms the canonical Recipe already enables Orchard Content Localization, Content Culture Picker, and Localization for cultures fa, en, and ar; however, the Next.js homepage still owns a hard-coded copy dictionary for fa/en, toggles language locally, contains hard-coded service/section copy, and uses fallback hero slides with external image URLs. The frontend is static-exported and currently reads legacy REST endpoints rather than Orchard GraphQL.
+- Root layout hard-codes lang=fa and dir=rtl. The frontend has no Arabic language selection or CMS-driven language/menu configuration.
+- Existing Recipe seeds localized HomePage, SiteConfiguration, HeroSection/HeroSlide, AboutSection, ProductShowcaseSection, ContactSection, Product, ProductSpecification, ProductFaq, and related content. However, page section composition and menu content must be treated as CMS-managed data, not inferred from frontend constants.
+
+### Implementation plan and architecture constraints
+- Make Orchard's configured culture and localized Content Items the authority for locale/content. Culture selection must be persisted/recognized server-side using Orchard's Culture Picker/Localization middleware, not maintained as an independent React translation state.
+- Ensure the public renderer consumes localized Orchard content through the server's GraphQL API (or a narrowly scoped server-side adapter only if the Orchard 3.0.1 GraphQL schema/runtime requires it); do not introduce a parallel translation dictionary or content database in Next.js.
+- Keep Next.js static presentation-only if it can safely consume runtime same-origin CMS data; do not pretend static build-time data is live CMS content. If runtime delivery cannot be made reliable under the current static-export hosting model, document the blocker and propose the smallest architecture correction rather than silently duplicating translations.
+- Ensure fa/en/ar direction and document language are derived from the server-selected culture; language switcher options/labels and navigation are delivered by Orchard content/settings.
+- Extend Recipe/validator only where the source audit proves missing CMS-owned localization/menu/page composition definitions. Keep SQL operational/CRM data untouched.
+- Do not execute Recipe, alter a tenant/database, or apply EF migrations in this task. Runtime validation requires an authorized disposable Orchard tenant.
+- Build/typecheck/Recipe structural validation must be run where the available environment permits; report exact limitations and never claim runtime verification without it.
+
+### Baseline source findings
+- MyWebApp/Frontend/app/page.tsx: hard-coded fa/en copy, local useState language switch, bilingual slide/product shape, two fallback slides, and multiple hard-coded labels/content; legacy REST calls remain.
+- MyWebApp/Frontend/app/layout.tsx: hard-coded Persian RTL root html.
+- MyWebApp/Frontend/next.config.ts: output=export; ASP.NET host builds and copies static assets.
+- MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppLandingSite.recipe.json: Orchard localization features and fa/en/ar localized seed items are present.
