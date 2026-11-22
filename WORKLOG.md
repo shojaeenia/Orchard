@@ -185,3 +185,24 @@
 - .NET compilation exposed two model/API issues: a List<string>/string[] null-coalescing type mismatch in survey question option validation, and the nullable legacy customer foreign key had been applied to CustomerFeedback instead of SurveyResponse.
 - Corrected the collection fallback, restored CustomerFeedback's required CustomerProfile relationship, and made only the legacy-compatible SurveyResponse.CustomerProfileId nullable to preserve old anonymous rows while the new API still requires an authenticated CustomerProfile.
 - The latest code correction is committed separately; its CI result is pending. The previous failing run is not represented as a successful build.
+
+
+## 2026-11-22 — CRM/Squadfree CI passed; begin pre-runtime audit
+
+### CI result
+- GitHub Actions run #8: https://github.com/shojaeenia/Orchard/actions/runs/44987397850
+- Head commit: `d01fa0df18e0d317bff4ffd7ec87bfce269248f8`.
+- Overall conclusion: `success`.
+- Confirmed successful steps: npm install, TypeScript validation, Next.js static build, static asset staging, .NET restore, .NET solution build, ASP.NET publish and published DLL verification.
+- This confirms compile/static-publish validation only; it does not prove Orchard tenant runtime behavior, Recipe import, browser behavior, or database migration correctness.
+
+### Next work batch — pre-runtime safety audit
+1. Review the customer survey endpoint authorization, customer/order ownership checks and validation against the final entity/DbContext mapping.
+2. Review the initial and incremental SQL migrations against the actual model, including pre-existing survey constraints, nullable legacy relationships and foreign keys.
+3. Verify OrchardCore.Users activation path for an existing tenant and ensure the upgrade Recipe is safe to run once.
+4. Record any discovered blockers before proposing a test-database migration. No tenant or database has been modified in this batch.
+
+### Guardrails
+- Do not run SQL migrations or import Recipes into a live/unknown tenant.
+- Do not claim runtime verification based on CI.
+- ModelSnapshot is still not present in the destination tree and remains an explicit verification blocker.
