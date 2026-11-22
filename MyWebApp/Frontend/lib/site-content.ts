@@ -42,7 +42,7 @@ export async function loadSiteContent(): Promise<SiteContent> {
   const culture = (supported.includes(requested) ? requested : "fa") as SiteContent["culture"];
   const query = `query SitePageContent($culture: String!) {
     siteConfiguration(where: { localization: { culture: $culture } }) {
-      ${fields.join("\\n      ")}
+      ${fields.join(" ")}
     }
   }`;
   const response = await fetch("/api/graphql", {
