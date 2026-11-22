@@ -92,14 +92,14 @@ export default function ProductsPage() {
   ), [products, category, search]);
 
   const switchCulture = () => {
-    const target = culture === "fa" ? "en" : "fa";
+    const target = culture === "fa" ? "en" : culture === "en" ? "ar" : "fa";
     window.location.href = `/RedirectToLocalizedContent?targetculture=${encodeURIComponent(target)}&contentItemUrl=%2Fproducts%2F`;
   };
 
   return <main className="products-page" dir={rtl ? "rtl" : "ltr"}>
     <header className="main-header"><div className="container nav-inner">
       <a className="brand" href="/"><span className="brand-mark">N</span><span>{content?.brandName || ""}</span></a>
-      <div className="nav-actions"><button className="language" onClick={switchCulture}>{culture === "fa" ? "EN" : "فا"}</button><a className="login-link" href="/">{content?.navHome || ""}</a></div>
+      <div className="nav-actions"><button className="language" onClick={switchCulture}>{culture === "fa" ? "EN" : culture === "en" ? "AR" : "فا"}</button><a className="login-link" href="/">{content?.navHome || ""}</a></div>
     </div></header>
     <section className="section products-section"><div className="container">
       <span className="eyebrow">{content?.catalogEyebrow || ""}</span>
