@@ -436,6 +436,6 @@
 - **گزارش:** پاسخ GraphQL معتبر است، اما صفحه اصلی محتوای دریافتی را نمایش نمی‌دهد.
 - **تشخیص:** در نبود `siteConfiguration`، دسترسی مستقیم به `config.headerMenu` باعث توقف زنجیره پردازش می‌شود؛ `.catch(()=>{})` خطا را مخفی می‌کند و مانع نگاشت HeroSlide و سایر مجموعه‌ها می‌شود.
 - [x] TASK-126 — بررسی Work Log، Tracker و مسیر دریافت/نگاشت داده در `Frontend/app/page.tsx`؛ علت توقف مشخص شد.
-- [ ] TASK-127 — اصلاح دسترسی اختیاری به SiteConfiguration و مستقل‌کردن نگاشت داده‌های Hero/Product/Testimonial از تنظیمات و منو.
-- [ ] TASK-128 — اعتبارسنجی استاتیک/TypeScript و ثبت نتیجه؛ آزمون runtime روی Tenant و مرورگر مقصد.
+- [x] TASK-127 — اصلاح دسترسی اختیاری به SiteConfiguration؛ نبود تنظیمات/منو دیگر مانع نگاشت مستقل Hero/Product/Testimonial نمی‌شود. خطاهای HTTP و پردازش نیز در Console ثبت می‌شوند.
+- [ ] TASK-128 — GitHub Actions run `45039082221` در زمان ثبت، در حال اجرا بود؛ تأیید Build و آزمون runtime روی Tenant/مرورگر مقصد باقی است.
 - **مرزبندی:** هیچ تغییری در GraphQL schema/query، OrchardCore، Recipe، Localization سمت سرور یا دیتابیس موردنظر نیست.
