@@ -1263,6 +1263,17 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش اسلاید",
+                  "Position": "18"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -1883,6 +1894,17 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "امتیاز",
                   "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش نظر",
+                  "Position": "5"
                 },
                 "TextFieldSettings": {}
               }
