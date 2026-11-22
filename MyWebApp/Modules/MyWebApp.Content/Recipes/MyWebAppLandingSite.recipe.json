@@ -2506,7 +2506,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "خلاصه",
-                  "Position": "1"
+                  "Position": "3"
                 },
                 "TextFieldSettings": {}
               }
@@ -2517,7 +2517,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "توضیحات کامل",
-                  "Position": "2"
+                  "Position": "4"
                 },
                 "TextFieldSettings": {}
               }
@@ -2528,7 +2528,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "برچسب",
-                  "Position": "3"
+                  "Position": "5"
                 },
                 "TextFieldSettings": {}
               }
@@ -2539,7 +2539,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "ترتیب نمایش",
-                  "Position": "4"
+                  "Position": "6"
                 },
                 "TextFieldSettings": {}
               }
@@ -2550,7 +2550,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "دسته‌بندی",
-                  "Position": "5"
+                  "Position": "7"
                 },
                 "ContentPickerFieldSettings": {
                   "Multiple": false,
@@ -2566,7 +2566,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "تصویر پیش‌فرض محصول",
-                  "Position": "6"
+                  "Position": "8"
                 },
                 "MediaFieldSettings": {
                   "Required": false,
@@ -2584,7 +2584,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "آلبوم تصاویر محصول",
-                  "Position": "7"
+                  "Position": "9"
                 },
                 "MediaFieldSettings": {
                   "Required": false,
@@ -2602,7 +2602,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "مشخصات فنی با ترتیب دلخواه",
-                  "Position": "8"
+                  "Position": "10"
                 },
                 "ContentPickerFieldSettings": {
                   "Multiple": true,
@@ -2618,7 +2618,7 @@
               "Settings": {
                 "ContentPartFieldSettings": {
                   "DisplayName": "پرسش‌های متداول محصول با ترتیب دلخواه",
-                  "Position": "9"
+                  "Position": "11"
                 },
                 "ContentPickerFieldSettings": {
                   "Multiple": true,
