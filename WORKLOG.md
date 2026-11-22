@@ -230,3 +230,19 @@
   - `df2f08029ae66cf92bbd0548f770d373de6fb0a7` (survey input validation)
 - CI run #12 is validating the migration change: https://github.com/shojaeenia/Orchard/actions/runs/44991310729. Final result is pending at this log update.
 - Remaining blockers: no EF ModelSnapshot; no database preflight for existing orphan SurveyAnswers; no test SQL Server/tenant runtime access. Migration has not been executed.
+
+
+## 2026-11-22 — Admin route returns HTTP 404 (investigation opened)
+
+### User report
+- The local Orchard administration URL `https://localhost:56495/Admin` does not open and returns HTTP 404.
+- This is a distinct symptom from the earlier missing `UserManager<IUser>` service error; the two issues must be diagnosed separately.
+
+### Initial source inspection
+- The ASP.NET host calls `builder.Services.AddOrchardCms()` and `app.UseOrchardCore()`.
+- The landing-site recipe's feature step lists `OrchardCore.Users`, but a recipe declaration alone does not prove that the recipe was imported or that the feature is enabled in the currently running tenant.
+- No code change or database operation has been made for this report.
+
+### Investigation status
+- Pending: establish whether the application has completed Orchard setup, which tenant is receiving the request, whether the Admin feature is enabled, and whether the local process is serving the expected project/port.
+- Next: inspect the host configuration, module manifest, setup/tenant configuration and recipe activation path before proposing any code or database changes.
