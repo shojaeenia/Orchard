@@ -1616,6 +1616,138 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "ExperienceLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ExperienceLabel",
+                  "Position": "150"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AdminLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AdminLabel",
+                  "Position": "151"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AccountLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AccountLabel",
+                  "Position": "152"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrderHistoryLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrderHistoryLabel",
+                  "Position": "154"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProductDetailsLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProductDetailsLabel",
+                  "Position": "155"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FooterManagementLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "FooterManagementLabel",
+                  "Position": "156"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "BackToTopLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "BackToTopLabel",
+                  "Position": "157"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MenuLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MenuLabel",
+                  "Position": "158"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TestimonialsTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "TestimonialsTitle",
+                  "Position": "159"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProductsEmpty",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProductsEmpty",
+                  "Position": "160"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TestimonialsEmpty",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "TestimonialsEmpty",
+                  "Position": "161"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "WorkTogetherLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "WorkTogetherLabel",
+                  "Position": "162"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -2944,6 +3076,42 @@
             },
             "XUrl": {
               "Text": ""
+            },
+            "ExperienceLabel": {
+              "Text": "سال تجربه و اعتماد"
+            },
+            "AdminLabel": {
+              "Text": "مدیریت"
+            },
+            "AccountLabel": {
+              "Text": "حساب کاربری"
+            },
+            "OrderHistoryLabel": {
+              "Text": "پیگیری سفارش و توضیحات"
+            },
+            "ProductDetailsLabel": {
+              "Text": "جزئیات محصول"
+            },
+            "FooterManagementLabel": {
+              "Text": "مدیریت سایت"
+            },
+            "BackToTopLabel": {
+              "Text": "بازگشت به بالا"
+            },
+            "MenuLabel": {
+              "Text": "منو"
+            },
+            "TestimonialsTitle": {
+              "Text": "آنچه مشتریان درباره تجربه خود می‌گویند"
+            },
+            "ProductsEmpty": {
+              "Text": "محصولات پس از انتشار در مدیریت محتوا در این بخش نمایش داده می‌شوند."
+            },
+            "TestimonialsEmpty": {
+              "Text": "دیدگاه‌های تأییدشده مشتریان پس از انتشار در این بخش نمایش داده می‌شوند."
+            },
+            "WorkTogetherLabel": {
+              "Text": "بیایید با هم همکاری کنیم"
             }
           }
         },
@@ -3488,6 +3656,42 @@
             },
             "XUrl": {
               "Text": ""
+            },
+            "ExperienceLabel": {
+              "Text": "Years of experience"
+            },
+            "AdminLabel": {
+              "Text": "Administration"
+            },
+            "AccountLabel": {
+              "Text": "My account"
+            },
+            "OrderHistoryLabel": {
+              "Text": "Order history & feedback"
+            },
+            "ProductDetailsLabel": {
+              "Text": "Product details"
+            },
+            "FooterManagementLabel": {
+              "Text": "Site management"
+            },
+            "BackToTopLabel": {
+              "Text": "Back to top"
+            },
+            "MenuLabel": {
+              "Text": "Menu"
+            },
+            "TestimonialsTitle": {
+              "Text": "Customer experiences"
+            },
+            "ProductsEmpty": {
+              "Text": "Products will appear here once published in the CMS."
+            },
+            "TestimonialsEmpty": {
+              "Text": "Approved customer testimonials will appear here once published."
+            },
+            "WorkTogetherLabel": {
+              "Text": "LET'S WORK TOGETHER"
             }
           }
         },
@@ -4032,6 +4236,42 @@
             },
             "XUrl": {
               "Text": ""
+            },
+            "ExperienceLabel": {
+              "Text": "سنوات من الخبرة والثقة"
+            },
+            "AdminLabel": {
+              "Text": "الإدارة"
+            },
+            "AccountLabel": {
+              "Text": "حسابي"
+            },
+            "OrderHistoryLabel": {
+              "Text": "سجل الطلبات والملاحظات"
+            },
+            "ProductDetailsLabel": {
+              "Text": "تفاصيل المنتج"
+            },
+            "FooterManagementLabel": {
+              "Text": "إدارة الموقع"
+            },
+            "BackToTopLabel": {
+              "Text": "العودة إلى الأعلى"
+            },
+            "MenuLabel": {
+              "Text": "القائمة"
+            },
+            "TestimonialsTitle": {
+              "Text": "آراء العملاء وتجاربهم"
+            },
+            "ProductsEmpty": {
+              "Text": "ستظهر المنتجات هنا بعد نشرها في إدارة المحتوى."
+            },
+            "TestimonialsEmpty": {
+              "Text": "ستظهر آراء العملاء المعتمدة هنا بعد نشرها."
+            },
+            "WorkTogetherLabel": {
+              "Text": "لنعمل معاً"
             }
           }
         },
