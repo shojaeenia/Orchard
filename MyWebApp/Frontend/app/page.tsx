@@ -12,7 +12,7 @@ export default function HomePage(){
  const rtl=language==="fa"||language==="ar",slide=slides[activeSlide]||emptySlide;
  const t={nav:[settings?.navHome||"",settings?.navAbout||"",settings?.navServices||"",settings?.navProducts||"",settings?.navTestimonials||"",settings?.navContact||""],heroCta:settings?.heroCta||"",about:settings?.about||"",aboutTitle:settings?.aboutTitle||"",aboutText:settings?.aboutText||"",products:settings?.products||"",productsTitle:settings?.productsTitle||"",contact:settings?.contact||"",contactTitle:settings?.contactTitle||"",contactText:settings?.contactText||"",send:settings?.send||"",more:settings?.more||"",aboutFeature1:settings?.aboutFeature1||"",aboutFeature2:settings?.aboutFeature2||"",feature1:settings?.feature1||"",feature2:settings?.feature2||"",cta:settings?.cta||"",ctaText:settings?.ctaText||"",footer:settings?.footerText||"",messageSent:settings?.messageSent||"",messageError:settings?.messageError||""};
  useEffect(()=>{
-  fetch("/api/site/culture",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(async(culture:CultureResponse|null)=>{
+  fetch("/api/site/culture?pathCulture="+encodeURIComponent(window.location.pathname.split("/").filter(Boolean)[0]||""),{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(async(culture:CultureResponse|null)=>{
     if(!culture)return;
     const selected=(culture.culture||"fa").split("-")[0] as "fa"|"en"|"ar";
     setLanguage(selected);
