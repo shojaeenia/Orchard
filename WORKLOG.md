@@ -114,3 +114,19 @@
 - Transfer the independent `NewCms/` tree into `MyWebApp/Frontend/`.
 - Preserve static export configuration and check all paths/API base assumptions against the sibling Server host.
 - Exclude the legacy `MyWebApp/frontend/` tree.
+
+
+## 2026-11-22 — NewCms frontend transfer committed
+
+### Completed transfer
+- Destination commit: `5ba82f308eee0ed019c5d96ac98dbed51cee5661`.
+- Verified the previous backend/module commit and this frontend commit are on `main`.
+- Transferred all 16 tracked files from source `NewCms/` to destination `MyWebApp/Frontend/`, including all public/customer pages, `/management/`, shared layout/styles, Next.js config, package manifest, TypeScript config, README and safe environment example.
+- The legacy `MyWebApp/frontend/` source tree was not copied.
+- No package lock exists in the source NewCms tree. Adjusted the host project target from `npm ci` to `npm install` so the frontend build does not fail solely due to a missing lockfile.
+
+### Next verification stage
+- Add CI for Next.js typecheck/static export and .NET restore/build.
+- Review API path/origin assumptions and frontend export settings.
+- Verify the final repository tree and inspect build logs before claiming compilation success.
+- No database migration has been executed.
