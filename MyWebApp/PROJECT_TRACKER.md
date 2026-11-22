@@ -308,3 +308,17 @@
 - [x] TASK-118 — افزودن reference پکیج GraphQL ContentManagement نسخه 3.0.1 و اصلاح namespace؛ commitهای `8da3ae8` و `c5da265`.
 - [ ] TASK-119 — Build هنوز تأیید نشده؛ Workflow run قابل‌مشاهده‌ای برای commit اصلاح برنگشت و اجرای محلی dotnet build در این محیط ممکن نبود. متن کامل ۱۴ هشدار برای تحلیل لازم است.
 - **ایمنی:** هیچ Tenant، Recipe، دیتابیس یا Migration تغییر نمی‌کند.
+
+
+## Request log — 2026-11-22
+
+### REQ-020 — انتقال Localization و زبان‌بندی به OrchardCore
+- **درخواست:** اجرای اصل معماری توافق‌شده؛ OrchardCore مالک انتخاب Culture، ترجمه‌ها، محتوای چندزبانه و ترتیب/چیدمان صفحه باشد و Next.js فقط Renderer/Theme باقی بماند.
+- **وضعیت:** In Progress — ممیزی انجام و Work Log پیش از تغییر ثبت شد؛ پیاده‌سازی مرحله‌ای در حال انجام است.
+- [x] TASK-120 — خواندن Work Log/Tracker و ممیزی Recipe، صفحه اصلی Next.js، layout و مدل فعلی Localization.
+- [ ] TASK-121 — تکمیل تنظیمات/مدل محتوای Orchard برای زبان‌های پشتیبانی‌شده، برچسب‌های UI و منوی چندزبانه؛ Recipe و validator.
+- [ ] TASK-122 — حذف state مستقل انتخاب زبان در Next.js و اتصال Language Picker به مسیر استاندارد ContentCulturePicker در Orchard؛ lang/dir فقط از Culture سرور مشتق شود.
+- [ ] TASK-123 — انتقال محتوای عمومی و UI labels از ثابت‌های Next.js به داده‌های localized Orchard و مصرف آن از GraphQL؛ حفظ Next به‌عنوان renderer بدون فرهنگ لغت موازی.
+- [ ] TASK-124 — typecheck/build و اعتبارسنجی ساختاری Recipe؛ آزمون واقعی GraphQL و Culture Picker روی Tenant آزمایشی پس از فراهم‌شدن Tenant.
+- **محدودیت معماری فعلی:** Frontend روی Next.js 15 با static export میزبانی می‌شود؛ runtime GraphQL باید از همان ASP.NET/Orchard origin مصرف شود. Recipe و Query باید با schema واقعی Orchard 3.0.1 در Tenant بررسی شوند.
+- **ایمنی:** هیچ Tenant، دیتابیس، Migration یا داده عملیاتی تغییر نمی‌کند.
