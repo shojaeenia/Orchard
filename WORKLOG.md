@@ -112,3 +112,13 @@
 - بررسی مستندات و سورس Orchard Core 3.0.1 نشان داد namespace صحیح نوع `OrchardCore.ContentManagement.GraphQL.Options` است و پیاده‌سازی آن در پکیج `OrchardCore.ContentManagement.GraphQL` قرار دارد؛ ارجاع فعلی `OrchardCore.Apis.GraphQL` به‌تنهایی برای این نوع کافی نیست.
 - دامنه اصلاح برنامه‌ریزی‌شده: افزودن package reference نسخه همسان 3.0.1 و اصلاح using؛ بدون تغییر Recipe، Tenant، دیتابیس یا Migration.
 - وضعیت آزمون پیش از اصلاح: فقط خطای گزارش‌شده توسط کاربر در دسترس است؛ build محلی در محیط این اتصال اجرا نشده است.
+
+
+### اصلاح کد — 2026-11-22
+- سورس رسمی Orchard Core نشان داد namespace نوع `GraphQLContentOptions` برابر `OrchardCore.ContentManagement.GraphQL.Options` است؛ namespace قبلی `OrchardCore.Apis.GraphQL` اشتباه بود.
+- در `MyWebApp.Content.csproj` پکیج `OrchardCore.ContentManagement.GraphQL` با نسخه دقیق 3.0.1 اضافه شد؛ پکیج `OrchardCore.Apis.GraphQL` نیز حفظ شد.
+- `Startup.cs` با using صحیح اصلاح شد و پیکربندی مخفی‌سازی `ContactMessage` از GraphQL بدون تغییر باقی ماند.
+- Commitها: Startup `8da3ae8797fd327fc130ddc7162d6014b0492a8b`؛ csproj `c5da265b1aeb34ac91bbad1a8357f0e83dccfecd`.
+- تأیید Build هنوز انجام نشده است: اتصال GitHub در این محیط امکان اجرای dotnet build ندارد و برای commit اصلاح نیز Workflow run قابل‌مشاهده‌ای برنگشت. بنابراین خطای CS0246 از نظر منبع اصلاح شده، اما نتیجه Build باید روی سیستم توسعه تأیید شود.
+- ۱۴ هشدار پروژه اصلی از گزارش فعلی قابل تشخیص نیستند؛ برای تحلیل دقیق باید متن کامل Warningها (کد، فایل و شماره خط) ارائه شود.
+- هیچ تغییری در Recipe، Tenant، SQL Server، دیتابیس یا Migration انجام نشد.
