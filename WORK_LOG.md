@@ -224,3 +224,12 @@ No SQL table, row, or migration was deleted or modified during this work.
 - بررسی ساختاری: 16 Content Type، صفر Content Item در Recipe تنظیمات، 20 آیتم در Recipe داده، تنها فرهنگ fa، بدون Content Type فاقد داده نمونه (به‌جز ContactMessage عملیاتی)، بدون ارجاع شکسته و HomeRoute منطبق با HomePage فارسی.
 - اجرای Node validator، Import روی Tenant واقعی، GraphQL runtime و آزمون مرورگر در این نشست انجام نشده‌اند؛ این موارد پس از checkout و اجرای محیط پروژه باید تأیید شوند.
 - **ترتیب اجرا:** `MyWebAppContentSettings` سپس `MyWebAppTestDataFa`. اجرای Recipe دوم بدون Recipe اول پشتیبانی نمی‌شود.
+
+
+## 2026-11-22 — REQ-027: رفع خطای ساخت GraphQL Schema در OrchardCore
+
+- **گزارش:** درخواست GraphQL مربوط به SiteConfiguration با خطای HTTP/سرور و StackTrace شامل `ContentFieldsProvider.GetField` و `ArgumentNullException (key)` شکست می‌خورد.
+- **بررسی پیش از تغییر:** Work Log و Project Tracker مرور شدند. Recipe تنظیمات محتوا بررسی شد؛ 79 فیلد جدید Text در SiteConfiguration فاقد خاصیت الزامی `FieldName` بودند. همه این موارد از نوع `TextFieldSettings` هستند.
+- **علت ریشه‌ای:** OrchardCore هنگام ساخت GraphQL schema برای فیلدهای Content Part به نام فیلد (FieldName) نیاز دارد؛ مقدار null باعث شکست SchemaService قبل از اجرای Query می‌شود.
+- **برنامه اصلاح:** مقدار `FieldName: TextField` به هر 79 تعریف اضافه شود؛ Validator برای جلوگیری از تکرار این نقص سخت‌گیرانه شود؛ JSON و تعداد/ساختار فیلدها پس از تغییر دوباره بررسی شود.
+- **محدودیت:** تا قبل از این اصلاح، خطا از ساخت Schema بوده و نه از فیلدهای Query یا Culture=fa.
