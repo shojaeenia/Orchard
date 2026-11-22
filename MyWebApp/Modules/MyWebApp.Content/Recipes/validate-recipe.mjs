@@ -24,6 +24,15 @@ const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
 for (const name of ["HomePage","SiteConfiguration","SiteMenuItem","HeroSection","HeroSlide","AboutSection","ProductShowcaseSection","GallerySection","TestimonialsSection","ContactSection","ProductCategory","Product","ProductSpecification","ProductFaq","Testimonial","ContactMessage"]) {
   assert(typeNames.has(name), `Missing Content Type: ${name}`);
 }
+const allFieldDefinitions = (definitions.ContentParts ?? []).flatMap(part =>
+  (part.ContentPartFieldDefinitionRecords ?? []).map(field => ({ part: part.Name, ...field }))
+);
+for (const field of allFieldDefinitions) {
+  assert.equal(typeof field.FieldName, "string", `FieldName is missing: ${field.part}.${field.Name}`);
+  assert(field.FieldName.length > 0, `FieldName is empty: ${field.part}.${field.Name}`);
+  assert(field.Settings?.[`${field.FieldName}Settings`] !== undefined,
+    `Missing matching ${field.FieldName}Settings: ${field.part}.${field.Name}`);
+}
 const contentSteps = testData.steps ?? [];
 assert.equal(contentSteps.length, 1, "Test-data recipe must contain only the content step");
 assert.equal(contentSteps[0].name, "content");
