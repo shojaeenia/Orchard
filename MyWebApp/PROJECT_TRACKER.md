@@ -471,7 +471,7 @@
 
 ## REQ-028 — تکمیل سه اسلاید Hero در Recipe داده آزمایشی فارسی
 - [x] TASK-142 — بررسی Work Log، Tracker، Recipe داده فارسی و Content Definition نسخه فعلی؛ علت تعداد یک اسلاید مشخص شد.
-- [ ] TASK-143 — افزودن دو HeroSlide فارسی با شناسه یکتا و اتصال هر سه اسلاید به HeroSection.
-- [ ] TASK-144 — تقویت Validator برای کنترل سه اسلاید، نوع Content Item و DisplayOrder.
-- [ ] TASK-145 — اعتبارسنجی JSON و سازگاری استاتیک Recipe با Content Definition؛ اجرای Node/CI و Import واقعی Tenant در صورت دسترسی.
+- [x] TASK-143 — افزودن دو HeroSlide فارسی با شناسه یکتا و اتصال هر سه اسلاید به HeroSection.
+- [x] TASK-144 — تقویت Validator برای کنترل سه اسلاید، نوع Content Item و DisplayOrder.
+- [x] TASK-145 — اعتبارسنجی ساختاری JSON و سازگاری استاتیک با Content Definition؛ اجرای Node/CI و Import واقعی Tenant همچنان pending است.
 - **قید:** Recipe تنظیمات/تعریف محتوا و سایر 19 داده آزمایشی موجود دست‌نخورده می‌مانند؛ هیچ داده‌ای از Tenant حذف نمی‌شود.
