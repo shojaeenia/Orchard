@@ -52,7 +52,7 @@ public static class OrchardContentManagementEndpoints
         admin.MapGet("/items/{contentType}", async (
             string contentType,
             [FromServices] IContentDefinitionManager definitions,
-            [FromServices] ISession session) =>
+            [FromServices] YesSql.ISession session) =>
         {
             if (!await IsKnownTypeAsync(definitions, contentType))
                 return Results.NotFound(new { error = "نوع محتوای درخواستی در OrchardCore تعریف نشده است." });
