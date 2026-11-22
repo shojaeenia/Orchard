@@ -32,7 +32,7 @@ const fieldValue = (field: FieldDefinition): any => {
     case "LinkField": return { Url: "", Text: "" };
     case "MediaField": return { Paths: [], MediaTexts: [] };
     case "ContentPickerField": return { ContentItemIds: [] };
-    default: return {};
+    default: return null;
   }
 };
 
