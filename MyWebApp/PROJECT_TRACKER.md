@@ -411,5 +411,8 @@
 - **تشخیص مستند به پاسخ Tenant:** 213 خطای GraphQL؛ 106 مورد `Cannot query field 'text' on type 'String'` و خطاهای متناظر `SCALAR_LEAFS` برای فیلدهای متنی. همچنین `sku` روی نوع `Product` تعریف نشده است.
 - **اصلاح برنامه‌ریزی‌شده:** حذف زیرانتخاب `{ text }` از همه فیلدهای Scalar؛ حذف `sku`؛ تغییر mapper/helper برای مصرف String مستقیم، با حفظ سازگاری backward برای آبجکت دارای `text`. Selection مربوط به فایل‌های رسانه‌ای چون در پاسخ ارسالی خطا نداشته، تغییر داده نمی‌شود.
 - **وضعیت:** In Progress؛ اصلاح سورس و بررسی استاتیک بعد از ثبت این لاگ انجام می‌شود.
-- [ ] TASK-096 — اصلاح Query و mapping صفحه اصلی بر اساس Schema گزارش‌شده.
+- [x] TASK-096 — اصلاح Query و mapping صفحه اصلی بر اساس Schema گزارش‌شده.
 - [ ] TASK-097 — اجرای Build/CI و تست Query در Tenant واقعی؛ نیازمند اجرای کاربر/محیط متصل.
+
+- [x] TASK-096 — Query و mapping صفحه اصلی اصلاح شد؛ commit: `7d4d796d499a23f82a67c3117c77e3ec8d8ab238`.
+- [ ] TASK-097 — Build/CI و اجرای Query روی Tenant واقعی؛ هنوز انجام نشده است.
