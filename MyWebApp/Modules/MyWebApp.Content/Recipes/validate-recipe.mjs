@@ -49,6 +49,20 @@ assert.equal(fieldByKey("Product", "Faqs")?.FieldName, "ContentPickerField");
 const forbidden = new Set(["ImageUrl", "MediaUrl", "PosterUrl", "GalleryJson", "ImagesJson", "ImageUrlsJson"]);
 for (const field of fields) assert(!forbidden.has(field.Name), `Manual media URL field is forbidden: ${field.part}.${field.Name}`);
 
+const siteConfigurationPart = definitions.ContentParts.find(x => x.Name === "SiteConfiguration");
+const requiredUiFields = [
+  "NavHome", "NavAbout", "NavServices", "NavProducts", "NavTestimonials", "NavContact",
+  "HeroCta", "AboutTitle", "AboutText", "ServicesTitle", "Service1Title", "Service1Text",
+  "Service2Title", "Service2Text", "Service3Title", "Service3Text", "Service4Title", "Service4Text",
+  "ProductsTitle", "ContactTitle", "ContactText", "Send", "More", "Cta", "CtaText",
+  "MessageSent", "MessageError", "NamePlaceholder", "EmailPlaceholder", "PhonePlaceholder",
+  "SubjectPlaceholder", "MessagePlaceholder"
+];
+for (const fieldName of requiredUiFields) {
+  assert(siteConfigurationPart?.ContentPartFieldDefinitionRecords?.some(x => x.Name === fieldName),
+    `SiteConfiguration is missing CMS-owned UI label: ${fieldName}`);
+}
+
 const content = steps.find(x => x.name === "content")?.Data ?? [];
 const ids = new Set(content.map(x => x.ContentItemId));
 assert.equal(ids.size, content.length, "Duplicate ContentItemId in seed content");
@@ -70,6 +84,19 @@ content.forEach(item => visit(item));
 
 const locales = new Set(content.map(x => x.LocalizationPart.Culture));
 for (const culture of ["fa", "en", "ar"]) assert(locales.has(culture), `Missing seed locale: ${culture}`);
+for (const config of content.filter(x => x.ContentType === "SiteConfiguration")) {
+  const menuIds = config.SiteConfiguration?.HeaderMenu?.ContentItemIds ?? [];
+  assert.equal(menuIds.length, 6, `Expected six CMS-managed navigation items for ${config.LocalizationPart.Culture}`);
+  for (const id of menuIds) {
+    const menu = content.find(x => x.ContentItemId === id);
+    assert.equal(menu?.ContentType, "SiteMenuItem", `Invalid navigation reference: ${id}`);
+    assert.equal(menu?.LocalizationPart?.Culture, config.LocalizationPart.Culture, "Navigation culture must match site configuration");
+  }
+  for (const fieldName of requiredUiFields) {
+    assert(config.SiteConfiguration?.[fieldName]?.Text, `Missing localized UI text ${fieldName} for ${config.LocalizationPart.Culture}`);
+  }
+}
+
 for (const item of content.filter(x => x.ContentType === "Product")) {
   const refs = item.Product?.Faqs?.ContentItemIds ?? [];
   assert(refs.length > 0, `Product has no FAQ references: ${item.ContentItemId}`);
