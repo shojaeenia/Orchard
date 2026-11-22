@@ -58,3 +58,11 @@ No SQL table, row, or migration was deleted or modified during this work.
 - Added `MyWebApp/DATA_MIGRATION_AUDIT.md` with table-by-table dependency findings and a safe migration sequence.
 - CI observation: the first .NET build reported an ambiguous `ISession` reference in the new endpoint. Corrected it to `YesSql.ISession`. The subsequent run `45012650974` passed TypeScript validation and static frontend build; .NET build was still running at the last check.
 - **Still blocked:** no target SQL Server connection or database backup was supplied to this repository session, so live row counts, content import, runtime API tests, and destructive table cleanup cannot be performed safely.
+
+
+### CI verification — 2026-11-22
+- The CI run for commit `fa548dcd6834d183cd7019d7fbdff2a1b40f6de3` completed successfully: TypeScript validation, static Next.js build, .NET solution build, ASP.NET publish, idempotent EF migration script generation, and publish-output verification all passed. Run: https://github.com/shojaeenia/Orchard/actions/runs/45012820525.
+- The prior build exposed that `ContactStatusRequest` was removed with the retired allowlist block even though the contact-message status endpoint still uses it. Restored the record; the successful run above includes this correction.
+- After restoring the temporary SQL order-catalog controls in the navigation, CI run `45012945036` had also passed TypeScript validation and static frontend build at the time of this log update; its .NET steps were still running. The change was limited to the frontend navigation.
+- A read-only SQL audit query was added at `MyWebApp/Data/Migrations/20261122_LegacyContentTableAudit.sql`; it reports table row counts and foreign-key dependencies without modifying the database.
+- No production database, Orchard Tenant, or live SQL data was accessed. No destructive SQL migration was created or executed.
