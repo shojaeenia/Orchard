@@ -58,7 +58,7 @@ const requiredUiFields = [
   "MessageSent", "MessageError", "NamePlaceholder", "EmailPlaceholder", "PhonePlaceholder",
   "SubjectPlaceholder", "MessagePlaceholder", "ExperienceLabel", "AdminLabel", "AccountLabel",
   "LoginLabel", "OrderHistoryLabel", "ProductDetailsLabel", "FooterManagementLabel", "BackToTopLabel",
-  "MenuLabel", "TestimonialsTitle", "ProductsEmpty", "TestimonialsEmpty", "WorkTogetherLabel",
+  "MenuLabel", "TestimonialsTitle", "ProductsEmpty", "TestimonialsEmpty", "WorkTogetherLabel", "ExperienceYears",
   "Phone", "Email", "Address"
 ];
 for (const fieldName of requiredUiFields) {
