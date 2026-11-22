@@ -149,3 +149,26 @@
 - No successful .NET build is claimed yet.
 - No EF ModelSnapshot has been generated.
 - No SQL migration or Recipe import has been run.
+
+
+## 2026-11-22 — User-reported Orchard runtime and UX/CRM corrections
+
+### Reported issues and requested outcomes
+- Runtime exception: `No service for type OrchardCore.Users.Services.IUserService has been registered` when invoking an authentication endpoint.
+- Clarify and correct the Orchard Core Users feature/module activation and tenant-scoped service registration; do not paper over the exception by registering an incomplete fake `IUserService`.
+- Customer surveys must be CRM customer-experience instruments, not anonymous/public text polls: tie surveys and responses to customer/order context, support standard question types and structured answer choices/scales, and include recognizable CRM metrics such as NPS, CSAT and CES.
+- Main navigation must remain sticky/fixed while scrolling; the top information strip should appear at the top and scroll away. On scroll, use a transparent-light navigation treatment.
+- Every major homepage section must support a configurable/minimum viewport height equivalent to `min-height: 100vh`.
+- Visual direction must follow the supplied BootstrapMade Squadfree reference rather than the prior generic NewCms styling; inspect and redesign the visual system, layout, typography, navigation and section composition accordingly.
+
+### Work sequence
+1. Inspect current Orchard module/recipe feature configuration, authentication endpoints and tenant setup.
+2. Correct feature activation and add a safe startup/health validation so missing Users services are caught before endpoint invocation.
+3. Redesign CRM survey domain/API/admin/customer UI with structured question types and customer-scoped response context.
+4. Refine sticky navigation/top strip/transparent-light scroll state and section viewport-height controls.
+5. Rework homepage styling/layout to align with Squadfree reference while retaining existing bilingual content and API-backed data.
+6. Update tracker and verify CI; never claim build/runtime success until the workflow confirms it. Do not apply SQL migrations to a live database.
+
+### Current state before changes
+- Re-read current destination Work Log and inspected Program.cs, authentication endpoints, content module manifest/recipe, homepage, layout, package manifest and global styles.
+- No fixes have been applied yet in this task.
