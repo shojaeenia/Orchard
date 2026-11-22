@@ -305,6 +305,6 @@
 - **گزارش:** خطای CS0246 برای `GraphQLContentOptions` در `Startup.cs`؛ پروژه اصلی هم ۱۴ هشدار Build دارد.
 - **تشخیص اولیه:** namespace صحیح `OrchardCore.ContentManagement.GraphQL.Options` و package لازم `OrchardCore.ContentManagement.GraphQL` نسخه 3.0.1 است؛ package فعلی `OrchardCore.Apis.GraphQL` به‌تنهایی کافی نیست.
 - [x] TASK-117 — بررسی Work Log/Tracker و ثبت خطا پیش از تغییر.
-- [ ] TASK-118 — افزودن reference پکیج GraphQL ContentManagement نسخه 3.0.1 و اصلاح namespace.
-- [ ] TASK-119 — بررسی CI/Build ماژول و رفع خطاهای باقی‌مانده؛ هشدارهای پروژه اصلی باید جداگانه تحلیل شوند.
+- [x] TASK-118 — افزودن reference پکیج GraphQL ContentManagement نسخه 3.0.1 و اصلاح namespace؛ commitهای `8da3ae8` و `c5da265`.
+- [ ] TASK-119 — Build هنوز تأیید نشده؛ Workflow run قابل‌مشاهده‌ای برای commit اصلاح برنگشت و اجرای محلی dotnet build در این محیط ممکن نبود. متن کامل ۱۴ هشدار برای تحلیل لازم است.
 - **ایمنی:** هیچ Tenant، Recipe، دیتابیس یا Migration تغییر نمی‌کند.
