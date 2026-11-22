@@ -51,7 +51,7 @@ export default function HomePage(){
       }
       product(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        sku summary description badge displayOrder
+        summary description badge displayOrder
         primaryImage { files { url } }
       }
       testimonial(where: { localization: { culture: $culture } }) {
