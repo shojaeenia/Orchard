@@ -148,3 +148,21 @@
 - MyWebApp/Frontend/app/layout.tsx: hard-coded Persian RTL root html.
 - MyWebApp/Frontend/next.config.ts: output=export; ASP.NET host builds and copies static assets.
 - MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppLandingSite.recipe.json: Orchard localization features and fa/en/ar localized seed items are present.
+
+
+### Implementation results — REQ-020 — 2026-11-22
+
+- Canonical Orchard Recipe upgraded to `2.2.0`; retained 16 Content Types and expanded localized seed content from 30 to 48 items.
+- Extended the Orchard-owned SiteConfiguration Content Part with localized shared UI labels, contact details, social links, footer data, and the experience metric. The values are seeded independently for fa/en/ar; optional social links remain empty until configured by the site editor.
+- Seeded six SiteMenuItem Content Items for each culture and connected each localized SiteConfiguration.HeaderMenu to its matching six menu items. The navigation is now read from Orchard GraphQL rather than a hard-coded Next.js array.
+- Added `/api/site/culture` to the ASP.NET host. It reports the current request UI culture and supported UI cultures from the server's RequestLocalization feature/options and sets `Cache-Control: no-store`.
+- Replaced the homepage's local fa/en copy dictionary and local language toggle. The language picker now calls Orchard Core's ContentCulturePicker redirect route; available culture choices come from the server endpoint. The frontend only derives `lang`/`dir` presentation attributes from the server-selected culture.
+- The homepage now queries Orchard `/api/graphql` for the culture-filtered SiteConfiguration, localized HeroSlide items and Orchard MediaField files, Product items and media, and Testimonial items. Removed the homepage's legacy REST calls for hero slides, products, and site settings; removed fallback hero slides with hard-coded external image URLs.
+- Moved homepage navigation, shared UI labels, contact/social settings, services/approach copy, footer labels, form placeholders, and remaining visible homepage copy into localized Orchard SiteConfiguration fields. Next.js contains no parallel translation dictionary for the homepage.
+- Updated Recipe validator to verify localized UI fields, three culture configurations, six menu references per culture, matching menu cultures, and all ContentPicker references. Updated CI to execute the validator before frontend/.NET builds. Updated Frontend README to document Orchard-first ownership and runtime GraphQL delivery.
+- Source-level Recipe validation was independently executed in this session: JSON parsed; 16 content types; 48 unique seed items; three SiteConfiguration items; six menu references per culture; all required localized fields populated; no broken menu references; zero structural errors.
+- CI runs were triggered for the frontend, API, Recipe and validator commits. At the time of this log update, the latest run for commit `f805ea3b73e2bdf22ff2822e999fc78d53981c9e` was still in progress; do not report build/typecheck success until its conclusion is checked.
+- Runtime GraphQL schema validation and actual Culture Picker switching remain pending because no reachable disposable Orchard tenant/admin session is available in this environment. The route and GraphQL query must be tested against the actual Orchard Core 3.0.1 tenant before production release.
+- Scope note: this pass converts the public homepage to Orchard-owned localization/content. Other frontend routes (catalog detail, orders, profile, login/register, management) and fully CMS-driven homepage section ordering still need a follow-up pass; they are not claimed complete here.
+- No Recipe was imported into a tenant; no SQL database, operational data, EF migration, or Orchard runtime configuration was modified.
+- Key implementation commits: Recipe UI fields `a46de36`, navigation seeds `54b8704`, contact/social settings `3e614a6`, additional UI labels `5e53a96`, experience metric `91ccdb6`; culture endpoint `aa2aaef` / no-cache `7e0c7a4`; homepage GraphQL renderer `f42f32e`, localized nav `b60614c`, CMS UI labels `692a44f`, fallback cleanup `9245651`, experience metric renderer `f805ea3`; Recipe validator `b1336f8` / `198c498` / `ac4d185`; CI validator step `bb08961`; frontend architecture README `545bdda`.
