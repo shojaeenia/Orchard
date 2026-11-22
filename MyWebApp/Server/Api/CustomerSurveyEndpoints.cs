@@ -90,7 +90,8 @@ public static class CustomerSurveyEndpoints
                     !allowedTypes.Contains(q.QuestionType) ||
                     q.ScaleMin < 0 || q.ScaleMax > 10 || q.ScaleMax <= q.ScaleMin ||
                     (q.Options?.Count ?? 0) > 30 || (q.Options ?? new List<string>()).Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 180) ||
-                    (q.QuestionType is "SingleChoice" or "MultiChoice" && (q.Options?.Count ?? 0) == 0))
+                    (q.QuestionType is "SingleChoice" or "MultiChoice" && (q.Options?.Count ?? 0) == 0) ||
+                    (q.QuestionType == "Nps" && (q.ScaleMin != 0 || q.ScaleMax != 10)))
                     return Results.BadRequest(new { error = $"پرسش شماره {i + 1} معتبر نیست." });
 
                 var metric = q.MetricKey is "NPS" or "CSAT" or "CES" ? q.MetricKey :
@@ -201,8 +202,25 @@ public static class CustomerSurveyEndpoints
                 else if (q.QuestionType is "SingleChoice" or "MultiChoice")
                 {
                     string[] options = string.IsNullOrWhiteSpace(q.OptionsJson) ? Array.Empty<string>() : JsonSerializer.Deserialize<string[]>(q.OptionsJson) ?? Array.Empty<string>();
-                    string[] selected = q.QuestionType == "MultiChoice" ? JsonSerializer.Deserialize<string[]>(value) ?? Array.Empty<string>() : new[] { value };
-                    if (selected.Any(x => !options.Contains(x)))
+                    string[] selected;
+                    if (q.QuestionType == "MultiChoice")
+                    {
+                        try
+                        {
+                            selected = JsonSerializer.Deserialize<string[]>(value) ?? Array.Empty<string>();
+                        }
+                        catch (JsonException)
+                        {
+                            return Results.BadRequest(new { error = $"قالب پاسخ چندگزینه‌ای برای «{q.TextFa}» معتبر نیست." });
+                        }
+                    }
+                    else
+                    {
+                        selected = new[] { value };
+                    }
+
+                    if (selected.Length == 0 || selected.Any(x => string.IsNullOrWhiteSpace(x) || !options.Contains(x)) ||
+                        selected.Distinct(StringComparer.Ordinal).Count() != selected.Length)
                         return Results.BadRequest(new { error = $"گزینه انتخاب‌شده برای «{q.TextFa}» معتبر نیست." });
                 }
                 else if (q.QuestionType == "YesNo" && value is not ("Yes" or "No"))
