@@ -170,3 +170,11 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **دامنه اصلاح:** ایمن‌سازی دسترسی به `headerMenu` در نبود SiteConfiguration، حفظ پردازش مستقل مجموعه‌های GraphQL، و جلوگیری از بلعیدن بی‌صدای خطاهای پردازش در صفحه اصلی. قرارداد GraphQL، OrchardCore، Recipe، Localization سمت سرور و دیتابیس تغییر نمی‌کنند.
 - **برنامه اعتبارسنجی:** بررسی استاتیک diff و اجرای بررسی TypeScript/Build در صورت امکان؛ اجرای واقعی مرورگر و Tenant در محیط کاربر باقی می‌ماند.
 - **وضعیت آغاز:** In Progress؛ این لاگ پیش از تغییر کد ثبت شد.
+
+
+### نتیجه اصلاح — 2026-11-22
+- `config.headerMenu` به `config?.headerMenu` تغییر کرد؛ نبود SiteConfiguration دیگر مانع اجرای mapperهای HeroSlide/Product/Testimonial نمی‌شود.
+- پاسخ GraphQL اکنون با `payload?.data || {}` خوانده می‌شود تا نبود data باعث خطای دسترسی نشود؛ خطاهای GraphQL در Console ثبت می‌شوند و خطاهای HTTP/پردازش نیز دیگر بی‌صدا بلعیده نمی‌شوند.
+- تغییر فقط در `MyWebApp/Frontend/app/page.tsx` انجام شد؛ هیچ تغییری در Query/schema، OrchardCore، Recipe، Localization سمت سرور یا دیتابیس ایجاد نشد.
+- Commit کد: `5b21994dd6f81541d6dc185af5c38f64f73cb6c2`.
+- GitHub Actions run `45039082221` برای همین commit هنگام ثبت این نتیجه در حال اجرا بود؛ نتیجه Build هنوز تأیید نشده است. اجرای Tenant و تست مرورگر نیز در این محیط انجام نشده‌اند.
