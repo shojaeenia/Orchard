@@ -4,7 +4,7 @@
   "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -66,7 +66,8 @@
           "Name": "Anonymous",
           "PermissionBehavior": "Add",
           "Permissions": [
-            "ExecuteGraphQL"
+            "ExecuteGraphQL",
+            "ApiViewContent"
           ]
         }
       ]
