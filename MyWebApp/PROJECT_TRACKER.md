@@ -428,3 +428,14 @@
 
 - [x] TASK-131 — `sku` از Query فعال حذف شد؛ بررسی استاتیک نسخه شاخه main صفر رخداد `sku` را تأیید کرد. Commit: `83a0e483a4669a9a96a4e8f29b2ff57116858988`.
 - [ ] TASK-132 — Build/CI و اجرای مجدد Query روی Tenant؛ هنوز انجام نشده است.
+
+
+## Request log — 2026-11-22
+
+### REQ-024 — رفع توقف پردازش پاسخ GraphQL در صفحه اصلی
+- **گزارش:** پاسخ GraphQL معتبر است، اما صفحه اصلی محتوای دریافتی را نمایش نمی‌دهد.
+- **تشخیص:** در نبود `siteConfiguration`، دسترسی مستقیم به `config.headerMenu` باعث توقف زنجیره پردازش می‌شود؛ `.catch(()=>{})` خطا را مخفی می‌کند و مانع نگاشت HeroSlide و سایر مجموعه‌ها می‌شود.
+- [x] TASK-126 — بررسی Work Log، Tracker و مسیر دریافت/نگاشت داده در `Frontend/app/page.tsx`؛ علت توقف مشخص شد.
+- [ ] TASK-127 — اصلاح دسترسی اختیاری به SiteConfiguration و مستقل‌کردن نگاشت داده‌های Hero/Product/Testimonial از تنظیمات و منو.
+- [ ] TASK-128 — اعتبارسنجی استاتیک/TypeScript و ثبت نتیجه؛ آزمون runtime روی Tenant و مرورگر مقصد.
+- **مرزبندی:** هیچ تغییری در GraphQL schema/query، OrchardCore، Recipe، Localization سمت سرور یا دیتابیس موردنظر نیست.
