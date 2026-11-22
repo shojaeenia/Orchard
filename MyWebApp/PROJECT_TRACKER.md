@@ -364,3 +364,21 @@
 - [ ] TASK-084 — آزمون runtime API و UI روی Tenant واقعی و بررسی مجوزهای Administrator/SiteManager.
 - **تصمیم داده:** جدول‌های Products/ProductGroups و ProductSpecifications/ProductFaqs فعلاً حذف نمی‌شوند؛ `OrderItems.ProductId` به جدول Products وابسته است و ثبت سفارش فعلی همچنان محصول SQL را lookup می‌کند. CustomerFeedback نیز وابستگی CRM به CustomerProfiles و Orders دارد. HeroSlides و SiteSettings نامزد انتقال/حذف‌اند اما تا تأیید داده‌های زنده و مصرف‌کننده‌های runtime حفظ می‌شوند.
 - **عدم حذف داده:** در این مرحله هیچ جدول، رکورد یا Migration تخریبی SQL تغییر نکرده است.
+
+
+## Request log — 2026-11-22
+
+### REQ-016 — مرحله نهایی: یکپارچه‌سازی کاتالوگ OrchardCore و قرارداد سفارش
+- **درخواست کاربر:** با توجه به خالی بودن دیتابیس، نیازی به انتقال رکورد نیست؛ قرارداد سفارش از ProductId به OrchardContentItemId تغییر کند، Snapshot تاریخی سفارش حفظ شود، جداول و کدهای کاتالوگ SQL حذف شوند و این مرحله پایان توسعه قابلیت‌ها باشد.
+- **تصمیم معماری:** Recipe اصلی OrchardCore مرجع Content Type موجود SiteProduct است؛ OrchardCore مالک محصول/گروه‌بندی/مشخصات/FAQ/رسانه/Localization است. SQL فقط داده‌های عملیاتی را نگه می‌دارد. Next.js فقط مصرف‌کننده API است.
+- **تسک‌ها:**
+  - [ ] TASK-085 — تثبیت و نسخه‌بندی Recipe نهایی (بدون Content Type موازی و با SiteProduct موجود).
+  - [ ] TASK-086 — حذف ProductId و FKهای SQL کاتالوگ از مدل OrderItem و تعریف OrchardContentItemId.
+  - [ ] TASK-087 — اعتبارسنجی محصول منتشرشده از OrchardCore و ذخیره Snapshot عنوان/کد/توضیح/قیمت/واحد پول هنگام ثبت سفارش.
+  - [ ] TASK-088 — حذف endpointها و UI قدیمی کاتالوگ SQL و اتصال فرم سفارش به Content Item ID.
+  - [ ] TASK-089 — حذف DbSetها و جداول Products/ProductGroups/ProductSpecifications/ProductFaqs/HeroSlides/SiteSettings و تهیه schema migration نهایی برای دیتابیس خالی.
+  - [ ] TASK-090 — بررسی وابستگی‌های CRM/Feedback و حفظ جداول عملیاتی مرتبط.
+  - [ ] TASK-091 — اجرای TypeScript build، .NET build/publish، EF migration script و CI نهایی.
+  - [ ] TASK-092 — بستن پروژه از نظر توسعه قابلیت؛ فقط رفع باگ/عملیات استقرار پس از این مرحله.
+- **قید داده:** کاربر اعلام کرده هیچ داده‌ای ذخیره نشده است؛ import/تطبیق داده انجام نمی‌شود. تست واقعی SQL Server و import Recipe روی Tenant تنها در محیط قابل دسترس قابل تأیید است.
+- **Work Log:** REQ-016 در ریشه WORK_LOG.md پیش از شروع تغییرات ثبت شده است.
