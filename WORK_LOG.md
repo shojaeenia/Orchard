@@ -160,3 +160,13 @@ No SQL table, row, or migration was deleted or modified during this work.
 - بررسی استاتیک نسخه تازه‌خوانی‌شده از شاخه main: هیچ رخداد `sku` در فایل باقی نمانده است؛ selectionهای `summary`, `description`, `badge`, `displayOrder` و `primaryImage` حفظ شده‌اند.
 - Commit سورس: `83a0e483a4669a9a96a4e8f29b2ff57116858988`.
 - **تأیید نشده:** Build/CI و اجرای Query روی Tenant واقعی؛ این موارد باید پس از دریافت آخرین commit اجرا شوند.
+
+
+## 2026-11-22 — REQ-024: رفع توقف پردازش GraphQL در صفحه اصلی
+
+### شروع کار — پیش از تغییر کد
+- **گزارش کاربر:** پاسخ GraphQL صحیح است؛ ایراد در مصرف پاسخ در `Frontend/app/page.tsx` قرار دارد.
+- **یافته اولیه:** وقتی `siteConfiguration` خالی باشد، `config` مقدار `undefined` می‌گیرد؛ دسترسی مستقیم `config.headerMenu` خطای runtime ایجاد می‌کند. چون خطا با `.catch(()=>{})` بی‌صدا نادیده گرفته می‌شود، ادامه پردازش از جمله نگاشت `heroSlide`، `product` و `testimonial` متوقف می‌شود.
+- **دامنه اصلاح:** ایمن‌سازی دسترسی به `headerMenu` در نبود SiteConfiguration، حفظ پردازش مستقل مجموعه‌های GraphQL، و جلوگیری از بلعیدن بی‌صدای خطاهای پردازش در صفحه اصلی. قرارداد GraphQL، OrchardCore، Recipe، Localization سمت سرور و دیتابیس تغییر نمی‌کنند.
+- **برنامه اعتبارسنجی:** بررسی استاتیک diff و اجرای بررسی TypeScript/Build در صورت امکان؛ اجرای واقعی مرورگر و Tenant در محیط کاربر باقی می‌ماند.
+- **وضعیت آغاز:** In Progress؛ این لاگ پیش از تغییر کد ثبت شد.
