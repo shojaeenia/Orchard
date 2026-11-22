@@ -481,9 +481,15 @@
 - **درخواست:** بازطراحی `/management/` به‌گونه‌ای که تغییر هر Content Item در پنل دقیقاً در OrchardCore اعمال شود و رسانه‌ها از انتخاب‌گر/Media Library خود OrchardCore انتخاب شوند؛ عدم استفاده از ورودی صرف URL و عدم ایجاد منبع داده موازی.
 - [x] TASK-146 — بررسی Work Log و Tracker پیش از شروع؛ ثبت REQ-029 پیش از تغییر سورس.
 - [x] TASK-147 — بررسی وضعیت فعلی UI و API: فرم‌ساز فعلی JSON خام دارد؛ فرم‌های legacy محصول/گروه/اسلاید هنوز endpointهای NewCms را مصرف می‌کنند؛ API مبتنی بر IContentManager برای Content Itemها موجود است.
-- [ ] TASK-148 — طراحی/پیاده‌سازی کنترل‌های فرم پویا بر اساس Orchard FieldDefinition و Field Settings، شامل Localization و وضعیت انتشار.
-- [ ] TASK-149 — پیاده‌سازی API امن برای مرور/انتخاب/بارگذاری رسانه با Media Library/MediaFileStore خود OrchardCore و اتصال آن به فرم‌ها.
-- [ ] TASK-150 — حذف مسیرهای UI موازی برای مدیریت Product/Category/Hero و هدایت آن‌ها به Content Itemهای OrchardCore؛ حفظ بخش‌های عملیاتی SQL/API.
+- [x] TASK-148 — فرم‌ساز پویا بر اساس FieldDefinition/Settings برای Text/Numeric/Boolean/DateTime/HTML/Markdown/Link/Media/ContentPicker؛ نمایش Culture و حفظ LocalizationPart؛ فیلدهای ناشناخته بدون ویرایش JSON خام و با حفظ مقدار فعلی.
+- [x] TASK-149 — انتخاب‌گر MediaField با API رسمی Media در OrchardCore 3.0.1، مرور پوشه‌ها و انتخاب فایل؛ اعمال MediaTypes/Multiple/AllowMediaText و ذخیره Paths/MediaTexts. آپلود از لینک صفحه رسمی /Admin/Media انجام می‌شود؛ آپلود داخل modal و جریان Editor=Attached در این مرحله پیاده‌سازی نشده‌اند.
+- [x] TASK-150 — حذف فرم‌ها و مسیرهای UI موازی Product/Group/HeroSlide/SiteSettings؛ مدیریت این موارد از Content Itemهای OrchardCore و حفظ بخش‌های عملیاتی سفارش/مشتری/CRM/پیام.
 - [ ] TASK-151 — اعتبارسنجی TypeScript/.NET build، آزمون API و بررسی همگامی CRUD/Media/Localization روی Tenant محلی.
-- **معیار پذیرش:** تغییر در پنل در Content Item واقعی OrchardCore ذخیره شود؛ تغییر/انتشار از OrchardCore در بارگذاری مجدد پنل منعکس شود؛ انتخاب فایل از کتابخانه Orchard با شناسه/مسیر رسانه واقعی ذخیره شود؛ هیچ فرم محتوایی برای رسانه به ورود URL محدود نباشد.
+- **معیار پذیرش:** تغییر در پنل از مسیر IContentManager روی Content Item واقعی ذخیره می‌شود؛ بازخوانی پنل داده آخر Orchard را می‌خواند؛ انتخاب فایل از Media Library مسیر واقعی را در Paths/MediaTexts ذخیره می‌کند؛ فرم‌های رسانه‌ای از ورودی صرف URL استفاده نمی‌کنند. آزمون runtime روی Tenant همچنان لازم است.
 - **محدودیت:** Tenant محلی و مرورگر کاربر از این محیط قابل دسترسی نیستند؛ آزمون end-to-end محلی پس از دریافت commit نیازمند اجرای کاربر است.
+
+
+### وضعیت اجرای REQ-029 — 2026-11-22
+- **انجام‌شده:** TASK-148، TASK-149 و TASK-150؛ فرم‌ساز پویا، انتخاب‌گر رسانه متصل به API رسمی Orchard و حذف UI محتوای legacy در commitهای ثبت‌شده در WORK_LOG.md.
+- **باز:** TASK-151 — اجرای TypeScript typecheck/Next build، .NET build و آزمون عملی روی Tenant؛ در این نشست محیط build و مرورگر Tenant در دسترس نبود.
+- **محدودیت‌های ثبت‌شده:** آپلود از modal سفارشی انجام نمی‌شود و به صفحه رسمی Orchard Media واگذار شده است؛ Editor=Attached در صورت استفاده آتی نیازمند پیاده‌سازی جریان اختصاصی خودش است. Recipe فعلی از Standard و Gallery استفاده می‌کند.
