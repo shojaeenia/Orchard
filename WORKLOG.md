@@ -87,3 +87,18 @@
 - Validate Recipe JSON structurally and add a repeatable source-level validation check.
 - Attempt tenant execution only if a reachable disposable Orchard tenant and its authorized configuration are available. Repository access alone does not provide runtime/database credentials; do not claim runtime import without it.
 - No database or tenant has been modified at this point.
+
+
+### Canonical Recipe v2.1.0 implementation — 2026-11-22
+- User clarified this is a new system with no existing business/content data to migrate. The plan was revised: skip all legacy data import/mapping; after tenant verification, simplify the initial EF schema directly. OrderItem will use Orchard Product ContentItemId plus immutable product snapshots from the clean schema, without a SQL Products FK/table.
+- Updated MyWebAppLandingSite.recipe.json to v2.1.0. Added localized ProductFaq Content Type/Part and wired Product.Faqs through ContentPickerField; seeded one localized FAQ per culture.
+- Added ContactMessage Content Type/Part and all fields required by SiteContentEndpoints' form inbox.
+- Added DisplayOrder fields to HeroSlide and Testimonial, which the existing content API ordering code expects.
+- Canonical Recipe now defines 16 Content Types and 30 localized seed content items. It has 11 MediaFields. Product primary image, product gallery, site logo/favicon, slide media/poster, About image/gallery, gallery section, category image, and testimonial avatar all use Orchard MediaField. Every multi-image MediaField uses Gallery editor; HeroSlide.Media allows Image and Video. No manual media URL/JSON-array fields exist in Recipe Content Parts.
+- Added validate-recipe.mjs for repeatable validation of features, content types/fields, media picker/editor rules, absence of manual media URL fields, localized seed items, ContentPicker references, and FAQ relationships.
+- Added TENANT-VERIFICATION.md with import, content definition, localization, GraphQL, privacy, and media picker checks.
+- Added OrchardCore.Apis.GraphQL reference and module Startup configuration hiding ContactMessage from the public GraphQL schema because it stores personal data.
+- Structural validation executed in this session: JSON parsed; 16 types, 30 unique seed IDs, 11 MediaFields, 3 Product items, 3 localized FAQ items, all FAQ ContentPicker references valid, all localized cultures fa/en/ar present, ContactMessage GraphQL hide config present; zero structural errors.
+- Runtime limitation: no reachable disposable Orchard tenant, admin session, or database configuration is available through the connected GitHub repository. Recipe import, GraphQL runtime schema query, media picker interaction, and module build are therefore NOT verified. Do not mark tenant test complete.
+- Existing legacy SQL/REST content CRUD endpoints have not yet been removed; they are to be retired in the clean-schema/API cutover after the Recipe passes the disposable tenant test. Avoid claiming that the entire application has already switched off those legacy routes.
+- Commits: Recipe FAQ `49e22a6f6fe0630a97d8318781dc1f615071af32`; validator `b71567da5cb65519ed22e6e8f4a4a14c7ea66689` / fix `23412430253596e53bae1ea43d9e06264300624e`; ContactMessage `0abb13267ea336792015d347db5b141e5c359b8d`; ordering fields `3bc30ee9f04a940b06eafe56fc5a7980667538e3`; validator update `8220b2f590017dfa38bda2bd7bfb2e57b982026e`; module GraphQL config `7c19695a5d161a8aba421e7c207a34af54f9ac1b` and `ebddcd833bb6500c148ebee7d13c3efd58cb1ca8`; tenant checklist `0db9c1f87e7de8010ae3aaf698cacff22cdf6fbb`; clean-system plan `b6a8a930720446a3017390e6a0c7656a379150c4`.
