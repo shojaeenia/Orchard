@@ -38,9 +38,12 @@ const fieldValue = (field: FieldDefinition): any => {
 
 function emptyContent(definition: ContentTypeDefinition | undefined) {
   if (!definition) return {};
-  return Object.fromEntries(definition.parts.map(part => [
+  return Object.fromEntries(definition.parts.filter(part => part.fields.length > 0).map(part => [
     part.name,
-    Object.fromEntries(part.fields.map(field => [field.name, fieldValue(field)]))
+    Object.fromEntries(part.fields.flatMap(field => {
+      const value = fieldValue(field);
+      return value === null ? [] : [[field.name, value]];
+    }))
   ]));
 }
 
