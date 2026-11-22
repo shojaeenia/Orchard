@@ -1506,6 +1506,116 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "Phone",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تلفن",
+                  "Position": "100"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SecondaryPhone",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تلفن دوم",
+                  "Position": "101"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Email",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ایمیل",
+                  "Position": "102"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Address",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آدرس",
+                  "Position": "103"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "WhatsAppUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند واتساپ",
+                  "Position": "104"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "InstagramUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند اینستاگرام",
+                  "Position": "105"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TelegramUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند تلگرام",
+                  "Position": "106"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "LinkedInUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند لینکدین",
+                  "Position": "107"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FacebookUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند فیسبوک",
+                  "Position": "108"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "XUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند ایکس",
+                  "Position": "109"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -2804,6 +2914,36 @@
                 "sitemenufa05000000000000",
                 "sitemenufa06000000000000"
               ]
+            },
+            "Phone": {
+              "Text": "+98 21 1234 5678"
+            },
+            "SecondaryPhone": {
+              "Text": ""
+            },
+            "Email": {
+              "Text": "info@example.com"
+            },
+            "Address": {
+              "Text": "تهران، خیابان نمونه، پلاک ۱۲"
+            },
+            "WhatsAppUrl": {
+              "Text": ""
+            },
+            "InstagramUrl": {
+              "Text": ""
+            },
+            "TelegramUrl": {
+              "Text": ""
+            },
+            "LinkedInUrl": {
+              "Text": ""
+            },
+            "FacebookUrl": {
+              "Text": ""
+            },
+            "XUrl": {
+              "Text": ""
             }
           }
         },
@@ -3318,6 +3458,36 @@
                 "sitemenuen05000000000000",
                 "sitemenuen06000000000000"
               ]
+            },
+            "Phone": {
+              "Text": "+98 21 1234 5678"
+            },
+            "SecondaryPhone": {
+              "Text": ""
+            },
+            "Email": {
+              "Text": "info@example.com"
+            },
+            "Address": {
+              "Text": "Tehran, Sample Street, No. 12"
+            },
+            "WhatsAppUrl": {
+              "Text": ""
+            },
+            "InstagramUrl": {
+              "Text": ""
+            },
+            "TelegramUrl": {
+              "Text": ""
+            },
+            "LinkedInUrl": {
+              "Text": ""
+            },
+            "FacebookUrl": {
+              "Text": ""
+            },
+            "XUrl": {
+              "Text": ""
             }
           }
         },
@@ -3832,6 +4002,36 @@
                 "sitemenuar05000000000000",
                 "sitemenuar06000000000000"
               ]
+            },
+            "Phone": {
+              "Text": "+98 21 1234 5678"
+            },
+            "SecondaryPhone": {
+              "Text": ""
+            },
+            "Email": {
+              "Text": "info@example.com"
+            },
+            "Address": {
+              "Text": "طهران، شارع نموذجي، رقم ١٢"
+            },
+            "WhatsAppUrl": {
+              "Text": ""
+            },
+            "InstagramUrl": {
+              "Text": ""
+            },
+            "TelegramUrl": {
+              "Text": ""
+            },
+            "LinkedInUrl": {
+              "Text": ""
+            },
+            "FacebookUrl": {
+              "Text": ""
+            },
+            "XUrl": {
+              "Text": ""
             }
           }
         },
