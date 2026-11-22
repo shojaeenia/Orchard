@@ -5,6 +5,7 @@ import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 type SurveyQuestion={id:number;textFa:string;textEn:string;questionType:string;metricKey?:string;options:string[];scaleMin:number;scaleMax:number;isRequired:boolean;followUpPromptFa?:string;followUpPromptEn?:string};
 type CustomerSurvey={id:number;code:string;titleFa:string;titleEn:string;descriptionFa?:string;descriptionEn?:string;metricType:string;triggerEvent:string;questions:SurveyQuestion[]};
 export default function ProfilePage(){
+ const[content,setContent]=useState<SiteContent|null>(null);
  const[profile,setProfile]=useState({displayName:"",phoneNumber:"",email:"",addressFa:"",addressEn:""});
  const[feedback,setFeedback]=useState<any[]>([]);const[orders,setOrders]=useState<any[]>([]);
  const[surveys,setSurveys]=useState<CustomerSurvey[]>([]);const[surveyOrders,setSurveyOrders]=useState<any[]>([]);
