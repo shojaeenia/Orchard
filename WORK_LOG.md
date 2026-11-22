@@ -82,3 +82,16 @@ No SQL table, row, or migration was deleted or modified during this work.
 - **Required changes:** inspect and update the main Orchard Recipe/version where required; change order submission to accept `OrchardContentItemId`; validate published products from OrchardCore; persist immutable order-line snapshots (title/code/description/unit price/currency as available); remove SQL product/catalog tables and old catalog endpoints/admin controls; update tracker and run CI.
 - **Safety:** no live SQL connection or tenant was available in this session. Do not claim a migration was executed against SQL Server or that a real tenant Recipe import/runtime test passed. Any destructive schema migration must be generated and validated from the checked-in EF model/migration chain; since the database is stated empty, the final deployment should apply the consolidated schema to a fresh database.
 - **Status:** In Progress. No database changes executed.
+
+
+### Implementation update — REQ-016 — 2026-11-22
+- Updated `MyWebAppLandingSite.recipe.json` from 2.3.0 to 2.4.0. Reused the existing Recipe `Product` Content Type and added `UnitPrice` (NumericField) and `CurrencyCode` (TextField) to the existing Product part; no duplicate Content Type was added.
+- Corrected the mismatch where the public CMS endpoints queried `SiteProduct` although the Recipe defines `Product`. Both the homepage content endpoint and order catalog now query published OrchardCore `Product` Content Items and read fields from the Product part.
+- Changed `POST /api/orders` contract from integer `ProductId` to string `OrchardContentItemId`. The server validates that each item is currently published in OrchardCore before creating the order.
+- Added immutable order-line snapshots: OrchardContentItemId (nullable only to preserve unmapped historical rows), ProductCode, ProductName, ProductDescription, UnitPrice, CurrencyCode, and Quantity. Customer and admin order reads return the snapshot rather than querying the current product.
+- Updated the order form to load `/api/products` and submit `orchardContentItemId` values.
+- Retired SQL catalog/site-content APIs from `NewCmsEndpoints`, removed legacy Product/Group/Specification/FAQ/HeroSlide/SiteSetting entity models and DbSets/configuration, and removed legacy catalog entries from the management navigation. Customer profile, feedback, customer, order, and survey workflows remain.
+- Added `MyWebApp/Server/Data/Migrations/20261122_FinalizeOrchardCatalog.sql`. It removes the ProductId FK/column, adds snapshot/reference columns, and drops only the retired catalog/site-content tables. It preserves Orders and OrderItems snapshot fields.
+- Updated `DATA_MIGRATION_AUDIT.md` with the final ownership contract and deployment steps.
+- **Validation limits:** Recipe JSON was parsed successfully during update. No SQL Server connection or OrchardCore Tenant was available; the SQL script was not executed and Recipe import/runtime tests were not possible. GitHub Actions status was not exposed by the repository status endpoint at the time of this log entry. Build/CI and smoke tests remain required before declaring deployment complete.
+- **No data import:** per user confirmation, the target system is empty; no SQL-to-Orchard data transfer or record matching was needed.
