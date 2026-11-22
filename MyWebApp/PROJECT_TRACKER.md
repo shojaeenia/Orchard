@@ -328,3 +328,19 @@
 - **Commits / اجرای CI برای REQ-020:** Recipe a46de36 / 54b8704 / 3e614a6 / 5e53a96 / 91ccdb6; server culture aa2aaef / 7e0c7a4; homepage GraphQL/UI f42f32e / b60614c / 692a44f / 9245651 / f805ea3; validator b1336f8 / 198c498 / ac4d185; CI bb08961; README 545bdda. Work Log result entry committed as 4ce06f9.
 
 - **Locale route commits:** en `39a9e6f`, ar `01987a4`, server validation/cookie `e7e51ab`, route forwarding `5e8f57e`, README `3c434cb`; Work Log supplemental entry `d71c99d`.
+
+## Request log — 2026-11-22
+
+### REQ-014 — رفع دسترسی GraphQL عمومی و آغاز گذار به مدیریت پویای OrchardCore
+- **درخواست کاربر:** رفع خطای HTTP 400 در `/api/graphql`، استفاده کامل از Content Typeها و Recipeهای OrchardCore برای سایت و پنل مدیریت Next.js، و حذف جدول‌های محتوایی اضافی فقط پس از انتقال امن.
+- **وضعیت:** `In Progress` — اصلاح مجوز دسترسی خواندن GraphQL در Recipe ثبت می‌شود؛ گذار کامل پنل مدیریت و حذف جدول‌ها نیازمند مراحل انتقال و آزمون جداگانه است.
+- [x] TASK-068 — بررسی واقعی سورس OrchardCore نسخه 3.0.1 برای مسیر GraphQL؛ مشخص شد GraphQL محتوایی توسط Startup زیرمجموعه ماژول `OrchardCore.Contents` و با شرط `OrchardCore.Apis.GraphQL` ثبت می‌شود و Feature مستقلی با شناسه `OrchardCore.ContentManagement.GraphQL` برای فعال‌سازی در Recipe وجود ندارد.
+- [x] TASK-069 — افزودن مجوز `ApiViewContent` به نقش `Anonymous` در Recipe؛ مجوز `ExecuteGraphQL` به‌تنهایی برای خواندن Content Itemها کافی نیست. نسخه Recipe به `2.3.0` ارتقا یافت.
+- [ ] TASK-070 — اجرای Recipe روی Tenant آزمایشی و آزمون Introspection و Query واقعی برای هر Content Type؛ خطای 400 تا زمان ثبت متن Query و پاسخ GraphQL در runtime قطعی تلقی نمی‌شود.
+- [ ] TASK-071 — طراحی و پیاده‌سازی API عمومیِ نقش‌محور برای فهرست Content Definitionها و CRUD عمومی Content Itemها، بدون whitelist ثابت.
+- [ ] TASK-072 — بازنویسی پنل Next.js به‌صورت Dynamic Content Manager بر پایه Content Definition و Field Settings دریافتی از OrchardCore؛ حفظ صفحات عملیات سفارش/مشتری/CRM در مسیر مستقل.
+- [ ] TASK-073 — تهیه گزارش وابستگی تمام جداول SQL، انتقال/تطبیق داده‌های موجود، و حذف مرحله‌ای جداول فقط پس از حذف تمام مصرف‌کننده‌ها و تأیید migration.
+- **مرزبندی داده:** محتوای سایت (صفحات، محصولات، گروه‌ها، اسلایدها، تنظیمات و رسانه‌ها) متعلق به OrchardCore است. سفارش‌ها، اقلام سفارش، تاریخچه وضعیت، پروفایل مشتری مرتبط با سفارش‌ها و داده‌های عملیاتی CRM در SQL باقی می‌مانند.
+- **ایمنی داده:** در این درخواست هیچ جدول یا داده‌ای حذف نشده است. حذف جدول‌های `Products` و وابستگان آن نیز تا تکمیل انتقال و آزمون end-to-end مجاز نیست.
+- **تست:** Recipe از نظر ساختار JSON در فرایند ویرایش parse شده است؛ اجرای Tenant، آزمون GraphQL، build .NET و build Next.js در این محیط اجرا نشده‌اند.
+
