@@ -2794,6 +2794,16 @@
             },
             "CustomerAccessLabel": {
               "Text": "دسترسی مشتریان"
+            },
+            "HeaderMenu": {
+              "ContentItemIds": [
+                "sitemenufa01000000000000",
+                "sitemenufa02000000000000",
+                "sitemenufa03000000000000",
+                "sitemenufa04000000000000",
+                "sitemenufa05000000000000",
+                "sitemenufa06000000000000"
+              ]
             }
           }
         },
@@ -3298,6 +3308,16 @@
             },
             "CustomerAccessLabel": {
               "Text": "Customer access"
+            },
+            "HeaderMenu": {
+              "ContentItemIds": [
+                "sitemenuen01000000000000",
+                "sitemenuen02000000000000",
+                "sitemenuen03000000000000",
+                "sitemenuen04000000000000",
+                "sitemenuen05000000000000",
+                "sitemenuen06000000000000"
+              ]
             }
           }
         },
@@ -3802,6 +3822,16 @@
             },
             "CustomerAccessLabel": {
               "Text": "بوابة العملاء"
+            },
+            "HeaderMenu": {
+              "ContentItemIds": [
+                "sitemenuar01000000000000",
+                "sitemenuar02000000000000",
+                "sitemenuar03000000000000",
+                "sitemenuar04000000000000",
+                "sitemenuar05000000000000",
+                "sitemenuar06000000000000"
+              ]
             }
           }
         },
@@ -4212,6 +4242,564 @@
             },
             "DisplayOrder": {
               "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa01000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "خانه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "خانه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-1",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "خانه"
+            },
+            "Url": {
+              "Text": "#home"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa02000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "درباره ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "درباره ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-2",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "درباره ما"
+            },
+            "Url": {
+              "Text": "#about"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa03000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "خدمات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "خدمات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-3",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "خدمات"
+            },
+            "Url": {
+              "Text": "#services"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa04000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "محصولات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "محصولات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-4",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "محصولات"
+            },
+            "Url": {
+              "Text": "#products"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa05000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "دیدگاه مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "دیدگاه مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-5",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "دیدگاه مشتریان"
+            },
+            "Url": {
+              "Text": "#testimonials"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa06000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "ارتباط با ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ارتباط با ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-6",
+            "Culture": "fa"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "ارتباط با ما"
+            },
+            "Url": {
+              "Text": "#contact"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuen01000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "Home",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Home"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-1",
+            "Culture": "en"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "Home"
+            },
+            "Url": {
+              "Text": "#home"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuen02000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "About",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "About"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-2",
+            "Culture": "en"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "About"
+            },
+            "Url": {
+              "Text": "#about"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuen03000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "Services",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Services"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-3",
+            "Culture": "en"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "Services"
+            },
+            "Url": {
+              "Text": "#services"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuen04000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "Products",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Products"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-4",
+            "Culture": "en"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "Products"
+            },
+            "Url": {
+              "Text": "#products"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuen05000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "Testimonials",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Testimonials"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-5",
+            "Culture": "en"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "Testimonials"
+            },
+            "Url": {
+              "Text": "#testimonials"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuen06000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "Contact",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Contact"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-6",
+            "Culture": "en"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "Contact"
+            },
+            "Url": {
+              "Text": "#contact"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuar01000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "الرئيسية",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "الرئيسية"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-1",
+            "Culture": "ar"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "الرئيسية"
+            },
+            "Url": {
+              "Text": "#home"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuar02000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "من نحن",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "من نحن"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-2",
+            "Culture": "ar"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "من نحن"
+            },
+            "Url": {
+              "Text": "#about"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuar03000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "الخدمات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "الخدمات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-3",
+            "Culture": "ar"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "الخدمات"
+            },
+            "Url": {
+              "Text": "#services"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuar04000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "المنتجات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "المنتجات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-4",
+            "Culture": "ar"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "المنتجات"
+            },
+            "Url": {
+              "Text": "#products"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuar05000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "آراء العملاء",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "آراء العملاء"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-5",
+            "Culture": "ar"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "آراء العملاء"
+            },
+            "Url": {
+              "Text": "#testimonials"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenuar06000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "اتصل بنا",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "اتصل بنا"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-menu-6",
+            "Culture": "ar"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "اتصل بنا"
+            },
+            "Url": {
+              "Text": "#contact"
+            },
+            "Target": {
+              "Text": "_self"
             }
           }
         }
