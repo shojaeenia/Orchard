@@ -261,3 +261,13 @@
 
 ### Status
 - Investigation logged before migration-file changes. No migration file has been changed or deleted yet.
+
+
+### Clean initial migration replacement — 2026-11-22
+- Replaced the four incremental/manual EF migration classes with one fresh baseline migration: `MyWebApp/Server/Data/Migrations/20261122110000_InitialOperationalSchema.cs`.
+- The new baseline creates the current operational schema in dependency order: product groups/products/specifications/FAQs, customers/orders/order items/status history, customer feedback, hero slides, site settings, and CRM surveys/questions/responses/answers.
+- Included current nullability, field lengths, filtered unique product-content index, survey CRM columns, nullable legacy response/customer references, and configured FK delete behaviors from `MyWebAppDbContext`.
+- Removed the four superseded migration files from the repository.
+- No SQL Server connection was made; no migration was applied and no database/history table was deleted.
+- Known limitation carried forward: EF `ModelSnapshot` is still absent. The migration class is source-level authored and must be validated by generating an idempotent SQL script and applying it to a disposable SQL Server database before production use.
+- CI validation is required to confirm compile/publish after this replacement; runtime/schema correctness is not claimed until that validation completes.
