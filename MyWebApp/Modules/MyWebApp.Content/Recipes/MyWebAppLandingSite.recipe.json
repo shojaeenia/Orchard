@@ -4,7 +4,7 @@
   "description": "فعال‌سازی Orchard Core به‌عنوان Headless CMS سه‌زبانه فارسی، انگلیسی و عربی؛ تعریف صفحات و بخش‌های قابل چیدمان، محصولات، مشخصات، گالری رسانه، اسلایدهای تصویر/ویدئو و دسترسی GraphQL. Next.js صرفاً مصرف‌کننده و نمایش‌دهنده داده‌های CMS است.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -4353,8 +4353,7 @@
                 "productcategoryfa000000000001"
               ]
             }
-          },
-          "ProductCategory": {}
+          }
         },
         {
           "ContentItemId": "productsectionfa0000000000001",
@@ -4453,7 +4452,8 @@
                 "aboutsectionfa0000000000001",
                 "productsectionfa0000000000001",
                 "contactsectionfa0000000000001",
-                "gallerysectionfa00000000001"
+                "gallerysectionfa00000000001",
+                "testimonialssectionfa000000001"
               ]
             },
             "SeoTitle": {
@@ -5171,8 +5171,7 @@
                 "productcategoryen000000000001"
               ]
             }
-          },
-          "ProductCategory": {}
+          }
         },
         {
           "ContentItemId": "productsectionen0000000000001",
@@ -5271,7 +5270,8 @@
                 "aboutsectionen0000000000001",
                 "productsectionen0000000000001",
                 "contactsectionen0000000000001",
-                "gallerysectionen00000000001"
+                "gallerysectionen00000000001",
+                "testimonialssectionen000000001"
               ]
             },
             "SeoTitle": {
@@ -5989,8 +5989,7 @@
                 "productcategoryar000000000001"
               ]
             }
-          },
-          "ProductCategory": {}
+          }
         },
         {
           "ContentItemId": "productsectionar0000000000001",
@@ -6089,7 +6088,8 @@
                 "aboutsectionar0000000000001",
                 "productsectionar0000000000001",
                 "contactsectionar0000000000001",
-                "gallerysectionar00000000001"
+                "gallerysectionar00000000001",
+                "testimonialssectionar000000001"
               ]
             },
             "SeoTitle": {
@@ -7018,6 +7018,105 @@
             },
             "Description": {
               "Text": "صور مختارة من مجموعتنا"
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialssectionfa000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "TestimonialsSection",
+          "DisplayText": "دیدگاه مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "دیدگاه مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonials-section-main",
+            "Culture": "fa"
+          },
+          "TestimonialsSection": {
+            "Title": {
+              "Text": "دیدگاه مشتریان"
+            },
+            "Description": {
+              "Text": "تجربه و رضایت مشتریان"
+            },
+            "Testimonials": {
+              "ContentItemIds": [
+                "testimonialfa000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialssectionen000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "TestimonialsSection",
+          "DisplayText": "Customer testimonials",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Customer testimonials"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonials-section-main",
+            "Culture": "en"
+          },
+          "TestimonialsSection": {
+            "Title": {
+              "Text": "Customer testimonials"
+            },
+            "Description": {
+              "Text": "Customer experiences and satisfaction"
+            },
+            "Testimonials": {
+              "ContentItemIds": [
+                "testimonialen000000000001"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "testimonialssectionar000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "TestimonialsSection",
+          "DisplayText": "آراء العملاء",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "آراء العملاء"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "testimonials-section-main",
+            "Culture": "ar"
+          },
+          "TestimonialsSection": {
+            "Title": {
+              "Text": "آراء العملاء"
+            },
+            "Description": {
+              "Text": "تجارب العملاء ورضاهم"
+            },
+            "Testimonials": {
+              "ContentItemIds": [
+                "testimonialar000000000001"
+              ]
             }
           }
         }
