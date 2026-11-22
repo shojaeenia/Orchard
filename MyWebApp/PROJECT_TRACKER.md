@@ -235,8 +235,17 @@
 - [x] TASK-092 — حذف endpointهای عمومی/ناشناس نظرسنجی و CAPTCHA/cooldown مرتبط؛ داده‌های Legacy حفظ و از CRM جدید جدا شده‌اند.
 - [x] TASK-093 — اصلاح sticky header، scroll-away برای top strip، تم translucent light در اسکرول و min-height:100vh برای سکشن‌های صفحه اصلی.
 - [x] TASK-094 — نزدیک‌سازی صفحه اصلی به ساختار/هویت Squadfree با Services، Portfolio/Products و Testimonials.
-- [ ] TASK-095 — تأیید اجرای CI برای commit جدید؛ TypeScript و static build در run #5 موفق بوده‌اند؛ run #5 یک خطای compile در مدل/اعتبارسنجی survey پیدا کرد که اصلاح و در commit بعدی ثبت شد. نتیجه CI اصلاحیه جدید در انتظار است.
+- [x] TASK-095 — تأیید CI برای commit `d01fa0df18e0d317bff4ffd7ec87bfce269248f8`؛ run #8 با موفقیت کامل شد: TypeScript، Next.js static build، .NET restore/build، ASP.NET publish و بررسی DLL.
 - [ ] TASK-096 — آزمون runtime روی Tenant واقعی، فعال‌سازی OrchardCore.Users و تست ورود/ثبت‌نام و سناریوهای CRM.
 - [ ] TASK-097 — بازبینی ModelSnapshot و Migration chain؛ اجرای SQL فقط روی دیتابیس آزمایشی با مجوز صریح.
 - **Recipe مخصوص Tenant موجود:** `MyWebAppUsersFeatureUpgrade`. از اجرای مجدد Recipe اصلی Landing Site روی Tenant فعال خودداری کنید تا محتوای موجود تکراری نشود.
 - **CI:** اجرای قبلی .NET Build/Publish موفق بود اما upload artifact به‌علت quota GitHub شکست خورد؛ upload حذف و به‌جای آن بررسی وجود DLL اضافه شده است.
+
+
+## پیگیری مرحله بعد — 2026-11-22
+- [x] TASK-095 — CI کامل و موفق؛ run: https://github.com/shojaeenia/Orchard/actions/runs/44987397850.
+- [ ] TASK-098 — بازبینی امنیت/مالکیت/اعتبارسنجی endpointهای CRM survey و تطبیق با Entity/DbContext.
+- [ ] TASK-099 — بازبینی Migration اولیه و افزایشی، قیود/Foreign Keyهای موجود، nullable legacy data و تولید ModelSnapshot.
+- [ ] TASK-100 — تأیید مسیر فعال‌سازی OrchardCore.Users و Recipe افزایشی برای Tenant موجود؛ اجرای Recipe فقط پس از تأیید کاربر در محیط هدف.
+- [ ] TASK-101 — اجرای Migration و آزمون runtime فقط روی SQL Server آزمایشیِ مشخص و دارای backup/مجوز؛ هیچ دیتابیسی در این مرحله تغییر نکرده است.
+- **یادآوری:** موفقیت CI صرفاً build/publish را تأیید می‌کند؛ runtime، import Recipe و صحت Migration هنوز تأیید نشده‌اند.
