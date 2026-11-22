@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Globalization;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using YesSql;
@@ -130,6 +129,8 @@ public static class SiteContentEndpoints
         var content = JsonSerializer.SerializeToNode(item);
         return content?[part]?[field]?["Text"]?.GetValue<string>() ?? string.Empty;
     }
+
+    public sealed record ContactStatusRequest(string Status);
 
     public sealed record ContactMessageRequest(
         string Name,
