@@ -413,5 +413,6 @@ public static class NewCmsEndpoints
     public sealed record SiteSettingRequest(string SiteName, string? Tagline, string? Phone, string? SecondaryPhone,
         string? Email, string? Address, string? WhatsAppUrl, string? InstagramUrl, string? TelegramUrl,
         string? LinkedInUrl, string? FacebookUrl, string? XUrl, string? FooterText);
-    public sealed record CreateFeedbackRequest(string Comment, long? OrderId);\n    public sealed record ProfileDetailsRequest(string DisplayName, string? PhoneNumber, string? AddressFa, string? AddressEn);
+    public sealed record CreateFeedbackRequest(string Comment, long? OrderId);
+    public sealed record ProfileDetailsRequest(string DisplayName, string? PhoneNumber, string? AddressFa, string? AddressEn);
 }
