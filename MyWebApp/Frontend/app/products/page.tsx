@@ -5,7 +5,7 @@ import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 type Specification = { id: string; label: string; value: string; unit: string };
 type Faq = { id: string; question: string; answer: string };
 type Product = {
-  id: string; code: string; name: string; description: string; summary: string;
+  id: string; code: string; name: string; description: string; summary: string; displayOrder: number;
   categoryId: string; categoryName: string; imageUrl: string;
   specifications: Specification[]; faqs: Faq[];
 };
@@ -36,7 +36,7 @@ export default function ProductsPage() {
         document.documentElement.dir = cms.culture === "en" ? "ltr" : "rtl";
         const query = `query ProductCatalog($culture: String!) {
           product(where: { localization: { culture: $culture } }) {
-            contentItemId displayText sku summary description displayOrder
+            contentItemId displayText summary description displayOrder
             primaryImage { files { url } }
             category { contentItems { ... on ProductCategory { contentItemId displayText description } } }
             specifications { contentItems { ... on ProductSpecification { contentItemId displayText label value unit displayOrder } } }
@@ -56,9 +56,9 @@ export default function ProductsPage() {
           const cat = item.category?.contentItems?.[0];
           return {
             id: item.contentItemId,
-            code: text(item.sku),
+            code: "",
             name: item.displayText || "",
-            summary: text(item.summary),
+            summary: text(item.summary),\n            displayOrder: Number(text(item.displayOrder)) || 0,
             description: text(item.description) || text(item.summary),
             categoryId: cat?.contentItemId || "",
             categoryName: cat?.displayText || text(cat?.description),
@@ -70,7 +70,7 @@ export default function ProductsPage() {
               .map((x: any) => ({ id: x.contentItemId, question: text(x.question), answer: text(x.answer), order: Number(text(x.displayOrder)) || 0 }))
               .sort((a: any, b: any) => a.order - b.order)
           };
-        }).sort((a: any, b: any) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        }).sort((a: Product, b: Product) => a.displayOrder - b.displayOrder);
         if (!active) return;
         setProducts(mapped);
         const unique = new Map<string, string>();
