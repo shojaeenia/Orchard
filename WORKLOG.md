@@ -63,3 +63,14 @@
 - Decide and document a backward-compatible product/order snapshot design before changing the OrderItem FK.
 - Verify GraphQL query shape, localization routing, anonymous permissions, and runtime delivery constraints.
 - Implement only changes supported by repository evidence; preserve compatibility or provide a staged migration path. Run builds/typechecks where possible; do not claim tenant/database verification without access.
+
+
+### Audit results — 2026-11-22
+- Completed dependency audit across Entities/DbContext, NewCmsEndpoints, OperationalEndpoints, SiteContentEndpoints, CustomerSurveyEndpoints, the initial EF migration, Recipe, and the Next.js homepage.
+- Confirmed duplicate content ownership: SQL ProductGroup/Product/ProductSpecification/ProductFaq/HeroSlide/SiteSetting and competing Orchard Product/ProductCategory/ProductSpecification/HeroSlide/SiteProduct definitions/endpoints coexist. The frontend currently calls SQL-backed NewCms APIs; another endpoint mirrors Orchard SiteProduct into SQL Products.
+- Confirmed the homepage is not yet a CMS renderer: it contains hardcoded fa/en copy, fallback slides, hardcoded section composition, and uses REST endpoints rather than GraphQL. Arabic UI/content routing is not implemented in the current NewCms frontend.
+- Confirmed order safety dependency: OrderItem has required SQL ProductId FK; API validates numeric SQL ProductId. ProductCode/ProductName are already snapshots. Recommended additive ProductContentItemId transition while retaining legacy ProductId and snapshots until all old orders are verified.
+- Confirmed Survey/SurveyQuestion definitions are referenced by SurveyResponse/SurveyAnswer FKs and runtime validation/reporting; keep them in SQL for now. SurveyResponse/SurveyAnswer remain operational SQL data.
+- Created docs/HEADLESS-MIGRATION-PLAN.md with target ownership, safe order transition, Recipe convergence, GraphQL renderer phases, and security gates.
+- No code, SQL schema, Orchard tenant, Recipe execution, production data, or existing migration was changed. This is intentional: the competing content schemas and missing tenant/runtime evidence make direct cutover unsafe.
+- Next implementation must begin with canonical Recipe/type convergence and a disposable tenant verification; only then should SQL CRUD be retired and GraphQL renderer switched over.
