@@ -475,3 +475,15 @@
 - [x] TASK-144 — تقویت Validator برای کنترل سه اسلاید، نوع Content Item و DisplayOrder.
 - [x] TASK-145 — اعتبارسنجی ساختاری JSON و سازگاری استاتیک با Content Definition؛ اجرای Node/CI و Import واقعی Tenant همچنان pending است.
 - **قید:** Recipe تنظیمات/تعریف محتوا و سایر 19 داده آزمایشی موجود دست‌نخورده می‌مانند؛ هیچ داده‌ای از Tenant حذف نمی‌شود.
+
+
+## REQ-029 — پنل مدیریت محتوا با همگامی کامل OrchardCore و Media Library
+- **درخواست:** بازطراحی `/management/` به‌گونه‌ای که تغییر هر Content Item در پنل دقیقاً در OrchardCore اعمال شود و رسانه‌ها از انتخاب‌گر/Media Library خود OrchardCore انتخاب شوند؛ عدم استفاده از ورودی صرف URL و عدم ایجاد منبع داده موازی.
+- [x] TASK-146 — بررسی Work Log و Tracker پیش از شروع؛ ثبت REQ-029 پیش از تغییر سورس.
+- [x] TASK-147 — بررسی وضعیت فعلی UI و API: فرم‌ساز فعلی JSON خام دارد؛ فرم‌های legacy محصول/گروه/اسلاید هنوز endpointهای NewCms را مصرف می‌کنند؛ API مبتنی بر IContentManager برای Content Itemها موجود است.
+- [ ] TASK-148 — طراحی/پیاده‌سازی کنترل‌های فرم پویا بر اساس Orchard FieldDefinition و Field Settings، شامل Localization و وضعیت انتشار.
+- [ ] TASK-149 — پیاده‌سازی API امن برای مرور/انتخاب/بارگذاری رسانه با Media Library/MediaFileStore خود OrchardCore و اتصال آن به فرم‌ها.
+- [ ] TASK-150 — حذف مسیرهای UI موازی برای مدیریت Product/Category/Hero و هدایت آن‌ها به Content Itemهای OrchardCore؛ حفظ بخش‌های عملیاتی SQL/API.
+- [ ] TASK-151 — اعتبارسنجی TypeScript/.NET build، آزمون API و بررسی همگامی CRUD/Media/Localization روی Tenant محلی.
+- **معیار پذیرش:** تغییر در پنل در Content Item واقعی OrchardCore ذخیره شود؛ تغییر/انتشار از OrchardCore در بارگذاری مجدد پنل منعکس شود؛ انتخاب فایل از کتابخانه Orchard با شناسه/مسیر رسانه واقعی ذخیره شود؛ هیچ فرم محتوایی برای رسانه به ورود URL محدود نباشد.
+- **محدودیت:** Tenant محلی و مرورگر کاربر از این محیط قابل دسترسی نیستند؛ آزمون end-to-end محلی پس از دریافت commit نیازمند اجرای کاربر است.
