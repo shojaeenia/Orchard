@@ -41,3 +41,25 @@
 - No custom SQL tables or existing migrations have been dropped or altered in this step. Product/order foreign-key migration and the removal of CMS-owned tables require a separate data-safe refactor.
 - Next audit/refactor: migrate public products, product groups/specifications/FAQs, hero slides, and site settings from EF tables/API endpoints to Orchard Content Items; retain transactional orders/order history and survey responses/answers as operational data where appropriate. Review whether customer profile and survey definitions should use Orchard user/content capabilities before retaining their custom tables.
 - Next.js currently uses static export. To support CMS edits without rebuilding the site, the frontend must fetch GraphQL at runtime from browser-side components (or switch away from static export). Static data must not remain duplicated in Next.js.
+
+
+## 2026-11-22 — Headless CMS migration audit (REQ-017)
+
+### Scope and safety
+- User approved the next step: audit and safely align the destination NewCms implementation with the Orchard-first, trilingual headless architecture.
+- Work Log and Project Tracker were read before code changes; this entry is recorded before implementation.
+- No SQL database, Orchard tenant, Recipe import, migration execution, or production data has been touched.
+- No operational table or migration may be removed until references, existing data, order snapshots, and a reversible migration plan are proven.
+
+### Initial findings
+- The current destination MyWebApp/Server/Data/Entities.cs and MyWebAppDbContext.cs still model ProductGroup, Product, ProductSpecification, ProductFaq, HeroSlide, and SiteSetting as operational SQL entities. Product has an optional OrchardContentItemId, but OrderItem still has a required FK to SQL Product.
+- CustomerOrder, OrderItem, OrderStatusHistory, CustomerProfile, CustomerFeedback, SurveyResponse, and SurveyAnswer are transactional/CRM records and should remain SQL-owned unless a separate identity/profile analysis establishes a safe alternative.
+- Survey and SurveyQuestion currently represent CRM survey definitions as well as response capture; definition-vs-response ownership needs review before moving anything.
+- Frontend uses Next.js static export (output: export); no conclusion about runtime GraphQL delivery is made until all data access and route dependencies are audited.
+- Existing Orchard Recipe provisions localized CMS types and seed content, but it has not been runtime-imported in a tenant. Recipe schema and GraphQL exposure require validation against the actual Orchard 3.0.1 host.
+
+### Audit plan
+- Trace all references to the CMS-owned SQL entities through API endpoints, frontend routes/components, migration files, and Recipe definitions.
+- Decide and document a backward-compatible product/order snapshot design before changing the OrderItem FK.
+- Verify GraphQL query shape, localization routing, anonymous permissions, and runtime delivery constraints.
+- Implement only changes supported by repository evidence; preserve compatibility or provide a staged migration path. Run builds/typechecks where possible; do not claim tenant/database verification without access.
