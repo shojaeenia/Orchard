@@ -84,10 +84,33 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
 {
     context.Response.Headers.CacheControl = "no-store";
     var requestCulture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture;
-    var currentCulture = requestCulture?.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
     var supportedCultures = localizationOptions.Value.SupportedUICultures?
         .Select(culture => culture.Name)
         .ToArray() ?? [];
+    var pathCulture = context.Request.Query["pathCulture"].ToString();
+    var selectedPathCulture = supportedCultures.FirstOrDefault(culture =>
+        string.Equals(culture, pathCulture, StringComparison.OrdinalIgnoreCase));
+    var currentCulture = selectedPathCulture ?? requestCulture?.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+
+    // Static Next.js locale entry routes (/en and /ar) are presentation routes.
+    // When one is opened directly, let the server validate it against Orchard's
+    // supported cultures and persist the selection using ASP.NET Core's culture cookie.
+    if (selectedPathCulture is not null &&
+        !string.Equals(requestCulture?.UICulture.Name, selectedPathCulture, StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Cookies.Append(
+            CookieRequestCultureProvider.DefaultCookieName,
+            CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(selectedPathCulture)),
+            new CookieOptions
+            {
+                IsEssential = true,
+                HttpOnly = false,
+                Secure = context.Request.IsHttps,
+                SameSite = SameSiteMode.Lax,
+                Path = "/",
+                Expires = DateTimeOffset.UtcNow.AddDays(14)
+            });
+    }
 
     return Results.Ok(new
     {
