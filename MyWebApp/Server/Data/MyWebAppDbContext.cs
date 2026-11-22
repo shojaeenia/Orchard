@@ -39,6 +39,7 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.Property(x => x.ProductCode).HasMaxLength(64).IsRequired();
             b.Property(x => x.ProductName).HasMaxLength(250).IsRequired();
             b.Property(x => x.ProductDescription).HasMaxLength(4000);
+            b.Property(x => x.UnitPrice).HasPrecision(18, 2);
             b.Property(x => x.CurrencyCode).HasMaxLength(8).IsRequired();
         });
         modelBuilder.Entity<OrderStatusHistory>(b =>
