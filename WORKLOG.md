@@ -74,3 +74,16 @@
 - Created docs/HEADLESS-MIGRATION-PLAN.md with target ownership, safe order transition, Recipe convergence, GraphQL renderer phases, and security gates.
 - No code, SQL schema, Orchard tenant, Recipe execution, production data, or existing migration was changed. This is intentional: the competing content schemas and missing tenant/runtime evidence make direct cutover unsafe.
 - Next implementation must begin with canonical Recipe/type convergence and a disposable tenant verification; only then should SQL CRUD be retired and GraphQL renderer switched over.
+
+
+## 2026-11-22 — Canonical Recipe and Orchard MediaField alignment (REQ-018)
+
+### User clarification
+- User confirms this is a new system and there is no existing business/content data requiring migration. Do not design or execute a legacy data migration. Keep only operational SQL schema needed by current workflows; obsolete CMS-owned SQL entities can be removed in a clean-schema refactor after runtime Recipe verification.
+
+### Scope before implementation
+- Consolidate public content definitions in the canonical Orchard Recipe, including product FAQs as localized content items.
+- Ensure every image/video selection uses Orchard MediaField and image collections use MediaField Gallery editor; no authored media URL or JSON URL-array fields.
+- Validate Recipe JSON structurally and add a repeatable source-level validation check.
+- Attempt tenant execution only if a reachable disposable Orchard tenant and its authorized configuration are available. Repository access alone does not provide runtime/database credentials; do not claim runtime import without it.
+- No database or tenant has been modified at this point.
