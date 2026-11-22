@@ -1,63 +1,5 @@
 namespace MyWebApp.Data;
 
-public sealed class ProductGroup
-{
-    public int Id { get; set; }
-    public string Code { get; set; } = "";
-    public string NameFa { get; set; } = "";
-    public string NameEn { get; set; } = "";
-    public string? DescriptionFa { get; set; }
-    public string? DescriptionEn { get; set; }
-    public int DisplayOrder { get; set; }
-    public bool IsActive { get; set; } = true;
-    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
-    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
-    public List<Product> Products { get; set; } = [];
-}
-
-public sealed class Product
-{
-    public int Id { get; set; }
-    public string Code { get; set; } = "";
-    public string? OrchardContentItemId { get; set; }
-    public int? ProductGroupId { get; set; }
-    public ProductGroup? Group { get; set; }
-    public string NameFa { get; set; } = "";
-    public string NameEn { get; set; } = "";
-    public string? DescriptionFa { get; set; }
-    public string? DescriptionEn { get; set; }
-    public string? ImageUrl { get; set; }
-    public bool IsActive { get; set; } = true;
-    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
-    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
-    public List<ProductSpecification> Specifications { get; set; } = [];
-    public List<ProductFaq> Faqs { get; set; } = [];
-}
-
-public sealed class ProductSpecification
-{
-    public long Id { get; set; }
-    public int ProductId { get; set; }
-    public Product Product { get; set; } = null!;
-    public string LabelFa { get; set; } = "";
-    public string LabelEn { get; set; } = "";
-    public string ValueFa { get; set; } = "";
-    public string ValueEn { get; set; } = "";
-    public int DisplayOrder { get; set; }
-}
-
-public sealed class ProductFaq
-{
-    public long Id { get; set; }
-    public int ProductId { get; set; }
-    public Product Product { get; set; } = null!;
-    public string QuestionFa { get; set; } = "";
-    public string QuestionEn { get; set; } = "";
-    public string AnswerFa { get; set; } = "";
-    public string AnswerEn { get; set; } = "";
-    public int DisplayOrder { get; set; }
-}
-
 public sealed class CustomerProfile
 {
     public int Id { get; set; }
@@ -126,56 +68,6 @@ public sealed class CustomerFeedback
     public CustomerOrder? Order { get; set; }
     public string Comment { get; set; } = "";
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
-}
-
-public sealed class HeroSlide
-{
-    public long Id { get; set; }
-    public string EyebrowFa { get; set; } = "";
-    public string EyebrowEn { get; set; } = "";
-    public string TitleLine1Fa { get; set; } = "";
-    public string TitleLine1En { get; set; } = "";
-    public string TitleLine2Fa { get; set; } = "";
-    public string TitleLine2En { get; set; } = "";
-    public string BodyFa { get; set; } = "";
-    public string BodyEn { get; set; } = "";
-    public string? PrimaryLabelFa { get; set; }
-    public string? PrimaryLabelEn { get; set; }
-    public string? PrimaryUrl { get; set; }
-    public string? SecondaryLabelFa { get; set; }
-    public string? SecondaryLabelEn { get; set; }
-    public string? SecondaryUrl { get; set; }
-    public string MediaType { get; set; } = "image";
-    public string MediaUrl { get; set; } = "";
-    public string? PosterUrl { get; set; }
-    public string MediaAltFa { get; set; } = "";
-    public string MediaAltEn { get; set; } = "";
-    public string OverlayPosition { get; set; } = "right";
-    public string Effect { get; set; } = "cinematic";
-    public int DisplayOrder { get; set; }
-    public bool IsPublished { get; set; }
-    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
-    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
-}
-
-public sealed class SiteSetting
-{
-    public int Id { get; set; }
-    public string LanguageCode { get; set; } = "fa";
-    public string SiteName { get; set; } = "";
-    public string? Tagline { get; set; }
-    public string? Phone { get; set; }
-    public string? SecondaryPhone { get; set; }
-    public string? Email { get; set; }
-    public string? Address { get; set; }
-    public string? WhatsAppUrl { get; set; }
-    public string? InstagramUrl { get; set; }
-    public string? TelegramUrl { get; set; }
-    public string? LinkedInUrl { get; set; }
-    public string? FacebookUrl { get; set; }
-    public string? XUrl { get; set; }
-    public string? FooterText { get; set; }
-    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
 }
 
 public sealed class CustomerSurvey
