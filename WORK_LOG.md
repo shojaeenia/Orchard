@@ -72,3 +72,13 @@ No SQL table, row, or migration was deleted or modified during this work.
 - A final frontend dependency audit found that `/orders` still loads products from `/api/newcms/products` and order submission still validates SQL `ProductId`. To avoid removing the ability to maintain the live order catalog, the existing Product Group and Product sections were restored in the navigation with explicit `(موقت)` labels. Hero Slides and Site Settings remain managed through the generic OrchardCore content manager.
 - The new OrchardCore content manager is the target for the published site catalogue, but the legacy SQL product list remains a separate order-entry compatibility source until TASK-082 changes the order contract and stores ContentItemId-based product snapshots.
 - CI run `45012945036` passed TypeScript validation, static frontend build, .NET solution build, and ASP.NET publish; EF CLI/migration-script steps were still running at the last check.
+
+
+## 2026-11-22 — REQ-016: Finalize OrchardCore product catalog and order contract
+
+### Start log (written before implementation)
+- **User decision:** this is the final implementation stage; do not add new product features after it. The SQL Server environment is empty, so no product/order data import or historical row conversion is required.
+- **Architecture target:** OrchardCore Content Items (existing `SiteProduct` definition) own products and product taxonomy/content; SQL Server owns only operational entities (customers, orders, order items, order status history, feedback, surveys and answers). Next.js remains a renderer/client.
+- **Required changes:** inspect and update the main Orchard Recipe/version where required; change order submission to accept `OrchardContentItemId`; validate published products from OrchardCore; persist immutable order-line snapshots (title/code/description/unit price/currency as available); remove SQL product/catalog tables and old catalog endpoints/admin controls; update tracker and run CI.
+- **Safety:** no live SQL connection or tenant was available in this session. Do not claim a migration was executed against SQL Server or that a real tenant Recipe import/runtime test passed. Any destructive schema migration must be generated and validated from the checked-in EF model/migration chain; since the database is stated empty, the final deployment should apply the consolidated schema to a fresh database.
+- **Status:** In Progress. No database changes executed.
