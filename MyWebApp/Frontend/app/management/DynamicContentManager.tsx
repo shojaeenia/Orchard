@@ -91,8 +91,10 @@ function MediaPicker({ field, value, onChange }: {
   }
 
   function select(entry: MediaEntry) {
-    if (entry.isDirectory) { void browse(entry.filePath); return; }
-    const nextPaths = multiple ? [...paths.filter(x => x !== entry.filePath), entry.filePath] : [entry.filePath];
+    if (entry.isDirectory) { void browse(entry.directoryPath || ""); return; }
+    if (!entry.filePath) return;
+    const filePath = entry.filePath;
+    const nextPaths = multiple ? [...paths.filter(x => x !== filePath), filePath] : [filePath];
     const nextTexts = nextPaths.map(path => {
       const oldIndex = paths.indexOf(path);
       return oldIndex >= 0 ? (mediaTexts[oldIndex] || "") : "";
