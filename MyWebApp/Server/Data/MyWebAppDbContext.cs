@@ -75,9 +75,12 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
         });
         modelBuilder.Entity<OrderItem>(b =>
         {
+            b.Property(x => x.OrchardContentItemId).HasMaxLength(256).IsRequired();
+            b.HasIndex(x => x.OrchardContentItemId);
             b.Property(x => x.ProductCode).HasMaxLength(64).IsRequired();
             b.Property(x => x.ProductName).HasMaxLength(250).IsRequired();
-            b.HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
+            b.Property(x => x.ProductDescription).HasMaxLength(4000);
+            b.Property(x => x.CurrencyCode).HasMaxLength(8).IsRequired();
         });
         modelBuilder.Entity<OrderStatusHistory>(b =>
         {
