@@ -15,35 +15,27 @@ public static class OperationalEndpoints
 {
     public static IEndpointRouteBuilder MapOperationalEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/products", async (MyWebAppDbContext db, [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
+        endpoints.MapGet("/api/products", async ([Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
         {
-            var contentProducts = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "SiteProduct" && x.Published).ListAsync();
-            var activeIds = contentProducts.Select(x => x.ContentItemId).ToHashSet(StringComparer.Ordinal);
-            foreach (var item in contentProducts)
+            var items = await session.Query<ContentItem, ContentItemIndex>(
+                x => x.ContentType == "Product" && x.Published).ListAsync();
+            var products = items.Select(item =>
             {
-                var node = JsonSerializer.SerializeToNode(item);
-                var part = node?["SiteProduct"];
-                var name = node?["DisplayText"]?.GetValue<string>() ?? item.DisplayText ?? "محصول";
-                var code = "CMS-" + item.ContentItemId;
-                var product = await db.Products.SingleOrDefaultAsync(x => x.OrchardContentItemId == item.ContentItemId);
-                if (product is null)
+                var root = JsonSerializer.SerializeToNode(item);
+                var part = root?["Product"];
+                return new
                 {
-                    product = new Product { OrchardContentItemId = item.ContentItemId, Code = code, NameFa = name, NameEn = name };
-                    db.Products.Add(product);
-                }
-                product.Code = code;
-                product.NameFa = name;
-                product.NameEn = part?["Title"]?["Text"]?.GetValue<string>() ?? name;
-                product.DescriptionFa = part?["Description"]?["Text"]?.GetValue<string>();
-                product.IsActive = true;
-                product.UpdatedUtc = DateTime.UtcNow;
-            }
-            var stale = await db.Products.Where(x => x.OrchardContentItemId != null && x.IsActive).ToListAsync();
-            foreach (var product in stale.Where(x => !activeIds.Contains(x.OrchardContentItemId!))) product.IsActive = false;
-            if (contentProducts.Any() || stale.Count > 0) await db.SaveChangesAsync();
-            return Results.Ok(await db.Products.AsNoTracking().Where(x => x.IsActive).OrderBy(x => x.NameFa)
-                .Select(x => new { x.Id, x.Code, x.NameFa, x.NameEn, x.DescriptionFa, x.DescriptionEn }).ToListAsync());
+                    id = item.ContentItemId,
+                    orchardContentItemId = item.ContentItemId,
+                    code = ReadText(part, "SKU") ?? "PRD-" + item.ContentItemId,
+                    nameFa = item.DisplayText ?? "محصول",
+                    nameEn = item.DisplayText ?? "Product",
+                    description = ReadText(part, "Description") ?? ReadText(part, "Summary"),
+                    unitPrice = ReadDecimal(part, "UnitPrice"),
+                    currencyCode = ReadText(part, "CurrencyCode") ?? "IRR"
+                };
+            }).OrderBy(x => x.nameFa, StringComparer.Ordinal).ToList();
+            return Results.Ok(products);
         });
 
         endpoints.MapGet("/api/profile", async Task<IResult> (ClaimsPrincipal user, MyWebAppDbContext db) =>
@@ -88,7 +80,7 @@ public static class OperationalEndpoints
             if (profileId is null) return Results.Ok(Array.Empty<object>());
             var orders = await db.Orders.AsNoTracking().Where(x => x.CustomerProfileId == profileId).OrderByDescending(x => x.CreatedUtc)
                 .Select(x => new { x.Id, x.OrderNumber, status = x.Status.ToString(), x.CreatedUtc, x.CustomerNote,
-                    itemCount = x.Items.Count, items = x.Items.Select(i => new { i.ProductName, i.ProductCode, i.Quantity }),
+                    itemCount = x.Items.Count, items = x.Items.Select(i => new { i.OrchardContentItemId, i.ProductName, i.ProductCode, i.ProductDescription, i.UnitPrice, i.CurrencyCode, i.Quantity }),
                     history = x.StatusHistory.OrderByDescending(h => h.ChangedUtc).Select(h => new { status = h.NewStatus.ToString(), h.PublicMessage, h.ChangedUtc }) })
                 .ToListAsync();
             return Results.Ok(orders);
@@ -96,13 +88,13 @@ public static class OperationalEndpoints
 
         endpoints.MapPost("/api/orders", async Task<IResult> (
             CreateOrderRequest request, ClaimsPrincipal user, MyWebAppDbContext db,
-            ILocalCaptchaService captcha) =>
+            ILocalCaptchaService captcha, [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
         {
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userId)) return Results.Unauthorized();
             if (request.Items is null || request.Items.Count == 0 || request.Items.Count > 50 ||
-                request.Items.Any(x => x.ProductId <= 0 || x.Quantity < 1 || x.Quantity > 1000) ||
-                request.Items.Select(x => x.ProductId).Distinct().Count() != request.Items.Count)
+                request.Items.Any(x => string.IsNullOrWhiteSpace(x.OrchardContentItemId) || x.OrchardContentItemId.Length > 256 || x.Quantity < 1 || x.Quantity > 1000) ||
+                request.Items.Select(x => x.OrchardContentItemId).Distinct(StringComparer.Ordinal).Count() != request.Items.Count)
                 return Results.BadRequest(new { error = "اقلام سفارش نامعتبر است؛ کالاها را بدون تکرار و با تعداد معتبر انتخاب کنید." });
             if ((request.CustomerNote?.Length ?? 0) > 3000)
                 return Results.BadRequest(new { error = "توضیحات سفارش بیش از حد مجاز است." });
@@ -115,18 +107,33 @@ public static class OperationalEndpoints
                     remainingSeconds = (int)Math.Ceiling((availableAt.Value - now).TotalSeconds) }, statusCode: StatusCodes.Status429TooManyRequests);
             if (!captcha.Validate(request.CaptchaToken, request.CaptchaAnswer))
                 return Results.BadRequest(new { error = "پاسخ کپچا اشتباه است یا اعتبار آن تمام شده است. کپچای تازه دریافت کنید." });
-            var productIds = request.Items.Select(x => x.ProductId).ToArray();
-            var products = await db.Products.Where(x => productIds.Contains(x.Id) && x.IsActive).ToDictionaryAsync(x => x.Id);
-            if (products.Count != productIds.Length) return Results.BadRequest(new { error = "یک یا چند محصول نامعتبر یا غیرفعال است." });
+            var requestedContentIds = request.Items.Select(x => x.OrchardContentItemId).ToHashSet(StringComparer.Ordinal);
+            var catalogItems = await session.Query<ContentItem, ContentItemIndex>(
+                x => x.ContentType == "Product" && x.Published).ListAsync();
+            var products = catalogItems.Where(x => requestedContentIds.Contains(x.ContentItemId))
+                .ToDictionary(x => x.ContentItemId, x => JsonSerializer.SerializeToNode(x), StringComparer.Ordinal);
+            if (products.Count != requestedContentIds.Count)
+                return Results.BadRequest(new { error = "یک یا چند محصول منتشرشده یافت نشد. فهرست محصولات را تازه‌سازی کنید." });
             var order = new CustomerOrder
             {
                 OrderNumber = $"ORD-{now:yyyyMMdd}-{Guid.NewGuid().ToString("N")[..8].ToUpperInvariant()}",
                 CustomerProfileId = customer.Id, Status = OrderStatus.Submitted,
                 CustomerNote = request.CustomerNote?.Trim(),
-                Items = request.Items.Select(item => new OrderItem
+                Items = request.Items.Select(item =>
                 {
-                    ProductId = item.ProductId, ProductCode = products[item.ProductId].Code,
-                    ProductName = products[item.ProductId].NameFa, Quantity = item.Quantity
+                    var productNode = products[item.OrchardContentItemId];
+                    var productPart = productNode?["Product"];
+                    var displayName = productNode?["DisplayText"]?.GetValue<string>() ?? "محصول";
+                    return new OrderItem
+                    {
+                        OrchardContentItemId = item.OrchardContentItemId,
+                        ProductCode = ReadText(productPart, "SKU") ?? "PRD-" + item.OrchardContentItemId,
+                        ProductName = displayName,
+                        ProductDescription = ReadText(productPart, "Description") ?? ReadText(productPart, "Summary"),
+                        UnitPrice = ReadDecimal(productPart, "UnitPrice"),
+                        CurrencyCode = ReadText(productPart, "CurrencyCode") ?? "IRR",
+                        Quantity = item.Quantity
+                    };
                 }).ToList()
             };
             customer.LastOrderSubmittedUtc = now;
@@ -142,8 +149,8 @@ public static class OperationalEndpoints
 
         // Compatibility alias for clients using the previous survey CAPTCHA route.
         var admin = endpoints.MapGroup("/api/admin").RequireAuthorization(policy => policy.RequireRole("Administrator", "SiteManager"));
-        admin.MapGet("/overview", async (MyWebAppDbContext db) => Results.Ok(new {
-            products = await db.Products.CountAsync(), customers = await db.CustomerProfiles.CountAsync(),
+        admin.MapGet("/overview", async (MyWebAppDbContext db, [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) => Results.Ok(new {
+            products = await session.Query<ContentItem, ContentItemIndex>(x => x.ContentType == "Product" && x.Published).CountAsync(), customers = await db.CustomerProfiles.CountAsync(),
             orders = await db.Orders.CountAsync(), openOrders = await db.Orders.CountAsync(x => x.Status != OrderStatus.Delivered && x.Status != OrderStatus.Cancelled && x.Status != OrderStatus.Rejected),
             surveys = await db.Surveys.CountAsync(x => x.MetricType != "LEGACY")
         }));
@@ -154,7 +161,7 @@ public static class OperationalEndpoints
                 x.Id, x.OrderNumber, customer = x.Customer.DisplayName, email = x.Customer.Email,
                 phone = x.Customer.PhoneNumber, status = x.Status.ToString(), x.CustomerNote,
                 x.CreatedUtc, x.UpdatedUtc, itemCount = x.Items.Count,
-                items = x.Items.Select(i => new { i.ProductName, i.ProductCode, i.Quantity })
+                items = x.Items.Select(i => new { i.OrchardContentItemId, i.ProductName, i.ProductCode, i.ProductDescription, i.UnitPrice, i.CurrencyCode, i.Quantity })
             }).ToListAsync()));
 
         admin.MapPut("/orders/{orderId:long}/status", async Task<IResult> (
@@ -185,5 +192,19 @@ public static class OperationalEndpoints
     public sealed record UpdateOrderStatusRequest(string Status, string? PublicMessage, string? InternalNote);
     public sealed record ProfileUpdateRequest(string DisplayName, string? AddressFa, string? AddressEn);
     public sealed record CreateOrderRequest(List<CreateOrderItem> Items, string? CustomerNote, string? CaptchaToken, string? CaptchaAnswer);
-    public sealed record CreateOrderItem(int ProductId, int Quantity);
+    public sealed record CreateOrderItem(string OrchardContentItemId, int Quantity);
+    private static string? ReadText(System.Text.Json.Nodes.JsonNode? part, string field)
+    {
+        var node = part?[field];
+        return node?["Text"]?.GetValue<string>() ?? node?["Value"]?.GetValue<string>();
+    }
+
+    private static decimal? ReadDecimal(System.Text.Json.Nodes.JsonNode? part, string field)
+    {
+        var node = part?[field];
+        var value = node?["Value"]?.ToString() ?? node?["Text"]?.ToString();
+        return decimal.TryParse(value, System.Globalization.NumberStyles.Number,
+            System.Globalization.CultureInfo.InvariantCulture, out var result) ? result : null;
+    }
+
 }
