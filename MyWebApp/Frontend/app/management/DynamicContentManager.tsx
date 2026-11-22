@@ -122,13 +122,13 @@ function MediaPicker({ field, value, onChange }: {
     </button>
     {open && <div className="dynamic-picker-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setOpen(false); }}>
       <section className="dynamic-picker" role="dialog" aria-modal="true" aria-label="انتخاب رسانه از OrchardCore">
-        <div className="panel-heading"><div><h3>Media Library OrchardCore</h3><p>{folder || "پوشه اصلی"} · {multiple ? "امکان انتخاب چند فایل" : "انتخاب یک فایل"} · {mediaTypes.join("، ") || "همه انواع"}</p></div>
+        <div className="panel-heading"><div><h3>Media Library OrchardCore</h3><p>{folder || "پوشه اصلی"} · {multiple ? "امکان انتخاب چند فایل" : "انتخاب یک فایل"} · {mediaTypes.join("، ") || "همه انواع"} · {editor.toLowerCase() === "gallery" ? "نمای گالری" : "نمای استاندارد"}</p></div>
           <button type="button" className="table-action" onClick={() => setOpen(false)}>بستن ×</button></div>
         {error && <div className="admin-alert error">{error}</div>}
         <div className="dynamic-picker-toolbar">
           <button type="button" className="subtle-button" disabled={!folder || loading} onClick={() => void browse(folder.split("/").slice(0, -1).join("/"))}>پوشه بالاتر</button>
           <button type="button" className="subtle-button" disabled={loading} onClick={() => void browse("")}>ریشه</button>
-          <button type="button" className="subtle-button" disabled={loading} onClick={() => void browse(folder)}>بازخوانی</button>
+          <button type="button" className="subtle-button" disabled={loading} onClick={() => void browse(folder)}>بازخوانی</button>\n          <a className="subtle-button" href="/Admin/Media" target="_blank" rel="noreferrer">مدیریت و بارگذاری در Orchard ↗</a>
         </div>
         {loading ? <p>در حال دریافت فهرست رسانه‌ها...</p> : <div className="dynamic-media-grid">
           {entries.map(entry => <button type="button" key={entry.filePath} className="dynamic-media-choice" onClick={() => select(entry)}>
