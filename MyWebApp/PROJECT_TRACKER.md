@@ -464,6 +464,6 @@
 
 ## REQ-027 — رفع خطای ساخت GraphQL Schema
 - [x] TASK-139 — بررسی Work Log/Tracker و Recipe فعال؛ شناسایی 79 تعریف TextField بدون FieldName.
-- [ ] TASK-140 — افزودن FieldName صحیح به تمام تعریف‌های ناقص و سخت‌گیری Validator.
-- [ ] TASK-141 — اجرای validator/Build و اجرای مجدد Query روی Tenant واقعی.
+- [x] TASK-140 — افزودن FieldName=TextField به 79 تعریف ناقص و سخت‌گیری Validator.
+- [ ] TASK-141 — اجرای Node validator/CI و اجرای مجدد Query روی Tenant واقعی؛ بررسی استاتیک فایل‌ها موفق است، اما Runtime هنوز تأیید نشده.
 - **علت:** فیلد FieldName=null در ContentPartFieldDefinition باعث ArgumentNullException در OrchardCore.ContentFields.GraphQL می‌شود.
