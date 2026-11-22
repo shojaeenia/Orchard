@@ -153,3 +153,7 @@ html{scroll-padding-top:82px}
 .dynamic-media-icon { height: 105px; display: grid; place-items: center; font-size: 2.3rem; }
 .dynamic-content-picker select[multiple] { min-height: 140px; }
 @media(max-width:640px) { .dynamic-picker { padding: .75rem; max-height: 92vh; } .dynamic-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.dynamic-media-grid.standard { grid-template-columns: 1fr; }
+.dynamic-media-grid.standard .dynamic-media-choice { display: flex; align-items: center; text-align: start; }
+.dynamic-media-grid.standard .dynamic-media-choice img,.dynamic-media-grid.standard .dynamic-media-icon { width: 54px; height: 46px; flex: 0 0 54px; object-fit: contain; }
