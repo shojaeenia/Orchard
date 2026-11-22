@@ -178,3 +178,15 @@ No SQL table, row, or migration was deleted or modified during this work.
 - تغییر فقط در `MyWebApp/Frontend/app/page.tsx` انجام شد؛ هیچ تغییری در Query/schema، OrchardCore، Recipe، Localization سمت سرور یا دیتابیس ایجاد نشد.
 - Commit کد: `5b21994dd6f81541d6dc185af5c38f64f73cb6c2`.
 - GitHub Actions run `45039082221` برای همین commit هنگام ثبت این نتیجه در حال اجرا بود؛ نتیجه Build هنوز تأیید نشده است. اجرای Tenant و تست مرورگر نیز در این محیط انجام نشده‌اند.
+
+
+## 2026-11-22 — REQ-025: تکمیل Recipe محتوای سایت و انتقال متن صفحات به OrchardCore
+
+### شروع کار — پیش از تغییر کد
+- **درخواست:** ارائه Recipe کامل Content Type/Content Item با فرهنگ پیش‌فرض فارسی و حذف داده‌ها/متن‌های ثابت از صفحات طراحی‌شده در `Frontend/app/`؛ Next.js فقط نمایش‌دهنده باشد و OrchardCore مالک محتوا و Localization بماند.
+- **بررسی اولیه:** Recipe فعلی `MyWebAppLandingSite.recipe.json` نسخه 2.4.0 است؛ `LocalizationSettings.DefaultCulture` از قبل `fa` و فرهنگ‌های پشتیبانی‌شده `fa/en/ar` هستند. Recipe فعلی 16 Content Type و 48 Content Item (16 آیتم برای هر فرهنگ) دارد؛ اما برای Testimonial محتوای Seed وجود ندارد و بعضی صفحات فرعی هنوز متن‌های ثابت و endpoint قدیمی دارند.
+- **صفحات بررسی‌شده:** `/`, `/products`, `/login`, `/register`, `/change-password`, `/orders`, `/profile`, `/management` و مسیرهای locale `/en`, `/ar`.
+- **یافته‌های معماری:** کاتالوگ صفحه `/products` هنوز از `/api/newcms/products` و `/api/newcms/product-groups` استفاده می‌کند، در حالی که Product در OrchardCore است؛ صفحه سفارش از `/api/products` استفاده می‌کند. صفحات ورود/ثبت‌نام/تغییر رمز/سفارش/پروفایل متن‌های UI ثابت دارند. مدیریت شامل متن‌های داخلی ثابت و داده‌های عملیاتی است و نباید محتوای عملیاتی (سفارش/CRM) به CMS منتقل شود.
+- **برنامه:** Recipe را با seedهای محتوای نمایشی/گواهی مشتری و فیلدهای متنی لازم برای صفحات توسعه می‌دهم؛ مصرف صفحات عمومی/کاتالوگ/احراز هویت/سفارش/پروفایل را از تنظیمات localized OrchardCore می‌خوانم. APIهای عملیاتی و داده‌های خصوصی کاربران همچنان از API سمت سرور می‌آیند. منطق احراز هویت، سفارش و CRM به Next منتقل نمی‌شود.
+- **اعتبارسنجی:** JSON Recipe، سازگاری فیلدها و mapping صفحات به‌صورت استاتیک بررسی می‌شود؛ Import روی Tenant و تست مرورگر واقعی در این محیط در دسترس نیست.
+- **وضعیت آغاز:** In Progress؛ این ثبت پیش از هر تغییر سورس انجام شد.
