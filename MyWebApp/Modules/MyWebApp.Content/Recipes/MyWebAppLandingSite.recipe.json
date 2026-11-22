@@ -51,6 +51,12 @@
       },
       "ContentRequestCultureProviderSettings": {
         "SetCookie": true
+      },
+      "HomeRoute": {
+        "Action": "Display",
+        "Controller": "Item",
+        "Area": "OrchardCore.Contents",
+        "ContentItemId": "homepagefa0000000000000001"
       }
     },
     {
@@ -2000,7 +2006,7 @@
             "Title": "محصول نمونه"
           },
           "AutoroutePart": {
-            "Path": "products/sample-product",
+            "Path": "fa/products/sample-product",
             "SetHomepage": false,
             "Disabled": false,
             "RouteContainedItems": false,
@@ -2343,7 +2349,7 @@
             "Title": "Sample product"
           },
           "AutoroutePart": {
-            "Path": "products/sample-product",
+            "Path": "en/products/sample-product",
             "SetHomepage": false,
             "Disabled": false,
             "RouteContainedItems": false,
@@ -2456,7 +2462,7 @@
             "Title": "Sample Business"
           },
           "AutoroutePart": {
-            "Path": "",
+            "Path": "en",
             "SetHomepage": false,
             "Disabled": false,
             "RouteContainedItems": false,
@@ -2686,7 +2692,7 @@
             "Title": "منتج تجريبي"
           },
           "AutoroutePart": {
-            "Path": "products/sample-product",
+            "Path": "ar/products/sample-product",
             "SetHomepage": false,
             "Disabled": false,
             "RouteContainedItems": false,
@@ -2799,7 +2805,7 @@
             "Title": "شركة تجريبية"
           },
           "AutoroutePart": {
-            "Path": "",
+            "Path": "ar",
             "SetHomepage": false,
             "Disabled": false,
             "RouteContainedItems": false,
