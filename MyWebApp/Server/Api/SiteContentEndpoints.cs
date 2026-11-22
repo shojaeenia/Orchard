@@ -17,7 +17,7 @@ public static class SiteContentEndpoints
                 x => x.ContentType == "LandingPage" && x.Published).ListAsync();
 
             var products = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "SiteProduct" && x.Published).ListAsync();
+                x => x.ContentType == "Product" && x.Published).ListAsync();
 
             var heroSlides = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == "HeroSlide" && x.Published).ListAsync();
@@ -28,7 +28,7 @@ public static class SiteContentEndpoints
             return Results.Ok(new
             {
                 page = pages.OrderByDescending(x => x.PublishedUtc).Select(ToPublicItem).FirstOrDefault(),
-                products = products.OrderBy(x => ReadText(x, "SiteProduct", "DisplayOrder"))
+                products = products.OrderBy(x => ReadText(x, "Product", "DisplayOrder"))
                     .Select(ToPublicItem),
                 heroSlides = heroSlides.OrderBy(x => int.TryParse(ReadText(x, "HeroSlide", "DisplayOrder"), out var order) ? order : int.MaxValue)
                     .Select(ToPublicItem),
