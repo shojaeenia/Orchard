@@ -261,3 +261,15 @@ No SQL table, row, or migration was deleted or modified during this work.
 - [x] Validator برای دقیقاً سه HeroSlide، یکتایی/سلامت ارجاع‌ها، فرهنگ fa، ترتیب نمایش و تطابق نام فیلدهای HeroSlide با Content Definition فعلی تقویت شد.
 - [x] بررسی ساختاری با خواندن مجدد دو Recipe انجام شد: 22 آیتم، 16 Content Type، سه اسلاید با ترتیب 1..3، همه ارجاعات سالم و همه فیلدهای HeroSlide تعریف‌شده در Recipe تنظیمات.
 - [ ] اجرای Node validator/CI و Import واقعی روی Tenant انجام نشده؛ نیازمند اجرای پروژه/محیط کاربر است. Recipe داده آزمایشی عملیات حذف آیتم‌های قدیمی Tenant را انجام نمی‌دهد.
+
+
+## 2026-11-22 — REQ-029: بازطراحی مدیریت محتوا با همگامی کامل OrchardCore و انتخاب رسانه
+
+### درخواست و تصمیم پیش از پیاده‌سازی
+- **درخواست کاربر:** پنل `/management/` باید UI واقعی و قابل‌استفاده برای مدیریت Content Itemها داشته باشد؛ تغییرات آن دقیقاً در OrchardCore ثبت شود و وضعیت OrchardCore در پنل نمایش داده شود. برای فیلدهای رسانه‌ای، انتخاب فایل باید از Media Library/تنظیمات OrchardCore باشد، نه ورود صرف URL.
+- **تأکید معماری:** OrchardCore تنها منبع حقیقت برای Content Type، Content Item، Localization، انتشار/پیش‌نویس، نسخه‌ها و رسانه است. پنل Next.js صرفاً رابط کاربری است. هیچ کپی یا مدل محتوایی موازی ایجاد نمی‌شود.
+- **وضعیت فعلی بررسی‌شده:** `DynamicContentManager.tsx` ساختار Content Definition را از `/api/cms/definitions` می‌خواند اما برای ویرایش همه فیلدها JSON خام نشان می‌دهد. `page.tsx` هنوز فرم‌های محصول/گروه/اسلاید و تنظیمات legacy با endpointهای `/api/newcms/admin/*` دارد؛ این فرم‌ها منبع داده موازی با Content Itemهای OrchardCore هستند. API عمومی Orchard در `OrchardContentManagementEndpoints.cs` ایجاد/ویرایش/حذف Content Item را از طریق `IContentManager` انجام می‌دهد.
+- **تصمیم پیاده‌سازی:** جایگزینی تجربه JSON خام با فرم‌ساز مبتنی بر FieldDefinition/Settings واقعی OrchardCore؛ افزودن انتخاب‌گر رسانه متصل به Media Library؛ حذف مسیرهای legacy برای مدیریت محتوای محصولات/گروه‌ها/اسلایدها از UI و استفاده از API محتوای Orchard. بخش‌های عملیاتی سفارش، مشتری، CRM و پیام‌ها در API عملیاتی باقی می‌مانند.
+- **قید ایمنی:** داده‌های Tenant، Recipeها و Migrationها بدون ضرورت و تأیید جداگانه تغییر/حذف نمی‌شوند. هر عملیات ویرایش/انتشار/حذف از UI باید از API مجاز و ContentManager خود Orchard عبور کند.
+- **اعتبارسنجی موردنیاز:** بررسی Content Definitionهای واقعی و Field Types، Media Library API و مجوزها؛ TypeScript/.NET build و تست عملیاتی Tenant در محیط محلی کاربر. این Work Log پیش از تغییر کد ثبت شده است.
+- **محدودیت محیط:** در این نشست امکان اتصال به Tenant زنده `localhost:5000`، اجرای مرورگر محلی یا تأیید انتخاب/بارگذاری رسانه در محیط کاربر وجود ندارد؛ این تست‌ها نباید به‌عنوان انجام‌شده گزارش شوند.
