@@ -166,3 +166,12 @@
 - Scope note: this pass converts the public homepage to Orchard-owned localization/content. Other frontend routes (catalog detail, orders, profile, login/register, management) and fully CMS-driven homepage section ordering still need a follow-up pass; they are not claimed complete here.
 - No Recipe was imported into a tenant; no SQL database, operational data, EF migration, or Orchard runtime configuration was modified.
 - Key implementation commits: Recipe UI fields `a46de36`, navigation seeds `54b8704`, contact/social settings `3e614a6`, additional UI labels `5e53a96`, experience metric `91ccdb6`; culture endpoint `aa2aaef` / no-cache `7e0c7a4`; homepage GraphQL renderer `f42f32e`, localized nav `b60614c`, CMS UI labels `692a44f`, fallback cleanup `9245651`, experience metric renderer `f805ea3`; Recipe validator `b1336f8` / `198c498` / `ac4d185`; CI validator step `bb08961`; frontend architecture README `545bdda`.
+
+
+### Static locale routes and server cookie persistence — REQ-020 — 2026-11-22
+
+- Added Next.js static entry routes `/en/` and `/ar/` that reuse the same homepage renderer. This ensures Orchard ContentCulturePicker redirects to an existing static route for English/Arabic instead of a missing path.
+- Enhanced `/api/site/culture` to validate the optional route culture against Orchard's configured SupportedUICultures, persist a validated direct-entry selection using ASP.NET Core's standard culture cookie, and return the server-selected culture. The homepage passes only its current route segment to the server; it does not decide which cultures are supported.
+- Updated the frontend README with the locale entry routes.
+- The CI Recipe validation step completed successfully on workflow run `45010471550` before the remaining install/typecheck/build stages completed. Full CI result remains pending at the time of this note.
+- Commits: static locale routes `39a9e6f` and `01987a4`; server path validation/cookie `e7e51ab`; frontend route culture forwarding `5e8f57e`; README route documentation `3c434cb`.
