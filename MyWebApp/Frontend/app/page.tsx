@@ -5,7 +5,7 @@ type Product={id:string;nameFa:string;nameEn:string;nameAr?:string;descriptionFa
 type Setting={siteName:string;tagline?:string;phone?:string;secondaryPhone?:string;email?:string;address?:string;whatsAppUrl?:string;instagramUrl?:string;telegramUrl?:string;linkedInUrl?:string;facebookUrl?:string;xUrl?:string;footerText?:string;navHome?:string;navAbout?:string;navServices?:string;navProducts?:string;navTestimonials?:string;navContact?:string;heroCta?:string;about?:string;aboutTitle?:string;aboutText?:string;products?:string;productsTitle?:string;contact?:string;contactTitle?:string;contactText?:string;send?:string;more?:string;aboutFeature1?:string;aboutFeature2?:string;feature1?:string;feature2?:string;cta?:string;ctaText?:string;messageSent?:string;messageError?:string;servicesEyebrow?:string;servicesTitle?:string;service1Title?:string;service1Text?:string;service2Title?:string;service2Text?:string;service3Title?:string;service3Text?:string;service4Title?:string;service4Text?:string;approachEyebrow?:string;approachTitle?:string;approachText?:string;ctaButton?:string;addressLabel?:string;phoneLabel?:string;emailLabel?:string;namePlaceholder?:string;emailPlaceholder?:string;phonePlaceholder?:string;subjectPlaceholder?:string;messagePlaceholder?:string;loginLabel?:string;ordersLabel?:string;quickLinksLabel?:string;customerAccessLabel?:string;experienceLabel?:string;experienceYears?:string;adminLabel?:string;accountLabel?:string;orderHistoryLabel?:string;productDetailsLabel?:string;footerManagementLabel?:string;backToTopLabel?:string;menuLabel?:string;testimonialsTitle?:string;productsEmpty?:string;testimonialsEmpty?:string;workTogetherLabel?:string};
 type CultureResponse={culture:string;supportedCultures:string[]};
 type NavigationItem={label:string;url:string;target?:string};
-const textField=(value:any)=>typeof value?.text==="string"?value.text:"";
+const textField=(value:any)=>typeof value==="string"?value:typeof value?.text==="string"?value.text:"";
 const emptySlide:Slide={id:0,eyebrowFa:"",eyebrowEn:"",titleLine1Fa:"",titleLine1En:"",titleLine2Fa:"",titleLine2En:"",bodyFa:"",bodyEn:"",mediaType:"image",mediaUrl:"",mediaAltFa:"",mediaAltEn:"",overlayPosition:"right",effect:"none",displayOrder:0,isPublished:true};
 export default function HomePage(){
  const[language,setLanguage]=useState<"fa"|"en"|"ar">("fa");const[supportedLanguages,setSupportedLanguages]=useState<string[]>([]);const[slides,setSlides]=useState<Slide[]>([]);const[products,setProducts]=useState<Product[]>([]);const[testimonials,setTestimonials]=useState<any[]>([]);const[settings,setSettings]=useState<Setting|null>(null);const[navigation,setNavigation]=useState<NavigationItem[]>([]);const[activeSlide,setActiveSlide]=useState(0);const[scrolled,setScrolled]=useState(false);const[activeSection,setActiveSection]=useState("home");const[mobileMenu,setMobileMenu]=useState(false);const[account,setAccount]=useState<"guest"|"customer"|"admin">("guest");const[contact,setContact]=useState({name:"",email:"",phone:"",subject:"",message:""});const[contactBusy,setContactBusy]=useState(false);const[contactMessage,setContactMessage]=useState("");
@@ -22,41 +22,41 @@ export default function HomePage(){
     const query=`query SiteConfiguration($culture: String!) {
       siteConfiguration(where: { localization: { culture: $culture } }) {
         localization { culture }
-        brandName { text } tagline { text } phone { text } secondaryPhone { text } email { text } address { text }
-        headerMenu { contentItems { ... on SiteMenuItem { label { text } url { text } target { text } } } }
-        whatsAppUrl { text } instagramUrl { text } telegramUrl { text } linkedInUrl { text } facebookUrl { text } xUrl { text } footerText { text }
-        navHome { text } navAbout { text } navServices { text } navProducts { text } navTestimonials { text } navContact { text }
-        heroCta { text } about { text } aboutTitle { text } aboutText { text } products { text } productsTitle { text }
-        contact { text } contactTitle { text } contactText { text } send { text } more { text }
-        aboutFeature1 { text } aboutFeature2 { text } feature1 { text } feature2 { text } cta { text } ctaText { text }
-        messageSent { text } messageError { text } servicesEyebrow { text } servicesTitle { text }
-        service1Title { text } service1Text { text } service2Title { text } service2Text { text }
-        service3Title { text } service3Text { text } service4Title { text } service4Text { text }
-        approachEyebrow { text } approachTitle { text } approachText { text } ctaButton { text }
-        addressLabel { text } phoneLabel { text } emailLabel { text } namePlaceholder { text } emailPlaceholder { text }
-        phonePlaceholder { text } subjectPlaceholder { text } messagePlaceholder { text } loginLabel { text }
-        ordersLabel { text } quickLinksLabel { text } customerAccessLabel { text }
-        experienceLabel { text } experienceYears { text } adminLabel { text } accountLabel { text } orderHistoryLabel { text } productDetailsLabel { text }
-        footerManagementLabel { text } backToTopLabel { text } menuLabel { text } testimonialsTitle { text } productsEmpty { text }
-        testimonialsEmpty { text } workTogetherLabel { text }
+        brandName tagline phone secondaryPhone email address
+        headerMenu { contentItems { ... on SiteMenuItem { label url target } } }
+        whatsAppUrl instagramUrl telegramUrl linkedInUrl facebookUrl xUrl footerText
+        navHome navAbout navServices navProducts navTestimonials navContact
+        heroCta about aboutTitle aboutText products productsTitle
+        contact contactTitle contactText send more
+        aboutFeature1 aboutFeature2 feature1 feature2 cta ctaText
+        messageSent messageError servicesEyebrow servicesTitle
+        service1Title service1Text service2Title service2Text
+        service3Title service3Text service4Title service4Text
+        approachEyebrow approachTitle approachText ctaButton
+        addressLabel phoneLabel emailLabel namePlaceholder emailPlaceholder
+        phonePlaceholder subjectPlaceholder messagePlaceholder loginLabel
+        ordersLabel quickLinksLabel customerAccessLabel
+        experienceLabel experienceYears adminLabel accountLabel orderHistoryLabel productDetailsLabel
+        footerManagementLabel backToTopLabel menuLabel testimonialsTitle productsEmpty
+        testimonialsEmpty workTogetherLabel
       }
       heroSlide(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        eyebrow { text } title { text } subtitle { text } description { text }
-        mediaType { text } displayMode { text } animation { text } transitionEffect { text }
-        textPosition { text } animationDuration { text } overlayOpacity { text } autoplay { text }
-        displayOrder { text } primaryButtonLabel { text } primaryButtonUrl { text }
-        secondaryButtonLabel { text } secondaryButtonUrl { text }
+        eyebrow title subtitle description
+        mediaType displayMode animation transitionEffect
+        textPosition animationDuration overlayOpacity autoplay
+        displayOrder primaryButtonLabel primaryButtonUrl
+        secondaryButtonLabel secondaryButtonUrl
         media { files { url } } poster { files { url } }
       }
       product(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        sku { text } summary { text } description { text } badge { text } displayOrder { text }
+        sku summary description badge displayOrder
         primaryImage { files { url } }
       }
       testimonial(where: { localization: { culture: $culture } }) {
         contentItemId displayText
-        customerName { text } role { text } quote { text } rating { text } displayOrder { text }
+        customerName role quote rating displayOrder
         avatar { files { url } }
       }
     }`;
@@ -87,8 +87,8 @@ export default function HomePage(){
       }).sort((a:any,b:any)=>a.displayOrder-b.displayOrder);
       setSlides(slidesFromCms);setActiveSlide(0);
       const productsFromCms=(data?.product||[]).map((item:any)=>({id:item.contentItemId,nameFa:item.displayText,nameEn:item.displayText,nameAr:item.displayText,
-        descriptionFa:textField(item.description)||textField(item.summary),descriptionEn:textField(item.product?.description)||textField(item.product?.summary),
-        descriptionAr:textField(item.product?.description)||textField(item.product?.summary),imageUrl:item.primaryImage?.files?.[0]?.url||""}));
+        descriptionFa:textField(item.description)||textField(item.summary),descriptionEn:textField(item.description)||textField(item.summary),
+        descriptionAr:textField(item.description)||textField(item.summary),imageUrl:item.primaryImage?.files?.[0]?.url||""}));
       setProducts(productsFromCms);
       const testimonialsFromCms=(data?.testimonial||[]).map((item:any)=>({id:item.contentItemId,displayText:item.displayText,content:{Testimonial:{
         Quote:{Text:textField(item.quote)},CustomerName:{Text:textField(item.customerName)},CustomerRole:{Text:textField(item.role)}}}}));
