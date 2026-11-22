@@ -72,12 +72,12 @@ const requiredUiFields = [
   "AuthAlreadyRegistered", "AuthChangeTitle", "AuthChangeDescription", "AuthCurrentPasswordLabel",
   "AuthNewPasswordLabel", "AuthConfirmPasswordLabel", "AuthSavePassword", "AuthSaving", "AuthBackProfile",
   "OrdersEyebrow", "OrdersTitle", "OrdersDescription", "OrdersAccountLink", "OrdersLoadingProducts",
-  "OrdersQuantity", "OrdersNote", "OrdersCaptchaHint", "OrdersCaptchaRefresh", "OrdersSubmit", "OrdersSubmitting",
+  "OrdersQuantity", "OrdersNote", "OrdersCaptchaHint", "OrdersCaptchaRefresh", "OrdersCaptchaAnswerPlaceholder", "OrdersSubmit", "OrdersSubmitting",
   "OrdersSelectAtLeastOne", "OrdersWaitMessage", "ProfileEyebrow", "ProfileTitle", "ProfileDescription",
   "ProfileChangePassword", "ProfileNewOrder", "ProfileCustomerInfo", "ProfileName", "ProfileEmail", "ProfilePhone",
   "ProfileAddressFa", "ProfileAddressEn", "ProfileSave", "ProfileOrderHistory", "ProfileOrderHistoryDesc",
   "ProfileSurveyTitle", "ProfileSurveyDesc", "ProfileFeedbackTitle", "ProfileFeedbackDesc",
-  "ProfileFeedbackPlaceholder", "ProfileFeedbackSubmit", "ProfileNoOrders", "ProfileNoSurveys", "ProfileNoFeedback"
+  "ProfileFeedbackPlaceholder", "ProfileFeedbackSubmit", "ProfileFeedbackOrderOptional", "ProfileNoOrders", "ProfileNoSurveys", "ProfileNoFeedback"
 ];
 for (const fieldName of requiredUiFields) {
   assert(siteConfigurationPart?.ContentPartFieldDefinitionRecords?.some(x => x.Name === fieldName),
