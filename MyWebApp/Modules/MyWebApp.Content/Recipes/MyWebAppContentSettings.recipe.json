@@ -1,0 +1,3674 @@
+{
+  "name": "MyWebAppContentSettings",
+  "displayName": "تنظیمات و تعریف ساختار محتوای MyWebApp",
+  "description": "تعریف Featureها، فرهنگ پیش‌فرض، نقش عمومی و تمام Content Typeها و Fieldهای موردنیاز سایت؛ بدون داده نمونه.",
+  "author": "MyWebApp",
+  "website": "https://github.com/shojaeenia/Orchard",
+  "version": "3.0.0",
+  "issetuprecipe": false,
+  "tags": [
+    "MyWebApp",
+    "ContentDefinitions",
+    "Settings"
+  ],
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.ContentFields",
+        "OrchardCore.Title",
+        "OrchardCore.Autoroute",
+        "OrchardCore.Media",
+        "OrchardCore.ContentLocalization",
+        "OrchardCore.ContentLocalization.ContentCulturePicker",
+        "OrchardCore.Localization",
+        "OrchardCore.Apis.GraphQL",
+        "OrchardCore.Users",
+        "OrchardCore.Roles",
+        "OrchardCore.Recipes"
+      ],
+      "disable": []
+    },
+    {
+      "name": "settings",
+      "LocalizationSettings": {
+        "DefaultCulture": "fa",
+        "SupportedCultures": [
+          "fa",
+          "en",
+          "ar"
+        ],
+        "FallBackToParentCulture": true
+      },
+      "ContentCulturePickerSettings": {
+        "RedirectToHomepage": false,
+        "SetCookie": true
+      },
+      "ContentRequestCultureProviderSettings": {
+        "SetCookie": true
+      },
+      "HomeRoute": {
+        "Action": "Display",
+        "Controller": "Item",
+        "Area": "OrchardCore.Contents",
+        "ContentItemId": "homepagefa0000000000000001"
+      }
+    },
+    {
+      "name": "roles",
+      "Roles": [
+        {
+          "Name": "Anonymous",
+          "PermissionBehavior": "Add",
+          "Permissions": [
+            "ExecuteGraphQL",
+            "ApiViewContent"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "HomePage",
+          "DisplayName": "صفحه اصلی",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "HomePage",
+              "PartName": "HomePage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": true
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteConfiguration",
+          "DisplayName": "تنظیمات سایت",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "SiteConfiguration",
+              "PartName": "SiteConfiguration",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteMenuItem",
+          "DisplayName": "آیتم منو",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "SiteMenuItem",
+              "PartName": "SiteMenuItem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroSection",
+          "DisplayName": "بخش اسلایدر اصلی",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "HeroSection",
+              "PartName": "HeroSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroSlide",
+          "DisplayName": "اسلاید",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "HeroSlide",
+              "PartName": "HeroSlide",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutSection",
+          "DisplayName": "بخش درباره ما",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "AboutSection",
+              "PartName": "AboutSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductShowcaseSection",
+          "DisplayName": "بخش نمایش محصولات",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductShowcaseSection",
+              "PartName": "ProductShowcaseSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "GallerySection",
+          "DisplayName": "بخش گالری",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "GallerySection",
+              "PartName": "GallerySection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "TestimonialsSection",
+          "DisplayName": "بخش نظرات مشتریان",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "TestimonialsSection",
+              "PartName": "TestimonialsSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactSection",
+          "DisplayName": "بخش ارتباط با ما",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ContactSection",
+              "PartName": "ContactSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductCategory",
+          "DisplayName": "دسته‌بندی محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductCategory",
+              "PartName": "ProductCategory",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Product",
+          "DisplayName": "محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Product",
+              "PartName": "Product",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductSpecification",
+          "DisplayName": "مشخصه محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductSpecification",
+              "PartName": "ProductSpecification",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Testimonial",
+          "DisplayName": "نظر مشتری",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Testimonial",
+              "PartName": "Testimonial",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductFaq",
+          "DisplayName": "پرسش متداول محصول",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ProductFaq",
+              "PartName": "ProductFaq",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactMessage",
+          "DisplayName": "پیام دریافتی فرم تماس",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "ContactMessage",
+              "PartName": "ContactMessage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "HomePage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Sections",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب و بخش‌های صفحه",
+                  "Position": "0"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "HeroSection",
+                    "AboutSection",
+                    "ProductShowcaseSection",
+                    "GallerySection",
+                    "TestimonialsSection",
+                    "ContactSection"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "SeoTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان SEO",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SeoDescription",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات SEO",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteConfiguration",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "BrandName",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام برند",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Tagline",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شعار برند",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Logo",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لوگوی سایت",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Favicon",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آیکون سایت",
+                  "Position": "3"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "HeaderMenu",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "منوی سربرگ",
+                  "Position": "4"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "SiteMenuItem"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "FooterText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن پاورقی",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FooterLinks",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوندهای پاورقی",
+                  "Position": "6"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "SiteMenuItem"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "NavHome",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavHome",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavAbout",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavAbout",
+                  "Position": "8"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavServices",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavServices",
+                  "Position": "9"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavProducts",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavProducts",
+                  "Position": "10"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavTestimonials",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavTestimonials",
+                  "Position": "11"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NavContact",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NavContact",
+                  "Position": "12"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "HeroCta",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "HeroCta",
+                  "Position": "13"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "About",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "About",
+                  "Position": "14"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutTitle",
+                  "Position": "15"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutText",
+                  "Position": "16"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Products",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Products",
+                  "Position": "17"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProductsTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProductsTitle",
+                  "Position": "18"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Contact",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Contact",
+                  "Position": "19"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ContactTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ContactTitle",
+                  "Position": "20"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ContactText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ContactText",
+                  "Position": "21"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Send",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Send",
+                  "Position": "22"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "More",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "More",
+                  "Position": "23"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutFeature1",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutFeature1",
+                  "Position": "24"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AboutFeature2",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AboutFeature2",
+                  "Position": "25"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Feature1",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Feature1",
+                  "Position": "26"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Feature2",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Feature2",
+                  "Position": "27"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Cta",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Cta",
+                  "Position": "28"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CtaText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CtaText",
+                  "Position": "29"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Footer",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Footer",
+                  "Position": "30"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MessageSent",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MessageSent",
+                  "Position": "31"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MessageError",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MessageError",
+                  "Position": "32"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ServicesEyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ServicesEyebrow",
+                  "Position": "33"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ServicesTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ServicesTitle",
+                  "Position": "34"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service1Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service1Title",
+                  "Position": "35"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service1Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service1Text",
+                  "Position": "36"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service2Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service2Title",
+                  "Position": "37"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service2Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service2Text",
+                  "Position": "38"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service3Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service3Title",
+                  "Position": "39"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service3Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service3Text",
+                  "Position": "40"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service4Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service4Title",
+                  "Position": "41"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Service4Text",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Service4Text",
+                  "Position": "42"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ApproachEyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ApproachEyebrow",
+                  "Position": "43"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ApproachTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ApproachTitle",
+                  "Position": "44"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ApproachText",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ApproachText",
+                  "Position": "45"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CtaButton",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CtaButton",
+                  "Position": "46"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AddressLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AddressLabel",
+                  "Position": "47"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PhoneLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "PhoneLabel",
+                  "Position": "48"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "EmailLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "EmailLabel",
+                  "Position": "49"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "NamePlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "NamePlaceholder",
+                  "Position": "50"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "EmailPlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "EmailPlaceholder",
+                  "Position": "51"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PhonePlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "PhonePlaceholder",
+                  "Position": "52"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SubjectPlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "SubjectPlaceholder",
+                  "Position": "53"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MessagePlaceholder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MessagePlaceholder",
+                  "Position": "54"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "LoginLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "LoginLabel",
+                  "Position": "55"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersLabel",
+                  "Position": "56"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "QuickLinksLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "QuickLinksLabel",
+                  "Position": "57"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CustomerAccessLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CustomerAccessLabel",
+                  "Position": "58"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Phone",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تلفن",
+                  "Position": "100"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SecondaryPhone",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تلفن دوم",
+                  "Position": "101"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Email",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ایمیل",
+                  "Position": "102"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Address",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آدرس",
+                  "Position": "103"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "WhatsAppUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند واتساپ",
+                  "Position": "104"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "InstagramUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند اینستاگرام",
+                  "Position": "105"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TelegramUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند تلگرام",
+                  "Position": "106"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "LinkedInUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند لینکدین",
+                  "Position": "107"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FacebookUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند فیسبوک",
+                  "Position": "108"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "XUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند ایکس",
+                  "Position": "109"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ExperienceLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ExperienceLabel",
+                  "Position": "150"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AdminLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AdminLabel",
+                  "Position": "151"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AccountLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AccountLabel",
+                  "Position": "152"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrderHistoryLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrderHistoryLabel",
+                  "Position": "154"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProductDetailsLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProductDetailsLabel",
+                  "Position": "155"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FooterManagementLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "FooterManagementLabel",
+                  "Position": "156"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "BackToTopLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "BackToTopLabel",
+                  "Position": "157"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MenuLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "MenuLabel",
+                  "Position": "158"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TestimonialsTitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "TestimonialsTitle",
+                  "Position": "159"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProductsEmpty",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProductsEmpty",
+                  "Position": "160"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TestimonialsEmpty",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "TestimonialsEmpty",
+                  "Position": "161"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "WorkTogetherLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "WorkTogetherLabel",
+                  "Position": "162"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ExperienceYears",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "سال تجربه",
+                  "Position": "180"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogEyebrow",
+                  "Position": "201"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogTitle",
+                  "Position": "202"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogDescription",
+                  "Position": "203"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogSearchPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogSearchPlaceholder",
+                  "Position": "204"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogAllCategories",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogAllCategories",
+                  "Position": "205"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogDetails",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogDetails",
+                  "Position": "206"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogSpecifications",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogSpecifications",
+                  "Position": "207"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogFaq",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogFaq",
+                  "Position": "208"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogOrderButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogOrderButton",
+                  "Position": "209"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogLoading",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogLoading",
+                  "Position": "210"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CatalogEmpty",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "CatalogEmpty",
+                  "Position": "211"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthWelcomeEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthWelcomeEyebrow",
+                  "Position": "212"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoginTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoginTitle",
+                  "Position": "213"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoginDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoginDescription",
+                  "Position": "214"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthIdentifierLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthIdentifierLabel",
+                  "Position": "215"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthPasswordLabel",
+                  "Position": "216"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRememberLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRememberLabel",
+                  "Position": "217"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoginButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoginButton",
+                  "Position": "218"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthLoggingIn",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthLoggingIn",
+                  "Position": "219"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterLink",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterLink",
+                  "Position": "220"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthChangePasswordLink",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthChangePasswordLink",
+                  "Position": "221"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthOrchardNote",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthOrchardNote",
+                  "Position": "222"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterTitle",
+                  "Position": "223"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterDescription",
+                  "Position": "224"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthDisplayNameLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthDisplayNameLabel",
+                  "Position": "225"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthUsernameLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthUsernameLabel",
+                  "Position": "226"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthPhoneLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthPhoneLabel",
+                  "Position": "227"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthEmailLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthEmailLabel",
+                  "Position": "228"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthPasswordMinLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthPasswordMinLabel",
+                  "Position": "229"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegisterButton",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegisterButton",
+                  "Position": "230"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthRegistering",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthRegistering",
+                  "Position": "231"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthAlreadyRegistered",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthAlreadyRegistered",
+                  "Position": "232"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthChangeTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthChangeTitle",
+                  "Position": "233"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthChangeDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthChangeDescription",
+                  "Position": "234"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthCurrentPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthCurrentPasswordLabel",
+                  "Position": "235"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthNewPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthNewPasswordLabel",
+                  "Position": "236"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthConfirmPasswordLabel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthConfirmPasswordLabel",
+                  "Position": "237"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthSavePassword",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthSavePassword",
+                  "Position": "238"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthSaving",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthSaving",
+                  "Position": "239"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthBackProfile",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthBackProfile",
+                  "Position": "240"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersEyebrow",
+                  "Position": "241"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersTitle",
+                  "Position": "242"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersDescription",
+                  "Position": "243"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersAccountLink",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersAccountLink",
+                  "Position": "244"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersLoadingProducts",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersLoadingProducts",
+                  "Position": "245"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersQuantity",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersQuantity",
+                  "Position": "246"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersNote",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersNote",
+                  "Position": "247"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersCaptchaHint",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersCaptchaHint",
+                  "Position": "248"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersCaptchaRefresh",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersCaptchaRefresh",
+                  "Position": "249"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersSubmit",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersSubmit",
+                  "Position": "250"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersSubmitting",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersSubmitting",
+                  "Position": "251"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersSelectAtLeastOne",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersSelectAtLeastOne",
+                  "Position": "252"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersWaitMessage",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersWaitMessage",
+                  "Position": "253"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileEyebrow",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileEyebrow",
+                  "Position": "254"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileTitle",
+                  "Position": "255"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileDescription",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileDescription",
+                  "Position": "256"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileChangePassword",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileChangePassword",
+                  "Position": "257"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNewOrder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNewOrder",
+                  "Position": "258"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileCustomerInfo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileCustomerInfo",
+                  "Position": "259"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileName",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileName",
+                  "Position": "260"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileEmail",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileEmail",
+                  "Position": "261"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfilePhone",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfilePhone",
+                  "Position": "262"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileAddressFa",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileAddressFa",
+                  "Position": "263"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileAddressEn",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileAddressEn",
+                  "Position": "264"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileSave",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileSave",
+                  "Position": "265"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileOrderHistory",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileOrderHistory",
+                  "Position": "266"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileOrderHistoryDesc",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileOrderHistoryDesc",
+                  "Position": "267"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileSurveyTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileSurveyTitle",
+                  "Position": "268"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileSurveyDesc",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileSurveyDesc",
+                  "Position": "269"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackTitle",
+                  "Position": "270"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackDesc",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackDesc",
+                  "Position": "271"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackPlaceholder",
+                  "Position": "272"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackSubmit",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackSubmit",
+                  "Position": "273"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNoOrders",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNoOrders",
+                  "Position": "274"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNoSurveys",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNoSurveys",
+                  "Position": "275"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileNoFeedback",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileNoFeedback",
+                  "Position": "276"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AuthIdentifierPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "AuthIdentifierPlaceholder",
+                  "Position": "277"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrdersCaptchaAnswerPlaceholder",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "OrdersCaptchaAnswerPlaceholder",
+                  "Position": "278"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ProfileFeedbackOrderOptional",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ProfileFeedbackOrderOptional",
+                  "Position": "279"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteMenuItem",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Label",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان لینک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Url",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آدرس لینک",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Target",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نحوه بازشدن",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ContentTarget",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "صفحه مقصد",
+                  "Position": "3"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "DisplayedContentTypes": [
+                    "HomePage"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان بخش",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح بخش",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Slides",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "اسلایدها با ترتیب دلخواه",
+                  "Position": "3"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "HeroSlide"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HeroSlide",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن بالای عنوان",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Subtitle",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "زیرعنوان",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Media",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر یا ویدئوی اصلی",
+                  "Position": "4"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image",
+                    "Video"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Poster",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر پیش‌نمایش ویدئو",
+                  "Position": "5"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "MediaType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع رسانه: image یا video",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayMode",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نحوه نمایش: cover یا contain",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Animation",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "انیمیشن ورود: fade/slide/zoom/none",
+                  "Position": "8"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AnimationDuration",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مدت انیمیشن بر حسب ms",
+                  "Position": "9"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TransitionEffect",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "افکت انتقال اسلاید",
+                  "Position": "10"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OverlayOpacity",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شفافیت لایه روی رسانه",
+                  "Position": "11"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "TextPosition",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "موقعیت متن",
+                  "Position": "12"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Autoplay",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پخش خودکار ویدئو: true/false",
+                  "Position": "13"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PrimaryButtonLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن دکمه اصلی",
+                  "Position": "14"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PrimaryButtonUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لینک دکمه اصلی",
+                  "Position": "15"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SecondaryButtonLabel",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن دکمه دوم",
+                  "Position": "16"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SecondaryButtonUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لینک دکمه دوم",
+                  "Position": "17"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش اسلاید",
+                  "Position": "18"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Body",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن درباره ما",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Image",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر اصلی",
+                  "Position": "3"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Gallery",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "گالری تصاویر درباره ما",
+                  "Position": "4"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": true,
+                  "Editor": "Gallery",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductShowcaseSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Layout",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "چیدمان: grid/carousel/list",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Products",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "محصولات منتخب با ترتیب",
+                  "Position": "4"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Product"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "GallerySection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان گالری",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Images",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آلبوم تصاویر",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": true,
+                  "Editor": "Gallery",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "TestimonialsSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Testimonials",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نظرات منتخب",
+                  "Position": "2"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Testimonial"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Email",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ایمیل",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Phone",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تلفن",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Address",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نشانی",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MapLatitude",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عرض جغرافیایی",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MapLongitude",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "طول جغرافیایی",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MapZoom",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "بزرگ‌نمایی نقشه",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductCategory",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات دسته",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Image",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر دسته",
+                  "Position": "1"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Product",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "SKU",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "کد محصول",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "UnitPrice",
+              "FieldName": "NumericField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "قیمت واحد",
+                  "Position": "1"
+                },
+                "NumericFieldSettings": {}
+              }
+            },
+            {
+              "Name": "CurrencyCode",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "واحد پول",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Summary",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "خلاصه",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات کامل",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Badge",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "برچسب",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Category",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "دسته‌بندی",
+                  "Position": "7"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": false,
+                  "DisplayedContentTypes": [
+                    "ProductCategory"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "PrimaryImage",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر پیش‌فرض محصول",
+                  "Position": "8"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Gallery",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آلبوم تصاویر محصول",
+                  "Position": "9"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": true,
+                  "Editor": "Gallery",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Specifications",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مشخصات فنی با ترتیب دلخواه",
+                  "Position": "10"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "ProductSpecification"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Faqs",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پرسش‌های متداول محصول با ترتیب دلخواه",
+                  "Position": "11"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "ProductFaq"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductSpecification",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Label",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان مشخصه",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Value",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مقدار",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Unit",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "واحد",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Testimonial",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "CustomerName",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام مشتری",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Role",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "سمت یا عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Quote",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن نظر",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Avatar",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر مشتری",
+                  "Position": "3"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Rating",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "امتیاز",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش نظر",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ProductFaq",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Question",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پرسش",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Answer",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پاسخ",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "ContactMessage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Name",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Email",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ایمیل",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Phone",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تلفن",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Subject",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "موضوع",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Message",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن پیام",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SubmittedUtc",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "زمان ثبت",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "AdminStatus",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "وضعیت بررسی",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
