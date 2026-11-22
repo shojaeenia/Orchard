@@ -51,3 +51,8 @@ The Recipe defines `ProductCategory`, `Product`, `ProductSpecification`, `Produc
 - Next.js dynamic content management section: implemented and added to `/management`; fixed content-specific navigation entries have been replaced by the dynamic section. Operational order/customer/CRM sections remain separate.
 - Fixed allowlist content CRUD routes in `SiteContentEndpoints`: removed; the generic API uses the actual Orchard definitions.
 - Data migration and destructive SQL cleanup: blocked pending access to a target database backup, live row counts, and runtime verification. No SQL table or row was deleted.
+
+
+## Temporary compatibility note
+
+The order-entry page still calls `/api/newcms/products`, and `POST /api/orders` still validates SQL `ProductId` values before persisting order-line snapshots. Therefore the existing SQL product/group admin controls remain available as explicitly temporary compatibility controls in `/management`. The new OrchardCore content manager is the target for the actual site catalogue; the SQL catalog controls must not be removed until order creation and historical order rendering have been migrated to Orchard ContentItemIds and verified.
