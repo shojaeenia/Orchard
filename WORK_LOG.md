@@ -1,0 +1,36 @@
+# Work Log
+
+## 2026-11-22 — REQ-014: OrchardCore GraphQL access and dynamic CMS migration
+
+### Scope
+- Correct the public read permission required for OrchardCore Content Item GraphQL queries.
+- Keep OrchardCore as the source of truth for site content, content definitions, localization, and media.
+- Keep transactional/operational data in SQL Server.
+- Do not delete legacy SQL tables until all data and code dependencies have been migrated and verified.
+
+### Investigation
+- Reviewed `MyWebApp/PROJECT_TRACKER.md`, the main landing-site Recipe, the content module startup, the GraphQL module project reference, the management page, and the existing content/admin endpoints.
+- Confirmed the project references `OrchardCore.ContentManagement.GraphQL` 3.0.1 and `OrchardCore.Apis.GraphQL` 3.0.1.
+- Verified against OrchardCore v3.0.1 source that content GraphQL schema registration is wired by the `OrchardCore.Contents` module's GraphQL Startup, guarded by `OrchardCore.Apis.GraphQL`. There is no separate Recipe feature ID named `OrchardCore.ContentManagement.GraphQL`; adding that guessed feature ID would be incorrect.
+- Verified the GraphQL permissions: `ExecuteGraphQL` permits executing GraphQL, while content reads also require `ApiViewContent`. The Anonymous role in the Recipe had only the former.
+- Confirmed that the Next.js management page still contains a fixed section list and legacy endpoints. Existing SQL-backed content endpoints and frontend consumers mean tables cannot safely be dropped yet.
+
+### Changes made
+- Updated `MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppLandingSite.recipe.json`:
+  - Added `ApiViewContent` to the Anonymous role permissions alongside `ExecuteGraphQL`.
+  - Incremented Recipe version from `2.2.0` to `2.3.0`.
+- Updated `MyWebApp/PROJECT_TRACKER.md` with REQ-014 and tasks TASK-068 through TASK-073.
+
+### Validation
+- Parsed the Recipe as JSON during the edit and confirmed the Anonymous permissions contain both `ExecuteGraphQL` and `ApiViewContent`.
+- Repository-side build, Recipe import, GraphQL introspection/query execution, and browser tests were not available in this editing session. The HTTP 400 is therefore not declared fully resolved until a real query is tested on the target Tenant.
+
+### Pending work
+1. Import Recipe 2.3.0 on the target OrchardCore Tenant.
+2. Test GraphQL introspection and the exact content query. If it still fails, capture the submitted query and server-side exception; the current HTTP response is too generic to identify a query/schema issue.
+3. Implement a role-protected generic Content Definition/Content Item API and replace the fixed Next.js content-management sections with a schema-driven editor.
+4. Audit all references and foreign keys for legacy content tables, migrate any remaining records to OrchardCore, and only then create a reviewed SQL migration to remove unused tables.
+5. Preserve SQL tables for orders, order items, order status history, customer profiles linked to orders, and operational CRM data unless a separate migration plan explicitly replaces them.
+
+### Data safety
+No SQL table, row, or migration was deleted or modified during this work.
