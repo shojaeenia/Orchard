@@ -491,5 +491,5 @@
 
 ### وضعیت اجرای REQ-029 — 2026-11-22
 - **انجام‌شده:** TASK-148، TASK-149 و TASK-150؛ فرم‌ساز پویا، انتخاب‌گر رسانه متصل به API رسمی Orchard و حذف UI محتوای legacy در commitهای ثبت‌شده در WORK_LOG.md.
-- **باز:** TASK-151 — اجرای TypeScript typecheck/Next build، .NET build و آزمون عملی روی Tenant؛ در این نشست محیط build و مرورگر Tenant در دسترس نبود.
-- **محدودیت‌های ثبت‌شده:** آپلود از modal سفارشی انجام نمی‌شود و به صفحه رسمی Orchard Media واگذار شده است؛ Editor=Attached در صورت استفاده آتی نیازمند پیاده‌سازی جریان اختصاصی خودش است. Recipe فعلی از Standard و Gallery استفاده می‌کند.
+- **باز:** TASK-151 — TypeScript validation و static frontend build روی commit 870a15f36f41ad033101db8e12d685c9dc7e21a1 موفق شدند؛ .NET build/Publish و CI آخرین commitها هنوز در حال اجرا/انتظار است. آزمون عملی روی Tenant محلی نیز نیازمند اجرای محیط کاربر است.
+- **محدودیت‌های ثبت‌شده:** آپلود از modal سفارشی انجام نمی‌شود و به صفحه رسمی Orchard Media واگذار شده است؛ Editor=Attached در صورت استفاده آتی نیازمند پیاده‌سازی جریان اختصاصی خودش است. Recipe فعلی از Standard و Gallery استفاده می‌کند. تنظیمات nested واقعی Orchard و DTO مسیر پوشه/فایل نیز بررسی و اعمال شده‌اند.
