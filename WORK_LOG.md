@@ -112,3 +112,18 @@ No SQL table, row, or migration was deleted or modified during this work.
 - Retained the idempotent SQL retirement script for an existing empty/legacy schema. On the clean initial migration it should be safe to run as a no-op for already-final columns and absent catalog tables; it still needs execution against the actual target SQL Server.
 - Recipe 2.4.0 is committed and available for import, but importing requires the target OrchardCore Tenant and an authorized admin session. A real order smoke test additionally requires a test customer account, captcha interaction, and the running application.
 - **Blocking inputs for actual execution:** a reachable staging/tenant URL with an authorized OrchardCore administrator session, and a secure SQL Server connection path (do not post database passwords in chat). After access is available, import the Recipe, run the SQL script, and test a multi-item order plus historical snapshot rendering.
+
+
+## 2026-11-22 — REQ-021: اصلاح ساختار Query در GraphQL صفحه اصلی
+
+### شروع کار
+- **گزارش کاربر:** درخواست POST به `/api/graphql` با HTTP 400 و خطاهای اعتبارسنجی `FIELDS_ON_CORRECT_TYPE` برای `siteConfiguration`، `siteMenuItem`، `heroSlide`، `product` و `testimonial` داخل selection setهای تودرتو.
+- **تشخیص:** GraphQL OrchardCore برای هر Content Type فیلدهای Part را مستقیماً روی نوع خروجی همان Content Type منتشر می‌کند؛ Query فرانت‌اند به‌اشتباه دوباره نام Content Part هم‌نام Content Type را درخواست کرده بود. همچنین فیلدهای SiteMenuItem مستقیماً روی fragment type قرار دارند.
+- **دامنه اصلاح:** حذف wrapperهای تکراری از Query و هم‌راستاسازی mapping پاسخ در Next.js با ساختار مستقیم فیلدها. قرارداد داده/مالکیت OrchardCore و localization سمت سرور بدون تغییر می‌ماند.
+- **محدودیت تست:** بدون اجرای Tenant محلی کاربر، نتیجه runtime قطعی نیست؛ build/CI طبق توافق توسط کاربر انجام می‌شود.
+
+### تغییرات
+- Query صفحه اصلی برای SiteConfiguration، HeroSlide، Product و Testimonial به شکل مستقیم فیلدهای Content Type را انتخاب می‌کند.
+- Fragment مربوط به SiteMenuItem فیلدهای label/url/target را مستقیم می‌خواند.
+- mapping داده‌های پاسخ نیز از ساختار تو‌در‌توی اشتباه به ساختار مستقیم تغییر کرد.
+- **عدم تغییر:** هیچ Recipe، دیتابیس، Migration یا محتوای Tenant تغییر داده نشده است.
