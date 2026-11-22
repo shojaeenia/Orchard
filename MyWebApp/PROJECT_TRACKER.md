@@ -390,3 +390,15 @@
 - [ ] TASK-095 — تست واقعی ثبت سفارش چندمحصولی و بررسی Snapshot تاریخی؛ نیازمند برنامه در حال اجرا و حساب تست.
 - **توضیح:** این نشست به Tenant مقصد یا SQL Server متصل نیست و مقادیر appsettings صرفاً placeholder هستند؛ بنابراین اجرای واقعی موارد بالا انجام نشده است. Migration اولیه اصلاح شده تا دیتابیس خالی مستقیماً با مدل نهایی ساخته شود و دیگر جداول کاتالوگ SQL را ایجاد نکند.
 - **مسئول CI/Build:** کاربر طبق درخواست خودش.
+
+
+## Request log — 2026-11-22
+
+### REQ-021 — رفع خطای GraphQL صفحه اصلی
+- **گزارش:** POST `/api/graphql` با HTTP 400؛ Orchard GraphQL خطای `FIELDS_ON_CORRECT_TYPE` برای فیلدهای تکراری Content Part.
+- **تشخیص:** نوع‌های `SiteConfiguration`، `HeroSlide`، `Product` و `Testimonial` فیلدهای Content Part هم‌نام را به‌صورت فیلد مستقیم در schema دارند؛ در Query نباید wrapper هم‌نام دیگری درون آن‌ها درخواست شود. فیلدهای `SiteMenuItem` نیز مستقیم روی fragment قرار دارند.
+- [x] TASK-126 — بازبینی Work Log/Tracker و ثبت درخواست پیش از تغییر.
+- [x] TASK-127 — اصلاح Query صفحه اصلی و mapping پاسخ برای ساختار مستقیم GraphQL.
+- [ ] TASK-128 — اجرای Query اصلاح‌شده روی Tenant و تأیید پاسخ داده؛ نیازمند اجرای برنامه و Recipe روی Tenant محلی.
+- [ ] TASK-129 — تأیید build/typecheck توسط کاربر طبق تقسیم مسئولیت CI/Build.
+- **ایمنی:** هیچ Recipe، Tenant، دیتابیس یا داده‌ای تغییر نکرده است.
