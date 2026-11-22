@@ -10,9 +10,9 @@ type Product = { id:number; code:string; productGroupId:number|null; groupNameFa
 type Slide = { id:number; eyebrowFa:string; eyebrowEn:string; titleLine1Fa:string; titleLine1En:string; titleLine2Fa:string; titleLine2En:string; bodyFa:string; bodyEn:string; primaryLabelFa?:string; primaryLabelEn?:string; primaryUrl?:string; secondaryLabelFa?:string; secondaryLabelEn?:string; secondaryUrl?:string; mediaType:string; mediaUrl:string; posterUrl?:string; mediaAltFa:string; mediaAltEn:string; overlayPosition:string; effect:string; displayOrder:number; isPublished:boolean };
 type Setting = { id:number; languageCode:string; siteName:string; tagline?:string; phone?:string; secondaryPhone?:string; email?:string; address?:string; whatsAppUrl?:string; instagramUrl?:string; telegramUrl?:string; linkedInUrl?:string; facebookUrl?:string; xUrl?:string; footerText?:string };
 const sections:{id:Section;label:string;icon:string}[]=[
- {id:"overview",label:"نمای کلی",icon:"⌂"},{id:"content",label:"مدیریت پویای محتوا",icon:"◫"},{id:"groups",label:"گروه‌های محصول",icon:"▦"},{id:"products",label:"محصولات و مشخصات",icon:"◈"},
+ {id:"overview",label:"نمای کلی",icon:"⌂"},{id:"content",label:"مدیریت پویای محتوا",icon:"◫"},
  {id:"orders",label:"سفارش‌ها و وضعیت",icon:"▤"},{id:"customers",label:"مشتریان",icon:"♙"},{id:"feedback",label:"بازخوردهای مشتریان",icon:"✉"},{id:"surveys",label:"نظرسنجی‌های CRM",icon:"◎"},
- {id:"slides",label:"اسلایدهای Hero",icon:"▣"},{id:"settings",label:"تماس و شبکه‌های اجتماعی",icon:"⚙"},{id:"messages",label:"پیام‌های تماس",icon:"☷"}
+ {id:"messages",label:"پیام‌های تماس",icon:"☷"}
 ];
 const statuses=["Submitted","UnderReview","Approved","Preparing","Shipped","Delivered","Rejected","Cancelled"];
 const statusFa:Record<string,string>={Submitted:"ثبت‌شده",UnderReview:"در حال بررسی",Approved:"تأییدشده",Preparing:"در حال آماده‌سازی",Shipped:"ارسال‌شده",Delivered:"تحویل‌شده",Rejected:"ردشده",Cancelled:"لغوشده"};
