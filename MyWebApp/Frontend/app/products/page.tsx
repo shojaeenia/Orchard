@@ -158,13 +158,13 @@ export default function ProductsPage() {
                   <div className="catalog-cart-actions" aria-label="Product order quantity">
                     {(cart[product.orchardContentItemId] || 0) > 0 ? (
                       <>
-                        <button type="button" aria-label="Decrease quantity" onClick={() => updateCart(product.orchardContentItemId, (cart[product.id] || 0) - 1)}>−</button>
-                        <output aria-live="polite">{cart[product.id]}</output>
-                        <button type="button" aria-label="Increase quantity" onClick={() => updateCart(product.id, (cart[product.id] || 0) + 1)}>+</button>
-                        <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateCart(product.id, 0)}>×</button>
+                        <button type="button" aria-label="Decrease quantity" onClick={() => updateCart(product.orchardContentItemId, (cart[product.orchardContentItemId] || 0) - 1)}>−</button>
+                        <output aria-live="polite">{cart[product.orchardContentItemId]}</output>
+                        <button type="button" aria-label="Increase quantity" onClick={() => updateCart(product.orchardContentItemId, (cart[product.orchardContentItemId] || 0) + 1)}>+</button>
+                        <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateCart(product.orchardContentItemId, 0)}>×</button>
                       </>
                     ) : (
-                      <button type="button" className="cart-add" onClick={() => updateCart(product.id, 1)}>{content?.catalogOrderButton || "Add to order"}</button>
+                      <button type="button" className="cart-add" onClick={() => updateCart(product.orchardContentItemId, 1)}>{content?.catalogOrderButton || "Add to order"}</button>
                     )}
                   </div>
                 </article>
