@@ -248,3 +248,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Updated change-password, orders, profile, and management page direction handling to consume the server-provided direction rather than treating only English as LTR. Date locale fallbacks that assumed fa-IR were removed from the management/profile formatting paths touched in this pass.
 - Latest relevant CI run: 45127684319 on commit 6b88dd0211ff35288bc3cba9de108a4c5b4e546a. Recipe validation, TypeScript validation, Next static build, and static asset staging have passed; .NET build/publish and EF script verification are still in progress at the time of this entry.
 - Browser verification remains the project owner's task; no Tenant/SQL/Recipe import/CRUD/browser operation was performed by the assistant.
+
+
+## UI Resources as Orchard Content, Culture Flags, and Recipe Identity Repair — Started 2026-11-23
+- User requested a coordinated change: migrate UI resources from resx-only dictionaries into culture-localized OrchardCore Content Items seeded by Recipes; expose resource management in the site management UI; render culture selectors with flags instead of language names; and remove brittle hard-coded ContentItemId references from test data, especially HeroSlide relationships.
+- Preserve OrchardCore as the source of truth for localized resource/content items and culture metadata. Do not hard-code culture lists or ContentItemIds in Next.js or server logic.
+- First inspect the current Recipe import format, Content Picker references, content-management API/editor, culture API, and management navigation before defining the resource Content Type or editing seed references.
+- Runtime Tenant import, CRUD, and browser verification remain owner-run; repository/Recipe consistency validation and CI are the assistant's verification scope.
