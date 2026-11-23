@@ -96,3 +96,12 @@
 - Added scoped homepage styling for the hero, section spacing, cards, CTA, contact form, and footer, with responsive and reduced-motion adjustments.
 - Shared catalog/orders shell correction keeps the sticky header unconstrained and places route children before the footer.
 - Remaining work: complete cross-page legacy palette cleanup, run the existing frontend CI/typecheck/build, and perform owner browser validation. No browser verification is claimed.
+
+
+## 9. P3-004 to P3-007 source implementation review
+- Catalog/product: scoped catalog layout and responsive cards, detail dialog, specification/FAQ presentation, empty state, accessible labels, lazy image loading, and Escape close behavior were added. Product API and mapping/filter logic were preserved.
+- Account/auth: profile, order history, survey, feedback, and auth surfaces now share the green/teal visual language and responsive form/card treatment. Auth requests and payloads were not changed.
+- Management: dashboard, sidebar/topbar, tables, schema-driven content editor, and media/content pickers received responsive presentation updates. Existing OrchardCore API operations and content serialization were not changed.
+- Accessibility: keyboard focus visibility, reduced-motion handling, disabled states, navigation state semantics, auth autocomplete/name hints, alert/status roles, and dialog semantics were improved.
+- The global stylesheet still contains older legacy declarations earlier in the cascade. The final Phase 3 token overrides and targeted page-family styles improve the affected surfaces, but a complete legacy-selector removal and cascade simplification should remain part of P3-002/P3-008 review rather than be claimed as finished.
+- Source-only review. No browser/device, keyboard-only, screen-reader, TypeScript, or production-build verification was performed for this checkpoint.
