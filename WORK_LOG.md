@@ -102,3 +102,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Planned sequence: P3-004 public catalog/product; P3-005 profile/orders/account and authentication pages; P3-006 management and Orchard content-manager presentation; P3-007 cross-cutting accessibility, interaction states, responsive polish, and legacy palette cleanup.
 - Preserve every existing route, API endpoint, request/response mapping, auth behavior, server-resolved culture, OrchardCore schema/content contract, and business rule.
 - Source review and documentation updates will be recorded; no browser testing or build/typecheck success will be claimed unless actually run.
+
+
+### P3-004 to P3-007 implementation checkpoint — 2026-11-23
+- **P3-004 — Catalog/product:** refined catalog heading and search/filter tools, responsive product cards, image presentation, empty state, product details dialog, specification grid, and FAQ details. Added accessible labels, dialog semantics, lazy image loading, and Escape-to-close behavior. Existing product mapping, filtering, category derivation, and /api/products request remain unchanged.
+- **P3-005 — Account/auth/profile/orders:** applied consistent account panels, form controls, order-history cards, survey/feedback surfaces, and auth-card layouts. Added autocomplete hints, accessible input names, and status/error announcements to auth forms. Existing profile/order/survey/auth endpoints and payloads remain unchanged.
+- **P3-006 — Management/admin:** refined sidebar, topbar, dashboard metrics, panels, data tables, schema-driven Orchard editor, media picker, content picker, and mobile table/modal behavior. Added current/expanded navigation semantics and status/error announcements. Orchard CRUD requests and content field serialization remain unchanged.
+- **P3-007 — Accessibility/responsive polish:** consolidated final green/teal tokens at the end of the stylesheet, strengthened visible keyboard focus, disabled states, status badges, reduced-motion behavior, and 1024/760/480px responsive adjustments.
+- Updated the tracker and verification scenarios. No backend, API, data contract, auth/business rule, database, OrchardCore schema, Recipe, or culture-resolution changes were made.
+- **Verification boundary:** this was a GitHub source edit/review. No local package install, TypeScript check, Next.js production build, browser session, keyboard-only run, screen-reader test, or RTL/LTR viewport test was executed. These remain explicit verification tasks, not completed claims.
