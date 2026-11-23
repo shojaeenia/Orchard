@@ -96,4 +96,7 @@
   <data name="profileNoOrders" xml:space="preserve"><value>هنوز سفارشی ثبت نشده است.</value></data>
   <data name="profileNoSurveys" xml:space="preserve"><value>در حال حاضر نظرسنجی فعالی برای حساب شما وجود ندارد.</value></data>
   <data name="profileNoFeedback" xml:space="preserve"><value>هنوز یادداشتی ثبت نشده است.</value></data>
+  <data name="heroCta" xml:space="preserve"><value>مشاهده محصولات</value></data>
+  <data name="contact" xml:space="preserve"><value>ارتباط با ما</value></data>
+  <data name="gallery" xml:space="preserve"><value>گالری تصاویر</value></data>
 </root>
