@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import CultureSelector from "../components/CultureSelector";
+import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 
 type CmsItem = { id: string; contentType?: string; displayText?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
 type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
@@ -29,6 +30,11 @@ export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
+  const [orderCart, setOrderCart] = useState<OrderCart>({});
+
+  useEffect(() => {
+    setOrderCart(readOrderCart());
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -78,6 +84,16 @@ export default function HomePage() {
     }).catch(() => {});
     return () => { active = false; };
   }, []);
+
+  function updateOrderCart(productId: string, quantity: number) {
+    setOrderCart(current => {
+      const next = { ...current };
+      if (quantity <= 0) delete next[productId];
+      else next[productId] = Math.min(1000, Math.floor(quantity));
+      writeOrderCart(next);
+      return next;
+    });
+  }
 
   const site = payload?.site?.fields || {};
   const read = (name: string, fallback = "") => {
@@ -208,7 +224,15 @@ export default function HomePage() {
         <div className="product-grid">{items.map((item, index) => <article className="product-card" key={item.id}>
           {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
           <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
-          <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a></article>)}</div>
+          <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a>
+          <div className="catalog-cart-actions" aria-label="Product order quantity">
+            {(orderCart[item.id] || 0) > 0 ? <>
+              <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(item.id, (orderCart[item.id] || 0) - 1)}>−</button>
+              <output aria-live="polite">{orderCart[item.id]}</output>
+              <button type="button" aria-label="Increase quantity" onClick={() => updateOrderCart(item.id, (orderCart[item.id] || 0) + 1)}>+</button>
+              <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateOrderCart(item.id, 0)}>×</button>
+            </> : <button type="button" className="cart-add" onClick={() => updateOrderCart(item.id, 1)}>{read("catalogOrderButton", "افزودن به سفارش")}</button>}
+          </div></article>)}</div>
         {items.length === 0 && <p className="empty-state">{read("ProductsEmpty")}</p>}
       </div></section>;
     }
