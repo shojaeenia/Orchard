@@ -93,8 +93,9 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
         string.Equals(culture, pathCulture, StringComparison.OrdinalIgnoreCase))
         ?? supportedCultures.FirstOrDefault(culture =>
             culture.StartsWith(pathCulture + "-", StringComparison.OrdinalIgnoreCase));
-    var currentCulture = supportedCultures.FirstOrDefault(culture =>
-        string.Equals(culture, requestCulture?.UICulture.Name, StringComparison.OrdinalIgnoreCase))
+    var currentCulture = selectedPathCulture
+        ?? supportedCultures.FirstOrDefault(culture =>
+            string.Equals(culture, requestCulture?.UICulture.Name, StringComparison.OrdinalIgnoreCase))
         ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
 
     // Static Next.js locale entry routes (/en and /ar) are presentation routes.
