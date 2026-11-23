@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import CultureSelector from "./CultureSelector";
 import type { SiteContent } from "../lib/site-content";
 
@@ -9,7 +9,7 @@ type HomePayload = { site?: { fields?: Record<string, any>; headerMenu?: MenuIte
 const value = (input: any): string => typeof input === "string" ? input : typeof input?.Text === "string" ? input.Text : typeof input?.Value === "string" ? input.Value : "";
 const media = (input: any): string => { const path = input?.Paths?.[0] || ""; return path ? (String(path).startsWith("/") ? String(path) : "/media/" + String(path)) : ""; };
 
-export default function SiteChrome({ content }: { content: SiteContent | null }) {
+export default function SiteChrome({ content, children }: { content: SiteContent | null; children: ReactNode }) {
   const [home, setHome] = useState<HomePayload | null>(null);
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
   useEffect(() => {
@@ -33,6 +33,7 @@ export default function SiteChrome({ content }: { content: SiteContent | null })
   const accountUrl = account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/";
   const accountLabel = account === "admin" ? "مدیریت" : account === "customer" ? "حساب کاربری" : (content?.loginLabel || "ورود");
   return <>
+    <div className="site-header-shell">
     <div className="top-strip"><div className="container strip-inner"><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></div></div>
     <header className="main-header"><div className="container nav-inner">
       <a className="brand" href="/">{logo ? <img className="brand-logo" src={logo} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName", content?.brandName || "")}</span></a>
@@ -41,6 +42,8 @@ export default function SiteChrome({ content }: { content: SiteContent | null })
         <a className="login-link" href={accountUrl}>{accountLabel}</a><a className="orders-link" href="/orders/">{content?.ordersLabel || "سفارش‌ها"}</a>
       </div>
     </div></header>
+    </div>
+    {children}
     <footer className="footer"><div className="container footer-main">
       <div className="footer-brand"><a className="brand" href="/">{logo ? <img className="brand-logo" src={logo} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName", content?.brandName || "")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
       <div><h4>{read("QuickLinksLabel", "دسترسی سریع")}</h4>{(footerLinks.length ? footerLinks : navigation).map(item => <a key={item.id} href={item.url}>{item.label}</a>)}</div>
