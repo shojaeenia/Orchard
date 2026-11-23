@@ -9,15 +9,15 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 
 ## Import order
 1. Import **MyWebAppContentSettings**. It enables required features, configures DefaultCulture=`fa-IR` and SupportedCultures=`fa-IR`, `en-US`, `ar-SA`, and defines 21 Content Types including `SiteResource`.
-2. Import **MyWebAppTestDataFa**. It seeds 47 sample Content Items: Persian editorial data plus 18 localized `SiteResource` entries (six per supported culture).
+2. Import **MyWebAppTestDataFa**. It seeds 686 sample Content Items: 29 Persian editorial items plus 657 localized `SiteResource` items (219 per supported culture).
 3. Confirm HomeRoute points to the seeded fa-IR HomePage.
 
 ## Content and reference checks
 - Confirm all 21 Content Types exist, including `SiteResource`.
 - Confirm the three HeroSlide items and all nine ordered HomePage.Sections references.
 - Confirm every Content Picker reference resolves to an existing Content Item of the intended type.
-- Confirm all non-resource sample items use `LocalizationPart.Culture=fa-IR`.
-- Confirm `SiteResource` has six unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
+- Confirm all 29 Persian editorial items use `LocalizationPart.Culture=fa-IR`; Resource items cover all three supported cultures.
+- Confirm `SiteResource` has 219 unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
 - Confirm ContactMessage has no seeded item; it is created only by runtime submission.
 
 ## Resource management checks
