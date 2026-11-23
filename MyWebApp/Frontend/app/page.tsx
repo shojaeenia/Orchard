@@ -54,6 +54,12 @@ export default function HomePage() {
         document.documentElement.lang = resolvedCulture;
         document.documentElement.dir = resolvedCulture.startsWith("en") ? "ltr" : "rtl";
         document.title = home.page?.seoTitle || [field(home.site?.fields?.BrandName), field(home.site?.fields?.Tagline)].filter(Boolean).join(" | ");
+        const favicon = media(home.site?.fields?.Favicon);
+        if (favicon) {
+          let icon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+          if (!icon) { icon = document.createElement("link"); icon.rel = "icon"; document.head.appendChild(icon); }
+          icon.href = favicon;
+        }
         const meta = document.querySelector('meta[name="description"]');
         if (meta && home.page?.seoDescription) meta.setAttribute("content", home.page.seoDescription);
       } catch (error) {
@@ -232,7 +238,7 @@ export default function HomePage() {
   return <main dir={rtl ? "rtl" : "ltr"} className={rtl ? "site rtl" : "site ltr"}>
     <div className="top-strip"><div className="container strip-inner"><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></div></div>
     <header className={scrolled ? "main-header compact" : "main-header"}><div className="container nav-inner">
-      <a className="brand" href="#home"><span className="brand-mark">N</span><span>{read("BrandName")}</span></a>
+      <a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName")}</span></a>
       <nav className={mobileMenu ? "mobile-open" : ""}>{navigation.map((item, index) => { const id = item.url.startsWith("#") ? item.url.slice(1) : ""; return <a key={item.url + index} className={activeSection === id ? "nav-active" : ""} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>; })}</nav>
       <div className="nav-actions"><select className="language" aria-label="Language" value={culture} onChange={e => { window.location.href = "/RedirectToLocalizedContent?targetculture=" + encodeURIComponent(e.target.value) + "&contentItemUrl=%2F"; }}>
         {supportedCultures.map(value => <option key={value} value={value}>{value.toUpperCase()}</option>)}</select>
