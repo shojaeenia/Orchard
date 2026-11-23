@@ -1,4 +1,4 @@
-export type SiteContent = Record<string, string> & { culture: "fa" | "en" | "ar"; cultureTag: string; supportedCultures: string[] };
+export type SiteContent = Record<string, string> & { culture: "fa" | "en" | "ar"; cultureTag: string };
 
 const fields = [
   "brandName", "tagline", "phone", "secondaryPhone", "email", "address",
@@ -67,5 +67,5 @@ export async function loadSiteContent(): Promise<SiteContent> {
     document.documentElement.dir = culture === "en" ? "ltr" : "rtl";
     document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
   }
-  return { ...content, culture, cultureTag, supportedCultures: culturePayload?.supportedCultures || [] };
+  return { ...content, culture, cultureTag };
 }
