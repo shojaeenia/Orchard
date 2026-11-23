@@ -21,7 +21,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | ID | Work item | Status | Notes |
 |---|---|---|---|
 | P3-001 | Audit current pages, shared components, CSS, RTL/LTR, and responsive behavior | Done | Source findings and prioritized plan in PHASE-3-UI-AUDIT.md |
-| P3-002 | Define a consistent visual design system (tokens, typography, spacing, breakpoints, surfaces, controls) | Todo | Must preserve existing data contracts and culture direction |
+| P3-002 | Define a consistent visual design system and shared loading/page-shell patterns | In Progress | Green/teal approved; add skeleton loading and Header → content → Footer ordering without changing APIs/data behavior |
 | P3-003 | Refine public homepage visual hierarchy and responsive presentation | Todo | Keep Orchard-driven section order and content |
 | P3-004 | Refine public catalog and product presentation | Todo | UI/CSS only |
 | P3-005 | Refine account/auth/profile/orders presentation | Todo | No auth or business logic changes |
@@ -33,6 +33,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - Preserve server-owned culture resolution and existing culture-aware content contracts.
 - Support RTL and LTR layouts without duplicating page implementations.
 - Prioritize responsive behavior, readability, and consistent component patterns.
+- Use geometry-preserving skeleton states for server/API-dependent regions; use Next.js route loading UI and/or Suspense only where it matches the existing client/data architecture.
+- Public shared shells must keep the footer after the route's main content, never inside the header region.
 - Use shared tokens and reusable presentation components instead of page-specific CSS patches where practical.
 - Avoid unnecessary dependencies and avoid changing the application architecture.
 - Keep the UI visually coherent across public, account, and management areas while respecting their different shells.
