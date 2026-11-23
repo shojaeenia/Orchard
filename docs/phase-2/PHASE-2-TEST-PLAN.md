@@ -187,3 +187,6 @@ Record the following after owner execution:
 - [ ] Verify public header/footer appear on the homepage, product catalog, and order page.
 - [ ] Verify the public header/footer do not appear on management, profile, login, registration, and change-password pages.
 - [ ] Verify the shared header/footer navigation, culture selector, media logo, and links work in each supported culture.
+
+- [ ] In the management panel, verify CRM survey creation opens in a modal and successful save closes it; verify failed save preserves entered data and allows correction.
+- [ ] Verify order status/message editing opens in a modal; successful save closes it and failed save leaves it open.
