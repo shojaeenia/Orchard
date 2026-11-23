@@ -94,3 +94,11 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Rewrote the homepage Footer JSX into explicit multiline conditional markup to make TSX parsing boundaries clear.
 - [x] Preserved logo fallback, footer links, social links, contact details, and account links.
 - [ ] Owner reruns `npm run build` and reports the result; no build success is claimed by this source-only correction.
+
+
+## P3-009 — Homepage navigation and temporary order cart — In Progress
+- [ ] Correct section-rail active tracking when navigating from the hero CTA.
+- [ ] Align target sections flush with the viewport top for header and rail navigation; add next-section controls.
+- [ ] Make the hero fill the initial viewport with the header overlaid.
+- [ ] Inspect the existing order API contract; if supported, implement a localStorage-backed multi-product quantity cart with increment/decrement/removal and existing order submission.
+- [ ] Add test scenarios and source-review notes; owner browser and order submission verification pending.
