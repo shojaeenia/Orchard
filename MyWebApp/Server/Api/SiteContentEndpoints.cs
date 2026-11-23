@@ -21,17 +21,45 @@ public static class SiteContentEndpoints
 
     public static IEndpointRouteBuilder MapSiteContentEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/site/ui-resources", (HttpContext context, IStringLocalizer<UiResource> localizer) =>
+        endpoints.MapGet("/api/site/ui-resources", async (
+            HttpContext context,
+            IStringLocalizer<UiResource> localizer,
+            [FromServices] YesSql.ISession session,
+            [FromServices] IOptions<RequestLocalizationOptions> localizationOptions) =>
         {
             var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
             context.Response.Headers.CacheControl = "no-store";
-            // Parent-culture resource enumeration can return the same key more than once.
-            // Collapse duplicates before creating the dictionary so a repeated resource
-            // cannot make this public endpoint fail with ArgumentException.
+
+            // Framework/application chrome remains available as a safe fallback.
+            // Orchard SiteResource Content Items override those values per culture.
             var resources = localizer.GetAllStrings(includeParentCultures: true)
                 .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.OrdinalIgnoreCase);
-            return Results.Ok(new { culture, resources });
+
+            var orchardResources = await session.Query<ContentItem, ContentItemIndex>(
+                x => x.ContentType == "SiteResource" && x.Published).ListAsync();
+            var selected = orchardResources
+                .Select(item => new
+                {
+                    Culture = ReadCulture(ToNode(item)),
+                    Key = ReadText(ToNode(item)["SiteResource"] as JsonObject, "Key"),
+                    Value = ReadText(ToNode(item)["SiteResource"] as JsonObject, "Value")
+                })
+                .Where(item => !string.IsNullOrWhiteSpace(item.Key) && !string.IsNullOrWhiteSpace(item.Value))
+                .Where(item => string.Equals(item.Culture, culture, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(item.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase))
+                .GroupBy(item => item.Key, StringComparer.OrdinalIgnoreCase);
+
+            foreach (var group in selected)
+            {
+                var exact = group.FirstOrDefault(item => string.Equals(item.Culture, culture, StringComparison.OrdinalIgnoreCase));
+                var fallback = group.FirstOrDefault(item => string.Equals(item.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase));
+                var chosen = exact ?? fallback;
+                if (chosen is not null) resources[group.Key] = chosen.Value;
+            }
+
+            return Results.Ok(new { culture, defaultCulture, source = "OrchardCore+ApplicationFallback", resources });
         }).AllowAnonymous();
 
         endpoints.MapGet("/api/site/home", async (
