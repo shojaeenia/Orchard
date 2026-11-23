@@ -30,6 +30,7 @@ export default function CultureSelector({
 
   const selector = (
     <select
+      id={variant === "auth" ? "auth-language" : undefined}
       className={variant === "header" ? "language" : undefined}
       aria-label={label}
       value={cultureTag}
