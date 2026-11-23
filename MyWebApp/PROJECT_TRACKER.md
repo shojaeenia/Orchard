@@ -116,6 +116,11 @@ Previous active tracking files were archived unchanged on 2026-11-23:
 The files at the former active paths have been retained as the new Phase 2 active documents. The old contents are preserved in the archive copies.
 
 ## 6. Latest Update
+- 2026-11-23: Added full BCP 47 culture configuration and 4 missing homepage section types; expanded Persian test Recipe to 29 items.
+- 2026-11-23: Added server-resolved homepage, product catalog, and UI-resource APIs; migrated public homepage/catalog away from browser-side GraphQL.
+- 2026-11-23: Canonicalized customer address and survey fields; added culture-scoped survey variants.
+- 2026-11-23: Recipe validator passed on CI run 45115575276; remaining build/publish steps are pending.
+- Active implementation/CI branch: `phase-2/implementation-ci`; draft PR #2.
 - 2026-11-23: P2-001 localization audit completed and detailed findings documented.
 - 2026-11-23: P2-011 fresh-install DDL review completed; finalization script is not required for fresh install and must not be run.
 - 2026-11-23: Began server-side culture-resolved homepage/product APIs and canonical customer/survey data contracts on `phase-2/implementation`.
