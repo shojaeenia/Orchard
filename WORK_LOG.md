@@ -158,3 +158,13 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - CI also reports pre-existing package vulnerability warnings (including HtmlSanitizer, ImageSharp, AngleSharp, MySqlConnector, and System.Security.Cryptography.Pkcs) and Roslyn dependency-version warnings. These are recorded for separate dependency remediation; they are not runtime test results.
 - SEO boundary documented: static export currently applies metadata after hydration, which is not equivalent to server-rendered metadata for every crawler.
 - Owner test plan is prepared but not executed. No Tenant CRUD, Recipe import, SQL execution, or browser end-to-end test is claimed.
+
+
+## Phase 2 UI Refinement and CI Update — 2026-11-23
+
+- Localized the management content editor's Content Type and field labels through the server UI-resource dictionary; translated field/type keys are provided for fa-IR, en-US, and ar-SA, with canonical field/type names as a safe fallback for non-Persian cultures.
+- Management navigation, status captions, and date formatting now use the active culture resources; customer order-history status captions and date formatting do as well.
+- Homepage brand logo and favicon are now read from Orchard SiteConfiguration media fields; footer logo and brand are dynamic too.
+- CI run `45116252906` completed successfully across Recipe validation, TypeScript validation, Next static build, .NET restore/build, ASP.NET publish, idempotent EF script generation, and publish-output verification.
+- The latest refinement CI run `45116759422` has passed Recipe validation, dependency installation, TypeScript validation, Next static build, and static asset staging; .NET restore/build/publish and EF script generation are still in progress.
+- Runtime Tenant import, Orchard CRUD, SQL execution, and browser end-to-end tests remain owner-run tasks documented in `docs/phase-2/PHASE-2-TEST-PLAN.md`.
