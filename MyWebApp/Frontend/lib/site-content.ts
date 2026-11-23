@@ -59,10 +59,12 @@ export async function loadSiteContent(): Promise<SiteContent> {
 
   const cultureTag = String(home.culture || culturePayload.culture || "");
   if (!cultureTag) throw new Error("The server did not resolve an active culture.");
-  const direction = culturePayload.direction === "rtl" ? "rtl" : "ltr";
+  if (culturePayload.direction !== "rtl" && culturePayload.direction !== "ltr") throw new Error("The server did not provide a valid text direction.");
+  const direction = culturePayload.direction;
   const supportedCultures = Array.isArray(culturePayload.supportedCultures)
     ? culturePayload.supportedCultures.filter((value: unknown): value is string => typeof value === "string")
     : [];
+  if (!supportedCultures.includes(cultureTag)) throw new Error("The resolved culture is not in the server-supported culture list.");
   const site = home.site.fields as Record<string, unknown>;
   const resources = (ui?.resources || {}) as Record<string, string>;
   const content: Record<string, string> = {};
