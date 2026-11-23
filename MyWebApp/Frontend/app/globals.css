@@ -157,3 +157,5 @@ html{scroll-padding-top:82px}
 .dynamic-media-grid.standard { grid-template-columns: 1fr; }
 .dynamic-media-grid.standard .dynamic-media-choice { display: flex; align-items: center; text-align: start; }
 .dynamic-media-grid.standard .dynamic-media-choice img,.dynamic-media-grid.standard .dynamic-media-icon { width: 54px; height: 46px; flex: 0 0 54px; object-fit: contain; }
+
+.auth-language{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}.auth-language label{font-size:11px;font-weight:700}.auth-language select{min-width:145px;border:1px solid #e8e7f0;border-radius:6px;padding:9px 12px;background:#fcfcfe;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.auth-language select:disabled{opacity:.6;cursor:wait}
