@@ -52,8 +52,9 @@ export async function loadSiteContent(): Promise<SiteContent> {
     fetch("/api/site/culture", { credentials: "same-origin", cache: "no-store" })
   ]);
   if (!homeResponse.ok) throw new Error(`OrchardCore content request failed: HTTP ${homeResponse.status}`);
-  if (!resourceResponse.ok) throw new Error(`UI resource request failed: HTTP ${resourceResponse.status}`);\n  if (!cultureResponse.ok) throw new Error(`Culture configuration request failed: HTTP ${cultureResponse.status}`);
-  const [home, ui, culturePayload] = await Promise.all([homeResponse.json(), resourceResponse.json(), cultureResponse.ok ? cultureResponse.json() : Promise.resolve(null)]);
+  if (!resourceResponse.ok) throw new Error(`UI resource request failed: HTTP ${resourceResponse.status}`);
+  if (!cultureResponse.ok) throw new Error(`Culture configuration request failed: HTTP ${cultureResponse.status}`);
+  const [home, ui, culturePayload] = await Promise.all([homeResponse.json(), resourceResponse.json(), cultureResponse.json()]);
   if (!home?.site?.fields) throw new Error("No published SiteConfiguration exists for the active culture.");
 
   const cultureTag = String(home.culture || culturePayload?.culture || "fa-IR");
@@ -67,7 +68,7 @@ export async function loadSiteContent(): Promise<SiteContent> {
   }
   if (typeof document !== "undefined") {
     document.documentElement.lang = cultureTag;
-    document.documentElement.dir = culture === "en" ? "ltr" : "rtl";
+    document.documentElement.dir = direction;
     document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
   }
   return { ...content, cultureTag, direction, supportedCultures };
