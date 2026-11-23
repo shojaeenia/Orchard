@@ -596,3 +596,80 @@ html { scroll-padding-top: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   .home-next-section { transition: none; }
 }
+
+
+/* P3-009 — local order cart controls */
+.catalog-cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  min-height: 38px;
+}
+.catalog-cart-actions button,
+.order-cart-controls button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--primary);
+  font-weight: 800;
+}
+.catalog-cart-actions output {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.catalog-cart-actions .cart-add {
+  width: auto;
+  padding: 0 14px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-size: 11px;
+}
+.catalog-cart-actions .cart-remove,
+.order-cart-controls .order-cart-remove {
+  color: #b94b55;
+  border-color: #f0d9dc;
+  background: #fff8f8;
+}
+.order-cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.order-cart-heading h2 { margin: 0; }
+.order-cart-row { flex-wrap: wrap; }
+.order-cart-product { min-width: 140px; }
+.order-cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.order-cart-controls input {
+  width: 64px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+}
+.order-cart-controls button:disabled { opacity: .45; cursor: not-allowed; }
+.order-quantity-label { font-size: 10px; color: var(--muted); }
+.order-cart-empty { display: grid; justify-items: center; gap: 14px; padding: 30px 12px; }
+.order-cart-empty p { margin: 0; }
+@media (max-width: 680px) {
+  .catalog-cart-actions { gap: 6px; }
+  .order-cart-row { align-items: flex-start; }
+  .order-cart-controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+}
