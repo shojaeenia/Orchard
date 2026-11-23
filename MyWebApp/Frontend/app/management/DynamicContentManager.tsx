@@ -366,9 +366,9 @@ export default function DynamicContentManager() {
         <button className="btn btn-primary" type="button" disabled={!selectedDefinition || busy} onClick={createItem}>＋ آیتم جدید</button>
       </div>
       <div className="table-wrap">
-        <table><thead><tr><th>عنوان</th><th>زبان</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <table><thead><tr><th>عنوان</th>{contentType === "SiteResource" && <th>مقدار منبع</th>}<th>زبان</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead>
           <tbody>{filteredItems.map(item => <tr key={item.ContentItemId}>
-            <td>{item.DisplayText || "بدون عنوان"}</td><td>{item.LocalizationPart?.Culture || "—"}</td><td><code>{item.ContentItemId}</code></td>
+            <td>{item.DisplayText || "بدون عنوان"}</td>{contentType === "SiteResource" && <td className="site-resource-value">{item.SiteResource?.Value?.Text || "—"}</td>}<td>{item.LocalizationPart?.Culture || "—"}</td><td><code>{item.ContentItemId}</code></td>
             <td><span className={`status ${item.Published ? "green" : "orange"}`}>{item.Published ? "منتشرشده" : "پیش‌نویس"}</span></td>
             <td><button className="table-action" type="button" disabled={busy} onClick={() => editItem(item.ContentItemId)}>ویرایش</button>
               <button className="table-action danger" type="button" disabled={busy} onClick={() => deleteItem(item.ContentItemId)}>حذف</button></td>
@@ -376,22 +376,25 @@ export default function DynamicContentManager() {
         {!filteredItems.length && <div className="empty-state">آیتمی مطابق جستجو وجود ندارد.</div>}
       </div>
     </section>
-    {editing && selectedDefinition && <section className="admin-panel admin-editor">
-      <div className="panel-heading"><div><h3>{selectedId ? "ویرایش Content Item" : "ایجاد Content Item"}</h3>
-        <p>فیلدهای شناخته‌شده بر اساس Field Type و Settings واقعی OrchardCore نمایش داده می‌شوند.</p></div>
-        <button type="button" className="table-action" onClick={() => setEditing(false)}>بستن ×</button></div>
-      <form className="admin-form-grid" onSubmit={saveItem}>
-        <label className="admin-field"><span>عنوان نمایشی</span><input required maxLength={500} value={displayText} onChange={e => setDisplayText(e.target.value)} /></label>
-        {selectedDefinition.parts.map(part => <fieldset className="dynamic-schema-part dynamic-edit-part" key={part.name}>
-          <legend>{part.name}</legend>
-          {part.fields.length ? part.fields.map(field => <FieldEditor key={field.name} field={{ ...field, displayName: fieldLabel(field) }}
-            value={content[part.name]?.[field.name] ?? fieldValue(field)} definitions={definitions} typeLabel={typeLabel}
-            onChange={next => updateField(part.name, field.name, next)} />) : <small>بخش سیستمی یا بدون فیلد قابل ویرایش.</small>}
-        </fieldset>)}
-        <label className="check-field"><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} /> انتشار پس از ذخیره</label>
-        <div className="form-actions"><button className="btn btn-primary" disabled={busy}>{busy ? "در حال ذخیره..." : "ذخیره در OrchardCore"}</button>
-          <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setEditing(false)}>انصراف</button></div>
-      </form>
-    </section>}
+    {editing && selectedDefinition && <div className="dynamic-editor-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !busy) setEditing(false); }}>
+      <section className="dynamic-editor-modal" role="dialog" aria-modal="true" aria-labelledby="dynamic-editor-title">
+        <div className="panel-heading"><div><h3 id="dynamic-editor-title">{selectedId ? "ویرایش Content Item" : "ایجاد Content Item"}</h3>
+          <p>فیلدهای شناخته‌شده بر اساس Field Type و Settings واقعی OrchardCore نمایش داده می‌شوند.</p></div>
+          <button type="button" className="table-action" disabled={busy} onClick={() => setEditing(false)}>بستن ×</button></div>
+        {error && <div className="admin-alert error">{error}</div>}
+        <form className="admin-form-grid" onSubmit={saveItem}>
+          <label className="admin-field"><span>عنوان نمایشی</span><input required maxLength={500} value={displayText} onChange={e => setDisplayText(e.target.value)} /></label>
+          {selectedDefinition.parts.map(part => <fieldset className="dynamic-schema-part dynamic-edit-part" key={part.name}>
+            <legend>{part.name}</legend>
+            {part.fields.length ? part.fields.map(field => <FieldEditor key={field.name} field={{ ...field, displayName: fieldLabel(field) }}
+              value={content[part.name]?.[field.name] ?? fieldValue(field)} definitions={definitions} typeLabel={typeLabel}
+              onChange={next => updateField(part.name, field.name, next)} />) : <small>بخش سیستمی یا بدون فیلد قابل ویرایش.</small>}
+          </fieldset>)}
+          <label className="check-field"><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} /> انتشار پس از ذخیره</label>
+          <div className="form-actions"><button className="btn btn-primary" disabled={busy}>{busy ? "در حال ذخیره..." : "ذخیره در OrchardCore"}</button>
+            <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setEditing(false)}>انصراف</button></div>
+        </form>
+      </section>
+    </div>}
   </div>;
 }
