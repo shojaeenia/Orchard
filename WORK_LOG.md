@@ -324,3 +324,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Updated TENANT-VERIFICATION.md and PHASE-2-TEST-PLAN.md to distinguish Orchard's exported ContentTypeDefinitionRecords/ContentPartDefinitionRecords wrapper from the Recipe ContentDefinition step's ContentTypes/ContentParts arrays, and documented how to inspect the Location header when a 302 occurs.
 - Static source audit confirms 219 keys and exact values per culture in the current Recipe (657 total); no missing, extra, or mismatched entries were found.
 - CI is triggered by these changes; automated Recipe validator execution and live Tenant verification remain pending. No 302 response was reproduced because no Tenant URL/response headers were supplied.
+
+
+## Orchard Recipe ContentItemId Length Fix — Started — 2026-11-23
+- User reported SQL Server error 2628 during the Persian test-data Recipe content step. Orchard Autoroute's handler attempts to query/save ContentItemIndex and LocalizedContentItemIndex using explicit ContentItemId values that exceed the YesSQL/Orchard index column capacity.
+- Initial source inspection found 16 overlength explicit ContentItemId values in the 686-item test-data Recipe; several are 27–30 characters. The reported failing examples match these seeded IDs.
+- Planned fix: replace only the overlength stable IDs with unique IDs within the supported 26-character limit, update every Content Picker/HomeRoute reference through a complete JSON string replacement, and add a validator assertion for every ContentItemId length. No database schema alteration or data deletion is planned.
+- Before/after verification will be source-level Recipe validation and CI only. Tenant import remains owner-run and will not be claimed as tested.
