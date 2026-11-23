@@ -99,4 +99,12 @@
   <data name="heroCta" xml:space="preserve"><value>مشاهده محصولات</value></data>
   <data name="contact" xml:space="preserve"><value>ارتباط با ما</value></data>
   <data name="gallery" xml:space="preserve"><value>گالری تصاویر</value></data>
+  <data name="catalogSearchPlaceholder" xml:space="preserve"><value>جست‌وجوی محصول...</value></data>
+  <data name="catalogAllCategories" xml:space="preserve"><value>همه دسته‌ها</value></data>
+  <data name="catalogDetails" xml:space="preserve"><value>مشاهده مشخصات</value></data>
+  <data name="catalogSpecifications" xml:space="preserve"><value>مشخصات فنی</value></data>
+  <data name="catalogFaq" xml:space="preserve"><value>پرسش‌های متداول</value></data>
+  <data name="catalogOrderButton" xml:space="preserve"><value>درخواست / ثبت سفارش</value></data>
+  <data name="catalogLoading" xml:space="preserve"><value>در حال دریافت محصولات...</value></data>
+  <data name="catalogEmpty" xml:space="preserve"><value>محصولی با این مشخصات پیدا نشد.</value></data>
 </root>
