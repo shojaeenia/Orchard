@@ -146,4 +146,78 @@
   <data name="statusDelivered" xml:space="preserve"><value>تم التسليم</value></data>
   <data name="statusRejected" xml:space="preserve"><value>مرفوض</value></data>
   <data name="statusCancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="contentTypeHomePage" xml:space="preserve"><value>الصفحة الرئيسية</value></data>
+  <data name="contentTypeSiteConfiguration" xml:space="preserve"><value>إعدادات الموقع</value></data>
+  <data name="contentTypeSiteMenuItem" xml:space="preserve"><value>عنصر القائمة</value></data>
+  <data name="contentTypeHeroSection" xml:space="preserve"><value>قسم الواجهة</value></data>
+  <data name="fieldHeroSlide" xml:space="preserve"><value>شريحة الواجهة</value></data>
+  <data name="contentTypeAboutSection" xml:space="preserve"><value>قسم من نحن</value></data>
+  <data name="contentTypeServicesSection" xml:space="preserve"><value>قسم الخدمات</value></data>
+  <data name="contentTypeServiceItem" xml:space="preserve"><value>خدمة</value></data>
+  <data name="contentTypeApproachSection" xml:space="preserve"><value>قسم النهج</value></data>
+  <data name="contentTypeProductShowcaseSection" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="contentTypeGallerySection" xml:space="preserve"><value>المعرض</value></data>
+  <data name="contentTypeTestimonialsSection" xml:space="preserve"><value>آراء العملاء</value></data>
+  <data name="contentTypeContactSection" xml:space="preserve"><value>قسم التواصل</value></data>
+  <data name="contentTypeCallToActionSection" xml:space="preserve"><value>دعوة لاتخاذ إجراء</value></data>
+  <data name="contentTypeProductCategory" xml:space="preserve"><value>فئة المنتج</value></data>
+  <data name="contentTypeProduct" xml:space="preserve"><value>المنتج</value></data>
+  <data name="contentTypeProductSpecification" xml:space="preserve"><value>مواصفات المنتج</value></data>
+  <data name="contentTypeProductFaq" xml:space="preserve"><value>أسئلة المنتج</value></data>
+  <data name="contentTypeTestimonial" xml:space="preserve"><value>رأي العميل</value></data>
+  <data name="contentTypeContactMessage" xml:space="preserve"><value>رسالة التواصل</value></data>
+  <data name="fieldTitle" xml:space="preserve"><value>العنوان</value></data>
+  <data name="fieldDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="fieldBody" xml:space="preserve"><value>النص</value></data>
+  <data name="fieldEyebrow" xml:space="preserve"><value>عنوان تمهيدي</value></data>
+  <data name="fieldDisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
+  <data name="fieldImage" xml:space="preserve"><value>الصورة</value></data>
+  <data name="fieldGallery" xml:space="preserve"><value>المعرض</value></data>
+  <data name="fieldImages" xml:space="preserve"><value>الصور</value></data>
+  <data name="fieldMedia" xml:space="preserve"><value>الوسائط</value></data>
+  <data name="fieldPoster" xml:space="preserve"><value>الملصق</value></data>
+  <data name="fieldMediaType" xml:space="preserve"><value>نوع الوسائط</value></data>
+  <data name="fieldTextPosition" xml:space="preserve"><value>موضع النص</value></data>
+  <data name="fieldAnimation" xml:space="preserve"><value>الحركة</value></data>
+  <data name="fieldPrimaryButtonLabel" xml:space="preserve"><value>عنوان الزر الرئيسي</value></data>
+  <data name="fieldPrimaryButtonUrl" xml:space="preserve"><value>رابط الزر الرئيسي</value></data>
+  <data name="fieldSecondaryButtonLabel" xml:space="preserve"><value>عنوان الزر الثانوي</value></data>
+  <data name="fieldSecondaryButtonUrl" xml:space="preserve"><value>رابط الزر الثانوي</value></data>
+  <data name="fieldServices" xml:space="preserve"><value>الخدمات</value></data>
+  <data name="fieldProducts" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="fieldSlides" xml:space="preserve"><value>الشرائح</value></data>
+  <data name="fieldTestimonials" xml:space="preserve"><value>آراء العملاء</value></data>
+  <data name="fieldEmail" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="fieldPhone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="fieldAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="fieldRating" xml:space="preserve"><value>التقييم</value></data>
+  <data name="fieldQuote" xml:space="preserve"><value>الاقتباس</value></data>
+  <data name="fieldCustomerName" xml:space="preserve"><value>اسم العميل</value></data>
+  <data name="fieldRole" xml:space="preserve"><value>الصفة</value></data>
+  <data name="fieldIcon" xml:space="preserve"><value>الأيقونة</value></data>
+  <data name="fieldSKU" xml:space="preserve"><value>رمز المنتج</value></data>
+  <data name="fieldUnitPrice" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="fieldCurrencyCode" xml:space="preserve"><value>رمز العملة</value></data>
+  <data name="fieldStockQuantity" xml:space="preserve"><value>المخزون</value></data>
+  <data name="fieldSummary" xml:space="preserve"><value>ملخص</value></data>
+  <data name="fieldSeoTitle" xml:space="preserve"><value>عنوان SEO</value></data>
+  <data name="fieldSeoDescription" xml:space="preserve"><value>وصف SEO</value></data>
+  <data name="fieldHeaderMenu" xml:space="preserve"><value>قائمة الرأس</value></data>
+  <data name="fieldFooterLinks" xml:space="preserve"><value>روابط التذييل</value></data>
+  <data name="fieldLogo" xml:space="preserve"><value>الشعار</value></data>
+  <data name="fieldFavicon" xml:space="preserve"><value>أيقونة الموقع</value></data>
+  <data name="fieldSpecifications" xml:space="preserve"><value>المواصفات</value></data>
+  <data name="fieldFaqs" xml:space="preserve"><value>الأسئلة الشائعة</value></data>
+  <data name="fieldCategory" xml:space="preserve"><value>الفئة</value></data>
+  <data name="fieldBrandName" xml:space="preserve"><value>اسم العلامة</value></data>
+  <data name="fieldTagline" xml:space="preserve"><value>الشعار النصي</value></data>
+  <data name="fieldFooterText" xml:space="preserve"><value>نص التذييل</value></data>
+  <data name="fieldExperienceLabel" xml:space="preserve"><value>عنوان الخبرة</value></data>
+  <data name="fieldExperienceYears" xml:space="preserve"><value>سنوات الخبرة</value></data>
+  <data name="fieldFeature1Title" xml:space="preserve"><value>عنوان الميزة الأولى</value></data>
+  <data name="fieldFeature1Text" xml:space="preserve"><value>وصف الميزة الأولى</value></data>
+  <data name="fieldFeature2Title" xml:space="preserve"><value>عنوان الميزة الثانية</value></data>
+  <data name="fieldFeature2Text" xml:space="preserve"><value>وصف الميزة الثانية</value></data>
+  <data name="fieldButtonLabel" xml:space="preserve"><value>عنوان الزر</value></data>
+  <data name="fieldButtonUrl" xml:space="preserve"><value>رابط الزر</value></data>
 </root>
