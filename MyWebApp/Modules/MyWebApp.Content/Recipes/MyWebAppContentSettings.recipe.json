@@ -34,11 +34,11 @@
     {
       "name": "settings",
       "LocalizationSettings": {
-        "DefaultCulture": "fa",
+        "DefaultCulture": "fa-IR",
         "SupportedCultures": [
-          "fa",
-          "en",
-          "ar"
+          "fa-IR",
+          "en-US",
+          "ar-SA"
         ],
         "FallBackToParentCulture": true
       },
