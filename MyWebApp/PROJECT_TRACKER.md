@@ -144,3 +144,12 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Replaced direct culture-cookie handling in the auth selector with OrchardCore `RedirectToLocalizedContent` using full BCP 47 culture tags.
 - [ ] Verify in browser that language persists after redirect and between login/register.
 - [x] Documented exact Recipe, resource, appsettings, and static products route source files in the active Work Log.
+
+### Shared culture selector and catalog header correction (2026-11-23)
+- [x] Replace hard-coded language options with OrchardCore-supported culture metadata.
+- [x] Use one shared selector component on homepage, login, registration, and catalog pages.
+- [x] Resolve display direction from the server's active culture.
+- [x] Align catalog header language control with homepage selector styling and preserve the current page through OrchardCore redirect.
+- [x] Localize catalog load-error text through server UI resources.
+- [ ] CI and owner-run browser verification remain pending.
+
