@@ -369,3 +369,7 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Applied the shared public shell to the product catalog and order pages. The homepage retains its own existing dynamic shell; management, profile, login, registration, and change-password pages are not wrapped in SiteChrome.
 - Added responsive modal and SiteResource value-cell styles. No Orchard content schema, Recipe, SQL schema, or localization logic was changed.
 - Source-level review confirms the new component is only imported by the product and order routes; excluded routes remain unchanged. CI runs triggered by the implementation commits are pending at the time of this entry. No browser/runtime verification or Tenant CRUD was performed by the assistant.
+
+
+## Admin Modal Coverage Extension — Started — 2026-11-23
+- Follow-up source review found two additional inline edit/create workflows in the custom management panel: survey creation and order-status updates. To satisfy the user's “every admin create/edit” requirement consistently, these workflows will also be moved into modal dialogs using the shared modal styling. This is a UI-only adjustment; API contracts and persistence behavior remain unchanged.
