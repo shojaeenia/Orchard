@@ -28,6 +28,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | P3-006 | Refine management/admin UI presentation | In Progress | Management shell, dashboard, tables, Orchard editor/pickers, and mobile overflow styling refined; navigation semantics improved; verification pending |
 | P3-007 | Accessibility and interaction-state polish | In Progress | Global focus/contrast/motion rules, responsive polish, dialog Escape handling, status announcements, and auth form semantics implemented; verification pending |
 | P3-008 | Frontend visual/build verification and owner handoff | Todo | Record CI and owner-run browser checks separately |
+| P3-009 | Homepage navigation and temporary order cart | In Progress | Section alignment, CTA active state, full-viewport hero, next-section arrows, and localStorage-backed multi-product cart implemented; build/browser/order verification pending |
 
 ## 3. Design principles
 - Preserve server-owned culture resolution and existing culture-aware content contracts.
