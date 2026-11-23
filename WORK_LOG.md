@@ -133,3 +133,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - For the cart, inspect the existing product/order UI and current order submission contract first. Use browser localStorage only for temporary product IDs and quantities if the existing order API already supports the required submission shape; do not change API/server/data contracts. If the contract does not support multi-product submission, stop and report the dependency rather than inventing a payload.
 - Preserve OrchardCore-driven product and homepage content, existing routes, server-owned culture, and order validation/submission behavior.
 - Verification is source-level unless a runnable frontend environment is available; owner browser/API tests remain explicit.
+
+
+### P3-009 implementation checkpoint — 2026-11-23
+- Homepage section tracking now derives its monitored IDs from the Orchard-provided section sequence, including CallToActionSection. This fixes the missing CTA ID that allowed the Contact dot to remain active while viewing the CTA.
+- Header and section-rail navigation use exact top alignment; homepage sections no longer retain the previous global scroll offset. Added a next-section arrow after each section that has a following Orchard-provided section.
+- The homepage top strip and fixed navigation now overlay the hero; the hero is sized to the full small/large viewport height, rather than starting below the header in document flow.
+- Added a shared local cart helper at MyWebApp/Frontend/lib/order-cart.ts. It stores only Orchard Content Item IDs and validated quantities in localStorage, with safe handling when storage is unavailable.
+- Catalog cards and product details can add items; quantities can be incremented/decremented or removed. The /orders/ page reads the same cart, shows selected products only, allows quantity changes/removal, and uses the existing POST /api/orders payload shape (items: orchardContentItemId + quantity, customerNote, CAPTCHA fields).
+- The cart is cleared only after a successful order response. Failed submissions retain cart contents. Product IDs not present in the current product response are discarded when the order page loads.
+- No server/API implementation, API contract, persistence schema, auth behavior, CAPTCHA logic, eligibility behavior, or OrchardCore content model was changed.
+- Updated P3-009 owner test scenarios for viewport alignment, active rail behavior, arrow navigation, localStorage persistence, quantity controls, and order submission.
+- **Verification boundary:** source review only. No local TypeScript check, Next.js build, browser test, localStorage runtime test, or live order submission was executed. These remain pending; no build or runtime success is claimed.
