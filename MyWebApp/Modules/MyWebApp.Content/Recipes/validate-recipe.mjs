@@ -28,6 +28,8 @@ const expectedTypes = [
 ];
 const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
 for (const name of expectedTypes) assert(typeNames.has(name), `Missing Content Type: ${name}`);
+expectedTypes.push("SiteResource");
+assert(typeNames.has("SiteResource"), "SiteResource Content Type is required");
 assert.equal(typeNames.size, expectedTypes.length, "Unexpected Content Type was added");
 
 const allFieldDefinitions = (definitions.ContentParts ?? []).flatMap(part =>
@@ -51,7 +53,9 @@ assert.equal(ids.size, items.length, "Duplicate ContentItemId");
 assert(!items.some(x => x.ContentType === "ContactMessage"), "ContactMessage must be runtime-created, not seeded");
 for (const item of items) {
   assert(typeNames.has(item.ContentType), `Undefined Content Type: ${item.ContentType}`);
-  assert.equal(item.LocalizationPart?.Culture, "fa-IR", `Non-fa-IR test item: ${item.ContentItemId}`);
+  const itemCulture = item.LocalizationPart?.Culture;
+  assert(["fa-IR", "en-US", "ar-SA"].includes(itemCulture), `Unsupported test culture: ${item.ContentItemId}`);
+  if (item.ContentType !== "SiteResource") assert.equal(itemCulture, "fa-IR", `Non-fa-IR editorial item: ${item.ContentItemId}`);
   for (const key of Object.keys(item[item.ContentType] ?? {})) {
     assert(!/(Fa|En|Ar)$/.test(key), `Language-suffixed seed field is not allowed: ${item.ContentType}.${key}`);
   }
@@ -70,7 +74,20 @@ items.forEach(item => validateReferences(item));
 
 for (const typeName of typeNames) {
   if (typeName === "ContactMessage") continue;
-  assert(items.some(x => x.ContentType === typeName), `No fa-IR test item for Content Type: ${typeName}`);
+  assert(items.some(x => x.ContentType === typeName && x.LocalizationPart?.Culture === "fa-IR"), `No fa-IR test item for Content Type: ${typeName}`);
+}
+const resources = items.filter(x => x.ContentType === "SiteResource");
+const resourceCultures = ["fa-IR", "en-US", "ar-SA"];
+for (const culture of resourceCultures) {
+  const cultureResources = resources.filter(x => x.LocalizationPart?.Culture === culture);
+  assert(cultureResources.length >= 6, `Expected at least six SiteResource items for ${culture}`);
+  const keys = cultureResources.map(x => x.SiteResource?.Key?.Text);
+  assert.equal(new Set(keys).size, keys.length, `Duplicate SiteResource key in ${culture}`);
+}
+for (const resource of resources) {
+  assert(resource.SiteResource?.Key?.Text, `SiteResource key missing: ${resource.ContentItemId}`);
+  assert(resource.SiteResource?.Value?.Text !== undefined, `SiteResource value missing: ${resource.ContentItemId}`);
+  assert.equal(resource.LocalizationPart?.LocalizationSet, `site-resource-${resource.SiteResource.Key.Text}`, `Invalid resource LocalizationSet: ${resource.ContentItemId}`);
 }
 const configs = items.filter(x => x.ContentType === "SiteConfiguration");
 assert.equal(configs.length, 1, "Expected exactly one fa-IR SiteConfiguration");
@@ -111,4 +128,4 @@ const menuIds = configs[0].SiteConfiguration?.HeaderMenu?.ContentItemIds ?? [];
 assert.equal(menuIds.length, 6, "Expected six fa-IR navigation items");
 for (const id of menuIds) assert.equal(items.find(x => x.ContentItemId === id)?.ContentType, "SiteMenuItem");
 
-console.log(`Recipes OK: ${typeNames.size} content types; ${items.length} fa-IR test items; DefaultCulture=fa-IR; ${actualSections.length} ordered homepage sections.`);
+console.log(`Recipes OK: ${typeNames.size} content types; ${items.length} test items (including ${resources.length} localized SiteResource items); DefaultCulture=fa-IR; ${actualSections.length} ordered homepage sections.`);
