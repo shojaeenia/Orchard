@@ -91,8 +91,8 @@ export default function ProductsPage() {
   ), [products, category, search]);
 
   return (
+    <SiteChrome content={content}>
     <main className="products-page" dir={content?.direction}>
-      <SiteChrome content={content}/>
 
       <section className="section products-section">
         <div className="container">
@@ -113,7 +113,7 @@ export default function ProductsPage() {
           </div>
 
           {loading ? (
-            <div className="empty-state">{content?.catalogLoading || ""}</div>
+            <div className="product-grid skeleton-grid" aria-label={content?.catalogLoading || "Loading products"} aria-busy="true">{Array.from({ length: 6 }, (_, index) => <article className="product-card skeleton-card" key={index}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line skeleton-medium"/></article>)}</div>
           ) : (
             <div className="product-grid">
               {shown.map((product, index) => (
@@ -174,5 +174,6 @@ export default function ProductsPage() {
         </div>
       )}
     </main>
+    </SiteChrome>
   );
 }
