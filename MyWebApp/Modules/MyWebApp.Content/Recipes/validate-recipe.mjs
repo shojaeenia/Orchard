@@ -72,6 +72,27 @@ function validateReferences(value, key = "") {
 }
 items.forEach(item => validateReferences(item));
 
+// Validate every Content Picker against both the seeded ID and the field allowed target types.
+const contentTypesByName = new Map((definitions.ContentTypes ?? []).map(type => [type.Name, type]));
+for (const item of items) {
+  const typeDefinition = contentTypesByName.get(item.ContentType);
+  for (const partRecord of typeDefinition?.ContentTypePartDefinitionRecords ?? []) {
+    const partDefinition = definitions.ContentParts.find(part => part.Name === partRecord.Name);
+    const partValue = item[partRecord.PartName] ?? item[partRecord.Name];
+    for (const field of partDefinition?.ContentPartFieldDefinitionRecords ?? []) {
+      if (field.FieldName !== "ContentPickerField") continue;
+      const allowedTypes = field.Settings?.ContentPickerFieldSettings?.DisplayedContentTypes ?? [];
+      const targetIds = partValue?.[field.Name]?.ContentItemIds ?? [];
+      for (const targetId of targetIds) {
+        const target = items.find(candidate => candidate.ContentItemId === targetId);
+        assert(target, `Broken Content Picker reference ${item.ContentItemId}.${field.Name} -> ${targetId}`);
+        if (allowedTypes.length) assert(allowedTypes.includes(target.ContentType),
+          `Invalid Content Picker target type ${target.ContentType} for ${item.ContentType}.${field.Name}`);
+      }
+    }
+  }
+}
+
 for (const typeName of typeNames) {
   if (typeName === "ContactMessage") continue;
   assert(items.some(x => x.ContentType === typeName && x.LocalizationPart?.Culture === "fa-IR"), `No fa-IR test item for Content Type: ${typeName}`);
@@ -80,9 +101,14 @@ const resources = items.filter(x => x.ContentType === "SiteResource");
 const resourceCultures = ["fa-IR", "en-US", "ar-SA"];
 for (const culture of resourceCultures) {
   const cultureResources = resources.filter(x => x.LocalizationPart?.Culture === culture);
-  assert(cultureResources.length >= 6, `Expected at least six SiteResource items for ${culture}`);
+  assert.equal(cultureResources.length, 219, `Expected all 219 UI resource items for ${culture}`);
   const keys = cultureResources.map(x => x.SiteResource?.Key?.Text);
   assert.equal(new Set(keys).size, keys.length, `Duplicate SiteResource key in ${culture}`);
+  assert.equal(new Set(keys).size, 219, `Incomplete SiteResource dictionary for ${culture}`);
+}
+const resourceKeysByCulture = resourceCultures.map(culture => new Set(resources.filter(x => x.LocalizationPart?.Culture === culture).map(x => x.SiteResource?.Key?.Text)));
+for (const key of resourceKeysByCulture[0]) {
+  assert(resourceKeysByCulture.every(keys => keys.has(key)), `Missing translated SiteResource key: ${key}`);
 }
 for (const resource of resources) {
   assert(resource.SiteResource?.Key?.Text, `SiteResource key missing: ${resource.ContentItemId}`);
