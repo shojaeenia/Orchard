@@ -18,8 +18,8 @@ const fields = [
   "ordersCaptchaRefresh", "ordersCaptchaAnswerPlaceholder", "ordersSubmit", "ordersSubmitting", "ordersSelectAtLeastOne",
   "ordersWaitMessage",
   "profileEyebrow", "profileTitle", "profileDescription", "profileChangePassword",
-  "profileNewOrder", "profileCustomerInfo", "profileName", "profileEmail", "profilePhone",
-   "profileSave", "profileOrderHistory",
+  "profileNewOrder", "profileCustomerInfo", "profileName", "profileEmail", "profilePhone", "profileAddress",
+  "profileSave", "yes", "no", "selectRating", "selectOption", "npsLow", "npsNeutral", "npsHigh", "npsLegend", "profileOrderHistory",
   "profileOrderHistoryDesc", "profileSurveyTitle", "profileSurveyDesc", "profileFeedbackTitle",
   "profileFeedbackDesc", "profileFeedbackPlaceholder", "profileFeedbackSubmit", "profileFeedbackOrderOptional",
   "profileNoOrders", "profileNoSurveys", "profileNoFeedback"
