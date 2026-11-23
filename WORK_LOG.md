@@ -360,3 +360,12 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - User approved three UI refinements: open create/edit experiences in modal dialogs throughout the admin management area; show the SiteResource Value field in its grid; and render the public site header/footer on normal public pages while suppressing them on admin, profile, login, registration, and change-password routes.
 - Planned source audit: inspect the shared Next.js layout and management route composition, the schema-driven Orchard content manager and its list/editor states, and the SiteResource resource/API contract. Preserve OrchardCore as the content/localization authority and keep operational/authentication routes outside the public site shell where specified.
 - No Tenant CRUD, browser interaction, or runtime test will be performed by the assistant; implementation will be verified with repository source checks and CI where available.
+
+
+## Admin Modal, SiteResource Grid, and Shared Site Shell — Implemented — 2026-11-23
+- Converted the schema-driven Orchard Content Item create/edit form from an inline panel into a responsive, scrollable modal dialog. The modal supports backdrop dismissal when not saving, explicit close/cancel, retained required-field validation, and the existing OrchardCore save/publish flow.
+- Added a conditional SiteResource-only “مقدار منبع” column to the Content Items grid, reading the TextField value from the Orchard SiteResource part. Other Content Type grids retain their previous columns.
+- Added a reusable public SiteChrome component backed by the existing server-resolved `GET /api/site/home` contract and existing culture-aware SiteContent. It renders the Orchard-managed header/footer navigation, brand/media, contact details, social links, culture selector, and account/order links.
+- Applied the shared public shell to the product catalog and order pages. The homepage retains its own existing dynamic shell; management, profile, login, registration, and change-password pages are not wrapped in SiteChrome.
+- Added responsive modal and SiteResource value-cell styles. No Orchard content schema, Recipe, SQL schema, or localization logic was changed.
+- Source-level review confirms the new component is only imported by the product and order routes; excluded routes remain unchanged. CI runs triggered by the implementation commits are pending at the time of this entry. No browser/runtime verification or Tenant CRUD was performed by the assistant.
