@@ -142,7 +142,7 @@ public static class OperationalEndpoints
             var profileId = await db.CustomerProfiles.Where(x => x.OrchardUserId == userId).Select(x => (int?)x.Id).SingleOrDefaultAsync();
             if (profileId is null) return Results.Ok(Array.Empty<object>());
             var orders = await db.Orders.AsNoTracking().Where(x => x.CustomerProfileId == profileId).OrderByDescending(x => x.CreatedUtc)
-                .Select(x => new { x.Id, x.OrderNumber, status = x.Status.ToString(), x.CreatedUtc, x.CustomerNote,
+                .Select(x => new { x.Id, x.OrderNumber, x.Culture, status = x.Status.ToString(), x.CreatedUtc, x.CustomerNote,
                     itemCount = x.Items.Count, items = x.Items.Select(i => new { i.OrchardContentItemId, i.ProductName, i.ProductCode, i.ProductDescription, i.UnitPrice, i.CurrencyCode, i.Quantity }),
                     history = x.StatusHistory.OrderByDescending(h => h.ChangedUtc).Select(h => new { status = h.NewStatus.ToString(), h.PublicMessage, h.ChangedUtc }) })
                 .ToListAsync();
@@ -236,7 +236,7 @@ public static class OperationalEndpoints
             .OrderByDescending(x => x.CreatedUtc).Select(x => new { x.Id, x.DisplayName, x.Email, x.PhoneNumber, x.CreatedUtc }).Take(200).ToListAsync()));
         admin.MapGet("/orders", async (MyWebAppDbContext db) => Results.Ok(await db.Orders.AsNoTracking().Include(x => x.Customer).Include(x => x.Items)
             .OrderByDescending(x => x.CreatedUtc).Take(200).Select(x => new {
-                x.Id, x.OrderNumber, customer = x.Customer.DisplayName, email = x.Customer.Email,
+                x.Id, x.OrderNumber, culture = x.Culture, customer = x.Customer.DisplayName, email = x.Customer.Email,
                 phone = x.Customer.PhoneNumber, status = x.Status.ToString(), x.CustomerNote,
                 x.CreatedUtc, x.UpdatedUtc, itemCount = x.Items.Count,
                 items = x.Items.Select(i => new { i.OrchardContentItemId, i.ProductName, i.ProductCode, i.ProductDescription, i.UnitPrice, i.CurrencyCode, i.Quantity })
