@@ -1,5 +1,6 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
+import CultureSelector from "../components/CultureSelector";
 
 type CmsItem = { id: string; contentType?: string; displayText?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
 type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
@@ -17,7 +18,8 @@ const sectionId: Record<string, string> = {
 export default function HomePage() {
   const [payload, setPayload] = useState<HomePayload | null>(null);
   const [uiResources, setUiResources] = useState<Record<string, string>>({});
-  const [culture, setCulture] = useState("fa-IR");
+  const [culture, setCulture] = useState("");
+  const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
   const [supportedCultures, setSupportedCultures] = useState<string[]>([]);
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -52,7 +54,9 @@ export default function HomePage() {
         setPayload(home);
         setUiResources(resources);
         document.documentElement.lang = resolvedCulture;
-        document.documentElement.dir = resolvedCulture.startsWith("en") ? "ltr" : "rtl";
+        const resolvedDirection = cultureData.direction === "rtl" ? "rtl" : "ltr";
+        setDirection(resolvedDirection);
+        document.documentElement.dir = resolvedDirection;
         document.title = home.page?.seoTitle || [field(home.site?.fields?.BrandName), field(home.site?.fields?.Tagline)].filter(Boolean).join(" | ");
         const favicon = media(home.site?.fields?.Favicon);
         if (favicon) {
@@ -78,7 +82,7 @@ export default function HomePage() {
     return uiResources[key] || field(site[name]) || fallback;
   };
   const cultureCode = culture.split("-")[0];
-  const rtl = !cultureCode.startsWith("en");
+  const rtl = direction === "rtl";
   const navigation = (payload?.site?.headerMenu || []).map(item => ({
     label: field(item.fields?.Label), url: field(item.fields?.Url), target: field(item.fields?.Target)
   })).filter(item => item.label && item.url);
@@ -240,8 +244,7 @@ export default function HomePage() {
     <header className={scrolled ? "main-header compact" : "main-header"}><div className="container nav-inner">
       <a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName")}</span></a>
       <nav className={mobileMenu ? "mobile-open" : ""}>{navigation.map((item, index) => { const id = item.url.startsWith("#") ? item.url.slice(1) : ""; return <a key={item.url + index} className={activeSection === id ? "nav-active" : ""} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>; })}</nav>
-      <div className="nav-actions"><select className="language" aria-label="Language" value={culture} onChange={e => { window.location.href = "/RedirectToLocalizedContent?targetculture=" + encodeURIComponent(e.target.value) + "&contentItemUrl=%2F"; }}>
-        {supportedCultures.map(value => <option key={value} value={value}>{value.toUpperCase()}</option>)}</select>
+      <div className="nav-actions"><CultureSelector cultureTag={culture} supportedCultures={supportedCultures} label={uiResources.authLanguageLabel || ""} />
         <a className="login-link" href={account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/"}>{account === "admin" ? read("AdminLabel") : account === "customer" ? read("AccountLabel") : read("LoginLabel")}</a>
         <a className="orders-link" href="/orders/">{read("OrdersLabel")}</a><button className="menu-toggle" aria-label={read("MenuLabel")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>☰</button>
       </div>
