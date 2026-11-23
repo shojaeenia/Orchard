@@ -359,7 +359,7 @@ export default function DynamicContentManager() {
           {definitions.map(def => <option key={def.name} value={def.name}>{typeLabel(def)}</option>)}
         </select></label>
         <label className="admin-field"><span>جستجوی آیتم</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="عنوان یا شناسه..." /></label>
-        <div className="admin-field"><span>آیتم‌های بارگذاری‌شده</span><strong>{items.length} / 200</strong></div>
+        <div className="admin-field"><span>آیتم‌های بارگذاری‌شده</span><strong>{items.length} / {contentType === "SiteResource" ? 1000 : 200}</strong></div>
       </div>
       <div className="panel-heading dynamic-items-heading">
         <div><h3>آیتم‌های محتوا</h3><p>فهرست شامل آخرین نسخه‌های Content Item در OrchardCore است.</p></div>
