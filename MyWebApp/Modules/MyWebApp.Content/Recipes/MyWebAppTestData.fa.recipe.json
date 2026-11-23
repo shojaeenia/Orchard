@@ -4,7 +4,7 @@
   "description": "فقط Content Itemهای نمونه با Culture=fa. ابتدا MyWebAppContentSettings را اجرا کنید.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -1183,6 +1183,618 @@
             },
             "ButtonUrl": {
               "Text": "/orders/"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcefa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "brandName (fa-IR)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "brandName (fa-IR)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-brandName",
+            "Culture": "fa-IR"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "brandName"
+            },
+            "Value": {
+              "Text": "مای‌وب‌اپ"
+            },
+            "Category": {
+              "Text": "common"
+            },
+            "Description": {
+              "Text": "نام برند"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcefa000000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "tagline (fa-IR)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "tagline (fa-IR)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-tagline",
+            "Culture": "fa-IR"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "tagline"
+            },
+            "Value": {
+              "Text": "راهکارهای هوشمند برای زندگی بهتر"
+            },
+            "Category": {
+              "Text": "common"
+            },
+            "Description": {
+              "Text": "شعار سایت"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcefa000000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "footerText (fa-IR)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "footerText (fa-IR)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-footerText",
+            "Culture": "fa-IR"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "footerText"
+            },
+            "Value": {
+              "Text": "تمام حقوق محفوظ است."
+            },
+            "Category": {
+              "Text": "footer"
+            },
+            "Description": {
+              "Text": "متن پاورقی"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcefa000000000000004",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "navHome (fa-IR)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "navHome (fa-IR)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-navHome",
+            "Culture": "fa-IR"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "navHome"
+            },
+            "Value": {
+              "Text": "خانه"
+            },
+            "Category": {
+              "Text": "navigation"
+            },
+            "Description": {
+              "Text": "عنوان خانه"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcefa000000000000005",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "catalogTitle (fa-IR)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "catalogTitle (fa-IR)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-catalogTitle",
+            "Culture": "fa-IR"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "catalogTitle"
+            },
+            "Value": {
+              "Text": "محصولات ما"
+            },
+            "Category": {
+              "Text": "catalog"
+            },
+            "Description": {
+              "Text": "عنوان کاتالوگ"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcefa000000000000006",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "authLoginTitle (fa-IR)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "authLoginTitle (fa-IR)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-authLoginTitle",
+            "Culture": "fa-IR"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "authLoginTitle"
+            },
+            "Value": {
+              "Text": "ورود به حساب کاربری"
+            },
+            "Category": {
+              "Text": "auth"
+            },
+            "Description": {
+              "Text": "عنوان ورود"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourceen000000000000007",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "brandName (en-US)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "brandName (en-US)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-brandName",
+            "Culture": "en-US"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "brandName"
+            },
+            "Value": {
+              "Text": "MyWebApp"
+            },
+            "Category": {
+              "Text": "common"
+            },
+            "Description": {
+              "Text": "نام برند"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourceen000000000000008",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "tagline (en-US)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "tagline (en-US)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-tagline",
+            "Culture": "en-US"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "tagline"
+            },
+            "Value": {
+              "Text": "Smart solutions for better living"
+            },
+            "Category": {
+              "Text": "common"
+            },
+            "Description": {
+              "Text": "شعار سایت"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourceen000000000000009",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "footerText (en-US)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "footerText (en-US)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-footerText",
+            "Culture": "en-US"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "footerText"
+            },
+            "Value": {
+              "Text": "All rights reserved."
+            },
+            "Category": {
+              "Text": "footer"
+            },
+            "Description": {
+              "Text": "متن پاورقی"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourceen000000000000010",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "navHome (en-US)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "navHome (en-US)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-navHome",
+            "Culture": "en-US"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "navHome"
+            },
+            "Value": {
+              "Text": "Home"
+            },
+            "Category": {
+              "Text": "navigation"
+            },
+            "Description": {
+              "Text": "عنوان خانه"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourceen000000000000011",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "catalogTitle (en-US)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "catalogTitle (en-US)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-catalogTitle",
+            "Culture": "en-US"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "catalogTitle"
+            },
+            "Value": {
+              "Text": "Our products"
+            },
+            "Category": {
+              "Text": "catalog"
+            },
+            "Description": {
+              "Text": "عنوان کاتالوگ"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourceen000000000000012",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "authLoginTitle (en-US)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "authLoginTitle (en-US)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-authLoginTitle",
+            "Culture": "en-US"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "authLoginTitle"
+            },
+            "Value": {
+              "Text": "Sign in"
+            },
+            "Category": {
+              "Text": "auth"
+            },
+            "Description": {
+              "Text": "عنوان ورود"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcear000000000000013",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "brandName (ar-SA)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "brandName (ar-SA)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-brandName",
+            "Culture": "ar-SA"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "brandName"
+            },
+            "Value": {
+              "Text": "ماي ويب آب"
+            },
+            "Category": {
+              "Text": "common"
+            },
+            "Description": {
+              "Text": "نام برند"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcear000000000000014",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "tagline (ar-SA)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "tagline (ar-SA)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-tagline",
+            "Culture": "ar-SA"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "tagline"
+            },
+            "Value": {
+              "Text": "حلول ذكية لحياة أفضل"
+            },
+            "Category": {
+              "Text": "common"
+            },
+            "Description": {
+              "Text": "شعار سایت"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcear000000000000015",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "footerText (ar-SA)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "footerText (ar-SA)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-footerText",
+            "Culture": "ar-SA"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "footerText"
+            },
+            "Value": {
+              "Text": "جميع الحقوق محفوظة."
+            },
+            "Category": {
+              "Text": "footer"
+            },
+            "Description": {
+              "Text": "متن پاورقی"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcear000000000000016",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "navHome (ar-SA)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "navHome (ar-SA)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-navHome",
+            "Culture": "ar-SA"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "navHome"
+            },
+            "Value": {
+              "Text": "الرئيسية"
+            },
+            "Category": {
+              "Text": "navigation"
+            },
+            "Description": {
+              "Text": "عنوان خانه"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcear000000000000017",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "catalogTitle (ar-SA)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "catalogTitle (ar-SA)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-catalogTitle",
+            "Culture": "ar-SA"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "catalogTitle"
+            },
+            "Value": {
+              "Text": "منتجاتنا"
+            },
+            "Category": {
+              "Text": "catalog"
+            },
+            "Description": {
+              "Text": "عنوان کاتالوگ"
+            }
+          }
+        },
+        {
+          "ContentItemId": "siteresourcear000000000000018",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteResource",
+          "DisplayText": "authLoginTitle (ar-SA)",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-23T00:00:00Z",
+          "ModifiedUtc": "2026-11-23T00:00:00Z",
+          "PublishedUtc": "2026-11-23T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "authLoginTitle (ar-SA)"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "site-resource-authLoginTitle",
+            "Culture": "ar-SA"
+          },
+          "SiteResource": {
+            "Key": {
+              "Text": "authLoginTitle"
+            },
+            "Value": {
+              "Text": "تسجيل الدخول"
+            },
+            "Category": {
+              "Text": "auth"
+            },
+            "Description": {
+              "Text": "عنوان ورود"
             }
           }
         }
