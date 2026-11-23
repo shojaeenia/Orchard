@@ -1,5 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
+type CultureOption = {
+  culture: string;
+  nativeName: string;
+  englishName: string;
+  regionCode: string;
+  flagEmoji: string;
+};
+
 type CultureSelectorProps = {
   cultureTag: string;
   supportedCultures: string[];
@@ -13,6 +23,25 @@ export default function CultureSelector({
   label,
   variant = "header"
 }: CultureSelectorProps) {
+  const [cultureOptions, setCultureOptions] = useState<Record<string, CultureOption>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/site/culture", { credentials: "same-origin", cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => {
+        if (!active || !Array.isArray(payload?.supportedCultureOptions)) return;
+        const options = Object.fromEntries(
+          payload.supportedCultureOptions
+            .filter((option: CultureOption) => supportedCultures.includes(option.culture))
+            .map((option: CultureOption) => [option.culture, option])
+        );
+        setCultureOptions(options);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [supportedCultures]);
+
   function changeCulture(targetCulture: string) {
     if (!supportedCultures.includes(targetCulture) || targetCulture === cultureTag) return;
 
@@ -26,8 +55,6 @@ export default function CultureSelector({
     window.location.assign(`/RedirectToLocalizedContent?${query.toString()}`);
   }
 
-  const displayNames = new Intl.DisplayNames(cultureTag ? [cultureTag] : undefined, { type: "language" });
-
   const selector = (
     <select
       id={variant === "auth" ? "auth-language" : undefined}
@@ -37,11 +64,14 @@ export default function CultureSelector({
       disabled={supportedCultures.length === 0}
       onChange={event => changeCulture(event.target.value)}
     >
-      {supportedCultures.map(culture => (
-        <option key={culture} value={culture}>
-          {displayNames.of(culture) || culture}
-        </option>
-      ))}
+      {supportedCultures.map(culture => {
+        const option = cultureOptions[culture];
+        return (
+          <option key={culture} value={culture}>
+            {option ? `${option.flagEmoji} ${option.nativeName}` : culture}
+          </option>
+        );
+      })}
     </select>
   );
 
