@@ -38,7 +38,8 @@ export default function HomePage() {
         const cultureResponse = await fetch("/api/site/culture?pathCulture=" + encodeURIComponent(pathCulture), { credentials: "same-origin", cache: "no-store" });
         if (!cultureResponse.ok) throw new Error("Culture lookup failed.");
         const cultureData = await cultureResponse.json();
-        const selectedCulture = cultureData.culture || cultureData.defaultCulture || "fa-IR";
+        const selectedCulture = cultureData.culture;
+        if (!selectedCulture) throw new Error("The server did not resolve an active culture.");
         const [response, uiResponse] = await Promise.all([
           fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" }),
           fetch("/api/site/ui-resources", { credentials: "same-origin", cache: "no-store" })
