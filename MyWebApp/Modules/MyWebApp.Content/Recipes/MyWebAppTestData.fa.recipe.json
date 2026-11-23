@@ -44,101 +44,8 @@
             "FooterText": {
               "Text": "وب‌سایت نمونه"
             },
-            "NavHome": {
-              "Text": "خانه"
-            },
-            "NavAbout": {
-              "Text": "درباره ما"
-            },
-            "NavServices": {
-              "Text": "خدمات"
-            },
-            "NavProducts": {
-              "Text": "محصولات"
-            },
-            "NavTestimonials": {
-              "Text": "دیدگاه مشتریان"
-            },
-            "NavContact": {
-              "Text": "ارتباط با ما"
-            },
-            "HeroCta": {
-              "Text": "مشاهده محصولات"
-            },
-            "About": {
-              "Text": "درباره ما"
-            },
-            "AboutTitle": {
-              "Text": "نگاهی تازه به راهکارهای روزمره"
-            },
-            "AboutText": {
-              "Text": "ما با ترکیب تجربه، فناوری و شناخت نیاز مشتری، مسیر انتخاب و استفاده از محصولات را ساده‌تر می‌کنیم. هدف ما ساختن رابطه‌ای بلندمدت بر پایه کیفیت، شفافیت و پشتیبانی است."
-            },
-            "Products": {
-              "Text": "محصولات"
-            },
-            "ProductsTitle": {
-              "Text": "راهکارهایی برای نیازهای واقعی"
-            },
-            "Contact": {
-              "Text": "ارتباط با ما"
-            },
-            "ContactTitle": {
-              "Text": "بیایید گفتگو را شروع کنیم"
-            },
-            "ContactText": {
-              "Text": "برای دریافت مشاوره، اطلاعات بیشتر یا پیگیری درخواست خود با ما در ارتباط باشید."
-            },
-            "Send": {
-              "Text": "ارسال پیام"
-            },
-            "More": {
-              "Text": "اطلاعات بیشتر"
-            },
             "Footer": {
               "Text": "تمام حقوق این وب‌سایت محفوظ است."
-            },
-            "MessageSent": {
-              "Text": "پیام شما با موفقیت ارسال شد."
-            },
-            "MessageError": {
-              "Text": "ارسال پیام انجام نشد."
-            },
-            "AddressLabel": {
-              "Text": "آدرس"
-            },
-            "PhoneLabel": {
-              "Text": "تلفن"
-            },
-            "EmailLabel": {
-              "Text": "ایمیل"
-            },
-            "NamePlaceholder": {
-              "Text": "نام شما"
-            },
-            "EmailPlaceholder": {
-              "Text": "ایمیل"
-            },
-            "PhonePlaceholder": {
-              "Text": "شماره تماس"
-            },
-            "SubjectPlaceholder": {
-              "Text": "موضوع پیام"
-            },
-            "MessagePlaceholder": {
-              "Text": "متن پیام شما..."
-            },
-            "LoginLabel": {
-              "Text": "ورود / ثبت‌نام"
-            },
-            "OrdersLabel": {
-              "Text": "سفارش کالا"
-            },
-            "QuickLinksLabel": {
-              "Text": "دسترسی سریع"
-            },
-            "CustomerAccessLabel": {
-              "Text": "دسترسی مشتریان"
             },
             "HeaderMenu": {
               "ContentItemIds": [
@@ -180,41 +87,8 @@
             "XUrl": {
               "Text": ""
             },
-            "ExperienceLabel": {
-              "Text": "سال تجربه و اعتماد"
-            },
-            "AdminLabel": {
-              "Text": "مدیریت"
-            },
-            "AccountLabel": {
-              "Text": "حساب کاربری"
-            },
-            "OrderHistoryLabel": {
-              "Text": "پیگیری سفارش و توضیحات"
-            },
-            "ProductDetailsLabel": {
-              "Text": "جزئیات محصول"
-            },
-            "FooterManagementLabel": {
-              "Text": "مدیریت سایت"
-            },
-            "BackToTopLabel": {
-              "Text": "بازگشت به بالا"
-            },
-            "MenuLabel": {
-              "Text": "منو"
-            },
             "TestimonialsTitle": {
               "Text": "آنچه مشتریان درباره تجربه خود می‌گویند"
-            },
-            "ProductsEmpty": {
-              "Text": "محصولات پس از انتشار در مدیریت محتوا در این بخش نمایش داده می‌شوند."
-            },
-            "TestimonialsEmpty": {
-              "Text": "دیدگاه‌های تأییدشده مشتریان پس از انتشار در این بخش نمایش داده می‌شوند."
-            },
-            "ExperienceYears": {
-              "Text": "10+"
             },
             "CatalogEyebrow": {
               "Text": "فهرست محصولات"
@@ -224,234 +98,6 @@
             },
             "CatalogDescription": {
               "Text": "محصول موردنظر خود را انتخاب کنید و مشخصات و پرسش‌های متداول آن را بررسی کنید."
-            },
-            "CatalogSearchPlaceholder": {
-              "Text": "جست‌وجوی محصول..."
-            },
-            "CatalogAllCategories": {
-              "Text": "همه دسته‌ها"
-            },
-            "CatalogDetails": {
-              "Text": "مشاهده مشخصات"
-            },
-            "CatalogSpecifications": {
-              "Text": "مشخصات فنی"
-            },
-            "CatalogFaq": {
-              "Text": "پرسش‌های متداول"
-            },
-            "CatalogOrderButton": {
-              "Text": "درخواست / ثبت سفارش"
-            },
-            "CatalogLoading": {
-              "Text": "در حال دریافت محصولات..."
-            },
-            "CatalogEmpty": {
-              "Text": "محصولی با این مشخصات پیدا نشد."
-            },
-            "AuthWelcomeEyebrow": {
-              "Text": "خوش آمدید"
-            },
-            "AuthLoginTitle": {
-              "Text": "ورود به حساب کاربری"
-            },
-            "AuthLoginDescription": {
-              "Text": "برای ادامه، اطلاعات حساب خود را وارد کنید."
-            },
-            "AuthIdentifierLabel": {
-              "Text": "ایمیل یا نام کاربری"
-            },
-            "AuthPasswordLabel": {
-              "Text": "رمز عبور"
-            },
-            "AuthRememberLabel": {
-              "Text": "مرا به خاطر بسپار"
-            },
-            "AuthLoginButton": {
-              "Text": "ورود به حساب"
-            },
-            "AuthLoggingIn": {
-              "Text": "در حال ورود..."
-            },
-            "AuthRegisterLink": {
-              "Text": "ایجاد حساب کاربری"
-            },
-            "AuthChangePasswordLink": {
-              "Text": "تغییر رمز عبور"
-            },
-            "AuthOrchardNote": {
-              "Text": "ورود از طریق حساب مرکزی OrchardCore انجام می‌شود."
-            },
-            "AuthRegisterTitle": {
-              "Text": "ساخت حساب کاربری"
-            },
-            "AuthRegisterDescription": {
-              "Text": "حساب شما برای ورود به خدمات و ثبت سفارش ایجاد می‌شود."
-            },
-            "AuthDisplayNameLabel": {
-              "Text": "نام و نام خانوادگی"
-            },
-            "AuthUsernameLabel": {
-              "Text": "نام کاربری"
-            },
-            "AuthPhoneLabel": {
-              "Text": "شماره موبایل"
-            },
-            "AuthEmailLabel": {
-              "Text": "ایمیل"
-            },
-            "AuthPasswordMinLabel": {
-              "Text": "رمز عبور (حداقل ۸ کاراکتر)"
-            },
-            "AuthRegisterButton": {
-              "Text": "ثبت‌نام"
-            },
-            "AuthRegistering": {
-              "Text": "در حال ثبت..."
-            },
-            "AuthAlreadyRegistered": {
-              "Text": "قبلاً ثبت‌نام کرده‌اید؟ ورود"
-            },
-            "AuthChangeTitle": {
-              "Text": "تغییر رمز عبور"
-            },
-            "AuthChangeDescription": {
-              "Text": "رمز فعلی و رمز جدید خود را وارد کنید."
-            },
-            "AuthCurrentPasswordLabel": {
-              "Text": "رمز عبور فعلی"
-            },
-            "AuthNewPasswordLabel": {
-              "Text": "رمز عبور جدید"
-            },
-            "AuthConfirmPasswordLabel": {
-              "Text": "تکرار رمز جدید"
-            },
-            "AuthSavePassword": {
-              "Text": "ذخیره رمز جدید"
-            },
-            "AuthSaving": {
-              "Text": "در حال ذخیره..."
-            },
-            "AuthBackProfile": {
-              "Text": "بازگشت به حساب کاربری"
-            },
-            "OrdersEyebrow": {
-              "Text": "درخواست سفارش"
-            },
-            "OrdersTitle": {
-              "Text": "ثبت سفارش محصولات"
-            },
-            "OrdersDescription": {
-              "Text": "چند محصول را انتخاب کنید و تعداد هرکدام را مشخص کنید."
-            },
-            "OrdersAccountLink": {
-              "Text": "حساب کاربری"
-            },
-            "OrdersLoadingProducts": {
-              "Text": "در حال دریافت فهرست محصولات..."
-            },
-            "OrdersQuantity": {
-              "Text": "تعداد"
-            },
-            "OrdersNote": {
-              "Text": "توضیحات سفارش"
-            },
-            "OrdersCaptchaHint": {
-              "Text": "اعتبار هر کپچا پنج دقیقه و یک‌بار مصرف است."
-            },
-            "OrdersCaptchaRefresh": {
-              "Text": "کپچای جدید"
-            },
-            "OrdersSubmit": {
-              "Text": "ثبت نهایی سفارش"
-            },
-            "OrdersSubmitting": {
-              "Text": "در حال ثبت سفارش..."
-            },
-            "OrdersSelectAtLeastOne": {
-              "Text": "حداقل یک محصول انتخاب کنید."
-            },
-            "OrdersWaitMessage": {
-              "Text": "برای سفارش بعدی باید {minutes} دقیقه دیگر صبر کنید."
-            },
-            "ProfileEyebrow": {
-              "Text": "ارتباط با مشتری"
-            },
-            "ProfileTitle": {
-              "Text": "پرونده مشتری و تجربه همکاری"
-            },
-            "ProfileDescription": {
-              "Text": "اطلاعات تماس، سفارش‌ها، بازخوردها و نظرسنجی‌های مرتبط با تعاملات شما."
-            },
-            "ProfileChangePassword": {
-              "Text": "تغییر رمز عبور"
-            },
-            "ProfileNewOrder": {
-              "Text": "ثبت سفارش"
-            },
-            "ProfileCustomerInfo": {
-              "Text": "اطلاعات مشتری"
-            },
-            "ProfileName": {
-              "Text": "نام و نام خانوادگی"
-            },
-            "ProfileEmail": {
-              "Text": "ایمیل (مدیریت در حساب کاربری)"
-            },
-            "ProfilePhone": {
-              "Text": "شماره موبایل"
-            },
-            "ProfileAddressFa": {
-              "Text": "نشانی فارسی"
-            },
-            "ProfileAddressEn": {
-              "Text": "نشانی انگلیسی"
-            },
-            "ProfileSave": {
-              "Text": "ذخیره اطلاعات"
-            },
-            "ProfileOrderHistory": {
-              "Text": "تاریخچه سفارش‌ها"
-            },
-            "ProfileOrderHistoryDesc": {
-              "Text": "وضعیت‌ها و پیام‌های مدیر را دنبال کنید."
-            },
-            "ProfileSurveyTitle": {
-              "Text": "نظرسنجی‌های مرتبط با تجربه شما"
-            },
-            "ProfileSurveyDesc": {
-              "Text": "پرسش‌نامه‌ها بر اساس سفارش یا رویداد ارتباط با مشتری نمایش داده می‌شوند."
-            },
-            "ProfileFeedbackTitle": {
-              "Text": "ثبت یادداشت یا درخواست پشتیبانی"
-            },
-            "ProfileFeedbackDesc": {
-              "Text": "این بخش برای توضیح آزاد مشتری است و از نظرسنجی‌های امتیازی جداست."
-            },
-            "ProfileFeedbackPlaceholder": {
-              "Text": "توضیحات، درخواست یا پیگیری خود را بنویسید..."
-            },
-            "ProfileFeedbackSubmit": {
-              "Text": "ثبت یادداشت"
-            },
-            "ProfileNoOrders": {
-              "Text": "هنوز سفارشی ثبت نشده است."
-            },
-            "ProfileNoSurveys": {
-              "Text": "در حال حاضر نظرسنجی فعالی برای حساب شما وجود ندارد."
-            },
-            "ProfileNoFeedback": {
-              "Text": "هنوز یادداشتی ثبت نشده است."
-            },
-            "AuthIdentifierPlaceholder": {
-              "Text": "example@email.com"
-            },
-            "OrdersCaptchaAnswerPlaceholder": {
-              "Text": "پاسخ کپچا"
-            },
-            "ProfileFeedbackOrderOptional": {
-              "Text": "بدون ارتباط با سفارش مشخص"
             }
           }
         },
@@ -594,6 +240,12 @@
             },
             "Feature2Text": {
               "Text": "در تمام مراحل کنار شما هستیم"
+            },
+            "ExperienceLabel": {
+              "Text": "سال تجربه و اعتماد"
+            },
+            "ExperienceYears": {
+              "Text": "10+"
             }
           }
         },
@@ -1142,6 +794,9 @@
               "ContentItemIds": [
                 "testimonialfa000000000001"
               ]
+            },
+            "Eyebrow": {
+              "Text": "دیدگاه مشتریان"
             }
           }
         },
