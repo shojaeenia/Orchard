@@ -532,3 +532,67 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
  *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* P3-009 — full-viewport hero and precise homepage section navigation */
+.site .top-strip {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 60;
+  width: 100%;
+}
+.site .main-header {
+  position: fixed;
+  top: 38px;
+  inset-inline: 0;
+  z-index: 55;
+}
+.site .main-header.compact { top: 0; }
+.site .hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 100svh;
+  margin-top: 0;
+}
+.site .hero-content { padding-top: clamp(145px, 21vh, 210px); }
+.site section[id] { scroll-margin-top: 0 !important; }
+html { scroll-padding-top: 0 !important; }
+.home-section-shell { position: relative; }
+.home-next-section {
+  position: absolute;
+  z-index: 8;
+  inset-inline-start: 50%;
+  bottom: 14px;
+  transform: translateX(50%);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(8,127,112,.22);
+  border-radius: 50%;
+  color: var(--primary);
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 8px 24px rgba(20,55,48,.14);
+  backdrop-filter: blur(10px);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.home-next-section span { font-size: 22px; line-height: 1; }
+.home-next-section:hover {
+  transform: translate(50%,-3px);
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(20,55,48,.2);
+}
+.home-next-section:focus-visible {
+  outline: 3px solid rgba(25,169,154,.45);
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .site .main-header { top: 32px; }
+  .site .main-header.compact { top: 0; }
+  .site .hero { height: 100vh; height: 100svh; min-height: 100svh; }
+  .site .hero-content { padding-top: clamp(125px, 18vh, 165px); }
+  .home-next-section { width: 38px; height: 38px; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-next-section { transition: none; }
+}
