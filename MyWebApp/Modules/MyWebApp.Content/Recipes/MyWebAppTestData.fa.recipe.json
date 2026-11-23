@@ -18,7 +18,7 @@
       "name": "content",
       "Data": [
         {
-          "ContentItemId": "siteconfigfa000000000000001",
+          "ContentItemId": "sitecfgfa000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "SiteConfiguration",
           "DisplayText": "وب‌سایت نمونه",
@@ -165,7 +165,7 @@
           }
         },
         {
-          "ContentItemId": "herosectionfa00000000000001",
+          "ContentItemId": "herofa0000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "HeroSection",
           "DisplayText": "کسب‌وکار شما، یک گام جلوتر",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "ContentItemId": "aboutsectionfa0000000000001",
+          "ContentItemId": "aboutfa000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "AboutSection",
           "DisplayText": "درباره ما",
@@ -252,7 +252,7 @@
           }
         },
         {
-          "ContentItemId": "productspecfa000000000000001",
+          "ContentItemId": "prodspecfa0000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ProductSpecification",
           "DisplayText": "ویژگی",
@@ -329,7 +329,7 @@
             },
             "Specifications": {
               "ContentItemIds": [
-                "productspecfa000000000000001"
+                "prodspecfa0000000000001"
               ]
             },
             "Faqs": {
@@ -339,13 +339,13 @@
             },
             "Category": {
               "ContentItemIds": [
-                "productcategoryfa000000000001"
+                "prodcatfa000000000000001"
               ]
             }
           }
         },
         {
-          "ContentItemId": "productsectionfa0000000000001",
+          "ContentItemId": "prodsecfa00000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ProductShowcaseSection",
           "DisplayText": "محصولات ما",
@@ -384,7 +384,7 @@
           }
         },
         {
-          "ContentItemId": "contactsectionfa0000000000001",
+          "ContentItemId": "contactfa00000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ContactSection",
           "DisplayText": "با ما در ارتباط باشید",
@@ -440,15 +440,15 @@
           "HomePage": {
             "Sections": {
               "ContentItemIds": [
-                "herosectionfa00000000000001",
-                "aboutsectionfa0000000000001",
-                "servicessectionfa0000000000001",
-                "approachsectionfa0000000000001",
-                "productsectionfa0000000000001",
-                "gallerysectionfa00000000001",
-                "testimonialssectionfa000000001",
-                "contactsectionfa0000000000001",
-                "ctasectionfa000000000000001"
+                "herofa0000000000000001",
+                "aboutfa000000000000001",
+                "servicesfa00000000000001",
+                "approachfa00000000000001",
+                "prodsecfa00000000000001",
+                "galleryfa00000000000001",
+                "testimfa000000000000001",
+                "contactfa00000000000001",
+                "ctafa0000000000000001"
               ]
             },
             "SeoTitle": {
@@ -677,7 +677,7 @@
           }
         },
         {
-          "ContentItemId": "productcategoryfa000000000001",
+          "ContentItemId": "prodcatfa000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ProductCategory",
           "DisplayText": "دسته‌بندی عمومی",
@@ -739,7 +739,7 @@
           }
         },
         {
-          "ContentItemId": "gallerysectionfa00000000001",
+          "ContentItemId": "galleryfa00000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "GallerySection",
           "DisplayText": "گالری تصاویر",
@@ -767,7 +767,7 @@
           }
         },
         {
-          "ContentItemId": "testimonialssectionfa000000001",
+          "ContentItemId": "testimfa000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "TestimonialsSection",
           "DisplayText": "دیدگاه مشتریان",
@@ -949,7 +949,7 @@
           }
         },
         {
-          "ContentItemId": "servicessectionfa0000000000001",
+          "ContentItemId": "servicesfa00000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ServicesSection",
           "DisplayText": "خدمات ما",
@@ -976,16 +976,16 @@
             },
             "Services": {
               "ContentItemIds": [
-                "serviceitemfa00000000000001",
-                "serviceitemfa00000000000002",
-                "serviceitemfa00000000000003",
-                "serviceitemfa00000000000004"
+                "servicefa00000000000001",
+                "servicefa00000000000002",
+                "servicefa00000000000003",
+                "servicefa00000000000004"
               ]
             }
           }
         },
         {
-          "ContentItemId": "serviceitemfa00000000000001",
+          "ContentItemId": "servicefa00000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ServiceItem",
           "DisplayText": "مشاوره و انتخاب",
@@ -1019,7 +1019,7 @@
           }
         },
         {
-          "ContentItemId": "serviceitemfa00000000000002",
+          "ContentItemId": "servicefa00000000000002",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ServiceItem",
           "DisplayText": "ارائه محصولات",
@@ -1053,7 +1053,7 @@
           }
         },
         {
-          "ContentItemId": "serviceitemfa00000000000003",
+          "ContentItemId": "servicefa00000000000003",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ServiceItem",
           "DisplayText": "ثبت و پیگیری سفارش",
@@ -1087,7 +1087,7 @@
           }
         },
         {
-          "ContentItemId": "serviceitemfa00000000000004",
+          "ContentItemId": "servicefa00000000000004",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ServiceItem",
           "DisplayText": "ارتباط و تجربه مشتری",
@@ -1121,7 +1121,7 @@
           }
         },
         {
-          "ContentItemId": "approachsectionfa0000000000001",
+          "ContentItemId": "approachfa00000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "ApproachSection",
           "DisplayText": "نگاه ما",
@@ -1152,7 +1152,7 @@
           }
         },
         {
-          "ContentItemId": "ctasectionfa000000000000001",
+          "ContentItemId": "ctafa0000000000000001",
           "ContentItemVersionId": "[js:uuid()]",
           "ContentType": "CallToActionSection",
           "DisplayText": "برای قدم بعدی آماده‌اید؟",
