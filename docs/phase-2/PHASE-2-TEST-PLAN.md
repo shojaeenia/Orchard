@@ -167,3 +167,12 @@ Record the following after owner execution:
 2. Verify the `.AspNetCore.Culture`/Orchard culture selection persists after a full reload and the server APIs report `en-US`.
 3. Navigate to `/register/` and verify the language remains English; repeat for Arabic (`ar-SA`) and Persian (`fa-IR`).
 4. Verify no client-side language state is needed and no authentication request payload or identity behavior changes.
+
+### Shared culture selector and catalog header
+1. Open the homepage, login, registration, and `/products/` pages under each culture configured in OrchardCore.
+2. Confirm every selector presents exactly the cultures returned by `/api/site/culture` and uses their display names rather than a frontend-maintained language list.
+3. Switch culture from `/products/`; confirm OrchardCore redirects back to the catalog page and subsequent `/api/site/home`, `/api/site/ui-resources`, and `/api/products` responses use the selected culture.
+4. Confirm the selector and header styling on the catalog match the homepage selector/header treatment.
+5. Confirm text direction follows the `direction` returned by `/api/site/culture`, including any supported culture beyond the currently configured set.
+6. Confirm catalog API failures display the active culture's `catalogLoadError` resource.
+
