@@ -240,6 +240,7 @@ export default function HomePage() {
   }
 
   const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(x => x[1]);
+  const logoUrl = media(site.Logo);
 
   return <main dir={rtl ? "rtl" : "ltr"} className={(rtl ? "site rtl" : "site ltr") + (!payload ? " home-loading" : "")} aria-busy={!payload}>
     <div className="top-strip"><div className="container strip-inner">{payload ? <><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/></>}</div></div>
@@ -251,12 +252,77 @@ export default function HomePage() {
       </div>
     </div></header>
     {payload ? payload.sections.map(renderSection) : <div className="home-skeleton-content" aria-label="Loading homepage content"><section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section></div>}
-    <footer className="footer"><div className="container footer-main">
-      <div className="footer-brand"><a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{payload ? read("BrandName") : <span className="skeleton skeleton-line skeleton-medium"/>}</span></a><p>{payload ? read("Tagline") : <span className="skeleton skeleton-line"/></p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
-      <div><h4>{payload ? read("QuickLinksLabel") : <span className="skeleton skeleton-line skeleton-medium"/>}</h4>{payload ? footerLinks.map(item => <a key={item.id} href={item.url}>{item.label}</a>) : <><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/></>}</div>
-      <div><h4>{payload ? read("Contact") : <span className="skeleton skeleton-line skeleton-medium"/>}</h4>{payload ? <><p>{read("Address")}</p><p>{read("Phone")}</p><p>{read("Email")}</p></> : <><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line skeleton-short"/></>}</div>
-      <div><h4>{payload ? read("CustomerAccessLabel") : <span className="skeleton skeleton-line skeleton-medium"/>}</h4>{payload ? <><a href="/login/">{read("LoginLabel")}</a><a href="/orders/">{read("OrdersLabel")}</a><a href="/profile/">{read("OrderHistoryLabel")}</a><a href="/management/">{read("FooterManagementLabel")}</a></> : <><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/></>}</div>
-    </div><div className="container footer-bottom"><span>© {new Date().getFullYear()} {read("BrandName")}. {read("FooterText")}</span><a href="/management/">{read("FooterManagementLabel")}</a></div></footer>
+    <footer className="footer">
+      <div className="container footer-main">
+        <div className="footer-brand">
+          <a className="brand" href="#home">
+            {logoUrl ? (
+              <img className="brand-logo" src={logoUrl} alt={read("BrandName")} />
+            ) : (
+              <span className="brand-mark">N</span>
+            )}
+            <span>
+              {payload ? read("BrandName") : <span className="skeleton skeleton-line skeleton-medium" />}
+            </span>
+          </a>
+          <p>{payload ? read("Tagline") : <span className="skeleton skeleton-line" />}</p>
+          <div className="social-links">
+            {social.map(([label, url]) => (
+              <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h4>{payload ? read("QuickLinksLabel") : <span className="skeleton skeleton-line skeleton-medium" />}</h4>
+          {payload ? footerLinks.map(item => (
+            <a key={item.id} href={item.url}>{item.label}</a>
+          )) : (
+            <>
+              <span className="skeleton skeleton-line" />
+              <span className="skeleton skeleton-line" />
+              <span className="skeleton skeleton-line" />
+            </>
+          )}
+        </div>
+        <div>
+          <h4>{payload ? read("Contact") : <span className="skeleton skeleton-line skeleton-medium" />}</h4>
+          {payload ? (
+            <>
+              <p>{read("Address")}</p>
+              <p>{read("Phone")}</p>
+              <p>{read("Email")}</p>
+            </>
+          ) : (
+            <>
+              <span className="skeleton skeleton-line" />
+              <span className="skeleton skeleton-line" />
+              <span className="skeleton skeleton-line skeleton-short" />
+            </>
+          )}
+        </div>
+        <div>
+          <h4>{payload ? read("CustomerAccessLabel") : <span className="skeleton skeleton-line skeleton-medium" />}</h4>
+          {payload ? (
+            <>
+              <a href="/login/">{read("LoginLabel")}</a>
+              <a href="/orders/">{read("OrdersLabel")}</a>
+              <a href="/profile/">{read("OrderHistoryLabel")}</a>
+              <a href="/management/">{read("FooterManagementLabel")}</a>
+            </>
+          ) : (
+            <>
+              <span className="skeleton skeleton-line" />
+              <span className="skeleton skeleton-line" />
+              <span className="skeleton skeleton-line" />
+            </>
+          )}
+        </div>
+      </div>
+      <div className="container footer-bottom">
+        <span>© {new Date().getFullYear()} {read("BrandName")}. {read("FooterText")}</span>
+        <a href="/management/">{read("FooterManagementLabel")}</a>
+      </div>
+    </footer>
     <aside className="section-rail">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
     <button className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => go("home")}>↑</button>
   </main>;
