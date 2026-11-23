@@ -187,3 +187,12 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Added validator checks for the 26-character maximum, translation grouping consistency, and set uniqueness per resource key.
 - [x] Source audit confirms 657 resource records, 219 distinct translation groups, and no overlength LocalizationSet values.
 - [ ] Owner must rerun the Persian test-data Recipe in the target Tenant; successful SQL persistence is not yet verified.
+
+
+## Admin Modal, SiteResource Grid, and Shared Site Shell — 2026-11-23
+- [x] Orchard Content Item create/edit form opens in a responsive modal dialog with existing validation and save/publish behavior preserved.
+- [x] SiteResource grid conditionally displays the localized Value field as “مقدار منبع”; other Content Type grids are unchanged.
+- [x] Added a reusable public SiteChrome component using Orchard's server-resolved home contract and culture-aware content.
+- [x] Product catalog and order pages now show the public header/footer. Homepage keeps its existing shell; management, profile, login, registration, and change-password routes remain excluded.
+- [x] No content schema, Recipe, database schema, or frontend localization authority was changed.
+- [ ] CI and owner-run browser verification pending; no Tenant CRUD or browser test is claimed.
