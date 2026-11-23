@@ -146,4 +146,78 @@
   <data name="statusDelivered" xml:space="preserve"><value>تحویل‌شده</value></data>
   <data name="statusRejected" xml:space="preserve"><value>ردشده</value></data>
   <data name="statusCancelled" xml:space="preserve"><value>لغوشده</value></data>
+  <data name="contentTypeHomePage" xml:space="preserve"><value>صفحه اصلی</value></data>
+  <data name="contentTypeSiteConfiguration" xml:space="preserve"><value>تنظیمات سایت</value></data>
+  <data name="contentTypeSiteMenuItem" xml:space="preserve"><value>آیتم منو</value></data>
+  <data name="contentTypeHeroSection" xml:space="preserve"><value>بخش قهرمان</value></data>
+  <data name="fieldHeroSlide" xml:space="preserve"><value>اسلاید قهرمان</value></data>
+  <data name="contentTypeAboutSection" xml:space="preserve"><value>بخش درباره ما</value></data>
+  <data name="contentTypeServicesSection" xml:space="preserve"><value>بخش خدمات</value></data>
+  <data name="contentTypeServiceItem" xml:space="preserve"><value>مورد خدمت</value></data>
+  <data name="contentTypeApproachSection" xml:space="preserve"><value>بخش رویکرد</value></data>
+  <data name="contentTypeProductShowcaseSection" xml:space="preserve"><value>نمایش محصولات</value></data>
+  <data name="contentTypeGallerySection" xml:space="preserve"><value>گالری</value></data>
+  <data name="contentTypeTestimonialsSection" xml:space="preserve"><value>دیدگاه مشتریان</value></data>
+  <data name="contentTypeContactSection" xml:space="preserve"><value>بخش ارتباط</value></data>
+  <data name="contentTypeCallToActionSection" xml:space="preserve"><value>دعوت به اقدام</value></data>
+  <data name="contentTypeProductCategory" xml:space="preserve"><value>دسته محصول</value></data>
+  <data name="contentTypeProduct" xml:space="preserve"><value>محصول</value></data>
+  <data name="contentTypeProductSpecification" xml:space="preserve"><value>مشخصات محصول</value></data>
+  <data name="contentTypeProductFaq" xml:space="preserve"><value>پرسش متداول محصول</value></data>
+  <data name="contentTypeTestimonial" xml:space="preserve"><value>دیدگاه مشتری</value></data>
+  <data name="contentTypeContactMessage" xml:space="preserve"><value>پیام تماس</value></data>
+  <data name="fieldTitle" xml:space="preserve"><value>عنوان</value></data>
+  <data name="fieldDescription" xml:space="preserve"><value>توضیحات</value></data>
+  <data name="fieldBody" xml:space="preserve"><value>متن</value></data>
+  <data name="fieldEyebrow" xml:space="preserve"><value>عنوان کوتاه</value></data>
+  <data name="fieldDisplayOrder" xml:space="preserve"><value>ترتیب نمایش</value></data>
+  <data name="fieldImage" xml:space="preserve"><value>تصویر</value></data>
+  <data name="fieldGallery" xml:space="preserve"><value>گالری</value></data>
+  <data name="fieldImages" xml:space="preserve"><value>تصاویر</value></data>
+  <data name="fieldMedia" xml:space="preserve"><value>رسانه</value></data>
+  <data name="fieldPoster" xml:space="preserve"><value>پوستر</value></data>
+  <data name="fieldMediaType" xml:space="preserve"><value>نوع رسانه</value></data>
+  <data name="fieldTextPosition" xml:space="preserve"><value>موقعیت متن</value></data>
+  <data name="fieldAnimation" xml:space="preserve"><value>انیمیشن</value></data>
+  <data name="fieldPrimaryButtonLabel" xml:space="preserve"><value>عنوان دکمه اصلی</value></data>
+  <data name="fieldPrimaryButtonUrl" xml:space="preserve"><value>پیوند دکمه اصلی</value></data>
+  <data name="fieldSecondaryButtonLabel" xml:space="preserve"><value>عنوان دکمه دوم</value></data>
+  <data name="fieldSecondaryButtonUrl" xml:space="preserve"><value>پیوند دکمه دوم</value></data>
+  <data name="fieldServices" xml:space="preserve"><value>خدمات</value></data>
+  <data name="fieldProducts" xml:space="preserve"><value>محصولات</value></data>
+  <data name="fieldSlides" xml:space="preserve"><value>اسلایدها</value></data>
+  <data name="fieldTestimonials" xml:space="preserve"><value>دیدگاه‌ها</value></data>
+  <data name="fieldEmail" xml:space="preserve"><value>ایمیل</value></data>
+  <data name="fieldPhone" xml:space="preserve"><value>تلفن</value></data>
+  <data name="fieldAddress" xml:space="preserve"><value>نشانی</value></data>
+  <data name="fieldRating" xml:space="preserve"><value>امتیاز</value></data>
+  <data name="fieldQuote" xml:space="preserve"><value>نقل‌قول</value></data>
+  <data name="fieldCustomerName" xml:space="preserve"><value>نام مشتری</value></data>
+  <data name="fieldRole" xml:space="preserve"><value>سمت</value></data>
+  <data name="fieldIcon" xml:space="preserve"><value>آیکون</value></data>
+  <data name="fieldSKU" xml:space="preserve"><value>شناسه محصول</value></data>
+  <data name="fieldUnitPrice" xml:space="preserve"><value>قیمت واحد</value></data>
+  <data name="fieldCurrencyCode" xml:space="preserve"><value>کد ارز</value></data>
+  <data name="fieldStockQuantity" xml:space="preserve"><value>موجودی</value></data>
+  <data name="fieldSummary" xml:space="preserve"><value>خلاصه</value></data>
+  <data name="fieldSeoTitle" xml:space="preserve"><value>عنوان سئو</value></data>
+  <data name="fieldSeoDescription" xml:space="preserve"><value>توضیحات سئو</value></data>
+  <data name="fieldHeaderMenu" xml:space="preserve"><value>منوی سربرگ</value></data>
+  <data name="fieldFooterLinks" xml:space="preserve"><value>پیوندهای پابرگ</value></data>
+  <data name="fieldLogo" xml:space="preserve"><value>لوگو</value></data>
+  <data name="fieldFavicon" xml:space="preserve"><value>آیکون سایت</value></data>
+  <data name="fieldSpecifications" xml:space="preserve"><value>مشخصات</value></data>
+  <data name="fieldFaqs" xml:space="preserve"><value>پرسش‌های متداول</value></data>
+  <data name="fieldCategory" xml:space="preserve"><value>دسته‌بندی</value></data>
+  <data name="fieldBrandName" xml:space="preserve"><value>نام برند</value></data>
+  <data name="fieldTagline" xml:space="preserve"><value>شعار برند</value></data>
+  <data name="fieldFooterText" xml:space="preserve"><value>متن پابرگ</value></data>
+  <data name="fieldExperienceLabel" xml:space="preserve"><value>عنوان سابقه</value></data>
+  <data name="fieldExperienceYears" xml:space="preserve"><value>سال‌های تجربه</value></data>
+  <data name="fieldFeature1Title" xml:space="preserve"><value>عنوان ویژگی اول</value></data>
+  <data name="fieldFeature1Text" xml:space="preserve"><value>توضیح ویژگی اول</value></data>
+  <data name="fieldFeature2Title" xml:space="preserve"><value>عنوان ویژگی دوم</value></data>
+  <data name="fieldFeature2Text" xml:space="preserve"><value>توضیح ویژگی دوم</value></data>
+  <data name="fieldButtonLabel" xml:space="preserve"><value>عنوان دکمه</value></data>
+  <data name="fieldButtonUrl" xml:space="preserve"><value>پیوند دکمه</value></data>
 </root>
