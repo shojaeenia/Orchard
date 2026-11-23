@@ -10,6 +10,7 @@ using System.Threading.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 
 // Orchard Core remains the single identity, CMS, role and cookie-authentication provider.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddOrchardCms();
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<ILocalCaptchaService, LocalCaptchaService>();
