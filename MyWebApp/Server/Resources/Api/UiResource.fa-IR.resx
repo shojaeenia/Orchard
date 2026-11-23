@@ -220,4 +220,5 @@
   <data name="fieldFeature2Text" xml:space="preserve"><value>توضیح ویژگی دوم</value></data>
   <data name="fieldButtonLabel" xml:space="preserve"><value>عنوان دکمه</value></data>
   <data name="fieldButtonUrl" xml:space="preserve"><value>پیوند دکمه</value></data>
+  <data name="contentTypeHeroSlide" xml:space="preserve"><value>اسلاید قهرمان</value></data>
 </root>
