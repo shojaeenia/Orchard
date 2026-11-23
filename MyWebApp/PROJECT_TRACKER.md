@@ -163,4 +163,4 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Extended `GET /api/site/culture` with server-generated native names, region codes, and flag emoji; shared culture selector renders those values without a frontend mapping.
 - [x] Expanded Recipe validator to check all three resource dictionaries, cross-culture keys/LocalizationSets, all Content Picker references, and allowed target Content Types.
 - [x] Corrected Tenant verification and owner test plan for full BCP 47 culture tags and 686 seeded items.
-- [ ] CI and owner-run Tenant import, Resource CRUD, culture-switching, and browser verification remain pending.
+- [x] Full CI run 45131947438 passed all steps on the implementation code head; final Recipe metadata-only update also passed Recipe validation, TypeScript, and Next static build in run 45132150213 (remaining .NET steps in progress).\n- [ ] Owner-run Tenant import, Resource CRUD, culture-switching, and browser verification remain pending.
