@@ -88,3 +88,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - P3-007: strengthened global focus visibility, disabled states, status presentation, reduced-motion handling, responsive breakpoints, and narrow-screen layouts.
 - No API endpoints, fetch methods, request/response mappings, auth rules, routes, OrchardCore definitions, or server-owned culture behavior were changed.
 - Implementation is source-reviewed only. TypeScript, production build, browser, keyboard-only, screen-reader, RTL/LTR, and viewport verification are still pending.
+
+
+## Homepage production-build parser correction
+- [x] Rewrote the homepage Footer JSX into explicit multiline conditional markup to make TSX parsing boundaries clear.
+- [x] Preserved logo fallback, footer links, social links, contact details, and account links.
+- [ ] Owner reruns `npm run build` and reports the result; no build success is claimed by this source-only correction.
