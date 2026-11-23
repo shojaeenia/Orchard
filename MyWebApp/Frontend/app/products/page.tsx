@@ -90,7 +90,8 @@ export default function ProductsPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selected]);
-\n  const shown = useMemo(() => products.filter(product =>
+
+  const shown = useMemo(() => products.filter(product =>
     (category === "all" || product.categoryId === category) &&
     [product.name, product.code, product.summary, product.description, product.categoryName]
       .join(" ")
