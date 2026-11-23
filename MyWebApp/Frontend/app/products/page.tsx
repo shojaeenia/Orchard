@@ -9,6 +9,7 @@ type Specification = { id: string; label: string; value: string; unit: string };
 type Faq = { id: string; question: string; answer: string };
 type Product = {
   id: string;
+  orchardContentItemId: string;
   code: string;
   name: string;
   description: string;
@@ -56,6 +57,7 @@ export default function ProductsPage() {
         const rows = Array.isArray(payload?.products) ? payload.products : [];
         const mapped: Product[] = rows.map((item: any) => ({
           id: item.id,
+          orchardContentItemId: item.orchardContentItemId || item.id,
           code: item.code || "",
           name: item.name || item.displayText || "",
           summary: item.summary || "",
@@ -154,9 +156,9 @@ export default function ProductsPage() {
                     {content?.catalogDetails || ""} ↗
                   </button>
                   <div className="catalog-cart-actions" aria-label="Product order quantity">
-                    {(cart[product.id] || 0) > 0 ? (
+                    {(cart[product.orchardContentItemId] || 0) > 0 ? (
                       <>
-                        <button type="button" aria-label="Decrease quantity" onClick={() => updateCart(product.id, (cart[product.id] || 0) - 1)}>−</button>
+                        <button type="button" aria-label="Decrease quantity" onClick={() => updateCart(product.orchardContentItemId, (cart[product.id] || 0) - 1)}>−</button>
                         <output aria-live="polite">{cart[product.id]}</output>
                         <button type="button" aria-label="Increase quantity" onClick={() => updateCart(product.id, (cart[product.id] || 0) + 1)}>+</button>
                         <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateCart(product.id, 0)}>×</button>
@@ -208,7 +210,7 @@ export default function ProductsPage() {
                 ))}
               </>
             )}
-            <a className="btn btn-primary" href="/orders/" onClick={() => updateCart(selected.id, Math.max(1, cart[selected.id] || 0))}>{content?.catalogOrderButton || ""}</a>
+            <a className="btn btn-primary" href="/orders/" onClick={() => updateCart(selected.orchardContentItemId, Math.max(1, cart[selected.orchardContentItemId] || 0))}>{content?.catalogOrderButton || ""}</a>
           </section>
         </div>
       )}
