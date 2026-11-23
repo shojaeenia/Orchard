@@ -23,10 +23,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | P3-001 | Audit current pages, shared components, CSS, RTL/LTR, and responsive behavior | Done | Source findings and prioritized plan in PHASE-3-UI-AUDIT.md |
 | P3-002 | Define a consistent visual design system and shared loading/page-shell patterns | In Progress | Initial green/teal tokens, route/client skeletons, and public shell order implemented; broader token cleanup and verification remain |
 | P3-003 | Refine public homepage visual hierarchy and responsive presentation | In Progress | Homepage green/teal styling and client-data skeleton implemented; owner browser/build verification pending |
-| P3-004 | Refine public catalog and product presentation | Todo | UI/CSS only |
-| P3-005 | Refine account/auth/profile/orders presentation | Todo | No auth or business logic changes |
-| P3-006 | Refine management/admin UI presentation | Todo | Preserve Orchard CRUD and operational API behavior |
-| P3-007 | Accessibility and interaction-state polish | Todo | Focus, contrast, keyboard, reduced motion |
+| P3-004 | Refine public catalog and product presentation | In Progress | Catalog visual system, responsive product cards/detail dialog, and semantic dialog controls implemented; verification pending |
+| P3-005 | Refine account/auth/profile/orders presentation | In Progress | Account/profile/order and auth visual treatment implemented; auth autocomplete, labels, and feedback semantics improved; verification pending |
+| P3-006 | Refine management/admin UI presentation | In Progress | Management shell, dashboard, tables, Orchard editor/pickers, and mobile overflow styling refined; navigation semantics improved; verification pending |
+| P3-007 | Accessibility and interaction-state polish | In Progress | Global focus/contrast/motion rules, responsive polish, dialog Escape handling, status announcements, and auth form semantics implemented; verification pending |
 | P3-008 | Frontend visual/build verification and owner handoff | Todo | Record CI and owner-run browser checks separately |
 
 ## 3. Design principles
@@ -79,3 +79,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Add homepage loading and visual test scenarios.
 - [ ] Owner browser verification for RTL/LTR and responsive breakpoints.
 - [ ] Frontend typecheck and production build.
+
+
+## P3-004 to P3-007 implementation checkpoint — 2026-11-23
+- P3-004: refined catalog intro/tools, responsive product grid/cards, image treatment, empty state, product specifications/FAQ, and product details dialog. Added accessible names, dialog semantics, lazy-loaded product images, and Escape-to-close behavior.
+- P3-005: aligned profile/account panels, order history, feedback and survey cards, form controls, and auth-card layouts with the green/teal design system. Added autocomplete hints, accessible input names, and announced auth feedback without changing authentication requests or behavior.
+- P3-006: refined management sidebar/topbar, dashboard cards, panels, data tables, Orchard schema editor, media/content pickers, and small-screen overflow behavior. Added current/expanded navigation state and live status/error announcements.
+- P3-007: strengthened global focus visibility, disabled states, status presentation, reduced-motion handling, responsive breakpoints, and narrow-screen layouts.
+- No API endpoints, fetch methods, request/response mappings, auth rules, routes, OrchardCore definitions, or server-owned culture behavior were changed.
+- Implementation is source-reviewed only. TypeScript, production build, browser, keyboard-only, screen-reader, RTL/LTR, and viewport verification are still pending.
