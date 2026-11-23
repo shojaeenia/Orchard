@@ -16,6 +16,7 @@ const sectionId: Record<string, string> = {
 
 export default function HomePage() {
   const [payload, setPayload] = useState<HomePayload | null>(null);
+  const [uiResources, setUiResources] = useState<Record<string, string>>({});
   const [culture, setCulture] = useState("fa-IR");
   const [supportedCultures, setSupportedCultures] = useState<string[]>([]);
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
@@ -36,13 +37,19 @@ export default function HomePage() {
         if (!cultureResponse.ok) throw new Error("Culture lookup failed.");
         const cultureData = await cultureResponse.json();
         const selectedCulture = cultureData.culture || cultureData.defaultCulture || "fa-IR";
-        const response = await fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" });
+        const [response, uiResponse] = await Promise.all([
+          fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" }),
+          fetch("/api/site/ui-resources", { credentials: "same-origin", cache: "no-store" })
+        ]);
         if (!response.ok) throw new Error("Homepage content request failed.");
-        const home = await response.json() as HomePayload;
+        if (!uiResponse.ok) throw new Error("UI resource request failed.");
+        const [home, ui] = await Promise.all([response.json(), uiResponse.json()]);
+        const resources = ui?.resources || {};
         if (!active) return;
         setCulture(selectedCulture);
         setSupportedCultures(cultureData.supportedCultures || []);
         setPayload(home);
+        setUiResources(resources);
         document.documentElement.lang = selectedCulture;
         document.documentElement.dir = selectedCulture.startsWith("en") ? "ltr" : "rtl";
         document.title = home.page?.seoTitle || [field(home.site?.fields?.BrandName), field(home.site?.fields?.Tagline)].filter(Boolean).join(" | ");
@@ -59,7 +66,10 @@ export default function HomePage() {
   }, []);
 
   const site = payload?.site?.fields || {};
-  const read = (name: string, fallback = "") => field(site[name]) || fallback;
+  const read = (name: string, fallback = "") => {
+    const key = name.charAt(0).toLowerCase() + name.slice(1);
+    return uiResources[key] || field(site[name]) || fallback;
+  };
   const cultureCode = culture.split("-")[0];
   const rtl = !cultureCode.startsWith("en");
   const navigation = (payload?.site?.headerMenu || []).map(item => ({
@@ -99,9 +109,9 @@ export default function HomePage() {
       });
       if (!response.ok) throw new Error("Contact request failed.");
       setContact({ name: "", email: "", phone: "", subject: "", message: "" });
-      setContactMessage("پیام شما با موفقیت ارسال شد.");
+      setContactMessage(read("MessageSent", "پیام شما با موفقیت ارسال شد."));
     } catch {
-      setContactMessage("ارسال پیام انجام نشد.");
+      setContactMessage(read("MessageError", "ارسال پیام انجام نشد."));
     } finally {
       setContactBusy(false);
     }
