@@ -83,17 +83,17 @@
 
 | ID | Work item | Status | Notes |
 |---|---|---|---|
-| P2-001 | Audit existing localization patterns and all Fa/En/Ar properties | Todo | Include Recipe, GraphQL, API DTOs, frontend types and mappers |
-| P2-002 | Define canonical OrchardCore localized content model | Todo | Use LocalizationPart.Culture and LocalizationSet |
-| P2-003 | Define culture resolution and fallback at server boundary | Todo | Next.js must receive culture-resolved content |
+| P2-001 | Audit existing localization patterns and all Fa/En/Ar properties | Done | Include Recipe, GraphQL, API DTOs, frontend types and mappers |
+| P2-002 | Define canonical OrchardCore localized content model | In Progress | Use LocalizationPart.Culture and LocalizationSet |
+| P2-003 | Define culture resolution and fallback at server boundary | In Progress | Next.js must receive culture-resolved content |
 | P2-004 | Audit homepage Section Content Types and define authoritative ownership | Todo | Reuse existing types before considering new ones |
 | P2-005 | Design dynamic homepage rendering contract | Todo | Hero, About, services, approach, products, gallery, testimonials, contact, footer |
-| P2-006 | Classify SQL operational fields as language-neutral or culture-specific | Todo | Do not add Culture to all tables indiscriminately |
+| P2-006 | Classify SQL operational fields as language-neutral or culture-specific | In Progress | Do not add Culture to all tables indiscriminately |
 | P2-007 | Define application/UI resource localization strategy | Todo | Separate UI chrome from editorial content |
 | P2-008 | Review SEO, navigation, routes, and language switching for localization | Todo | Server/OrchardCore owns culture behavior |
 | P2-009 | Remove Fa/En/Ar parallel properties from target API/frontend design | Todo | Design and contract only in this phase |
 | P2-010 | Produce user-run CRUD and manual test scenarios | Todo | User executes tests |
-| P2-011 | Review fresh-install schema setup and existing DDL script purpose | Todo | No legacy-data migration script |
+| P2-011 | Review fresh-install schema setup and existing DDL script purpose | Done | No legacy-data migration script |
 | P2-012 | Finalize Phase 2 design document and handoff | Todo | No runtime CRUD/test execution by assistant |
 
 ## 4. Working Rules for Phase 2
@@ -116,6 +116,9 @@ Previous active tracking files were archived unchanged on 2026-11-23:
 The files at the former active paths have been retained as the new Phase 2 active documents. The old contents are preserved in the archive copies.
 
 ## 6. Latest Update
+- 2026-11-23: P2-001 localization audit completed and detailed findings documented.
+- 2026-11-23: P2-011 fresh-install DDL review completed; finalization script is not required for fresh install and must not be run.
+- 2026-11-23: Began server-side culture-resolved homepage/product APIs and canonical customer/survey data contracts on `phase-2/implementation`.
 - 2026-11-23: Phase 2 point-zero baseline established from repository source audit.
 - 2026-11-23: User decisions on Culture-based localization, CRUD/test ownership, and no legacy data migration recorded.
 - 2026-11-23: Phase 1 work log and tracker archived unchanged.
