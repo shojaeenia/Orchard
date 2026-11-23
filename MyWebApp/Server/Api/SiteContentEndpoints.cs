@@ -14,8 +14,8 @@ public static class SiteContentEndpoints
 {
     private static readonly string[] HomepageSectionTypes =
     [
-        "HeroSection", "AboutSection", "ProductShowcaseSection",
-        "GallerySection", "TestimonialsSection", "ContactSection"
+        "HeroSection", "AboutSection", "ServicesSection", "ApproachSection",
+        "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection"
     ];
 
     public static IEndpointRouteBuilder MapSiteContentEndpoints(this IEndpointRouteBuilder endpoints)
@@ -110,6 +110,8 @@ public static class SiteContentEndpoints
 
                 if (sectionItem.ContentType == "HeroSection")
                     sectionItems = ResolvePicker(part, "Slides");
+                else if (sectionItem.ContentType == "ServicesSection")
+                    sectionItems = ResolvePicker(part, "Services");
                 else if (sectionItem.ContentType == "ProductShowcaseSection")
                 {
                     sectionItems = ResolvePicker(part, "Products");
