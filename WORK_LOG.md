@@ -136,6 +136,7 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 
 ### P3-009 implementation checkpoint — 2026-11-23
+- Follow-up source review extended the same cart controls to homepage ProductShowcaseSection cards, so a product can be added from either the homepage or full catalog. Catalog card keys and cart keys use the Orchard Content Item ID when supplied by the API, with the existing item ID as fallback. Product-list load failures no longer clear the saved cart.
 - Homepage section tracking now derives its monitored IDs from the Orchard-provided section sequence, including CallToActionSection. This fixes the missing CTA ID that allowed the Contact dot to remain active while viewing the CTA.
 - Header and section-rail navigation use exact top alignment; homepage sections no longer retain the previous global scroll offset. Added a next-section arrow after each section that has a following Orchard-provided section.
 - The homepage top strip and fixed navigation now overlay the hero; the hero is sized to the full small/large viewport height, rather than starting below the header in document flow.
