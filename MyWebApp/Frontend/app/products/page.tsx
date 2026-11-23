@@ -105,8 +105,10 @@ export default function ProductsPage() {
               value={search}
               onChange={event => setSearch(event.target.value)}
               placeholder={content?.catalogSearchPlaceholder || ""}
+              aria-label={content?.catalogSearchPlaceholder || "Search products"}
+              type="search"
             />
-            <select value={category} onChange={event => setCategory(event.target.value)}>
+            <select aria-label={content?.catalogAllCategories || "Product category"} value={category} onChange={event => setCategory(event.target.value)}>
               <option value="all">{content?.catalogAllCategories || ""}</option>
               {categories.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
@@ -118,12 +120,12 @@ export default function ProductsPage() {
             <div className="product-grid">
               {shown.map((product, index) => (
                 <article className="product-card" id={"product-" + product.id} key={product.id}>
-                  {product.imageUrl && <img className="catalog-image" src={product.imageUrl} alt={product.name} />}
+                  {product.imageUrl && <img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" />}
                   <span className="card-index">0{index + 1}</span>
                   <small className="eyebrow">{product.categoryName}</small>
                   <h3>{product.name}</h3>
                   <p>{product.summary || product.description}</p>
-                  <button className="text-link" onClick={() => setSelected(product)}>
+                  <button type="button" className="text-link" aria-haspopup="dialog" onClick={() => setSelected(product)}>
                     {content?.catalogDetails || ""} ↗
                   </button>
                 </article>
@@ -143,7 +145,7 @@ export default function ProductsPage() {
           <section className="product-modal" onClick={event => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setSelected(null)}>×</button>
             <span className="eyebrow">{selected.categoryName}</span>
-            <h2>{selected.name}</h2>
+            <h2 id="product-modal-title">{selected.name}</h2>
             <p>{selected.description}</p>
             {selected.specifications.length > 0 && (
               <>
