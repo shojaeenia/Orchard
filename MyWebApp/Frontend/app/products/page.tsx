@@ -70,15 +70,22 @@ export default function ProductsPage() {
     [p.name, p.code, p.summary, p.description, p.categoryName].join(" ").toLowerCase().includes(search.toLowerCase())
   ), [products, category, search]);
 
-  const switchCulture = () => {
-    const target = culture === "fa" ? "en" : culture === "en" ? "ar" : "fa";
-    window.location.href = `/RedirectToLocalizedContent?targetculture=${encodeURIComponent(target)}&contentItemUrl=%2Fproducts%2F`;
+  const switchCulture = async () => {
+    const response = await fetch("/api/site/culture", { credentials: "same-origin", cache: "no-store" });
+    const data = response.ok ? await response.json() : null;
+    const supported: string[] = data?.supportedCultures || [];
+    const current = content?.cultureTag || data?.culture || "fa-IR";
+    const codes = ["fa", "en", "ar"];
+    const currentCode = current.split("-")[0];
+    const nextCode = codes[(codes.indexOf(currentCode) + 1) % codes.length];
+    const target = supported.find(value => value.toLowerCase().startsWith(nextCode + "-"));
+    if (target) window.location.href = `/RedirectToLocalizedContent?targetculture=${encodeURIComponent(target)}&contentItemUrl=%2Fproducts%2F`;
   };
 
   return <main className="products-page" dir={rtl ? "rtl" : "ltr"}>
     <header className="main-header"><div className="container nav-inner">
       <a className="brand" href="/"><span className="brand-mark">N</span><span>{content?.brandName || ""}</span></a>
-      <div className="nav-actions"><button className="language" onClick={switchCulture}>{culture === "fa" ? "EN" : culture === "en" ? "AR" : "فا"}</button><a className="login-link" href="/">{content?.navHome || ""}</a></div>
+      <div className="nav-actions"><button className="language" onClick={() => void switchCulture()}>{culture === "fa" ? "EN" : culture === "en" ? "AR" : "فا"}</button><a className="login-link" href="/">{content?.navHome || ""}</a></div>
     </div></header>
     <section className="section products-section"><div className="container">
       <span className="eyebrow">{content?.catalogEyebrow || ""}</span>
