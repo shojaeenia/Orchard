@@ -107,4 +107,12 @@
   <data name="catalogOrderButton" xml:space="preserve"><value>طلب المنتج</value></data>
   <data name="catalogLoading" xml:space="preserve"><value>جارٍ تحميل المنتجات...</value></data>
   <data name="catalogEmpty" xml:space="preserve"><value>لا توجد منتجات تطابق البحث.</value></data>
+  <data name="yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="no" xml:space="preserve"><value>لا</value></data>
+  <data name="selectRating" xml:space="preserve"><value>اختر تقييماً</value></data>
+  <data name="selectOption" xml:space="preserve"><value>اختر خياراً</value></data>
+  <data name="npsLow" xml:space="preserve"><value>احتمال منخفض للتوصية</value></data>
+  <data name="npsNeutral" xml:space="preserve"><value>احتمال متوسط للتوصية</value></data>
+  <data name="npsHigh" xml:space="preserve"><value>احتمال مرتفع للتوصية</value></data>
+  <data name="npsLegend" xml:space="preserve"><value>من 0 إلى 6 منتقدون، 7 و8 محايدون، 9 و10 مروجون</value></data>
 </root>
