@@ -34,7 +34,8 @@ export default function OrdersPage() {
         fetch("/api/orders/eligibility", { credentials: "include" }),
         fetch("/api/captcha")
       ]);
-      const productPayload = productResponse.ok ? await productResponse.json() : [];
+      if (!productResponse.ok) throw new Error("دریافت فهرست محصولات ناموفق بود.");
+      const productPayload = await productResponse.json();
       const rows = Array.isArray(productPayload) ? productPayload : (productPayload?.products || []);
       const mapped: Product[] = rows.map((item: any) => ({
         id: item.id || item.orchardContentItemId,
@@ -62,7 +63,7 @@ export default function OrdersPage() {
     loadSiteContent()
       .then(setContent)
       .catch(cause => setError(cause instanceof Error ? cause.message : "دریافت محتوای صفحه ناموفق بود."));
-    load().catch(() => setError("برای ثبت سفارش ابتدا وارد حساب کاربری شوید."));
+    load().catch(cause => setError(cause instanceof Error ? cause.message : "بارگذاری اطلاعات سفارش ناموفق بود."));
   }, []);
 
   function updateQuantity(productId: string, quantity: number) {
