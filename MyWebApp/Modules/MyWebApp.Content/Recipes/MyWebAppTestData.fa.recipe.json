@@ -4,7 +4,7 @@
   "description": "فقط Content Itemهای نمونه با Culture=fa. ابتدا MyWebAppContentSettings را اجرا کنید.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -212,9 +212,6 @@
             },
             "TestimonialsEmpty": {
               "Text": "دیدگاه‌های تأییدشده مشتریان پس از انتشار در این بخش نمایش داده می‌شوند."
-            },
-            "WorkTogetherLabel": {
-              "Text": "بیایید با هم همکاری کنیم"
             },
             "ExperienceYears": {
               "Text": "10+"
@@ -726,6 +723,9 @@
               "ContentItemIds": [
                 "productfa0000000000000001"
               ]
+            },
+            "Eyebrow": {
+              "Text": "فهرست محصولات"
             }
           }
         },
