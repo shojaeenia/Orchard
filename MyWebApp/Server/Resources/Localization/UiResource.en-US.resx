@@ -96,4 +96,7 @@
   <data name="profileNoOrders" xml:space="preserve"><value>You have not placed an order yet.</value></data>
   <data name="profileNoSurveys" xml:space="preserve"><value>There are no active surveys for your account.</value></data>
   <data name="profileNoFeedback" xml:space="preserve"><value>You have not submitted a note yet.</value></data>
+  <data name="heroCta" xml:space="preserve"><value>View products</value></data>
+  <data name="contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="gallery" xml:space="preserve"><value>Gallery</value></data>
 </root>
