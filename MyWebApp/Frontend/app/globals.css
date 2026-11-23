@@ -252,3 +252,13 @@ body { color: var(--ink); background: #fff; }
   .container { width: min(var(--content-width), calc(100% - 32px)); }
   .skeleton-card { min-height: 270px; }
 }
+
+.route-loading-title { width: min(440px, 65%); height: 34px; margin: 16px 0; }
+.route-loading-description { width: min(620px, 85%); margin-bottom: 24px; }
+.route-loading-footer .footer-main { opacity: .7; }
+.route-loading-footer .skeleton { background: #31564e; }
+.route-loading-footer .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); }
+@media (max-width: 680px) {
+  .route-loading-title { height: 28px; }
+  .route-loading-footer .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
