@@ -20,7 +20,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 | ID | Work item | Status | Notes |
 |---|---|---|---|
-| P3-001 | Audit current pages, shared components, CSS, RTL/LTR, and responsive behavior | In Progress | Source audit first; distinguish source review from browser testing |
+| P3-001 | Audit current pages, shared components, CSS, RTL/LTR, and responsive behavior | Done | Source findings and prioritized plan in PHASE-3-UI-AUDIT.md |
 | P3-002 | Define a consistent visual design system (tokens, typography, spacing, breakpoints, surfaces, controls) | Todo | Must preserve existing data contracts and culture direction |
 | P3-003 | Refine public homepage visual hierarchy and responsive presentation | Todo | Keep Orchard-driven section order and content |
 | P3-004 | Refine public catalog and product presentation | Todo | UI/CSS only |
@@ -49,3 +49,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - PR #2 merged to `main`; merge commit `04f2f9ea605b3914a51156c759cdd714bd6dfbe1`.
 - Phase 2 Work Log and Tracker archived under `docs/archive/phase-2/`.
 - Owner-run Tenant/database/browser checks remain pending and are not part of Phase 3 implementation.
+
+
+## P3-001 audit summary
+- [x] Audited all primary Next.js routes and shared presentation components.
+- [x] Identified CSS token conflicts, duplicate selectors, responsive breakpoint fragmentation, and shell differences.
+- [x] Recorded the fixed root lang/dir attribute as a culture-aware presentation dependency; no localization behavior changed.
+- [ ] Browser/device verification remains owner-run and pending.
