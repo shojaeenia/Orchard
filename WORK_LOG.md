@@ -78,3 +78,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Catalog loading now shows six card-shaped placeholders. Order product loading shows placeholder rows, and order submission remains disabled until the initial loading completes.
 - Added `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md` with build, loading, ordering, RTL/LTR, responsive, accessibility, and owner-browser checks.
 - Source review only at this checkpoint. TypeScript/build CI and browser checks have not yet been verified. P3-002 remains In Progress while the broader token cleanup and verification are pending.
+
+
+## P3-003 — Public homepage visual refinement — Started — 2026-11-23
+- Begin homepage refinement after the initial P3-002 design foundation checkpoint. Use the approved green/teal identity and existing shared tokens.
+- Preserve all OrchardCore-driven homepage content, section order, API/data hooks, navigation destinations, and server-owned culture behavior.
+- Scope: homepage presentation markup/CSS only; improve hero hierarchy, section rhythm, cards, calls to action, footer presentation, and responsive behavior. Add localized skeleton presentation only if a homepage data-loading boundary already exists and can be enhanced without changing data-fetch semantics.
+- Continue P3-002 token cleanup only where needed by homepage styles; remaining cross-page legacy color cleanup and CI/build validation remain tracked separately.
+- No browser testing is claimed until performed.
