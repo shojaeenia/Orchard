@@ -373,3 +373,5 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 
 ## Admin Modal Coverage Extension — Started — 2026-11-23
 - Follow-up source review found two additional inline edit/create workflows in the custom management panel: survey creation and order-status updates. To satisfy the user's “every admin create/edit” requirement consistently, these workflows will also be moved into modal dialogs using the shared modal styling. This is a UI-only adjustment; API contracts and persistence behavior remain unchanged.
+
+- Extended modal coverage after reviewing the complete custom admin panel: CRM survey creation and order-status/message editing now also open in modal dialogs. Order edit remains open if the save fails; successful save closes it. This completes modal treatment for the panel's create/edit workflows rather than only Orchard Content Items.
