@@ -25,8 +25,12 @@ public static class SiteContentEndpoints
         {
             var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
             context.Response.Headers.CacheControl = "no-store";
+            // Parent-culture resource enumeration can return the same key more than once.
+            // Collapse duplicates before creating the dictionary so a repeated resource
+            // cannot make this public endpoint fail with ArgumentException.
             var resources = localizer.GetAllStrings(includeParentCultures: true)
-                .ToDictionary(x => x.Name, x => x.Value, StringComparer.OrdinalIgnoreCase);
+                .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.OrdinalIgnoreCase);
             return Results.Ok(new { culture, resources });
         }).AllowAnonymous();
 
