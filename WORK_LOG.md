@@ -183,3 +183,6 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - User reported `GET /api/site/ui-resources` throws `ArgumentException` because `GetAllStrings(includeParentCultures: true)` yields duplicate resource names and the endpoint calls `ToDictionary` directly.
 - Planned correction: collapse duplicate resource names deterministically before dictionary creation, retaining the first resolved value, so one duplicate cannot fail the entire UI resource endpoint.
 - Scope: endpoint robustness and regression verification by CI only. No claim of testing against the user's running localhost instance.
+
+- Resolution: `SiteContentEndpoints.cs` now groups UI resource entries by key using `OrdinalIgnoreCase` and keeps the first resolved value before building the dictionary. This prevents duplicate keys (including parent-culture duplicates and case-only collisions) from throwing. Commit: `360af923225cbea922d0ea37786b5c1c1a6f28ba`.
+- CI run `45119573003` was triggered for the fix. Recipe validation has passed; the full workflow is still running. The user's localhost endpoint has not been directly exercised from this environment.
