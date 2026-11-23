@@ -97,3 +97,29 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - User explicitly authorized implementation of the complete Phase 2 workstream (all 12 tracked items), not documentation-only planning.
 - Execution begins with repository-wide source audit. Code changes and repository-available automated checks are in scope; live Tenant/SQL operations will be reported separately and will not be represented as completed without runtime access/evidence.
 - Repository checkout via local `git clone` was attempted but the execution environment could not resolve `github.com`; work will use the connected GitHub repository interface and its file/search operations.
+
+
+## Phase 2 Execution Update — 2026-11-23
+
+### P2-001 — Localization audit
+- Completed source audit of the Orchard content Recipe, Persian sample Recipe, homepage, shared site-content loader, product/catalog page, orders/profile pages, management UI, public product/profile APIs, survey APIs, SQL entities, EF configuration, initial SQL schema, and catalog-retirement DDL.
+- Confirmed 16 existing Content Types. All except ContactMessage have LocalizationPart. The Persian test Recipe currently seeds 22 Content Items, all with Culture=`fa`.
+- Confirmed Homepage has a root HomePage.Sections picker and existing Hero/About/ProductShowcase/Gallery/Testimonials/Contact section types; current homepage does not use that section graph and instead makes a browser-side GraphQL request.
+- Found language-suffixed properties in homepage Slide/Product models, customer profile address, and SQL survey definitions/questions. Found redundant nameFa/nameEn properties in the product API.
+- Detailed findings and target contracts are recorded in `docs/phase-2/PHASE-2-DESIGN.md`.
+
+### Implementation started on phase-2/implementation
+- Added the server-side culture-resolved homepage contract at `GET /api/site/home`. It reads the published Orchard content graph, resolves Content Picker references, selects exact-culture variants, and falls back to the Tenant default culture without merging fields across variants.
+- Updated `/api/site/culture` to map language-only route hints (for example `en`) to the full supported Tenant culture tag (for example `en-US`).
+- Changed the operational customer profile model/API from AddressFa/AddressEn to one canonical Address field.
+- Changed survey schema/model/API from Fa/En fields to canonical Title/Description/Text/FollowUpPrompt plus Culture on the survey variant. Survey questions inherit culture from their parent survey. Survey uniqueness is now Code+Culture.
+- Changed the product API to return canonical localized fields and expanded its payload with category, specifications, FAQs, and media path data. The orders and product pages have been started on the new API contract; browser/runtime verification remains pending.
+
+### P2-011 — DDL review
+- Reviewed `20261122_FinalizeOrchardCatalog.sql`: it is a conditional destructive schema-retirement script, not a legacy-data transfer script.
+- The initial fresh-install schema already contains the current OrderItem snapshot columns and does not create the obsolete catalog tables. The retirement script is therefore unnecessary for fresh install and must not be run during setup.
+- No database script was executed.
+
+### Verification boundary
+- A local clone/build could not run because the current execution environment could not resolve github.com. The code is being changed through the connected GitHub interface; CI/build verification is still pending.
+- No Recipe import, Tenant CRUD, SQL execution, or live browser test is claimed.
