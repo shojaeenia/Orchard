@@ -169,7 +169,7 @@ export default function HomePage() {
     }
     if (section.contentType === "AboutSection") {
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
-        <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong>{read("ExperienceYears")}</strong><span>{read("ExperienceLabel")}</span></div><div className="visual-outline"/></div>
+        <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong>{field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
         <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><p>{field(f.Body)}</p>
           <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>
           <a className="text-link" href="#contact">{read("More")} <span>←</span></a></div>
@@ -177,7 +177,7 @@ export default function HomePage() {
     }
     if (section.contentType === "ProductShowcaseSection") {
       return <section id="products" className="section products-section" key={section.id}><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow) || read("Products")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
         <div className="product-grid">{items.map((item, index) => <article className="product-card" key={item.id}>
           {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
           <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
@@ -194,7 +194,7 @@ export default function HomePage() {
     }
     if (section.contentType === "TestimonialsSection") {
       return <section id="testimonials" className="section testimonials-section" key={section.id}><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">{read("NavTestimonials")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow) || field(f.Title)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
         {items.length ? <div className="testimonial-grid">{items.map(item => <article className="testimonial-card" key={item.id}>
           <div className="testimonial-stars">{"★".repeat(Math.max(0, Math.min(5, Number(field(item.fields?.Rating)) || 0)))}</div>
           <blockquote>{field(item.fields?.Quote)}</blockquote><b>{field(item.fields?.CustomerName) || item.displayText}</b><small>{field(item.fields?.Role)}</small>
@@ -203,7 +203,7 @@ export default function HomePage() {
     }
     if (section.contentType === "ContactSection") {
       return <section id="contact" className="section contact-section" key={section.id}><div className="container contact-grid">
-        <div><span className="eyebrow">{read("Contact")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p>
+        <div><span className="eyebrow">{field(f.Title)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p>
           <div className="contact-detail"><span>⌖</span><div><b>{read("AddressLabel")}</b><small>{field(f.Address) || read("Address")}</small></div></div>
           <div className="contact-detail"><span>☎</span><div><b>{read("PhoneLabel")}</b><small>{field(f.Phone) || read("Phone")}</small></div></div>
           <div className="contact-detail"><span>✉</span><div><b>{read("EmailLabel")}</b><small>{field(f.Email) || read("Email")}</small></div></div>
