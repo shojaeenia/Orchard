@@ -222,3 +222,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Runtime/host configuration (including connection strings): `MyWebApp/Server/appsettings.json` plus environment-specific configuration supplied at deployment. It is not the source of the website's editorial/sample content.
 - Static products route: `MyWebApp/Frontend/app/products/page.tsx`; `next.config.ts` uses `output: "export"` and `trailingSlash: true`, so the build emits `out/products/index.html` for the public route `/products/`. `Program.cs` enables default/static files, so the URL users should normally visit is `/products/`, not the generated physical filename.
 - User's third message only supplied the path `products/index.html` without the actual observed problem; no speculative change was made to this page.
+
+
+## Dynamic culture selector and catalog header correction — started 2026-11-23
+- User identified hard-coded culture options in `AuthLanguageSelector` and a catalog language control that did not match the homepage selector.
+- Scope: inspect server culture metadata, remove the frontend's fixed culture list/default culture assumptions, reuse one server-driven culture selector across homepage/auth/catalog, align the catalog header control with the homepage styling, and remove user-visible fixed catalog error text.
+- Preserve OrchardCore as the authority for supported cultures and culture switching; do not add frontend-owned language configuration or editorial data.
+- No live Tenant, CRUD, Recipe, SQL, or browser tests will be run by the assistant.
