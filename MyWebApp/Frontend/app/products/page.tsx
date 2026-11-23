@@ -82,7 +82,15 @@ export default function ProductsPage() {
     return () => { active = false; };
   }, []);
 
-  useEffect(() => {\n    if (!selected) return;\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if (event.key === "Escape") setSelected(null);\n    };\n    window.addEventListener("keydown", handleKeyDown);\n    return () => window.removeEventListener("keydown", handleKeyDown);\n  }, [selected]);\n\n  const shown = useMemo(() => products.filter(product =>
+  useEffect(() => {
+    if (!selected) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selected]);
+\n  const shown = useMemo(() => products.filter(product =>
     (category === "all" || product.categoryId === category) &&
     [product.name, product.code, product.summary, product.description, product.categoryName]
       .join(" ")
