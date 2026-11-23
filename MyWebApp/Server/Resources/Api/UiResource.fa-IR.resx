@@ -221,4 +221,5 @@
   <data name="fieldButtonLabel" xml:space="preserve"><value>عنوان دکمه</value></data>
   <data name="fieldButtonUrl" xml:space="preserve"><value>پیوند دکمه</value></data>
   <data name="contentTypeHeroSlide" xml:space="preserve"><value>اسلاید قهرمان</value></data>
+  <data name="authLanguageLabel" xml:space="preserve"><value>انتخاب زبان</value></data>
 </root>
