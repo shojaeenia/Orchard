@@ -154,8 +154,9 @@ function MediaPicker({ field, value, onChange }: {
   </div>;
 }
 
-function ContentPicker({ field, value, definitions, onChange }: {
+function ContentPicker({ field, value, definitions, onChange, typeLabel }: {
   field: FieldDefinition; value: any; definitions: ContentTypeDefinition[]; onChange: (next: any) => void;
+  typeLabel: (type: ContentTypeDefinition) => string;
 }) {
   const settings = getFieldSettings(field);
   const allowed: string[] = settings.DisplayedContentTypes || [];
@@ -198,12 +199,13 @@ function ContentPicker({ field, value, definitions, onChange }: {
       {!multiple && <option value="">انتخاب آیتم...</option>}
       {items.map(item => <option key={item.ContentItemId} value={item.ContentItemId}>{item.DisplayText || "بدون عنوان"} — {item.ContentType}{item.Published ? "" : " (پیش‌نویس)"}</option>)}
     </select>
-    <small>{loading ? "در حال دریافت آیتم‌ها..." : `انواع مجاز: ${types.map(x => x.displayName).join("، ") || "تعریف نشده"}`}</small>
+    <small>{loading ? "در حال دریافت آیتم‌ها..." : `انواع مجاز: ${types.map(typeLabel).join("، ") || "تعریف نشده"}`}</small>
   </div>;
 }
 
-function FieldEditor({ field, value, definitions, onChange }: {
+function FieldEditor({ field, value, definitions, onChange, typeLabel }: {
   field: FieldDefinition; value: any; definitions: ContentTypeDefinition[]; onChange: (next: any) => void;
+  typeLabel: (type: ContentTypeDefinition) => string;
 }) {
   const type = field.fieldType;
   const label = field.displayName || field.name;
@@ -226,7 +228,7 @@ function FieldEditor({ field, value, definitions, onChange }: {
   if (type === "MediaField") return <div className="admin-field"><span>{label}{required ? " *" : ""}</span>
     <MediaPicker field={field} value={value || { Paths: [], MediaTexts: [] }} onChange={onChange} /></div>;
   if (type === "ContentPickerField") return <div className="admin-field"><span>{label}{required ? " *" : ""}</span>
-    <ContentPicker field={field} value={value || { ContentItemIds: [] }} definitions={definitions} onChange={onChange} /></div>;
+    <ContentPicker field={field} value={value || { ContentItemIds: [] }} definitions={definitions} onChange={onChange} typeLabel={typeLabel} /></div>;
   return <div className="dynamic-field-note"><b>{label} — {type}</b><p>ویرایش مستقیم این نوع فیلد در فرم عمومی هنوز پشتیبانی نمی‌شود. مقدار فعلی بدون تغییر حفظ می‌شود تا داده OrchardCore آسیب نبیند.</p></div>;
 }
 
@@ -243,6 +245,10 @@ export default function DynamicContentManager() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
+  const [uiResources, setUiResources] = useState<Record<string, string>>({});
+  const [uiCulture, setUiCulture] = useState("fa-IR");
+  const fieldLabel = (field: FieldDefinition) => uiResources["field" + field.name] || (uiCulture.startsWith("fa") ? field.displayName || field.name : field.name);
+  const typeLabel = (type: ContentTypeDefinition) => uiResources["contentType" + type.name] || (uiCulture.startsWith("fa") ? type.displayName || type.name : type.name);
 
   const selectedDefinition = useMemo(() => definitions.find(x => x.name === contentType), [definitions, contentType]);
   const filteredItems = useMemo(() => items.filter(item => (item.DisplayText || "").toLowerCase().includes(search.toLowerCase()) ||
@@ -256,6 +262,10 @@ export default function DynamicContentManager() {
 
   useEffect(() => {
     let active = true;
+    fetch("/api/site/ui-resources", { credentials: "same-origin", cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => { if (active && payload) { setUiResources(payload.resources || {}); setUiCulture(payload.culture || "fa-IR"); } })
+      .catch(() => {});
     request<{ items: ContentTypeDefinition[] }>("/api/cms/definitions")
       .then(result => {
         if (!active) return;
@@ -310,7 +320,7 @@ export default function DynamicContentManager() {
             field.fieldType === "MarkdownField" ? !value?.Markdown?.trim() :
             field.fieldType === "DateTimeField" ? !value?.Value :
             !value?.Text?.trim();
-          if (isEmpty) throw new Error("فیلد الزامی «" + (field.displayName || field.name) + "» در بخش «" + part.name + "» تکمیل نشده است.");
+          if (isEmpty) throw new Error("فیلد الزامی «" + fieldLabel(field) + "» در بخش «" + part.name + "» تکمیل نشده است.");
         }
       }
       const payload = { displayText, content, published };
@@ -342,7 +352,7 @@ export default function DynamicContentManager() {
       {notice && <div className="admin-alert success">{notice}</div>}
       <div className="admin-form-grid">
         <label className="admin-field"><span>نوع محتوا</span><select value={contentType} onChange={e => setContentType(e.target.value)}>
-          {definitions.map(def => <option key={def.name} value={def.name}>{def.displayName} — {def.name}</option>)}
+          {definitions.map(def => <option key={def.name} value={def.name}>{typeLabel(def)}</option>)}
         </select></label>
         <label className="admin-field"><span>جستجوی آیتم</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="عنوان یا شناسه..." /></label>
         <div className="admin-field"><span>آیتم‌های بارگذاری‌شده</span><strong>{items.length} / 200</strong></div>
@@ -370,8 +380,8 @@ export default function DynamicContentManager() {
         <label className="admin-field"><span>عنوان نمایشی</span><input required maxLength={500} value={displayText} onChange={e => setDisplayText(e.target.value)} /></label>
         {selectedDefinition.parts.map(part => <fieldset className="dynamic-schema-part dynamic-edit-part" key={part.name}>
           <legend>{part.name}</legend>
-          {part.fields.length ? part.fields.map(field => <FieldEditor key={field.name} field={field}
-            value={content[part.name]?.[field.name] ?? fieldValue(field)} definitions={definitions}
+          {part.fields.length ? part.fields.map(field => <FieldEditor key={field.name} field={{ ...field, displayName: fieldLabel(field) }}
+            value={content[part.name]?.[field.name] ?? fieldValue(field)} definitions={definitions} typeLabel={typeLabel}
             onChange={next => updateField(part.name, field.name, next)} />) : <small>بخش سیستمی یا بدون فیلد قابل ویرایش.</small>}
         </fieldset>)}
         <label className="check-field"><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} /> انتشار پس از ذخیره</label>
