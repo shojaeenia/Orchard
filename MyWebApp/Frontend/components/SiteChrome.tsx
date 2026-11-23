@@ -33,7 +33,6 @@ export default function SiteChrome({ content, children }: { content: SiteContent
   const accountUrl = account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/";
   const accountLabel = account === "admin" ? "مدیریت" : account === "customer" ? "حساب کاربری" : (content?.loginLabel || "ورود");
   return <>
-    <div className="site-header-shell">
     <div className="top-strip"><div className="container strip-inner"><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></div></div>
     <header className="main-header"><div className="container nav-inner">
       <a className="brand" href="/">{logo ? <img className="brand-logo" src={logo} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName", content?.brandName || "")}</span></a>
@@ -42,7 +41,6 @@ export default function SiteChrome({ content, children }: { content: SiteContent
         <a className="login-link" href={accountUrl}>{accountLabel}</a><a className="orders-link" href="/orders/">{content?.ordersLabel || "سفارش‌ها"}</a>
       </div>
     </div></header>
-    </div>
     {children}
     <footer className="footer"><div className="container footer-main">
       <div className="footer-brand"><a className="brand" href="/">{logo ? <img className="brand-logo" src={logo} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName", content?.brandName || "")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
