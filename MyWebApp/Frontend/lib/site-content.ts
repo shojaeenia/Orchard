@@ -38,10 +38,6 @@ function toPascalCase(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function toPascalCase(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 export async function loadSiteContent(): Promise<SiteContent> {
   const [homeResponse, resourceResponse, cultureResponse] = await Promise.all([
     fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" }),
