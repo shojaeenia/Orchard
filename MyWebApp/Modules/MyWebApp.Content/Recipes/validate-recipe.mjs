@@ -73,6 +73,10 @@ assert.equal(contentSteps.length, 1, "Test-data recipe must contain only the con
 assert.equal(contentSteps[0].name, "content");
 const items = contentSteps[0].Data ?? [];
 assert(items.length > 0, "Persian test data is empty");
+for (const item of items) {
+  assert.equal(typeof item.ContentItemId, "string", "ContentItemId must be a string");
+  assert(item.ContentItemId.length <= 26, `ContentItemId exceeds Orchard/YesSQL index capacity (26): ${item.ContentItemId} (${item.ContentItemId.length})`);
+}
 const ids = new Set(items.map(x => x.ContentItemId));
 assert.equal(ids.size, items.length, "Duplicate ContentItemId");
 assert(!items.some(x => x.ContentType === "ContactMessage"), "ContactMessage must be runtime-created, not seeded");
