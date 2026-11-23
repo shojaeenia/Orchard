@@ -176,3 +176,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - The later commits `e5a23d8`, `2696772`, and `9ef9322` update only work log/tracker/design documentation; application code is unchanged from the green CI head.
 - All 12 Phase 2 design/implementation work items are marked Done in the active tracker. Owner-run Tenant Recipe import, CRUD, SQL application, permission checks, and browser end-to-end tests remain Not Run and are assigned to the project owner via the test plan.
 - Active branch: `phase-2/implementation-ci`; review PR: https://github.com/shojaeenia/Orchard/pull/2. The PR is not merged.
+
+
+## Runtime Bug Fix — UI Resource Dictionary Duplicate Keys — 2026-11-23
+
+- User reported `GET /api/site/ui-resources` throws `ArgumentException` because `GetAllStrings(includeParentCultures: true)` yields duplicate resource names and the endpoint calls `ToDictionary` directly.
+- Planned correction: collapse duplicate resource names deterministically before dictionary creation, retaining the first resolved value, so one duplicate cannot fail the entire UI resource endpoint.
+- Scope: endpoint robustness and regression verification by CI only. No claim of testing against the user's running localhost instance.
