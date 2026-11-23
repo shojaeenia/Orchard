@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Localization;
-using MyWebApp.Localization;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -284,3 +283,6 @@ public static class SiteContentEndpoints
         string Message,
         string? Website);
 }
+
+/// <summary>Marker type for server-owned UI resource dictionaries.</summary>
+public sealed class UiResource { }
