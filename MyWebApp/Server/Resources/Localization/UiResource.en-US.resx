@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="send" xml:space="preserve"><value>Send message</value></data>
+  <data name="more" xml:space="preserve"><value>Learn more</value></data>
+  <data name="messageSent" xml:space="preserve"><value>Your message was sent successfully.</value></data>
+  <data name="messageError" xml:space="preserve"><value>The message could not be sent.</value></data>
+  <data name="addressLabel" xml:space="preserve"><value>Address</value></data>
+  <data name="phoneLabel" xml:space="preserve"><value>Phone</value></data>
+  <data name="emailLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="namePlaceholder" xml:space="preserve"><value>Your name</value></data>
+  <data name="emailPlaceholder" xml:space="preserve"><value>Email address</value></data>
+  <data name="phonePlaceholder" xml:space="preserve"><value>Phone number</value></data>
+  <data name="subjectPlaceholder" xml:space="preserve"><value>Subject</value></data>
+  <data name="messagePlaceholder" xml:space="preserve"><value>Your message...</value></data>
+  <data name="loginLabel" xml:space="preserve"><value>Sign in / Register</value></data>
+  <data name="ordersLabel" xml:space="preserve"><value>Place an order</value></data>
+  <data name="quickLinksLabel" xml:space="preserve"><value>Quick links</value></data>
+  <data name="customerAccessLabel" xml:space="preserve"><value>Customer access</value></data>
+  <data name="adminLabel" xml:space="preserve"><value>Management</value></data>
+  <data name="accountLabel" xml:space="preserve"><value>My account</value></data>
+  <data name="orderHistoryLabel" xml:space="preserve"><value>Order history</value></data>
+  <data name="productDetailsLabel" xml:space="preserve"><value>Product details</value></data>
+  <data name="footerManagementLabel" xml:space="preserve"><value>Site management</value></data>
+  <data name="backToTopLabel" xml:space="preserve"><value>Back to top</value></data>
+  <data name="menuLabel" xml:space="preserve"><value>Menu</value></data>
+  <data name="productsEmpty" xml:space="preserve"><value>There are no products to display.</value></data>
+  <data name="testimonialsEmpty" xml:space="preserve"><value>There are no approved testimonials to display.</value></data>
+  <data name="profileAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="authWelcomeEyebrow" xml:space="preserve"><value>Welcome</value></data>
+  <data name="authLoginTitle" xml:space="preserve"><value>Sign in to your account</value></data>
+  <data name="authLoginDescription" xml:space="preserve"><value>Enter your account details to continue.</value></data>
+  <data name="authIdentifierLabel" xml:space="preserve"><value>Email or username</value></data>
+  <data name="authPasswordLabel" xml:space="preserve"><value>Password</value></data>
+  <data name="authIdentifierPlaceholder" xml:space="preserve"><value>example@email.com</value></data>
+  <data name="authRememberLabel" xml:space="preserve"><value>Remember me</value></data>
+  <data name="authLoginButton" xml:space="preserve"><value>Sign in</value></data>
+  <data name="authLoggingIn" xml:space="preserve"><value>Signing in...</value></data>
+  <data name="authRegisterLink" xml:space="preserve"><value>Create an account</value></data>
+  <data name="authChangePasswordLink" xml:space="preserve"><value>Change password</value></data>
+  <data name="authOrchardNote" xml:space="preserve"><value>Authentication is managed by your OrchardCore account.</value></data>
+  <data name="authRegisterTitle" xml:space="preserve"><value>Create an account</value></data>
+  <data name="authRegisterDescription" xml:space="preserve"><value>Create an account to access services and place orders.</value></data>
+  <data name="authDisplayNameLabel" xml:space="preserve"><value>Full name</value></data>
+  <data name="authUsernameLabel" xml:space="preserve"><value>Username</value></data>
+  <data name="authPhoneLabel" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="authEmailLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="authPasswordMinLabel" xml:space="preserve"><value>Password (at least 8 characters)</value></data>
+  <data name="authRegisterButton" xml:space="preserve"><value>Register</value></data>
+  <data name="authRegistering" xml:space="preserve"><value>Registering...</value></data>
+  <data name="authAlreadyRegistered" xml:space="preserve"><value>Already registered? Sign in</value></data>
+  <data name="authChangeTitle" xml:space="preserve"><value>Change password</value></data>
+  <data name="authChangeDescription" xml:space="preserve"><value>Enter your current and new password.</value></data>
+  <data name="authCurrentPasswordLabel" xml:space="preserve"><value>Current password</value></data>
+  <data name="authNewPasswordLabel" xml:space="preserve"><value>New password</value></data>
+  <data name="authConfirmPasswordLabel" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="authSavePassword" xml:space="preserve"><value>Save password</value></data>
+  <data name="authSaving" xml:space="preserve"><value>Saving...</value></data>
+  <data name="authBackProfile" xml:space="preserve"><value>Back to profile</value></data>
+  <data name="ordersEyebrow" xml:space="preserve"><value>Order request</value></data>
+  <data name="ordersTitle" xml:space="preserve"><value>Place an order</value></data>
+  <data name="ordersDescription" xml:space="preserve"><value>Select one or more products and specify the quantity for each.</value></data>
+  <data name="ordersAccountLink" xml:space="preserve"><value>My account</value></data>
+  <data name="ordersLoadingProducts" xml:space="preserve"><value>Loading products...</value></data>
+  <data name="ordersQuantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="ordersNote" xml:space="preserve"><value>Order notes</value></data>
+  <data name="ordersCaptchaHint" xml:space="preserve"><value>Each CAPTCHA is valid for five minutes and can be used once.</value></data>
+  <data name="ordersCaptchaRefresh" xml:space="preserve"><value>New CAPTCHA</value></data>
+  <data name="ordersCaptchaAnswerPlaceholder" xml:space="preserve"><value>CAPTCHA answer</value></data>
+  <data name="ordersSubmit" xml:space="preserve"><value>Submit order</value></data>
+  <data name="ordersSubmitting" xml:space="preserve"><value>Submitting...</value></data>
+  <data name="ordersSelectAtLeastOne" xml:space="preserve"><value>Select at least one product.</value></data>
+  <data name="ordersWaitMessage" xml:space="preserve"><value>You can place your next order in {minutes} minutes.</value></data>
+  <data name="profileEyebrow" xml:space="preserve"><value>Customer relations</value></data>
+  <data name="profileTitle" xml:space="preserve"><value>Customer profile and experience</value></data>
+  <data name="profileDescription" xml:space="preserve"><value>Your contact details, orders, feedback and related surveys.</value></data>
+  <data name="profileChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="profileNewOrder" xml:space="preserve"><value>New order</value></data>
+  <data name="profileCustomerInfo" xml:space="preserve"><value>Customer information</value></data>
+  <data name="profileName" xml:space="preserve"><value>Full name</value></data>
+  <data name="profileEmail" xml:space="preserve"><value>Email (managed by your account)</value></data>
+  <data name="profilePhone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="profileSave" xml:space="preserve"><value>Save information</value></data>
+  <data name="profileOrderHistory" xml:space="preserve"><value>Order history</value></data>
+  <data name="profileOrderHistoryDesc" xml:space="preserve"><value>Follow order statuses and messages from the team.</value></data>
+  <data name="profileSurveyTitle" xml:space="preserve"><value>Surveys about your experience</value></data>
+  <data name="profileSurveyDesc" xml:space="preserve"><value>Surveys are shown based on orders or customer engagement events.</value></data>
+  <data name="profileFeedbackTitle" xml:space="preserve"><value>Send a note or support request</value></data>
+  <data name="profileFeedbackDesc" xml:space="preserve"><value>Use this area for a free-form note, separate from scored surveys.</value></data>
+  <data name="profileFeedbackPlaceholder" xml:space="preserve"><value>Write your note, request or follow-up...</value></data>
+  <data name="profileFeedbackSubmit" xml:space="preserve"><value>Submit note</value></data>
+  <data name="profileFeedbackOrderOptional" xml:space="preserve"><value>Not linked to a specific order</value></data>
+  <data name="profileNoOrders" xml:space="preserve"><value>You have not placed an order yet.</value></data>
+  <data name="profileNoSurveys" xml:space="preserve"><value>There are no active surveys for your account.</value></data>
+  <data name="profileNoFeedback" xml:space="preserve"><value>You have not submitted a note yet.</value></data>
+</root>
