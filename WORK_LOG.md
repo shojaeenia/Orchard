@@ -6,3 +6,99 @@
 > **Branch:** `phase-3/ui-css`  
 > **Scope:** Frontend presentation, visual design, CSS, responsive layout, and user experience.
 
+## Phase 3 authorization and boundaries
+
+The project owner has declared the server and OrchardCore foundation complete for the current milestone and authorized Phase 3 to work exclusively on UI and CSS.
+
+### In scope
+- Visual redesign and refinement of existing Next.js pages and components.
+- CSS, responsive layouts, spacing, typography, colors, borders, shadows, icons, and visual hierarchy.
+- RTL/LTR presentation for the already-resolved culture; visual alignment and typography for Persian, English, and Arabic.
+- Responsive behavior across mobile, tablet, and desktop.
+- Presentation-only changes to JSX/TSX component markup when needed to support layout, accessibility, and styling.
+- Interaction presentation states: hover, focus, active, disabled, loading, empty, and error states, without changing business behavior.
+- Accessibility improvements that do not alter server or data contracts (semantic markup, focus visibility, reduced-motion support, contrast).
+- UI-level visual validation and frontend build/type checks.
+
+### Explicitly out of scope
+- ASP.NET Core, server-side business logic, controllers, services, middleware, authentication/authorization behavior.
+- GraphQL/REST API endpoints, request/response contracts, data fetching behavior, or persistence.
+- SQL schema, EF models/migrations, operational business rules, and database scripts.
+- OrchardCore Content Types/Parts/Fields, Recipes, Tenant configuration, localization model, and Content Item structure.
+- Culture resolution, localization authority, resource resolution, or server-owned routing behavior.
+- Adding or changing data fields, DTOs, API payloads, or backend validation.
+
+If a visual requirement appears to need a backend/API/data change, stop and describe the dependency; do not implement it without separate explicit approval.
+
+## Phase 3 working rules
+1. Read this Work Log and `MyWebApp/PROJECT_TRACKER.md` before each new workstream.
+2. Record the start of each substantive UI task before editing files.
+3. Keep changes on `phase-3/ui-css` and use focused commits.
+4. Preserve existing API calls, data contracts, routes, server-owned culture behavior, and OrchardCore content ownership.
+5. Do not replace real server-driven content with hard-coded demo content.
+6. Validate RTL/LTR and responsive behavior where relevant; record what was source-reviewed versus actually browser-tested.
+7. The project owner remains responsible for runtime environment tests; never claim browser testing unless performed with evidence.
+8. Update this log, the Phase 3 tracker, and relevant UI test scenarios after each completed workstream.
+
+## Phase 2 handoff
+- PR #2 was merged into `main` with squash merge.
+- Merge commit: `04f2f9ea605b3914a51156c759cdd714bd6dfbe1`.
+- The full application CI pipeline passed on the final Phase 2 application source; later closure commits updated tracking only.
+- Phase 2 tracking files are preserved unchanged as milestone records under `docs/archive/phase-2/`.
+- Owner-run Tenant Recipe import, live CRUD/permissions, SQL application, and browser verification remain deployment checks and are not claimed as completed by the assistant.
+
+## Phase 3 execution log
+
+### P3-000 — Phase initialization — 2026-11-23
+- Created branch `phase-3/ui-css` from the Phase 2 merge commit.
+- Established the UI/CSS-only boundary above.
+- Next workstream: audit the current frontend pages, shared components, and CSS to identify a coherent visual design system and prioritize page-by-page refinements.
+
+
+## P3-001 — Frontend UI source audit — Completed — 2026-11-23
+- Audited global CSS, app layout, homepage, catalog, orders, profile, authentication, management, Orchard Content Manager, SiteChrome, and culture selectors.
+- Findings and prioritized recommendations are documented in `docs/phase-3/PHASE-3-UI-AUDIT.md`.
+- Key findings: one ~40 KB global stylesheet with 171 dense lines, ~514 selector blocks, repeated selectors, two conflicting global color-token declarations (violet and green), 13 media-query blocks across four width breakpoints, and shared generic classes spanning public/account/admin UI.
+- Homepage, catalog/orders, profile, auth, and management use distinct shell/layout patterns; Phase 3 should align their visual language without changing route boundaries or behavior.
+- `app/layout.tsx` currently hard-codes `lang="fa"` and `dir="rtl"`; culture-aware document metadata may require server-resolved values and is recorded as a dependency, not changed in this UI-only phase.
+- No code, CSS, API, server, database, Recipe, OrchardCore, or data-contract changes were made during the audit. This was source review only; browser/device verification remains pending.
+
+
+## P3-002 — Design foundation and shared page-shell corrections — Started — 2026-11-23
+- Owner approved the green/teal visual identity as the canonical Phase 3 direction.
+- Added requirements: use Next.js route loading UI and/or Suspense boundaries for polished skeleton placeholders that preserve page geometry while server/API-dependent sections load; keep loading localized to the data-dependent region rather than blanking the whole page.
+- Added layout requirement: shared public pages must render Header → page content → Footer. Source review found `SiteChrome` currently renders both header and footer together, while catalog/orders mount it before their content; this is the direct cause of the footer appearing between the header and page body. Refactor the presentation component boundary without changing data fetching or API behavior.
+- Scope of this workstream: design tokens and shared shell/loading presentation only; page-specific visual refinement remains in subsequent work items.
+- Browser validation has not yet been performed.
+
+### P3-002 implementation checkpoint — 2026-11-23
+- Established canonical green/teal CSS tokens (primary `#087f70`, accent `#19a99a`), updated key shared accents/surfaces, added visible keyboard focus styling, and added reduced-motion-aware skeleton shimmer.
+- Refactored `SiteChrome` to accept route content between its header and footer. Updated catalog and order pages to use Header → main content → Footer; API calls and server data contracts remain unchanged.
+- Added reusable route-level skeleton UI and Next.js `loading.tsx` boundaries for products and orders. Because these pages currently fetch their data in client-side effects, added local data-region skeletons as well; route-level loading UI alone would not represent those client fetches.
+- Catalog loading now shows six card-shaped placeholders. Order product loading shows placeholder rows, and order submission remains disabled until the initial loading completes.
+- Added `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md` with build, loading, ordering, RTL/LTR, responsive, accessibility, and owner-browser checks.
+- Source review only at this checkpoint. TypeScript/build CI and browser checks have not yet been verified. P3-002 remains In Progress while the broader token cleanup and verification are pending.
+
+
+## P3-003 — Public homepage visual refinement — Started — 2026-11-23
+- Begin homepage refinement after the initial P3-002 design foundation checkpoint. Use the approved green/teal identity and existing shared tokens.
+- Preserve all OrchardCore-driven homepage content, section order, API/data hooks, navigation destinations, and server-owned culture behavior.
+- Scope: homepage presentation markup/CSS only; improve hero hierarchy, section rhythm, cards, calls to action, footer presentation, and responsive behavior. Add localized skeleton presentation only if a homepage data-loading boundary already exists and can be enhanced without changing data-fetch semantics.
+- Continue P3-002 token cleanup only where needed by homepage styles; remaining cross-page legacy color cleanup and CI/build validation remain tracked separately.
+- No browser testing is claimed until performed.
+
+
+### P3-003 implementation checkpoint — 2026-11-23
+- Refined homepage presentation with scoped `.site` styles: improved hero scale/contrast, section rhythm, green/teal accents, card surfaces, CTA treatment, contact form, footer, and responsive spacing.
+- Added homepage-local skeleton presentation for the existing client-side culture/home/UI-resource loading sequence. Placeholders reserve space for top strip, navigation, hero, representative content sections, and footer. Existing fetch endpoints, request options, server-resolved culture, and content rendering order are unchanged.
+- Kept homepage sections data-driven: `payload.sections.map(renderSection)` remains the success path, preserving OrchardCore section order and all existing field mappings.
+- Added homepage loading and visual review scenarios to `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md`.
+- No app-level `loading.tsx` was added for the homepage because its content arrives after mount through client effects; a local skeleton is the accurate boundary for this architecture.
+- Follow-up review kept the shared sticky header as a sibling of the top strip (rather than wrapping it in a short-lived parent), so its sticky behavior is not constrained by a wrapper ending at the header. Completed placeholder geometry for header actions and all footer columns.
+- Source review only. Browser checks and frontend typecheck/production build remain pending.
+
+## P3-004 through P3-007 — Combined implementation request — Started — 2026-11-23
+- Owner requested completion of the remaining Phase 3 workstreams through P3-007 in one request.
+- Planned sequence: P3-004 public catalog/product; P3-005 profile/orders/account and authentication pages; P3-006 management and Orchard content-manager presentation; P3-007 cross-cutting accessibility, interaction states, responsive polish, and legacy palette cleanup.
+- Preserve every existing route, API endpoint, request/response mapping, auth behavior, server-resolved culture, OrchardCore schema/content contract, and business rule.
+- Source review and documentation updates will be recorded; no browser testing or build/typecheck success will be claimed unless actually run.
