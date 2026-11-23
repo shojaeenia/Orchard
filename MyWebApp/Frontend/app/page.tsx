@@ -1,122 +1,218 @@
 "use client";
-import { FormEvent,useEffect,useState } from "react";
-type Slide={id:number;eyebrowFa:string;eyebrowEn:string;eyebrowAr?:string;titleLine1Fa:string;titleLine1En:string;titleLine1Ar?:string;titleLine2Fa:string;titleLine2En:string;titleLine2Ar?:string;bodyFa:string;bodyEn:string;bodyAr?:string;primaryLabelFa?:string;primaryLabelEn?:string;primaryLabelAr?:string;primaryUrl?:string;secondaryLabelFa?:string;secondaryLabelEn?:string;secondaryLabelAr?:string;secondaryUrl?:string;mediaType:string;mediaUrl:string;posterUrl?:string;mediaAltFa:string;mediaAltEn:string;mediaAltAr?:string;overlayPosition:string;effect:string;displayOrder:number;isPublished:boolean};
-type Product={id:string;nameFa:string;nameEn:string;nameAr?:string;descriptionFa?:string;descriptionEn?:string;descriptionAr?:string;groupNameFa?:string;groupNameEn?:string;groupNameAr?:string;imageUrl?:string};
-type Setting={siteName:string;tagline?:string;phone?:string;secondaryPhone?:string;email?:string;address?:string;whatsAppUrl?:string;instagramUrl?:string;telegramUrl?:string;linkedInUrl?:string;facebookUrl?:string;xUrl?:string;footerText?:string;navHome?:string;navAbout?:string;navServices?:string;navProducts?:string;navTestimonials?:string;navContact?:string;heroCta?:string;about?:string;aboutTitle?:string;aboutText?:string;products?:string;productsTitle?:string;contact?:string;contactTitle?:string;contactText?:string;send?:string;more?:string;aboutFeature1?:string;aboutFeature2?:string;feature1?:string;feature2?:string;cta?:string;ctaText?:string;messageSent?:string;messageError?:string;servicesEyebrow?:string;servicesTitle?:string;service1Title?:string;service1Text?:string;service2Title?:string;service2Text?:string;service3Title?:string;service3Text?:string;service4Title?:string;service4Text?:string;approachEyebrow?:string;approachTitle?:string;approachText?:string;ctaButton?:string;addressLabel?:string;phoneLabel?:string;emailLabel?:string;namePlaceholder?:string;emailPlaceholder?:string;phonePlaceholder?:string;subjectPlaceholder?:string;messagePlaceholder?:string;loginLabel?:string;ordersLabel?:string;quickLinksLabel?:string;customerAccessLabel?:string;experienceLabel?:string;experienceYears?:string;adminLabel?:string;accountLabel?:string;orderHistoryLabel?:string;productDetailsLabel?:string;footerManagementLabel?:string;backToTopLabel?:string;menuLabel?:string;testimonialsTitle?:string;productsEmpty?:string;testimonialsEmpty?:string;workTogetherLabel?:string};
-type CultureResponse={culture:string;supportedCultures:string[]};
-type NavigationItem={label:string;url:string;target?:string};
-const textField=(value:any)=>typeof value==="string"?value:typeof value?.text==="string"?value.text:"";
-const emptySlide:Slide={id:0,eyebrowFa:"",eyebrowEn:"",titleLine1Fa:"",titleLine1En:"",titleLine2Fa:"",titleLine2En:"",bodyFa:"",bodyEn:"",mediaType:"image",mediaUrl:"",mediaAltFa:"",mediaAltEn:"",overlayPosition:"right",effect:"none",displayOrder:0,isPublished:true};
-export default function HomePage(){
- const[language,setLanguage]=useState<"fa"|"en"|"ar">("fa");const[supportedLanguages,setSupportedLanguages]=useState<string[]>([]);const[slides,setSlides]=useState<Slide[]>([]);const[products,setProducts]=useState<Product[]>([]);const[testimonials,setTestimonials]=useState<any[]>([]);const[settings,setSettings]=useState<Setting|null>(null);const[navigation,setNavigation]=useState<NavigationItem[]>([]);const[activeSlide,setActiveSlide]=useState(0);const[scrolled,setScrolled]=useState(false);const[activeSection,setActiveSection]=useState("home");const[mobileMenu,setMobileMenu]=useState(false);const[account,setAccount]=useState<"guest"|"customer"|"admin">("guest");const[contact,setContact]=useState({name:"",email:"",phone:"",subject:"",message:""});const[contactBusy,setContactBusy]=useState(false);const[contactMessage,setContactMessage]=useState("");
- const rtl=language==="fa"||language==="ar",slide=slides[activeSlide]||emptySlide;
- const t={nav:[settings?.navHome||"",settings?.navAbout||"",settings?.navServices||"",settings?.navProducts||"",settings?.navTestimonials||"",settings?.navContact||""],heroCta:settings?.heroCta||"",about:settings?.about||"",aboutTitle:settings?.aboutTitle||"",aboutText:settings?.aboutText||"",products:settings?.products||"",productsTitle:settings?.productsTitle||"",contact:settings?.contact||"",contactTitle:settings?.contactTitle||"",contactText:settings?.contactText||"",send:settings?.send||"",more:settings?.more||"",aboutFeature1:settings?.aboutFeature1||"",aboutFeature2:settings?.aboutFeature2||"",feature1:settings?.feature1||"",feature2:settings?.feature2||"",cta:settings?.cta||"",ctaText:settings?.ctaText||"",footer:settings?.footerText||"",messageSent:settings?.messageSent||"",messageError:settings?.messageError||""};
- useEffect(()=>{
-  fetch("/api/site/culture?pathCulture="+encodeURIComponent(window.location.pathname.split("/").filter(Boolean)[0]||""),{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(async(culture:CultureResponse|null)=>{
-    if(!culture)return;
-    const selected=(culture.culture||"fa").split("-")[0] as "fa"|"en"|"ar";
-    setLanguage(selected);
-    setSupportedLanguages(culture.supportedCultures?.map(x=>x.split("-")[0])||[]);
-    document.documentElement.lang=selected;
-    document.documentElement.dir=selected==="fa"||selected==="ar"?"rtl":"ltr";
-    const query=`query SiteConfiguration($culture: String!) {
-      siteConfiguration(where: { localization: { culture: $culture } }) {
-        localization { culture }
-        brandName tagline phone secondaryPhone email address
-        headerMenu { contentItems { ... on SiteMenuItem { label url target } } }
-        whatsAppUrl instagramUrl telegramUrl linkedInUrl facebookUrl xUrl footerText
-        navHome navAbout navServices navProducts navTestimonials navContact
-        heroCta about aboutTitle aboutText products productsTitle
-        contact contactTitle contactText send more
-        aboutFeature1 aboutFeature2 feature1 feature2 cta ctaText
-        messageSent messageError servicesEyebrow servicesTitle
-        service1Title service1Text service2Title service2Text
-        service3Title service3Text service4Title service4Text
-        approachEyebrow approachTitle approachText ctaButton
-        addressLabel phoneLabel emailLabel namePlaceholder emailPlaceholder
-        phonePlaceholder subjectPlaceholder messagePlaceholder loginLabel
-        ordersLabel quickLinksLabel customerAccessLabel
-        experienceLabel experienceYears adminLabel accountLabel orderHistoryLabel productDetailsLabel
-        footerManagementLabel backToTopLabel menuLabel testimonialsTitle productsEmpty
-        testimonialsEmpty workTogetherLabel
+import { FormEvent, useEffect, useState } from "react";
+
+type CmsItem = { id: string; contentType?: string; displayText?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
+type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
+const field = (value: any): string => typeof value === "string" ? value : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
+const media = (value: any): string => {
+  const path = value?.Paths?.[0] || "";
+  return path ? (String(path).startsWith("/") ? String(path) : "/media/" + String(path)) : "";
+};
+const sectionId: Record<string, string> = {
+  HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
+  GallerySection: "gallery", TestimonialsSection: "testimonials", ContactSection: "contact",
+  ServicesSection: "services", ApproachSection: "approach", CallToActionSection: "call-to-action"
+};
+
+export default function HomePage() {
+  const [payload, setPayload] = useState<HomePayload | null>(null);
+  const [culture, setCulture] = useState("fa-IR");
+  const [supportedCultures, setSupportedCultures] = useState<string[]>([]);
+  const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [contact, setContact] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
+  const [contactBusy, setContactBusy] = useState(false);
+  const [contactMessage, setContactMessage] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const pathCulture = window.location.pathname.split("/").filter(Boolean)[0] || "";
+        const cultureResponse = await fetch("/api/site/culture?pathCulture=" + encodeURIComponent(pathCulture), { credentials: "same-origin", cache: "no-store" });
+        if (!cultureResponse.ok) throw new Error("Culture lookup failed.");
+        const cultureData = await cultureResponse.json();
+        const selectedCulture = cultureData.culture || cultureData.defaultCulture || "fa-IR";
+        const response = await fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) throw new Error("Homepage content request failed.");
+        const home = await response.json() as HomePayload;
+        if (!active) return;
+        setCulture(selectedCulture);
+        setSupportedCultures(cultureData.supportedCultures || []);
+        setPayload(home);
+        document.documentElement.lang = selectedCulture;
+        document.documentElement.dir = selectedCulture.startsWith("en") ? "ltr" : "rtl";
+        document.title = home.page?.seoTitle || [field(home.site?.fields?.BrandName), field(home.site?.fields?.Tagline)].filter(Boolean).join(" | ");
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta && home.page?.seoDescription) meta.setAttribute("content", home.page.seoDescription);
+      } catch (error) {
+        console.error("Failed to load culture-resolved homepage content.", error);
       }
-      heroSlide(where: { localization: { culture: $culture } }) {
-        contentItemId displayText
-        eyebrow title subtitle description
-        mediaType displayMode animation transitionEffect
-        textPosition animationDuration overlayOpacity autoplay
-        displayOrder primaryButtonLabel primaryButtonUrl
-        secondaryButtonLabel secondaryButtonUrl
-        media { files { url } } poster { files { url } }
-      }
-      product(where: { localization: { culture: $culture } }) {
-        contentItemId displayText
-        summary description badge displayOrder
-        primaryImage { files { url } }
-      }
-      testimonial(where: { localization: { culture: $culture } }) {
-        contentItemId displayText
-        customerName role quote rating displayOrder
-        avatar { files { url } }
-      }
-    }`;
-    const result=await fetch("/api/graphql",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,variables:{culture:selected}})});
-    if(!result.ok)throw new Error(`GraphQL request failed with HTTP ${result.status}`);
-    {
-      const payload=await result.json();
-      if(payload?.errors?.length)console.error("OrchardCore GraphQL returned errors:",payload.errors);
-      const data=payload?.data||{};
-      const config=data?.siteConfiguration?.[0];
-      if(config){
-        const mapped:Record<string,string>={};
-        for(const [key,value] of Object.entries(config))mapped[key]=textField(value);
-        document.title=[mapped.brandName,mapped.tagline].filter(Boolean).join(" | ")||document.title;
-        setSettings({siteName:mapped.brandName||"",tagline:mapped.tagline,phone:mapped.phone,secondaryPhone:mapped.secondaryPhone,email:mapped.email,address:mapped.address,whatsAppUrl:mapped.whatsAppUrl,instagramUrl:mapped.instagramUrl,telegramUrl:mapped.telegramUrl,linkedInUrl:mapped.linkedInUrl,facebookUrl:mapped.facebookUrl,xUrl:mapped.xUrl,footerText:mapped.footerText,
-          navHome:mapped.navHome,navAbout:mapped.navAbout,navServices:mapped.navServices,navProducts:mapped.navProducts,navTestimonials:mapped.navTestimonials,navContact:mapped.navContact,heroCta:mapped.heroCta,about:mapped.about,aboutTitle:mapped.aboutTitle,aboutText:mapped.aboutText,products:mapped.products,productsTitle:mapped.productsTitle,contact:mapped.contact,contactTitle:mapped.contactTitle,contactText:mapped.contactText,send:mapped.send,more:mapped.more,aboutFeature1:mapped.aboutFeature1,aboutFeature2:mapped.aboutFeature2,feature1:mapped.feature1,feature2:mapped.feature2,cta:mapped.cta,ctaText:mapped.ctaText,messageSent:mapped.messageSent,messageError:mapped.messageError,servicesEyebrow:mapped.servicesEyebrow,servicesTitle:mapped.servicesTitle,service1Title:mapped.service1Title,service1Text:mapped.service1Text,service2Title:mapped.service2Title,service2Text:mapped.service2Text,service3Title:mapped.service3Title,service3Text:mapped.service3Text,service4Title:mapped.service4Title,service4Text:mapped.service4Text,approachEyebrow:mapped.approachEyebrow,approachTitle:mapped.approachTitle,approachText:mapped.approachText,ctaButton:mapped.ctaButton,addressLabel:mapped.addressLabel,phoneLabel:mapped.phoneLabel,emailLabel:mapped.emailLabel,namePlaceholder:mapped.namePlaceholder,emailPlaceholder:mapped.emailPlaceholder,phonePlaceholder:mapped.phonePlaceholder,subjectPlaceholder:mapped.subjectPlaceholder,messagePlaceholder:mapped.messagePlaceholder,loginLabel:mapped.loginLabel,ordersLabel:mapped.ordersLabel,quickLinksLabel:mapped.quickLinksLabel,customerAccessLabel:mapped.customerAccessLabel,experienceLabel:mapped.experienceLabel,experienceYears:mapped.experienceYears,adminLabel:mapped.adminLabel,accountLabel:mapped.accountLabel,orderHistoryLabel:mapped.orderHistoryLabel,productDetailsLabel:mapped.productDetailsLabel,footerManagementLabel:mapped.footerManagementLabel,backToTopLabel:mapped.backToTopLabel,menuLabel:mapped.menuLabel,testimonialsTitle:mapped.testimonialsTitle,productsEmpty:mapped.productsEmpty,testimonialsEmpty:mapped.testimonialsEmpty,workTogetherLabel:mapped.workTogetherLabel});
-      }
-      const menuItems=config?.headerMenu?.contentItems||[];
-      setNavigation(menuItems.map((item:any)=>({label:textField(item.label),url:textField(item.url),target:textField(item.target)})).filter((item:NavigationItem)=>item.label&&item.url));
-      const slidesFromCms=(data?.heroSlide||[]).map((item:any,index:number)=>{
-        const h=item;const media=h.media?.files?.[0]?.url||"";
-        return {id:index+1,eyebrowFa:textField(h.eyebrow),eyebrowEn:textField(h.eyebrow),eyebrowAr:textField(h.eyebrow),
-          titleLine1Fa:textField(h.title),titleLine1En:textField(h.title),titleLine1Ar:textField(h.title),
-          titleLine2Fa:textField(h.subtitle),titleLine2En:textField(h.subtitle),titleLine2Ar:textField(h.subtitle),
-          bodyFa:textField(h.description),bodyEn:textField(h.description),bodyAr:textField(h.description),
-          primaryLabelFa:textField(h.primaryButtonLabel),primaryLabelEn:textField(h.primaryButtonLabel),primaryLabelAr:textField(h.primaryButtonLabel),
-          primaryUrl:textField(h.primaryButtonUrl),secondaryLabelFa:textField(h.secondaryButtonLabel),secondaryLabelEn:textField(h.secondaryButtonLabel),secondaryLabelAr:textField(h.secondaryButtonLabel),
-          secondaryUrl:textField(h.secondaryButtonUrl),mediaType:textField(h.mediaType)||"image",mediaUrl:media,posterUrl:h.poster?.files?.[0]?.url||"",
-          mediaAltFa:textField(h.title),mediaAltEn:textField(h.title),mediaAltAr:textField(h.title),overlayPosition:textField(h.textPosition)||"right",
-          effect:textField(h.animation)||textField(h.transitionEffect)||"none",displayOrder:Number(textField(h.displayOrder)||index+1),isPublished:true};
-      }).sort((a:any,b:any)=>a.displayOrder-b.displayOrder);
-      setSlides(slidesFromCms);setActiveSlide(0);
-      const productsFromCms=(data?.product||[]).map((item:any)=>({id:item.contentItemId,nameFa:item.displayText,nameEn:item.displayText,nameAr:item.displayText,
-        descriptionFa:textField(item.description)||textField(item.summary),descriptionEn:textField(item.description)||textField(item.summary),
-        descriptionAr:textField(item.description)||textField(item.summary),imageUrl:item.primaryImage?.files?.[0]?.url||""}));
-      setProducts(productsFromCms);
-      const testimonialsFromCms=(data?.testimonial||[]).map((item:any)=>({id:item.contentItemId,displayText:item.displayText,content:{Testimonial:{
-        Quote:{Text:textField(item.quote)},CustomerName:{Text:textField(item.customerName)},CustomerRole:{Text:textField(item.role)}}}}));
-      setTestimonials(testimonialsFromCms);
+    })();
+    fetch("/api/auth/me", { credentials: "include" }).then(r => r.ok ? r.json() : null).then(user => {
+      if (active && user) setAccount((user.roles || []).some((x: string) => ["Administrator", "SiteManager"].includes(x)) ? "admin" : "customer");
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const site = payload?.site?.fields || {};
+  const read = (name: string, fallback = "") => field(site[name]) || fallback;
+  const cultureCode = culture.split("-")[0];
+  const rtl = !cultureCode.startsWith("en");
+  const navigation = (payload?.site?.headerMenu || []).map(item => ({
+    label: field(item.fields?.Label), url: field(item.fields?.Url), target: field(item.fields?.Target)
+  })).filter(item => item.label && item.url);
+  const slides = payload?.sections.find(x => x.contentType === "HeroSection")?.items || [];
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 70);
+      const ids = ["home", "about", "services", "approach", "products", "gallery", "testimonials", "contact"];
+      const current = ids.reduce((selected, id) => {
+        const element = document.getElementById(id);
+        return element && element.getBoundingClientRect().top < window.innerHeight * .45 ? id : selected;
+      }, "home");
+      setActiveSection(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const timer = window.setInterval(() => setActiveSlide(value => (value + 1) % slides.length), 7000);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  async function sendContact(event: FormEvent) {
+    event.preventDefault();
+    setContactBusy(true);
+    setContactMessage("");
+    try {
+      const response = await fetch("/api/site/contact", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...contact, website: "" })
+      });
+      if (!response.ok) throw new Error("Contact request failed.");
+      setContact({ name: "", email: "", phone: "", subject: "", message: "" });
+      setContactMessage("پیام شما با موفقیت ارسال شد.");
+    } catch {
+      setContactMessage("ارسال پیام انجام نشد.");
+    } finally {
+      setContactBusy(false);
     }
-  }).catch(error=>console.error("Failed to load homepage content from OrchardCore.",error));
-  fetch("/api/auth/me",{credentials:"include"}).then(r=>r.ok?r.json():null).then(u=>{if(u)setAccount((u.roles||[]).some((x:string)=>["Administrator","SiteManager"].includes(x))?"admin":"customer");}).catch(()=>{});
- },[]);
- useEffect(()=>{document.documentElement.lang=language;document.documentElement.dir=rtl?"rtl":"ltr";},[language,rtl]);
- useEffect(()=>{const onScroll=()=>{setScrolled(window.scrollY>70);const ids=["home","about","services","products","testimonials","contact"];const current=ids.reduce((a,id)=>{const el=document.getElementById(id);return el&&el.getBoundingClientRect().top<window.innerHeight*.45?id:a;},"home");setActiveSection(current);};window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll);},[]);
- useEffect(()=>{if(slides.length<2)return;const timer=window.setInterval(()=>setActiveSlide(v=>(v+1)%slides.length),7000);return()=>window.clearInterval(timer);},[slides.length]);
- const go=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
- const slideText=(fa:string,en:string,ar?:string)=>language==="fa"?fa:language==="ar"?(ar||""):en;
- async function sendContact(e:FormEvent){e.preventDefault();setContactBusy(true);setContactMessage("");try{const r=await fetch("/api/site/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...contact,website:""})});if(!r.ok)throw new Error();setContact({name:"",email:"",phone:"",subject:"",message:""});setContactMessage(t.messageSent);}catch{setContactMessage(t.messageError);}finally{setContactBusy(false);}}
- const social=[["in",settings?.linkedInUrl],["◎",settings?.instagramUrl],["◉",settings?.telegramUrl],["f",settings?.facebookUrl],["𝕏",settings?.xUrl]].filter(x=>x[1]);
- return <main dir={rtl?"rtl":"ltr"} className={rtl?"site rtl":"site ltr"}>
-  <div className="top-strip"><div className="container strip-inner"><span>✉ {settings?.email||""}</span><span>☎ {settings?.phone||""}</span><span className="strip-social">{social.map(([label,url])=><a key={label} href={url as string} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></div></div>
-  <header className={scrolled?"main-header compact":"main-header"}><div className="container nav-inner"><a className="brand" href="#home"><span className="brand-mark">N</span><span>{settings?.siteName||""}</span></a><nav className={mobileMenu?"mobile-open":""}>{navigation.map((item,i)=>{const id=item.url.startsWith("#")?item.url.slice(1):"";return <a key={item.url+i} className={activeSection===id?"nav-active":""} href={item.url} target={item.target||"_self"} onClick={()=>setMobileMenu(false)}>{item.label}</a>;})}</nav><div className="nav-actions"><select className="language" aria-label="Language" value={language} onChange={e=>{const target=e.target.value;window.location.href=`/RedirectToLocalizedContent?targetculture=${encodeURIComponent(target)}&contentItemUrl=%2F`;}}>{supportedLanguages.map(code=><option key={code} value={code}>{code.toUpperCase()}</option>)}</select><a className="login-link" href={account==="admin"?"/management/":account==="customer"?"/profile/":"/login/"}>{account==="admin"?settings?.adminLabel||"":account==="customer"?settings?.accountLabel||"":settings?.loginLabel||""}</a><a className="orders-link" href="/orders/">{settings?.ordersLabel||""}</a><button className="menu-toggle" aria-label={settings?.menuLabel||""} aria-expanded={mobileMenu} onClick={()=>setMobileMenu(!mobileMenu)}>☰</button></div></div></header>
-  <section id="home" className="hero">{slides.map((s,i)=><div key={s.id} className={"hero-slide "+(i===activeSlide?"visible ":"")+"effect-"+s.effect} style={s.mediaType==="image"?{backgroundImage:'linear-gradient(90deg, rgba(20,30,28,.82), rgba(30,50,45,.46)), url("'+s.mediaUrl+'")'}:{}}>{s.mediaType==="video"&&<video className="hero-video" autoPlay muted loop playsInline poster={s.posterUrl||undefined}><source src={s.mediaUrl}/></video>}</div>)}<div className="hero-orb orb-one"/><div className="hero-orb orb-two"/><div className={"container hero-content pos-"+(slide.overlayPosition||"right")} key={language+"-"+slide.id}><span className="eyebrow light">{slideText(slide.eyebrowFa,slide.eyebrowEn,slide.eyebrowAr)}</span><h1>{slideText(slide.titleLine1Fa,slide.titleLine1En,slide.titleLine1Ar)}<br/><span>{slideText(slide.titleLine2Fa,slide.titleLine2En,slide.titleLine2Ar)}</span></h1><p>{slideText(slide.bodyFa,slide.bodyEn,slide.bodyAr)}</p><div className="hero-buttons"><a className="btn btn-primary" href={slide.primaryUrl||"/products/"}>{slideText(slide.primaryLabelFa||t.heroCta,slide.primaryLabelEn||t.heroCta,slide.primaryLabelAr||t.heroCta)} <span>←</span></a>{slide.secondaryLabelFa||slide.secondaryLabelEn?<a className="play-link" href={slide.secondaryUrl||"/about/"}><span className="play-icon">▶</span>{slideText(slide.secondaryLabelFa||"",slide.secondaryLabelEn||"",slide.secondaryLabelAr||"")}</a>:<button className="play-link" onClick={()=>go("about")}><span className="play-icon">▶</span>{t.more}</button>}</div></div><div className="container hero-bottom"><div className="slide-count"><b>0{activeSlide+1}</b><span/>0{slides.length}</div><div className="slide-dots">{slides.map((s,i)=><button key={s.id} aria-label={"slide "+(i+1)} className={i===activeSlide?"selected":""} onClick={()=>setActiveSlide(i)}/>)}</div></div></section>
-  <section id="about" className="section about-section"><div className="container about-grid"><div className="about-visual"><div className="about-photo"/><div className="experience-card"><strong>{settings?.experienceYears||""}</strong><span>{settings?.experienceLabel||""}</span></div><div className="visual-outline"/></div><div className="about-copy"><span className="eyebrow">{t.about}</span><h2>{t.aboutTitle}</h2><div className="accent-line"/><p>{t.aboutText}</p><div className="feature-list"><div><span>✓</span><b>{t.aboutFeature1}</b><small>{t.feature1}</small></div><div><span>✓</span><b>{t.aboutFeature2}</b><small>{t.feature2}</small></div></div><a className="text-link" href="#contact">{t.more} <span>←</span></a></div></div></section>
-  <section id="services" className="section services-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">{settings?.servicesEyebrow||""}</span><h2>{settings?.servicesTitle||""}</h2></div></div><div className="services-grid"><article className="service-card"><div className="service-icon">⌕</div><h3>{settings?.service1Title||""}</h3><p>{settings?.service1Text||""}</p></article><article className="service-card"><div className="service-icon">◈</div><h3>{settings?.service2Title||""}</h3><p>{settings?.service2Text||""}</p></article><article className="service-card"><div className="service-icon">▤</div><h3>{settings?.service3Title||""}</h3><p>{settings?.service3Text||""}</p></article><article className="service-card"><div className="service-icon">♡</div><h3>{settings?.service4Title||""}</h3><p>{settings?.service4Text||""}</p></article></div></div></section><section id="approach" className="parallax-band"><div className="parallax-bg"/><div className="parallax-shade"/><div className="container parallax-content"><span className="eyebrow light">{settings?.approachEyebrow||""}</span><h2>{settings?.approachTitle||""}</h2><p>{settings?.approachText||""}</p></div></section>
-  <section id="products" className="section products-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">{t.products}</span><h2>{t.productsTitle}</h2></div><a className="text-link" href="/products/">{t.more} <span>←</span></a></div><div className="product-grid">{products.slice(0,3).map((p,i)=><article className="product-card" key={p.id}>{p.imageUrl?<img className="catalog-image" src={p.imageUrl} alt={slideText(p.nameFa,p.nameEn,p.nameAr)}/>:<div className="product-icon">{["◈","✳","⌘"][i%3]}</div>}<span className="card-index">0{i+1}</span><small className="eyebrow">{slideText(p.groupNameFa||"",p.groupNameEn||"",p.groupNameAr||"")}</small><h3>{slideText(p.nameFa,p.nameEn,p.nameAr)}</h3><p>{slideText(p.descriptionFa||"",p.descriptionEn||"",p.descriptionAr||"")}</p><a href={"/products/#product-"+p.id} aria-label={settings?.productDetailsLabel||""}>↗</a></article>)}</div>{products.length===0&&<p className="empty-state">{settings?.productsEmpty||""}</p>}</div></section>
-  <section id="testimonials" className="section testimonials-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">{settings?.navTestimonials||""}</span><h2>{settings?.navTestimonials||""}</h2></div></div>{testimonials.length>0?<div className="testimonial-grid">{testimonials.map((item:any)=><article className="testimonial-card" key={item.id}><div className="testimonial-stars">★★★★★</div><blockquote>{item.content?.Testimonial?.Quote?.Text||item.displayText}</blockquote><b>{item.content?.Testimonial?.CustomerName?.Text||item.displayText}</b><small>{item.content?.Testimonial?.CustomerRole?.Text||""}</small></article>)}</div>:<p className="empty-state">{settings?.testimonialsEmpty||""}</p>}</div></section><section className="cta-band"><div className="container cta-inner"><div><span className="eyebrow light">{settings?.workTogetherLabel||""}</span><h2>{t.cta}</h2><p>{t.ctaText}</p></div><a className="btn btn-white" href="/orders/">{settings?.ctaButton||""} <span>←</span></a></div></section>
-  <section id="contact" className="section contact-section"><div className="container contact-grid"><div><span className="eyebrow">{t.contact}</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-detail"><span>⌖</span><div><b>{settings?.addressLabel||""}</b><small>{settings?.address||""}</small></div></div><div className="contact-detail"><span>☎</span><div><b>{settings?.phoneLabel||""}</b><small>{settings?.phone||""}</small></div></div><div className="contact-detail"><span>✉</span><div><b>{settings?.emailLabel||""}</b><small>{settings?.email||""}</small></div></div></div><form className="contact-form" onSubmit={sendContact}><div className="form-row"><input required placeholder={settings?.namePlaceholder||""} value={contact.name} onChange={e=>setContact({...contact,name:e.target.value})}/><input required type="email" placeholder={settings?.emailPlaceholder||""} value={contact.email} onChange={e=>setContact({...contact,email:e.target.value})}/></div><input placeholder={settings?.phonePlaceholder||""} value={contact.phone} onChange={e=>setContact({...contact,phone:e.target.value})}/><input placeholder={settings?.subjectPlaceholder||""} value={contact.subject} onChange={e=>setContact({...contact,subject:e.target.value})}/><textarea required rows={5} placeholder={settings?.messagePlaceholder||""} value={contact.message} onChange={e=>setContact({...contact,message:e.target.value})}/><button className="btn btn-primary" type="submit" disabled={contactBusy}>{contactBusy?"...":t.send} <span>←</span></button>{contactMessage&&<small className="form-hint">{contactMessage}</small>}</form></div></section>
-  <footer className="footer"><div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home"><span className="brand-mark">N</span><span>{settings?.siteName||""}</span></a><p>{settings?.tagline||""}</p><div className="social-links">{social.map(([label,url])=><a key={label} href={url as string} target="_blank" rel="noreferrer">{label}</a>)}</div></div><div><h4>{settings?.quickLinksLabel||""}</h4><a href="#home">{t.nav[0]}</a><a href="#about">{t.nav[1]}</a><a href="#products">{t.nav[3]}</a><a href="#contact">{t.nav[5]}</a></div><div><h4>{settings?.contact||""}</h4><p>{settings?.address||""}</p><p>{settings?.phone||""}</p><p>{settings?.email||""}</p></div><div><h4>{settings?.customerAccessLabel||""}</h4><a href="/login/">{settings?.loginLabel||""}</a><a href="/orders/">{settings?.ordersLabel||""}</a><a href="/profile/">{settings?.orderHistoryLabel||""}</a><a href="/management/">{settings?.footerManagementLabel||""}</a></div></div><div className="container footer-bottom"><span>© 2026 {settings?.siteName||""}. {settings?.footerText||""}</span><a href="/management/">{settings?.footerManagementLabel||""}</a></div></footer>
-  <aside className="section-rail">{["home","about","services","products","testimonials","contact"].map((id,i)=><button key={id} aria-label={id} title={t.nav[i]} className={activeSection===id?"active":""} onClick={()=>go(id)}/>)}</aside><button className={"back-top "+(scrolled?"shown":"")} aria-label={settings?.backToTopLabel||""} onClick={()=>go("home")}>↑</button>
- </main>;
+  }
+
+  function renderSection(section: CmsItem) {
+    const f = section.fields || {};
+    const items = section.items || [];
+    const id = sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "section";
+    if (section.contentType === "HeroSection") {
+      const slide = items[activeSlide] || items[0];
+      const sf = slide?.fields || {};
+      return <section id="home" className="hero" key={section.id}>
+        {items.map((item, index) => {
+          const x = item.fields || {};
+          const image = media(x.Media);
+          return <div key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "none")}
+            style={field(x.MediaType) !== "video" && image ? { backgroundImage: 'linear-gradient(90deg, rgba(20,30,28,.82), rgba(30,50,45,.46)), url("' + image + '")' } : {}}>
+            {field(x.MediaType) === "video" && image && <video className="hero-video" autoPlay muted loop playsInline poster={media(x.Poster)}><source src={image}/></video>}
+          </div>;
+        })}
+        <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
+        {slide && <div className={"container hero-content pos-" + (field(sf.TextPosition) || "right")} key={slide.id}>
+          <span className="eyebrow light">{field(sf.Eyebrow)}</span><h1>{field(sf.Title)}<br/><span>{field(sf.Subtitle)}</span></h1><p>{field(sf.Description)}</p>
+          <div className="hero-buttons">
+            <a className="btn btn-primary" href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
+            {field(sf.SecondaryButtonLabel) ? <a className="play-link" href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className="play-link" onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
+          </div>
+        </div>}
+        <div className="container hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
+          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => setActiveSlide(index)}/>)}</div>
+        </div>
+      </section>;
+    }
+    if (section.contentType === "AboutSection") {
+      return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
+        <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong>{read("ExperienceYears")}</strong><span>{read("ExperienceLabel")}</span></div><div className="visual-outline"/></div>
+        <div className="about-copy"><span className="eyebrow">{read("About")}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><p>{field(f.Body)}</p>
+          <div className="feature-list"><div><span>✓</span><b>{read("AboutFeature1")}</b><small>{read("Feature1")}</small></div><div><span>✓</span><b>{read("AboutFeature2")}</b><small>{read("Feature2")}</small></div></div>
+          <a className="text-link" href="#contact">{read("More")} <span>←</span></a></div>
+      </div></section>;
+    }
+    if (section.contentType === "ProductShowcaseSection") {
+      return <section id="products" className="section products-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow) || read("Products")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
+        <div className="product-grid">{items.map((item, index) => <article className="product-card" key={item.id}>
+          {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
+          <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
+          <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a></article>)}</div>
+        {items.length === 0 && <p className="empty-state">{read("ProductsEmpty")}</p>}
+      </div></section>;
+    }
+    if (section.contentType === "GallerySection") {
+      const images = (f.Images?.Paths || []).map((path: string) => path.startsWith("/") ? path : "/media/" + path);
+      return <section id="gallery" className="section gallery-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="gallery-grid">{images.map((src: string, index: number) => <img key={src + index} src={src} alt={field(f.Title)}/>)}</div>
+      </div></section>;
+    }
+    if (section.contentType === "TestimonialsSection") {
+      return <section id="testimonials" className="section testimonials-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{read("NavTestimonials")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        {items.length ? <div className="testimonial-grid">{items.map(item => <article className="testimonial-card" key={item.id}>
+          <div className="testimonial-stars">{"★".repeat(Math.max(0, Math.min(5, Number(field(item.fields?.Rating)) || 0)))}</div>
+          <blockquote>{field(item.fields?.Quote)}</blockquote><b>{field(item.fields?.CustomerName) || item.displayText}</b><small>{field(item.fields?.Role)}</small>
+        </article>)}</div> : <p className="empty-state">{read("TestimonialsEmpty")}</p>}
+      </div></section>;
+    }
+    if (section.contentType === "ContactSection") {
+      return <section id="contact" className="section contact-section" key={section.id}><div className="container contact-grid">
+        <div><span className="eyebrow">{read("Contact")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p>
+          <div className="contact-detail"><span>⌖</span><div><b>{read("AddressLabel")}</b><small>{field(f.Address) || read("Address")}</small></div></div>
+          <div className="contact-detail"><span>☎</span><div><b>{read("PhoneLabel")}</b><small>{field(f.Phone) || read("Phone")}</small></div></div>
+          <div className="contact-detail"><span>✉</span><div><b>{read("EmailLabel")}</b><small>{field(f.Email) || read("Email")}</small></div></div>
+        </div>
+        <form className="contact-form" onSubmit={sendContact}><div className="form-row">
+          <input required placeholder={read("NamePlaceholder")} value={contact.name} onChange={e => setContact({ ...contact, name: e.target.value })}/>
+          <input required type="email" placeholder={read("EmailPlaceholder")} value={contact.email} onChange={e => setContact({ ...contact, email: e.target.value })}/>
+        </div><input placeholder={read("PhonePlaceholder")} value={contact.phone} onChange={e => setContact({ ...contact, phone: e.target.value })}/>
+          <input placeholder={read("SubjectPlaceholder")} value={contact.subject} onChange={e => setContact({ ...contact, subject: e.target.value })}/>
+          <textarea required rows={5} placeholder={read("MessagePlaceholder")} value={contact.message} onChange={e => setContact({ ...contact, message: e.target.value })}/>
+          <button className="btn btn-primary" type="submit" disabled={contactBusy}>{contactBusy ? "..." : read("Send")} <span>←</span></button>
+          {contactMessage && <small className="form-hint">{contactMessage}</small>}
+        </form>
+      </div></section>;
+    }
+    return <section id={id} className="section" key={section.id}><div className="container"><h2>{field(f.Title) || section.displayText}</h2><p>{field(f.Description) || field(f.Body)}</p></div></section>;
+  }
+
+  const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(x => x[1]);
+
+  return <main dir={rtl ? "rtl" : "ltr"} className={rtl ? "site rtl" : "site ltr"}>
+    <div className="top-strip"><div className="container strip-inner"><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></div></div>
+    <header className={scrolled ? "main-header compact" : "main-header"}><div className="container nav-inner">
+      <a className="brand" href="#home"><span className="brand-mark">N</span><span>{read("BrandName")}</span></a>
+      <nav className={mobileMenu ? "mobile-open" : ""}>{navigation.map((item, index) => { const id = item.url.startsWith("#") ? item.url.slice(1) : ""; return <a key={item.url + index} className={activeSection === id ? "nav-active" : ""} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>; })}</nav>
+      <div className="nav-actions"><select className="language" aria-label="Language" value={culture} onChange={e => { window.location.href = "/RedirectToLocalizedContent?targetculture=" + encodeURIComponent(e.target.value) + "&contentItemUrl=%2F"; }}>
+        {supportedCultures.map(value => <option key={value} value={value}>{value.toUpperCase()}</option>)}</select>
+        <a className="login-link" href={account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/"}>{account === "admin" ? read("AdminLabel") : account === "customer" ? read("AccountLabel") : read("LoginLabel")}</a>
+        <a className="orders-link" href="/orders/">{read("OrdersLabel")}</a><button className="menu-toggle" aria-label={read("MenuLabel")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>☰</button>
+      </div>
+    </div></header>
+    {payload?.sections?.map(renderSection)}
+    <section className="cta-band"><div className="container cta-inner"><div><span className="eyebrow light">{read("WorkTogetherLabel")}</span><h2>{read("Cta")}</h2><p>{read("CtaText")}</p></div><a className="btn btn-white" href="/orders/">{read("CtaButton")} <span>←</span></a></div></section>
+    <footer className="footer"><div className="container footer-main">
+      <div className="footer-brand"><a className="brand" href="#home"><span className="brand-mark">N</span><span>{read("BrandName")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
+      <div><h4>{read("QuickLinksLabel")}</h4>{(payload?.site?.footerMenu || navigation).map(item => <a key={item.id} href={field(item.fields?.Url)}>{field(item.fields?.Label)}</a>)}</div>
+      <div><h4>{read("Contact")}</h4><p>{read("Address")}</p><p>{read("Phone")}</p><p>{read("Email")}</p></div>
+      <div><h4>{read("CustomerAccessLabel")}</h4><a href="/login/">{read("LoginLabel")}</a><a href="/orders/">{read("OrdersLabel")}</a><a href="/profile/">{read("OrderHistoryLabel")}</a><a href="/management/">{read("FooterManagementLabel")}</a></div>
+    </div><div className="container footer-bottom"><span>© {new Date().getFullYear()} {read("BrandName")}. {read("FooterText")}</span><a href="/management/">{read("FooterManagementLabel")}</a></div></footer>
+    <aside className="section-rail">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
+    <button className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => go("home")}>↑</button>
+  </main>;
 }
