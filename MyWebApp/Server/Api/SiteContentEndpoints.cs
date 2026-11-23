@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Localization;
+using MyWebApp.Localization;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -20,6 +22,15 @@ public static class SiteContentEndpoints
 
     public static IEndpointRouteBuilder MapSiteContentEndpoints(this IEndpointRouteBuilder endpoints)
     {
+        endpoints.MapGet("/api/site/ui-resources", (HttpContext context, IStringLocalizer<UiResource> localizer) =>
+        {
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+            context.Response.Headers.CacheControl = "no-store";
+            var resources = localizer.GetAllStrings(includeParentCultures: true)
+                .ToDictionary(x => x.Name, x => x.Value, StringComparer.OrdinalIgnoreCase);
+            return Results.Ok(new { culture, resources });
+        }).AllowAnonymous();
+
         endpoints.MapGet("/api/site/home", async (
             HttpContext context,
             [FromServices] YesSql.ISession session,
