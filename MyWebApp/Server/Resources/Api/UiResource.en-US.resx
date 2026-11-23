@@ -146,4 +146,78 @@
   <data name="statusDelivered" xml:space="preserve"><value>Delivered</value></data>
   <data name="statusRejected" xml:space="preserve"><value>Rejected</value></data>
   <data name="statusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="contentTypeHomePage" xml:space="preserve"><value>Home page</value></data>
+  <data name="contentTypeSiteConfiguration" xml:space="preserve"><value>Site configuration</value></data>
+  <data name="contentTypeSiteMenuItem" xml:space="preserve"><value>Menu item</value></data>
+  <data name="contentTypeHeroSection" xml:space="preserve"><value>Hero section</value></data>
+  <data name="fieldHeroSlide" xml:space="preserve"><value>Hero slide</value></data>
+  <data name="contentTypeAboutSection" xml:space="preserve"><value>About section</value></data>
+  <data name="contentTypeServicesSection" xml:space="preserve"><value>Services section</value></data>
+  <data name="contentTypeServiceItem" xml:space="preserve"><value>Service item</value></data>
+  <data name="contentTypeApproachSection" xml:space="preserve"><value>Approach section</value></data>
+  <data name="contentTypeProductShowcaseSection" xml:space="preserve"><value>Product showcase</value></data>
+  <data name="contentTypeGallerySection" xml:space="preserve"><value>Gallery section</value></data>
+  <data name="contentTypeTestimonialsSection" xml:space="preserve"><value>Testimonials section</value></data>
+  <data name="contentTypeContactSection" xml:space="preserve"><value>Contact section</value></data>
+  <data name="contentTypeCallToActionSection" xml:space="preserve"><value>Call to action</value></data>
+  <data name="contentTypeProductCategory" xml:space="preserve"><value>Product category</value></data>
+  <data name="contentTypeProduct" xml:space="preserve"><value>Product</value></data>
+  <data name="contentTypeProductSpecification" xml:space="preserve"><value>Product specification</value></data>
+  <data name="contentTypeProductFaq" xml:space="preserve"><value>Product FAQ</value></data>
+  <data name="contentTypeTestimonial" xml:space="preserve"><value>Testimonial</value></data>
+  <data name="contentTypeContactMessage" xml:space="preserve"><value>Contact message</value></data>
+  <data name="fieldTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="fieldDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="fieldBody" xml:space="preserve"><value>Body</value></data>
+  <data name="fieldEyebrow" xml:space="preserve"><value>Eyebrow</value></data>
+  <data name="fieldDisplayOrder" xml:space="preserve"><value>Display order</value></data>
+  <data name="fieldImage" xml:space="preserve"><value>Image</value></data>
+  <data name="fieldGallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="fieldImages" xml:space="preserve"><value>Images</value></data>
+  <data name="fieldMedia" xml:space="preserve"><value>Media</value></data>
+  <data name="fieldPoster" xml:space="preserve"><value>Poster</value></data>
+  <data name="fieldMediaType" xml:space="preserve"><value>Media type</value></data>
+  <data name="fieldTextPosition" xml:space="preserve"><value>Text position</value></data>
+  <data name="fieldAnimation" xml:space="preserve"><value>Animation</value></data>
+  <data name="fieldPrimaryButtonLabel" xml:space="preserve"><value>Primary button label</value></data>
+  <data name="fieldPrimaryButtonUrl" xml:space="preserve"><value>Primary button URL</value></data>
+  <data name="fieldSecondaryButtonLabel" xml:space="preserve"><value>Secondary button label</value></data>
+  <data name="fieldSecondaryButtonUrl" xml:space="preserve"><value>Secondary button URL</value></data>
+  <data name="fieldServices" xml:space="preserve"><value>Services</value></data>
+  <data name="fieldProducts" xml:space="preserve"><value>Products</value></data>
+  <data name="fieldSlides" xml:space="preserve"><value>Slides</value></data>
+  <data name="fieldTestimonials" xml:space="preserve"><value>Testimonials</value></data>
+  <data name="fieldEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="fieldPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="fieldAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="fieldRating" xml:space="preserve"><value>Rating</value></data>
+  <data name="fieldQuote" xml:space="preserve"><value>Quote</value></data>
+  <data name="fieldCustomerName" xml:space="preserve"><value>Customer name</value></data>
+  <data name="fieldRole" xml:space="preserve"><value>Role</value></data>
+  <data name="fieldIcon" xml:space="preserve"><value>Icon</value></data>
+  <data name="fieldSKU" xml:space="preserve"><value>SKU</value></data>
+  <data name="fieldUnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="fieldCurrencyCode" xml:space="preserve"><value>Currency code</value></data>
+  <data name="fieldStockQuantity" xml:space="preserve"><value>Stock quantity</value></data>
+  <data name="fieldSummary" xml:space="preserve"><value>Summary</value></data>
+  <data name="fieldSeoTitle" xml:space="preserve"><value>SEO title</value></data>
+  <data name="fieldSeoDescription" xml:space="preserve"><value>SEO description</value></data>
+  <data name="fieldHeaderMenu" xml:space="preserve"><value>Header menu</value></data>
+  <data name="fieldFooterLinks" xml:space="preserve"><value>Footer links</value></data>
+  <data name="fieldLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="fieldFavicon" xml:space="preserve"><value>Favicon</value></data>
+  <data name="fieldSpecifications" xml:space="preserve"><value>Specifications</value></data>
+  <data name="fieldFaqs" xml:space="preserve"><value>FAQs</value></data>
+  <data name="fieldCategory" xml:space="preserve"><value>Category</value></data>
+  <data name="fieldBrandName" xml:space="preserve"><value>Brand name</value></data>
+  <data name="fieldTagline" xml:space="preserve"><value>Tagline</value></data>
+  <data name="fieldFooterText" xml:space="preserve"><value>Footer text</value></data>
+  <data name="fieldExperienceLabel" xml:space="preserve"><value>Experience label</value></data>
+  <data name="fieldExperienceYears" xml:space="preserve"><value>Years of experience</value></data>
+  <data name="fieldFeature1Title" xml:space="preserve"><value>Feature one title</value></data>
+  <data name="fieldFeature1Text" xml:space="preserve"><value>Feature one description</value></data>
+  <data name="fieldFeature2Title" xml:space="preserve"><value>Feature two title</value></data>
+  <data name="fieldFeature2Text" xml:space="preserve"><value>Feature two description</value></data>
+  <data name="fieldButtonLabel" xml:space="preserve"><value>Button label</value></data>
+  <data name="fieldButtonUrl" xml:space="preserve"><value>Button URL</value></data>
 </root>
