@@ -151,3 +151,12 @@ Record the following after owner execution:
 | Contact messages + permissions | Not run | |
 | Fresh SQL schema | Not run | |
 | SEO/routing/browser pass | Not run | |
+
+
+### Authentication language selection
+1. Open `/login/` with no culture cookie; verify the default culture is Persian and the selector displays فارسی.
+2. Change the language to English; verify the page reloads, text becomes English, and the document direction is LTR.
+3. Navigate from login to `/register/`; verify English remains selected and registration UI remains English.
+4. Change to العربية on registration; verify Arabic UI and RTL direction, then navigate back to `/login/` and verify the selection persists.
+5. Repeat for Persian. Verify login and registration requests still use the existing `/api/auth/login` and `/api/auth/register` contracts.
+6. Verify the server's `/api/site/culture` response reports the matching full BCP 47 culture (`fa-IR`, `en-US`, or `ar-SA`) and that a reload keeps the selected culture.
