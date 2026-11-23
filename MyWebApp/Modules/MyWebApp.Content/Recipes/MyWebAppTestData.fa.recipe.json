@@ -1204,7 +1204,7 @@
             "Title": "send (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-send",
+            "LocalizationSet": "sr000",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1238,7 +1238,7 @@
             "Title": "more (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-more",
+            "LocalizationSet": "sr001",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1272,7 +1272,7 @@
             "Title": "messageSent (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messageSent",
+            "LocalizationSet": "sr002",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1306,7 +1306,7 @@
             "Title": "messageError (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messageError",
+            "LocalizationSet": "sr003",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1340,7 +1340,7 @@
             "Title": "addressLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-addressLabel",
+            "LocalizationSet": "sr004",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1374,7 +1374,7 @@
             "Title": "phoneLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-phoneLabel",
+            "LocalizationSet": "sr005",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1408,7 +1408,7 @@
             "Title": "emailLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-emailLabel",
+            "LocalizationSet": "sr006",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1442,7 +1442,7 @@
             "Title": "namePlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-namePlaceholder",
+            "LocalizationSet": "sr007",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1476,7 +1476,7 @@
             "Title": "emailPlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-emailPlaceholder",
+            "LocalizationSet": "sr008",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1510,7 +1510,7 @@
             "Title": "phonePlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-phonePlaceholder",
+            "LocalizationSet": "sr009",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1544,7 +1544,7 @@
             "Title": "subjectPlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-subjectPlaceholder",
+            "LocalizationSet": "sr00a",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1578,7 +1578,7 @@
             "Title": "messagePlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messagePlaceholder",
+            "LocalizationSet": "sr00b",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1612,7 +1612,7 @@
             "Title": "loginLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-loginLabel",
+            "LocalizationSet": "sr00c",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1646,7 +1646,7 @@
             "Title": "ordersLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersLabel",
+            "LocalizationSet": "sr00d",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1680,7 +1680,7 @@
             "Title": "quickLinksLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-quickLinksLabel",
+            "LocalizationSet": "sr00e",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1714,7 +1714,7 @@
             "Title": "customerAccessLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-customerAccessLabel",
+            "LocalizationSet": "sr00f",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1748,7 +1748,7 @@
             "Title": "adminLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-adminLabel",
+            "LocalizationSet": "sr00g",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1782,7 +1782,7 @@
             "Title": "accountLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-accountLabel",
+            "LocalizationSet": "sr00h",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1816,7 +1816,7 @@
             "Title": "orderHistoryLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-orderHistoryLabel",
+            "LocalizationSet": "sr00i",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1850,7 +1850,7 @@
             "Title": "productDetailsLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-productDetailsLabel",
+            "LocalizationSet": "sr00j",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1884,7 +1884,7 @@
             "Title": "footerManagementLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-footerManagementLabel",
+            "LocalizationSet": "sr00k",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1918,7 +1918,7 @@
             "Title": "backToTopLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-backToTopLabel",
+            "LocalizationSet": "sr00l",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1952,7 +1952,7 @@
             "Title": "menuLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-menuLabel",
+            "LocalizationSet": "sr00m",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -1986,7 +1986,7 @@
             "Title": "productsEmpty (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-productsEmpty",
+            "LocalizationSet": "sr00n",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2020,7 +2020,7 @@
             "Title": "testimonialsEmpty (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-testimonialsEmpty",
+            "LocalizationSet": "sr00o",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2054,7 +2054,7 @@
             "Title": "profileAddress (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileAddress",
+            "LocalizationSet": "sr00p",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2088,7 +2088,7 @@
             "Title": "authWelcomeEyebrow (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authWelcomeEyebrow",
+            "LocalizationSet": "sr00q",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2122,7 +2122,7 @@
             "Title": "authLoginTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginTitle",
+            "LocalizationSet": "sr00r",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2156,7 +2156,7 @@
             "Title": "authLoginDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginDescription",
+            "LocalizationSet": "sr00s",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2190,7 +2190,7 @@
             "Title": "authIdentifierLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authIdentifierLabel",
+            "LocalizationSet": "sr00t",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2224,7 +2224,7 @@
             "Title": "authPasswordLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPasswordLabel",
+            "LocalizationSet": "sr00u",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2258,7 +2258,7 @@
             "Title": "authIdentifierPlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authIdentifierPlaceholder",
+            "LocalizationSet": "sr00v",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2292,7 +2292,7 @@
             "Title": "authRememberLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRememberLabel",
+            "LocalizationSet": "sr00w",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2326,7 +2326,7 @@
             "Title": "authLoginButton (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginButton",
+            "LocalizationSet": "sr00x",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2360,7 +2360,7 @@
             "Title": "authLoggingIn (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoggingIn",
+            "LocalizationSet": "sr00y",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2394,7 +2394,7 @@
             "Title": "authRegisterLink (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterLink",
+            "LocalizationSet": "sr00z",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2428,7 +2428,7 @@
             "Title": "authChangePasswordLink (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangePasswordLink",
+            "LocalizationSet": "sr010",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2462,7 +2462,7 @@
             "Title": "authOrchardNote (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authOrchardNote",
+            "LocalizationSet": "sr011",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2496,7 +2496,7 @@
             "Title": "authRegisterTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterTitle",
+            "LocalizationSet": "sr012",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2530,7 +2530,7 @@
             "Title": "authRegisterDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterDescription",
+            "LocalizationSet": "sr013",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2564,7 +2564,7 @@
             "Title": "authDisplayNameLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authDisplayNameLabel",
+            "LocalizationSet": "sr014",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2598,7 +2598,7 @@
             "Title": "authUsernameLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authUsernameLabel",
+            "LocalizationSet": "sr015",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2632,7 +2632,7 @@
             "Title": "authPhoneLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPhoneLabel",
+            "LocalizationSet": "sr016",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2666,7 +2666,7 @@
             "Title": "authEmailLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authEmailLabel",
+            "LocalizationSet": "sr017",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2700,7 +2700,7 @@
             "Title": "authPasswordMinLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPasswordMinLabel",
+            "LocalizationSet": "sr018",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2734,7 +2734,7 @@
             "Title": "authRegisterButton (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterButton",
+            "LocalizationSet": "sr019",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2768,7 +2768,7 @@
             "Title": "authRegistering (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegistering",
+            "LocalizationSet": "sr01a",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2802,7 +2802,7 @@
             "Title": "authAlreadyRegistered (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authAlreadyRegistered",
+            "LocalizationSet": "sr01b",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2836,7 +2836,7 @@
             "Title": "authChangeTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangeTitle",
+            "LocalizationSet": "sr01c",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2870,7 +2870,7 @@
             "Title": "authChangeDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangeDescription",
+            "LocalizationSet": "sr01d",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2904,7 +2904,7 @@
             "Title": "authCurrentPasswordLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authCurrentPasswordLabel",
+            "LocalizationSet": "sr01e",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2938,7 +2938,7 @@
             "Title": "authNewPasswordLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authNewPasswordLabel",
+            "LocalizationSet": "sr01f",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -2972,7 +2972,7 @@
             "Title": "authConfirmPasswordLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authConfirmPasswordLabel",
+            "LocalizationSet": "sr01g",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3006,7 +3006,7 @@
             "Title": "authSavePassword (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authSavePassword",
+            "LocalizationSet": "sr01h",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3040,7 +3040,7 @@
             "Title": "authSaving (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authSaving",
+            "LocalizationSet": "sr01i",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3074,7 +3074,7 @@
             "Title": "authBackProfile (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authBackProfile",
+            "LocalizationSet": "sr01j",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3108,7 +3108,7 @@
             "Title": "ordersEyebrow (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersEyebrow",
+            "LocalizationSet": "sr01k",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3142,7 +3142,7 @@
             "Title": "ordersTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersTitle",
+            "LocalizationSet": "sr01l",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3176,7 +3176,7 @@
             "Title": "ordersDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersDescription",
+            "LocalizationSet": "sr01m",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3210,7 +3210,7 @@
             "Title": "ordersAccountLink (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersAccountLink",
+            "LocalizationSet": "sr01n",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3244,7 +3244,7 @@
             "Title": "ordersLoadingProducts (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersLoadingProducts",
+            "LocalizationSet": "sr01o",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3278,7 +3278,7 @@
             "Title": "ordersQuantity (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersQuantity",
+            "LocalizationSet": "sr01p",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3312,7 +3312,7 @@
             "Title": "ordersNote (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersNote",
+            "LocalizationSet": "sr01q",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3346,7 +3346,7 @@
             "Title": "ordersCaptchaHint (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaHint",
+            "LocalizationSet": "sr01r",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3380,7 +3380,7 @@
             "Title": "ordersCaptchaRefresh (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaRefresh",
+            "LocalizationSet": "sr01s",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3414,7 +3414,7 @@
             "Title": "ordersCaptchaAnswerPlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaAnswerPlaceholder",
+            "LocalizationSet": "sr01t",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3448,7 +3448,7 @@
             "Title": "ordersSubmit (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSubmit",
+            "LocalizationSet": "sr01u",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3482,7 +3482,7 @@
             "Title": "ordersSubmitting (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSubmitting",
+            "LocalizationSet": "sr01v",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3516,7 +3516,7 @@
             "Title": "ordersSelectAtLeastOne (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSelectAtLeastOne",
+            "LocalizationSet": "sr01w",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3550,7 +3550,7 @@
             "Title": "ordersWaitMessage (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersWaitMessage",
+            "LocalizationSet": "sr01x",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3584,7 +3584,7 @@
             "Title": "profileEyebrow (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileEyebrow",
+            "LocalizationSet": "sr01y",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3618,7 +3618,7 @@
             "Title": "profileTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileTitle",
+            "LocalizationSet": "sr01z",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3652,7 +3652,7 @@
             "Title": "profileDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileDescription",
+            "LocalizationSet": "sr020",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3686,7 +3686,7 @@
             "Title": "profileChangePassword (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileChangePassword",
+            "LocalizationSet": "sr021",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3720,7 +3720,7 @@
             "Title": "profileNewOrder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNewOrder",
+            "LocalizationSet": "sr022",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3754,7 +3754,7 @@
             "Title": "profileCustomerInfo (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileCustomerInfo",
+            "LocalizationSet": "sr023",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3788,7 +3788,7 @@
             "Title": "profileName (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileName",
+            "LocalizationSet": "sr024",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3822,7 +3822,7 @@
             "Title": "profileEmail (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileEmail",
+            "LocalizationSet": "sr025",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3856,7 +3856,7 @@
             "Title": "profilePhone (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profilePhone",
+            "LocalizationSet": "sr026",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3890,7 +3890,7 @@
             "Title": "profileSave (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSave",
+            "LocalizationSet": "sr027",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3924,7 +3924,7 @@
             "Title": "profileOrderHistory (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileOrderHistory",
+            "LocalizationSet": "sr028",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3958,7 +3958,7 @@
             "Title": "profileOrderHistoryDesc (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileOrderHistoryDesc",
+            "LocalizationSet": "sr029",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -3992,7 +3992,7 @@
             "Title": "profileSurveyTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSurveyTitle",
+            "LocalizationSet": "sr02a",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4026,7 +4026,7 @@
             "Title": "profileSurveyDesc (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSurveyDesc",
+            "LocalizationSet": "sr02b",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4060,7 +4060,7 @@
             "Title": "profileFeedbackTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackTitle",
+            "LocalizationSet": "sr02c",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4094,7 +4094,7 @@
             "Title": "profileFeedbackDesc (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackDesc",
+            "LocalizationSet": "sr02d",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4128,7 +4128,7 @@
             "Title": "profileFeedbackPlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackPlaceholder",
+            "LocalizationSet": "sr02e",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4162,7 +4162,7 @@
             "Title": "profileFeedbackSubmit (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackSubmit",
+            "LocalizationSet": "sr02f",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4196,7 +4196,7 @@
             "Title": "profileFeedbackOrderOptional (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackOrderOptional",
+            "LocalizationSet": "sr02g",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4230,7 +4230,7 @@
             "Title": "profileNoOrders (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoOrders",
+            "LocalizationSet": "sr02h",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4264,7 +4264,7 @@
             "Title": "profileNoSurveys (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoSurveys",
+            "LocalizationSet": "sr02i",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4298,7 +4298,7 @@
             "Title": "profileNoFeedback (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoFeedback",
+            "LocalizationSet": "sr02j",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4332,7 +4332,7 @@
             "Title": "heroCta (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-heroCta",
+            "LocalizationSet": "sr02k",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4366,7 +4366,7 @@
             "Title": "contact (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contact",
+            "LocalizationSet": "sr02l",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4400,7 +4400,7 @@
             "Title": "gallery (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-gallery",
+            "LocalizationSet": "sr02m",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4434,7 +4434,7 @@
             "Title": "catalogSearchPlaceholder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogSearchPlaceholder",
+            "LocalizationSet": "sr02n",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4468,7 +4468,7 @@
             "Title": "catalogAllCategories (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogAllCategories",
+            "LocalizationSet": "sr02o",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4502,7 +4502,7 @@
             "Title": "catalogDetails (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogDetails",
+            "LocalizationSet": "sr02p",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4536,7 +4536,7 @@
             "Title": "catalogSpecifications (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogSpecifications",
+            "LocalizationSet": "sr02q",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4570,7 +4570,7 @@
             "Title": "catalogFaq (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogFaq",
+            "LocalizationSet": "sr02r",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4604,7 +4604,7 @@
             "Title": "catalogOrderButton (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogOrderButton",
+            "LocalizationSet": "sr02s",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4638,7 +4638,7 @@
             "Title": "catalogLoading (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogLoading",
+            "LocalizationSet": "sr02t",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4672,7 +4672,7 @@
             "Title": "catalogEmpty (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogEmpty",
+            "LocalizationSet": "sr02u",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4706,7 +4706,7 @@
             "Title": "yes (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-yes",
+            "LocalizationSet": "sr02v",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4740,7 +4740,7 @@
             "Title": "no (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-no",
+            "LocalizationSet": "sr02w",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4774,7 +4774,7 @@
             "Title": "selectRating (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-selectRating",
+            "LocalizationSet": "sr02x",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4808,7 +4808,7 @@
             "Title": "selectOption (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-selectOption",
+            "LocalizationSet": "sr02y",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4842,7 +4842,7 @@
             "Title": "npsLow (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsLow",
+            "LocalizationSet": "sr02z",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4876,7 +4876,7 @@
             "Title": "npsNeutral (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsNeutral",
+            "LocalizationSet": "sr030",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4910,7 +4910,7 @@
             "Title": "npsHigh (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsHigh",
+            "LocalizationSet": "sr031",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4944,7 +4944,7 @@
             "Title": "npsLegend (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsLegend",
+            "LocalizationSet": "sr032",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -4978,7 +4978,7 @@
             "Title": "managementTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementTitle",
+            "LocalizationSet": "sr033",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5012,7 +5012,7 @@
             "Title": "managementOverview (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementOverview",
+            "LocalizationSet": "sr034",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5046,7 +5046,7 @@
             "Title": "managementContent (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementContent",
+            "LocalizationSet": "sr035",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5080,7 +5080,7 @@
             "Title": "managementOrders (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementOrders",
+            "LocalizationSet": "sr036",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5114,7 +5114,7 @@
             "Title": "managementCustomers (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementCustomers",
+            "LocalizationSet": "sr037",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5148,7 +5148,7 @@
             "Title": "managementFeedback (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementFeedback",
+            "LocalizationSet": "sr038",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5182,7 +5182,7 @@
             "Title": "managementSurveys (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveys",
+            "LocalizationSet": "sr039",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5216,7 +5216,7 @@
             "Title": "managementMessages (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementMessages",
+            "LocalizationSet": "sr03a",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5250,7 +5250,7 @@
             "Title": "managementLiveData (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementLiveData",
+            "LocalizationSet": "sr03b",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5284,7 +5284,7 @@
             "Title": "managementLatestOrders (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementLatestOrders",
+            "LocalizationSet": "sr03c",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5318,7 +5318,7 @@
             "Title": "managementDatabaseInfo (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementDatabaseInfo",
+            "LocalizationSet": "sr03d",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5352,7 +5352,7 @@
             "Title": "managementViewAll (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementViewAll",
+            "LocalizationSet": "sr03e",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5386,7 +5386,7 @@
             "Title": "managementSurveyBuilder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyBuilder",
+            "LocalizationSet": "sr03f",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5420,7 +5420,7 @@
             "Title": "managementSurveyBuilderDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyBuilderDescription",
+            "LocalizationSet": "sr03g",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5454,7 +5454,7 @@
             "Title": "managementSurveyResults (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyResults",
+            "LocalizationSet": "sr03h",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5488,7 +5488,7 @@
             "Title": "managementSurveyResultsDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyResultsDescription",
+            "LocalizationSet": "sr03i",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5522,7 +5522,7 @@
             "Title": "managementSave (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSave",
+            "LocalizationSet": "sr03j",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5556,7 +5556,7 @@
             "Title": "managementStatusCurrent (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementStatusCurrent",
+            "LocalizationSet": "sr03k",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5590,7 +5590,7 @@
             "Title": "managementStatusNext (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementStatusNext",
+            "LocalizationSet": "sr03l",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5624,7 +5624,7 @@
             "Title": "managementCustomerMessage (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementCustomerMessage",
+            "LocalizationSet": "sr03m",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5658,7 +5658,7 @@
             "Title": "managementSubmit (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSubmit",
+            "LocalizationSet": "sr03n",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5692,7 +5692,7 @@
             "Title": "managementNoSurveys (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementNoSurveys",
+            "LocalizationSet": "sr03o",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5726,7 +5726,7 @@
             "Title": "managementNoOrders (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementNoOrders",
+            "LocalizationSet": "sr03p",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5760,7 +5760,7 @@
             "Title": "statusSubmitted (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusSubmitted",
+            "LocalizationSet": "sr03q",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5794,7 +5794,7 @@
             "Title": "statusUnderReview (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusUnderReview",
+            "LocalizationSet": "sr03r",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5828,7 +5828,7 @@
             "Title": "statusApproved (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusApproved",
+            "LocalizationSet": "sr03s",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5862,7 +5862,7 @@
             "Title": "statusPreparing (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusPreparing",
+            "LocalizationSet": "sr03t",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5896,7 +5896,7 @@
             "Title": "statusShipped (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusShipped",
+            "LocalizationSet": "sr03u",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5930,7 +5930,7 @@
             "Title": "statusDelivered (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusDelivered",
+            "LocalizationSet": "sr03v",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5964,7 +5964,7 @@
             "Title": "statusRejected (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusRejected",
+            "LocalizationSet": "sr03w",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -5998,7 +5998,7 @@
             "Title": "statusCancelled (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusCancelled",
+            "LocalizationSet": "sr03x",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6032,7 +6032,7 @@
             "Title": "contentTypeHomePage (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHomePage",
+            "LocalizationSet": "sr03y",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6066,7 +6066,7 @@
             "Title": "contentTypeSiteConfiguration (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeSiteConfiguration",
+            "LocalizationSet": "sr03z",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6100,7 +6100,7 @@
             "Title": "contentTypeSiteMenuItem (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeSiteMenuItem",
+            "LocalizationSet": "sr040",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6134,7 +6134,7 @@
             "Title": "contentTypeHeroSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHeroSection",
+            "LocalizationSet": "sr041",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6168,7 +6168,7 @@
             "Title": "fieldHeroSlide (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldHeroSlide",
+            "LocalizationSet": "sr042",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6202,7 +6202,7 @@
             "Title": "contentTypeAboutSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeAboutSection",
+            "LocalizationSet": "sr043",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6236,7 +6236,7 @@
             "Title": "contentTypeServicesSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeServicesSection",
+            "LocalizationSet": "sr044",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6270,7 +6270,7 @@
             "Title": "contentTypeServiceItem (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeServiceItem",
+            "LocalizationSet": "sr045",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6304,7 +6304,7 @@
             "Title": "contentTypeApproachSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeApproachSection",
+            "LocalizationSet": "sr046",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6338,7 +6338,7 @@
             "Title": "contentTypeProductShowcaseSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductShowcaseSection",
+            "LocalizationSet": "sr047",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6372,7 +6372,7 @@
             "Title": "contentTypeGallerySection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeGallerySection",
+            "LocalizationSet": "sr048",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6406,7 +6406,7 @@
             "Title": "contentTypeTestimonialsSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeTestimonialsSection",
+            "LocalizationSet": "sr049",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6440,7 +6440,7 @@
             "Title": "contentTypeContactSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeContactSection",
+            "LocalizationSet": "sr04a",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6474,7 +6474,7 @@
             "Title": "contentTypeCallToActionSection (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeCallToActionSection",
+            "LocalizationSet": "sr04b",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6508,7 +6508,7 @@
             "Title": "contentTypeProductCategory (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductCategory",
+            "LocalizationSet": "sr04c",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6542,7 +6542,7 @@
             "Title": "contentTypeProduct (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProduct",
+            "LocalizationSet": "sr04d",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6576,7 +6576,7 @@
             "Title": "contentTypeProductSpecification (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductSpecification",
+            "LocalizationSet": "sr04e",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6610,7 +6610,7 @@
             "Title": "contentTypeProductFaq (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductFaq",
+            "LocalizationSet": "sr04f",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6644,7 +6644,7 @@
             "Title": "contentTypeTestimonial (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeTestimonial",
+            "LocalizationSet": "sr04g",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6678,7 +6678,7 @@
             "Title": "contentTypeContactMessage (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeContactMessage",
+            "LocalizationSet": "sr04h",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6712,7 +6712,7 @@
             "Title": "fieldTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTitle",
+            "LocalizationSet": "sr04i",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6746,7 +6746,7 @@
             "Title": "fieldDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldDescription",
+            "LocalizationSet": "sr04j",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6780,7 +6780,7 @@
             "Title": "fieldBody (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldBody",
+            "LocalizationSet": "sr04k",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6814,7 +6814,7 @@
             "Title": "fieldEyebrow (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldEyebrow",
+            "LocalizationSet": "sr04l",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6848,7 +6848,7 @@
             "Title": "fieldDisplayOrder (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldDisplayOrder",
+            "LocalizationSet": "sr04m",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6882,7 +6882,7 @@
             "Title": "fieldImage (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldImage",
+            "LocalizationSet": "sr04n",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6916,7 +6916,7 @@
             "Title": "fieldGallery (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldGallery",
+            "LocalizationSet": "sr04o",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6950,7 +6950,7 @@
             "Title": "fieldImages (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldImages",
+            "LocalizationSet": "sr04p",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -6984,7 +6984,7 @@
             "Title": "fieldMedia (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldMedia",
+            "LocalizationSet": "sr04q",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7018,7 +7018,7 @@
             "Title": "fieldPoster (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPoster",
+            "LocalizationSet": "sr04r",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7052,7 +7052,7 @@
             "Title": "fieldMediaType (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldMediaType",
+            "LocalizationSet": "sr04s",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7086,7 +7086,7 @@
             "Title": "fieldTextPosition (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTextPosition",
+            "LocalizationSet": "sr04t",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7120,7 +7120,7 @@
             "Title": "fieldAnimation (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldAnimation",
+            "LocalizationSet": "sr04u",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7154,7 +7154,7 @@
             "Title": "fieldPrimaryButtonLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPrimaryButtonLabel",
+            "LocalizationSet": "sr04v",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7188,7 +7188,7 @@
             "Title": "fieldPrimaryButtonUrl (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPrimaryButtonUrl",
+            "LocalizationSet": "sr04w",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7222,7 +7222,7 @@
             "Title": "fieldSecondaryButtonLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSecondaryButtonLabel",
+            "LocalizationSet": "sr04x",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7256,7 +7256,7 @@
             "Title": "fieldSecondaryButtonUrl (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSecondaryButtonUrl",
+            "LocalizationSet": "sr04y",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7290,7 +7290,7 @@
             "Title": "fieldServices (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldServices",
+            "LocalizationSet": "sr04z",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7324,7 +7324,7 @@
             "Title": "fieldProducts (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldProducts",
+            "LocalizationSet": "sr050",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7358,7 +7358,7 @@
             "Title": "fieldSlides (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSlides",
+            "LocalizationSet": "sr051",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7392,7 +7392,7 @@
             "Title": "fieldTestimonials (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTestimonials",
+            "LocalizationSet": "sr052",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7426,7 +7426,7 @@
             "Title": "fieldEmail (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldEmail",
+            "LocalizationSet": "sr053",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7460,7 +7460,7 @@
             "Title": "fieldPhone (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPhone",
+            "LocalizationSet": "sr054",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7494,7 +7494,7 @@
             "Title": "fieldAddress (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldAddress",
+            "LocalizationSet": "sr055",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7528,7 +7528,7 @@
             "Title": "fieldRating (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldRating",
+            "LocalizationSet": "sr056",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7562,7 +7562,7 @@
             "Title": "fieldQuote (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldQuote",
+            "LocalizationSet": "sr057",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7596,7 +7596,7 @@
             "Title": "fieldCustomerName (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCustomerName",
+            "LocalizationSet": "sr058",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7630,7 +7630,7 @@
             "Title": "fieldRole (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldRole",
+            "LocalizationSet": "sr059",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7664,7 +7664,7 @@
             "Title": "fieldIcon (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldIcon",
+            "LocalizationSet": "sr05a",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7698,7 +7698,7 @@
             "Title": "fieldSKU (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSKU",
+            "LocalizationSet": "sr05b",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7732,7 +7732,7 @@
             "Title": "fieldUnitPrice (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldUnitPrice",
+            "LocalizationSet": "sr05c",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7766,7 +7766,7 @@
             "Title": "fieldCurrencyCode (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCurrencyCode",
+            "LocalizationSet": "sr05d",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7800,7 +7800,7 @@
             "Title": "fieldStockQuantity (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldStockQuantity",
+            "LocalizationSet": "sr05e",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7834,7 +7834,7 @@
             "Title": "fieldSummary (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSummary",
+            "LocalizationSet": "sr05f",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7868,7 +7868,7 @@
             "Title": "fieldSeoTitle (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSeoTitle",
+            "LocalizationSet": "sr05g",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7902,7 +7902,7 @@
             "Title": "fieldSeoDescription (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSeoDescription",
+            "LocalizationSet": "sr05h",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7936,7 +7936,7 @@
             "Title": "fieldHeaderMenu (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldHeaderMenu",
+            "LocalizationSet": "sr05i",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -7970,7 +7970,7 @@
             "Title": "fieldFooterLinks (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFooterLinks",
+            "LocalizationSet": "sr05j",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8004,7 +8004,7 @@
             "Title": "fieldLogo (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldLogo",
+            "LocalizationSet": "sr05k",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8038,7 +8038,7 @@
             "Title": "fieldFavicon (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFavicon",
+            "LocalizationSet": "sr05l",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8072,7 +8072,7 @@
             "Title": "fieldSpecifications (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSpecifications",
+            "LocalizationSet": "sr05m",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8106,7 +8106,7 @@
             "Title": "fieldFaqs (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFaqs",
+            "LocalizationSet": "sr05n",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8140,7 +8140,7 @@
             "Title": "fieldCategory (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCategory",
+            "LocalizationSet": "sr05o",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8174,7 +8174,7 @@
             "Title": "fieldBrandName (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldBrandName",
+            "LocalizationSet": "sr05p",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8208,7 +8208,7 @@
             "Title": "fieldTagline (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTagline",
+            "LocalizationSet": "sr05q",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8242,7 +8242,7 @@
             "Title": "fieldFooterText (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFooterText",
+            "LocalizationSet": "sr05r",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8276,7 +8276,7 @@
             "Title": "fieldExperienceLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldExperienceLabel",
+            "LocalizationSet": "sr05s",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8310,7 +8310,7 @@
             "Title": "fieldExperienceYears (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldExperienceYears",
+            "LocalizationSet": "sr05t",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8344,7 +8344,7 @@
             "Title": "fieldFeature1Title (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature1Title",
+            "LocalizationSet": "sr05u",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8378,7 +8378,7 @@
             "Title": "fieldFeature1Text (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature1Text",
+            "LocalizationSet": "sr05v",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8412,7 +8412,7 @@
             "Title": "fieldFeature2Title (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature2Title",
+            "LocalizationSet": "sr05w",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8446,7 +8446,7 @@
             "Title": "fieldFeature2Text (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature2Text",
+            "LocalizationSet": "sr05x",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8480,7 +8480,7 @@
             "Title": "fieldButtonLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldButtonLabel",
+            "LocalizationSet": "sr05y",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8514,7 +8514,7 @@
             "Title": "fieldButtonUrl (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldButtonUrl",
+            "LocalizationSet": "sr05z",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8548,7 +8548,7 @@
             "Title": "contentTypeHeroSlide (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHeroSlide",
+            "LocalizationSet": "sr060",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8582,7 +8582,7 @@
             "Title": "authLanguageLabel (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLanguageLabel",
+            "LocalizationSet": "sr061",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8616,7 +8616,7 @@
             "Title": "catalogLoadError (fa-IR)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogLoadError",
+            "LocalizationSet": "sr062",
             "Culture": "fa-IR"
           },
           "SiteResource": {
@@ -8650,7 +8650,7 @@
             "Title": "send (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-send",
+            "LocalizationSet": "sr000",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8684,7 +8684,7 @@
             "Title": "more (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-more",
+            "LocalizationSet": "sr001",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8718,7 +8718,7 @@
             "Title": "messageSent (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messageSent",
+            "LocalizationSet": "sr002",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8752,7 +8752,7 @@
             "Title": "messageError (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messageError",
+            "LocalizationSet": "sr003",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8786,7 +8786,7 @@
             "Title": "addressLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-addressLabel",
+            "LocalizationSet": "sr004",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8820,7 +8820,7 @@
             "Title": "phoneLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-phoneLabel",
+            "LocalizationSet": "sr005",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8854,7 +8854,7 @@
             "Title": "emailLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-emailLabel",
+            "LocalizationSet": "sr006",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8888,7 +8888,7 @@
             "Title": "namePlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-namePlaceholder",
+            "LocalizationSet": "sr007",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8922,7 +8922,7 @@
             "Title": "emailPlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-emailPlaceholder",
+            "LocalizationSet": "sr008",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8956,7 +8956,7 @@
             "Title": "phonePlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-phonePlaceholder",
+            "LocalizationSet": "sr009",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -8990,7 +8990,7 @@
             "Title": "subjectPlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-subjectPlaceholder",
+            "LocalizationSet": "sr00a",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9024,7 +9024,7 @@
             "Title": "messagePlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messagePlaceholder",
+            "LocalizationSet": "sr00b",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9058,7 +9058,7 @@
             "Title": "loginLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-loginLabel",
+            "LocalizationSet": "sr00c",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9092,7 +9092,7 @@
             "Title": "ordersLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersLabel",
+            "LocalizationSet": "sr00d",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9126,7 +9126,7 @@
             "Title": "quickLinksLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-quickLinksLabel",
+            "LocalizationSet": "sr00e",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9160,7 +9160,7 @@
             "Title": "customerAccessLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-customerAccessLabel",
+            "LocalizationSet": "sr00f",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9194,7 +9194,7 @@
             "Title": "adminLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-adminLabel",
+            "LocalizationSet": "sr00g",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9228,7 +9228,7 @@
             "Title": "accountLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-accountLabel",
+            "LocalizationSet": "sr00h",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9262,7 +9262,7 @@
             "Title": "orderHistoryLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-orderHistoryLabel",
+            "LocalizationSet": "sr00i",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9296,7 +9296,7 @@
             "Title": "productDetailsLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-productDetailsLabel",
+            "LocalizationSet": "sr00j",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9330,7 +9330,7 @@
             "Title": "footerManagementLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-footerManagementLabel",
+            "LocalizationSet": "sr00k",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9364,7 +9364,7 @@
             "Title": "backToTopLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-backToTopLabel",
+            "LocalizationSet": "sr00l",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9398,7 +9398,7 @@
             "Title": "menuLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-menuLabel",
+            "LocalizationSet": "sr00m",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9432,7 +9432,7 @@
             "Title": "productsEmpty (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-productsEmpty",
+            "LocalizationSet": "sr00n",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9466,7 +9466,7 @@
             "Title": "testimonialsEmpty (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-testimonialsEmpty",
+            "LocalizationSet": "sr00o",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9500,7 +9500,7 @@
             "Title": "profileAddress (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileAddress",
+            "LocalizationSet": "sr00p",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9534,7 +9534,7 @@
             "Title": "authWelcomeEyebrow (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authWelcomeEyebrow",
+            "LocalizationSet": "sr00q",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9568,7 +9568,7 @@
             "Title": "authLoginTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginTitle",
+            "LocalizationSet": "sr00r",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9602,7 +9602,7 @@
             "Title": "authLoginDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginDescription",
+            "LocalizationSet": "sr00s",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9636,7 +9636,7 @@
             "Title": "authIdentifierLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authIdentifierLabel",
+            "LocalizationSet": "sr00t",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9670,7 +9670,7 @@
             "Title": "authPasswordLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPasswordLabel",
+            "LocalizationSet": "sr00u",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9704,7 +9704,7 @@
             "Title": "authIdentifierPlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authIdentifierPlaceholder",
+            "LocalizationSet": "sr00v",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9738,7 +9738,7 @@
             "Title": "authRememberLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRememberLabel",
+            "LocalizationSet": "sr00w",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9772,7 +9772,7 @@
             "Title": "authLoginButton (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginButton",
+            "LocalizationSet": "sr00x",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9806,7 +9806,7 @@
             "Title": "authLoggingIn (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoggingIn",
+            "LocalizationSet": "sr00y",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9840,7 +9840,7 @@
             "Title": "authRegisterLink (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterLink",
+            "LocalizationSet": "sr00z",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9874,7 +9874,7 @@
             "Title": "authChangePasswordLink (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangePasswordLink",
+            "LocalizationSet": "sr010",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9908,7 +9908,7 @@
             "Title": "authOrchardNote (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authOrchardNote",
+            "LocalizationSet": "sr011",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9942,7 +9942,7 @@
             "Title": "authRegisterTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterTitle",
+            "LocalizationSet": "sr012",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -9976,7 +9976,7 @@
             "Title": "authRegisterDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterDescription",
+            "LocalizationSet": "sr013",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10010,7 +10010,7 @@
             "Title": "authDisplayNameLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authDisplayNameLabel",
+            "LocalizationSet": "sr014",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10044,7 +10044,7 @@
             "Title": "authUsernameLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authUsernameLabel",
+            "LocalizationSet": "sr015",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10078,7 +10078,7 @@
             "Title": "authPhoneLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPhoneLabel",
+            "LocalizationSet": "sr016",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10112,7 +10112,7 @@
             "Title": "authEmailLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authEmailLabel",
+            "LocalizationSet": "sr017",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10146,7 +10146,7 @@
             "Title": "authPasswordMinLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPasswordMinLabel",
+            "LocalizationSet": "sr018",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10180,7 +10180,7 @@
             "Title": "authRegisterButton (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterButton",
+            "LocalizationSet": "sr019",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10214,7 +10214,7 @@
             "Title": "authRegistering (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegistering",
+            "LocalizationSet": "sr01a",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10248,7 +10248,7 @@
             "Title": "authAlreadyRegistered (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authAlreadyRegistered",
+            "LocalizationSet": "sr01b",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10282,7 +10282,7 @@
             "Title": "authChangeTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangeTitle",
+            "LocalizationSet": "sr01c",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10316,7 +10316,7 @@
             "Title": "authChangeDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangeDescription",
+            "LocalizationSet": "sr01d",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10350,7 +10350,7 @@
             "Title": "authCurrentPasswordLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authCurrentPasswordLabel",
+            "LocalizationSet": "sr01e",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10384,7 +10384,7 @@
             "Title": "authNewPasswordLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authNewPasswordLabel",
+            "LocalizationSet": "sr01f",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10418,7 +10418,7 @@
             "Title": "authConfirmPasswordLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authConfirmPasswordLabel",
+            "LocalizationSet": "sr01g",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10452,7 +10452,7 @@
             "Title": "authSavePassword (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authSavePassword",
+            "LocalizationSet": "sr01h",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10486,7 +10486,7 @@
             "Title": "authSaving (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authSaving",
+            "LocalizationSet": "sr01i",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10520,7 +10520,7 @@
             "Title": "authBackProfile (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authBackProfile",
+            "LocalizationSet": "sr01j",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10554,7 +10554,7 @@
             "Title": "ordersEyebrow (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersEyebrow",
+            "LocalizationSet": "sr01k",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10588,7 +10588,7 @@
             "Title": "ordersTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersTitle",
+            "LocalizationSet": "sr01l",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10622,7 +10622,7 @@
             "Title": "ordersDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersDescription",
+            "LocalizationSet": "sr01m",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10656,7 +10656,7 @@
             "Title": "ordersAccountLink (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersAccountLink",
+            "LocalizationSet": "sr01n",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10690,7 +10690,7 @@
             "Title": "ordersLoadingProducts (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersLoadingProducts",
+            "LocalizationSet": "sr01o",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10724,7 +10724,7 @@
             "Title": "ordersQuantity (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersQuantity",
+            "LocalizationSet": "sr01p",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10758,7 +10758,7 @@
             "Title": "ordersNote (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersNote",
+            "LocalizationSet": "sr01q",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10792,7 +10792,7 @@
             "Title": "ordersCaptchaHint (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaHint",
+            "LocalizationSet": "sr01r",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10826,7 +10826,7 @@
             "Title": "ordersCaptchaRefresh (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaRefresh",
+            "LocalizationSet": "sr01s",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10860,7 +10860,7 @@
             "Title": "ordersCaptchaAnswerPlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaAnswerPlaceholder",
+            "LocalizationSet": "sr01t",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10894,7 +10894,7 @@
             "Title": "ordersSubmit (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSubmit",
+            "LocalizationSet": "sr01u",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10928,7 +10928,7 @@
             "Title": "ordersSubmitting (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSubmitting",
+            "LocalizationSet": "sr01v",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10962,7 +10962,7 @@
             "Title": "ordersSelectAtLeastOne (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSelectAtLeastOne",
+            "LocalizationSet": "sr01w",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -10996,7 +10996,7 @@
             "Title": "ordersWaitMessage (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersWaitMessage",
+            "LocalizationSet": "sr01x",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11030,7 +11030,7 @@
             "Title": "profileEyebrow (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileEyebrow",
+            "LocalizationSet": "sr01y",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11064,7 +11064,7 @@
             "Title": "profileTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileTitle",
+            "LocalizationSet": "sr01z",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11098,7 +11098,7 @@
             "Title": "profileDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileDescription",
+            "LocalizationSet": "sr020",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11132,7 +11132,7 @@
             "Title": "profileChangePassword (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileChangePassword",
+            "LocalizationSet": "sr021",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11166,7 +11166,7 @@
             "Title": "profileNewOrder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNewOrder",
+            "LocalizationSet": "sr022",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11200,7 +11200,7 @@
             "Title": "profileCustomerInfo (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileCustomerInfo",
+            "LocalizationSet": "sr023",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11234,7 +11234,7 @@
             "Title": "profileName (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileName",
+            "LocalizationSet": "sr024",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11268,7 +11268,7 @@
             "Title": "profileEmail (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileEmail",
+            "LocalizationSet": "sr025",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11302,7 +11302,7 @@
             "Title": "profilePhone (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profilePhone",
+            "LocalizationSet": "sr026",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11336,7 +11336,7 @@
             "Title": "profileSave (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSave",
+            "LocalizationSet": "sr027",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11370,7 +11370,7 @@
             "Title": "profileOrderHistory (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileOrderHistory",
+            "LocalizationSet": "sr028",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11404,7 +11404,7 @@
             "Title": "profileOrderHistoryDesc (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileOrderHistoryDesc",
+            "LocalizationSet": "sr029",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11438,7 +11438,7 @@
             "Title": "profileSurveyTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSurveyTitle",
+            "LocalizationSet": "sr02a",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11472,7 +11472,7 @@
             "Title": "profileSurveyDesc (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSurveyDesc",
+            "LocalizationSet": "sr02b",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11506,7 +11506,7 @@
             "Title": "profileFeedbackTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackTitle",
+            "LocalizationSet": "sr02c",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11540,7 +11540,7 @@
             "Title": "profileFeedbackDesc (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackDesc",
+            "LocalizationSet": "sr02d",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11574,7 +11574,7 @@
             "Title": "profileFeedbackPlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackPlaceholder",
+            "LocalizationSet": "sr02e",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11608,7 +11608,7 @@
             "Title": "profileFeedbackSubmit (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackSubmit",
+            "LocalizationSet": "sr02f",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11642,7 +11642,7 @@
             "Title": "profileFeedbackOrderOptional (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackOrderOptional",
+            "LocalizationSet": "sr02g",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11676,7 +11676,7 @@
             "Title": "profileNoOrders (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoOrders",
+            "LocalizationSet": "sr02h",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11710,7 +11710,7 @@
             "Title": "profileNoSurveys (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoSurveys",
+            "LocalizationSet": "sr02i",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11744,7 +11744,7 @@
             "Title": "profileNoFeedback (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoFeedback",
+            "LocalizationSet": "sr02j",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11778,7 +11778,7 @@
             "Title": "heroCta (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-heroCta",
+            "LocalizationSet": "sr02k",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11812,7 +11812,7 @@
             "Title": "contact (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contact",
+            "LocalizationSet": "sr02l",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11846,7 +11846,7 @@
             "Title": "gallery (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-gallery",
+            "LocalizationSet": "sr02m",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11880,7 +11880,7 @@
             "Title": "catalogSearchPlaceholder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogSearchPlaceholder",
+            "LocalizationSet": "sr02n",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11914,7 +11914,7 @@
             "Title": "catalogAllCategories (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogAllCategories",
+            "LocalizationSet": "sr02o",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11948,7 +11948,7 @@
             "Title": "catalogDetails (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogDetails",
+            "LocalizationSet": "sr02p",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -11982,7 +11982,7 @@
             "Title": "catalogSpecifications (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogSpecifications",
+            "LocalizationSet": "sr02q",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12016,7 +12016,7 @@
             "Title": "catalogFaq (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogFaq",
+            "LocalizationSet": "sr02r",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12050,7 +12050,7 @@
             "Title": "catalogOrderButton (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogOrderButton",
+            "LocalizationSet": "sr02s",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12084,7 +12084,7 @@
             "Title": "catalogLoading (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogLoading",
+            "LocalizationSet": "sr02t",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12118,7 +12118,7 @@
             "Title": "catalogEmpty (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogEmpty",
+            "LocalizationSet": "sr02u",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12152,7 +12152,7 @@
             "Title": "yes (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-yes",
+            "LocalizationSet": "sr02v",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12186,7 +12186,7 @@
             "Title": "no (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-no",
+            "LocalizationSet": "sr02w",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12220,7 +12220,7 @@
             "Title": "selectRating (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-selectRating",
+            "LocalizationSet": "sr02x",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12254,7 +12254,7 @@
             "Title": "selectOption (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-selectOption",
+            "LocalizationSet": "sr02y",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12288,7 +12288,7 @@
             "Title": "npsLow (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsLow",
+            "LocalizationSet": "sr02z",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12322,7 +12322,7 @@
             "Title": "npsNeutral (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsNeutral",
+            "LocalizationSet": "sr030",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12356,7 +12356,7 @@
             "Title": "npsHigh (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsHigh",
+            "LocalizationSet": "sr031",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12390,7 +12390,7 @@
             "Title": "npsLegend (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsLegend",
+            "LocalizationSet": "sr032",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12424,7 +12424,7 @@
             "Title": "managementTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementTitle",
+            "LocalizationSet": "sr033",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12458,7 +12458,7 @@
             "Title": "managementOverview (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementOverview",
+            "LocalizationSet": "sr034",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12492,7 +12492,7 @@
             "Title": "managementContent (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementContent",
+            "LocalizationSet": "sr035",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12526,7 +12526,7 @@
             "Title": "managementOrders (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementOrders",
+            "LocalizationSet": "sr036",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12560,7 +12560,7 @@
             "Title": "managementCustomers (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementCustomers",
+            "LocalizationSet": "sr037",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12594,7 +12594,7 @@
             "Title": "managementFeedback (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementFeedback",
+            "LocalizationSet": "sr038",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12628,7 +12628,7 @@
             "Title": "managementSurveys (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveys",
+            "LocalizationSet": "sr039",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12662,7 +12662,7 @@
             "Title": "managementMessages (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementMessages",
+            "LocalizationSet": "sr03a",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12696,7 +12696,7 @@
             "Title": "managementLiveData (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementLiveData",
+            "LocalizationSet": "sr03b",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12730,7 +12730,7 @@
             "Title": "managementLatestOrders (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementLatestOrders",
+            "LocalizationSet": "sr03c",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12764,7 +12764,7 @@
             "Title": "managementDatabaseInfo (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementDatabaseInfo",
+            "LocalizationSet": "sr03d",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12798,7 +12798,7 @@
             "Title": "managementViewAll (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementViewAll",
+            "LocalizationSet": "sr03e",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12832,7 +12832,7 @@
             "Title": "managementSurveyBuilder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyBuilder",
+            "LocalizationSet": "sr03f",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12866,7 +12866,7 @@
             "Title": "managementSurveyBuilderDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyBuilderDescription",
+            "LocalizationSet": "sr03g",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12900,7 +12900,7 @@
             "Title": "managementSurveyResults (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyResults",
+            "LocalizationSet": "sr03h",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12934,7 +12934,7 @@
             "Title": "managementSurveyResultsDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyResultsDescription",
+            "LocalizationSet": "sr03i",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -12968,7 +12968,7 @@
             "Title": "managementSave (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSave",
+            "LocalizationSet": "sr03j",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13002,7 +13002,7 @@
             "Title": "managementStatusCurrent (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementStatusCurrent",
+            "LocalizationSet": "sr03k",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13036,7 +13036,7 @@
             "Title": "managementStatusNext (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementStatusNext",
+            "LocalizationSet": "sr03l",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13070,7 +13070,7 @@
             "Title": "managementCustomerMessage (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementCustomerMessage",
+            "LocalizationSet": "sr03m",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13104,7 +13104,7 @@
             "Title": "managementSubmit (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSubmit",
+            "LocalizationSet": "sr03n",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13138,7 +13138,7 @@
             "Title": "managementNoSurveys (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementNoSurveys",
+            "LocalizationSet": "sr03o",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13172,7 +13172,7 @@
             "Title": "managementNoOrders (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementNoOrders",
+            "LocalizationSet": "sr03p",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13206,7 +13206,7 @@
             "Title": "statusSubmitted (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusSubmitted",
+            "LocalizationSet": "sr03q",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13240,7 +13240,7 @@
             "Title": "statusUnderReview (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusUnderReview",
+            "LocalizationSet": "sr03r",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13274,7 +13274,7 @@
             "Title": "statusApproved (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusApproved",
+            "LocalizationSet": "sr03s",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13308,7 +13308,7 @@
             "Title": "statusPreparing (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusPreparing",
+            "LocalizationSet": "sr03t",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13342,7 +13342,7 @@
             "Title": "statusShipped (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusShipped",
+            "LocalizationSet": "sr03u",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13376,7 +13376,7 @@
             "Title": "statusDelivered (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusDelivered",
+            "LocalizationSet": "sr03v",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13410,7 +13410,7 @@
             "Title": "statusRejected (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusRejected",
+            "LocalizationSet": "sr03w",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13444,7 +13444,7 @@
             "Title": "statusCancelled (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusCancelled",
+            "LocalizationSet": "sr03x",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13478,7 +13478,7 @@
             "Title": "contentTypeHomePage (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHomePage",
+            "LocalizationSet": "sr03y",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13512,7 +13512,7 @@
             "Title": "contentTypeSiteConfiguration (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeSiteConfiguration",
+            "LocalizationSet": "sr03z",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13546,7 +13546,7 @@
             "Title": "contentTypeSiteMenuItem (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeSiteMenuItem",
+            "LocalizationSet": "sr040",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13580,7 +13580,7 @@
             "Title": "contentTypeHeroSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHeroSection",
+            "LocalizationSet": "sr041",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13614,7 +13614,7 @@
             "Title": "fieldHeroSlide (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldHeroSlide",
+            "LocalizationSet": "sr042",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13648,7 +13648,7 @@
             "Title": "contentTypeAboutSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeAboutSection",
+            "LocalizationSet": "sr043",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13682,7 +13682,7 @@
             "Title": "contentTypeServicesSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeServicesSection",
+            "LocalizationSet": "sr044",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13716,7 +13716,7 @@
             "Title": "contentTypeServiceItem (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeServiceItem",
+            "LocalizationSet": "sr045",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13750,7 +13750,7 @@
             "Title": "contentTypeApproachSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeApproachSection",
+            "LocalizationSet": "sr046",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13784,7 +13784,7 @@
             "Title": "contentTypeProductShowcaseSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductShowcaseSection",
+            "LocalizationSet": "sr047",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13818,7 +13818,7 @@
             "Title": "contentTypeGallerySection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeGallerySection",
+            "LocalizationSet": "sr048",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13852,7 +13852,7 @@
             "Title": "contentTypeTestimonialsSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeTestimonialsSection",
+            "LocalizationSet": "sr049",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13886,7 +13886,7 @@
             "Title": "contentTypeContactSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeContactSection",
+            "LocalizationSet": "sr04a",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13920,7 +13920,7 @@
             "Title": "contentTypeCallToActionSection (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeCallToActionSection",
+            "LocalizationSet": "sr04b",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13954,7 +13954,7 @@
             "Title": "contentTypeProductCategory (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductCategory",
+            "LocalizationSet": "sr04c",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -13988,7 +13988,7 @@
             "Title": "contentTypeProduct (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProduct",
+            "LocalizationSet": "sr04d",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14022,7 +14022,7 @@
             "Title": "contentTypeProductSpecification (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductSpecification",
+            "LocalizationSet": "sr04e",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14056,7 +14056,7 @@
             "Title": "contentTypeProductFaq (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductFaq",
+            "LocalizationSet": "sr04f",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14090,7 +14090,7 @@
             "Title": "contentTypeTestimonial (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeTestimonial",
+            "LocalizationSet": "sr04g",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14124,7 +14124,7 @@
             "Title": "contentTypeContactMessage (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeContactMessage",
+            "LocalizationSet": "sr04h",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14158,7 +14158,7 @@
             "Title": "fieldTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTitle",
+            "LocalizationSet": "sr04i",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14192,7 +14192,7 @@
             "Title": "fieldDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldDescription",
+            "LocalizationSet": "sr04j",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14226,7 +14226,7 @@
             "Title": "fieldBody (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldBody",
+            "LocalizationSet": "sr04k",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14260,7 +14260,7 @@
             "Title": "fieldEyebrow (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldEyebrow",
+            "LocalizationSet": "sr04l",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14294,7 +14294,7 @@
             "Title": "fieldDisplayOrder (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldDisplayOrder",
+            "LocalizationSet": "sr04m",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14328,7 +14328,7 @@
             "Title": "fieldImage (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldImage",
+            "LocalizationSet": "sr04n",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14362,7 +14362,7 @@
             "Title": "fieldGallery (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldGallery",
+            "LocalizationSet": "sr04o",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14396,7 +14396,7 @@
             "Title": "fieldImages (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldImages",
+            "LocalizationSet": "sr04p",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14430,7 +14430,7 @@
             "Title": "fieldMedia (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldMedia",
+            "LocalizationSet": "sr04q",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14464,7 +14464,7 @@
             "Title": "fieldPoster (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPoster",
+            "LocalizationSet": "sr04r",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14498,7 +14498,7 @@
             "Title": "fieldMediaType (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldMediaType",
+            "LocalizationSet": "sr04s",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14532,7 +14532,7 @@
             "Title": "fieldTextPosition (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTextPosition",
+            "LocalizationSet": "sr04t",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14566,7 +14566,7 @@
             "Title": "fieldAnimation (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldAnimation",
+            "LocalizationSet": "sr04u",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14600,7 +14600,7 @@
             "Title": "fieldPrimaryButtonLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPrimaryButtonLabel",
+            "LocalizationSet": "sr04v",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14634,7 +14634,7 @@
             "Title": "fieldPrimaryButtonUrl (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPrimaryButtonUrl",
+            "LocalizationSet": "sr04w",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14668,7 +14668,7 @@
             "Title": "fieldSecondaryButtonLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSecondaryButtonLabel",
+            "LocalizationSet": "sr04x",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14702,7 +14702,7 @@
             "Title": "fieldSecondaryButtonUrl (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSecondaryButtonUrl",
+            "LocalizationSet": "sr04y",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14736,7 +14736,7 @@
             "Title": "fieldServices (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldServices",
+            "LocalizationSet": "sr04z",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14770,7 +14770,7 @@
             "Title": "fieldProducts (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldProducts",
+            "LocalizationSet": "sr050",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14804,7 +14804,7 @@
             "Title": "fieldSlides (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSlides",
+            "LocalizationSet": "sr051",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14838,7 +14838,7 @@
             "Title": "fieldTestimonials (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTestimonials",
+            "LocalizationSet": "sr052",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14872,7 +14872,7 @@
             "Title": "fieldEmail (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldEmail",
+            "LocalizationSet": "sr053",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14906,7 +14906,7 @@
             "Title": "fieldPhone (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPhone",
+            "LocalizationSet": "sr054",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14940,7 +14940,7 @@
             "Title": "fieldAddress (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldAddress",
+            "LocalizationSet": "sr055",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -14974,7 +14974,7 @@
             "Title": "fieldRating (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldRating",
+            "LocalizationSet": "sr056",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15008,7 +15008,7 @@
             "Title": "fieldQuote (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldQuote",
+            "LocalizationSet": "sr057",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15042,7 +15042,7 @@
             "Title": "fieldCustomerName (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCustomerName",
+            "LocalizationSet": "sr058",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15076,7 +15076,7 @@
             "Title": "fieldRole (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldRole",
+            "LocalizationSet": "sr059",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15110,7 +15110,7 @@
             "Title": "fieldIcon (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldIcon",
+            "LocalizationSet": "sr05a",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15144,7 +15144,7 @@
             "Title": "fieldSKU (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSKU",
+            "LocalizationSet": "sr05b",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15178,7 +15178,7 @@
             "Title": "fieldUnitPrice (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldUnitPrice",
+            "LocalizationSet": "sr05c",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15212,7 +15212,7 @@
             "Title": "fieldCurrencyCode (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCurrencyCode",
+            "LocalizationSet": "sr05d",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15246,7 +15246,7 @@
             "Title": "fieldStockQuantity (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldStockQuantity",
+            "LocalizationSet": "sr05e",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15280,7 +15280,7 @@
             "Title": "fieldSummary (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSummary",
+            "LocalizationSet": "sr05f",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15314,7 +15314,7 @@
             "Title": "fieldSeoTitle (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSeoTitle",
+            "LocalizationSet": "sr05g",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15348,7 +15348,7 @@
             "Title": "fieldSeoDescription (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSeoDescription",
+            "LocalizationSet": "sr05h",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15382,7 +15382,7 @@
             "Title": "fieldHeaderMenu (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldHeaderMenu",
+            "LocalizationSet": "sr05i",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15416,7 +15416,7 @@
             "Title": "fieldFooterLinks (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFooterLinks",
+            "LocalizationSet": "sr05j",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15450,7 +15450,7 @@
             "Title": "fieldLogo (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldLogo",
+            "LocalizationSet": "sr05k",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15484,7 +15484,7 @@
             "Title": "fieldFavicon (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFavicon",
+            "LocalizationSet": "sr05l",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15518,7 +15518,7 @@
             "Title": "fieldSpecifications (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSpecifications",
+            "LocalizationSet": "sr05m",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15552,7 +15552,7 @@
             "Title": "fieldFaqs (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFaqs",
+            "LocalizationSet": "sr05n",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15586,7 +15586,7 @@
             "Title": "fieldCategory (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCategory",
+            "LocalizationSet": "sr05o",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15620,7 +15620,7 @@
             "Title": "fieldBrandName (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldBrandName",
+            "LocalizationSet": "sr05p",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15654,7 +15654,7 @@
             "Title": "fieldTagline (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTagline",
+            "LocalizationSet": "sr05q",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15688,7 +15688,7 @@
             "Title": "fieldFooterText (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFooterText",
+            "LocalizationSet": "sr05r",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15722,7 +15722,7 @@
             "Title": "fieldExperienceLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldExperienceLabel",
+            "LocalizationSet": "sr05s",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15756,7 +15756,7 @@
             "Title": "fieldExperienceYears (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldExperienceYears",
+            "LocalizationSet": "sr05t",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15790,7 +15790,7 @@
             "Title": "fieldFeature1Title (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature1Title",
+            "LocalizationSet": "sr05u",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15824,7 +15824,7 @@
             "Title": "fieldFeature1Text (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature1Text",
+            "LocalizationSet": "sr05v",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15858,7 +15858,7 @@
             "Title": "fieldFeature2Title (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature2Title",
+            "LocalizationSet": "sr05w",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15892,7 +15892,7 @@
             "Title": "fieldFeature2Text (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature2Text",
+            "LocalizationSet": "sr05x",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15926,7 +15926,7 @@
             "Title": "fieldButtonLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldButtonLabel",
+            "LocalizationSet": "sr05y",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15960,7 +15960,7 @@
             "Title": "fieldButtonUrl (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldButtonUrl",
+            "LocalizationSet": "sr05z",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -15994,7 +15994,7 @@
             "Title": "contentTypeHeroSlide (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHeroSlide",
+            "LocalizationSet": "sr060",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -16028,7 +16028,7 @@
             "Title": "authLanguageLabel (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLanguageLabel",
+            "LocalizationSet": "sr061",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -16062,7 +16062,7 @@
             "Title": "catalogLoadError (en-US)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogLoadError",
+            "LocalizationSet": "sr062",
             "Culture": "en-US"
           },
           "SiteResource": {
@@ -16096,7 +16096,7 @@
             "Title": "send (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-send",
+            "LocalizationSet": "sr000",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16130,7 +16130,7 @@
             "Title": "more (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-more",
+            "LocalizationSet": "sr001",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16164,7 +16164,7 @@
             "Title": "messageSent (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messageSent",
+            "LocalizationSet": "sr002",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16198,7 +16198,7 @@
             "Title": "messageError (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messageError",
+            "LocalizationSet": "sr003",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16232,7 +16232,7 @@
             "Title": "addressLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-addressLabel",
+            "LocalizationSet": "sr004",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16266,7 +16266,7 @@
             "Title": "phoneLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-phoneLabel",
+            "LocalizationSet": "sr005",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16300,7 +16300,7 @@
             "Title": "emailLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-emailLabel",
+            "LocalizationSet": "sr006",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16334,7 +16334,7 @@
             "Title": "namePlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-namePlaceholder",
+            "LocalizationSet": "sr007",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16368,7 +16368,7 @@
             "Title": "emailPlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-emailPlaceholder",
+            "LocalizationSet": "sr008",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16402,7 +16402,7 @@
             "Title": "phonePlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-phonePlaceholder",
+            "LocalizationSet": "sr009",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16436,7 +16436,7 @@
             "Title": "subjectPlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-subjectPlaceholder",
+            "LocalizationSet": "sr00a",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16470,7 +16470,7 @@
             "Title": "messagePlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-messagePlaceholder",
+            "LocalizationSet": "sr00b",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16504,7 +16504,7 @@
             "Title": "loginLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-loginLabel",
+            "LocalizationSet": "sr00c",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16538,7 +16538,7 @@
             "Title": "ordersLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersLabel",
+            "LocalizationSet": "sr00d",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16572,7 +16572,7 @@
             "Title": "quickLinksLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-quickLinksLabel",
+            "LocalizationSet": "sr00e",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16606,7 +16606,7 @@
             "Title": "customerAccessLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-customerAccessLabel",
+            "LocalizationSet": "sr00f",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16640,7 +16640,7 @@
             "Title": "adminLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-adminLabel",
+            "LocalizationSet": "sr00g",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16674,7 +16674,7 @@
             "Title": "accountLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-accountLabel",
+            "LocalizationSet": "sr00h",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16708,7 +16708,7 @@
             "Title": "orderHistoryLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-orderHistoryLabel",
+            "LocalizationSet": "sr00i",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16742,7 +16742,7 @@
             "Title": "productDetailsLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-productDetailsLabel",
+            "LocalizationSet": "sr00j",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16776,7 +16776,7 @@
             "Title": "footerManagementLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-footerManagementLabel",
+            "LocalizationSet": "sr00k",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16810,7 +16810,7 @@
             "Title": "backToTopLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-backToTopLabel",
+            "LocalizationSet": "sr00l",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16844,7 +16844,7 @@
             "Title": "menuLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-menuLabel",
+            "LocalizationSet": "sr00m",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16878,7 +16878,7 @@
             "Title": "productsEmpty (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-productsEmpty",
+            "LocalizationSet": "sr00n",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16912,7 +16912,7 @@
             "Title": "testimonialsEmpty (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-testimonialsEmpty",
+            "LocalizationSet": "sr00o",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16946,7 +16946,7 @@
             "Title": "profileAddress (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileAddress",
+            "LocalizationSet": "sr00p",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -16980,7 +16980,7 @@
             "Title": "authWelcomeEyebrow (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authWelcomeEyebrow",
+            "LocalizationSet": "sr00q",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17014,7 +17014,7 @@
             "Title": "authLoginTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginTitle",
+            "LocalizationSet": "sr00r",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17048,7 +17048,7 @@
             "Title": "authLoginDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginDescription",
+            "LocalizationSet": "sr00s",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17082,7 +17082,7 @@
             "Title": "authIdentifierLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authIdentifierLabel",
+            "LocalizationSet": "sr00t",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17116,7 +17116,7 @@
             "Title": "authPasswordLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPasswordLabel",
+            "LocalizationSet": "sr00u",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17150,7 +17150,7 @@
             "Title": "authIdentifierPlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authIdentifierPlaceholder",
+            "LocalizationSet": "sr00v",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17184,7 +17184,7 @@
             "Title": "authRememberLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRememberLabel",
+            "LocalizationSet": "sr00w",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17218,7 +17218,7 @@
             "Title": "authLoginButton (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoginButton",
+            "LocalizationSet": "sr00x",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17252,7 +17252,7 @@
             "Title": "authLoggingIn (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLoggingIn",
+            "LocalizationSet": "sr00y",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17286,7 +17286,7 @@
             "Title": "authRegisterLink (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterLink",
+            "LocalizationSet": "sr00z",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17320,7 +17320,7 @@
             "Title": "authChangePasswordLink (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangePasswordLink",
+            "LocalizationSet": "sr010",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17354,7 +17354,7 @@
             "Title": "authOrchardNote (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authOrchardNote",
+            "LocalizationSet": "sr011",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17388,7 +17388,7 @@
             "Title": "authRegisterTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterTitle",
+            "LocalizationSet": "sr012",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17422,7 +17422,7 @@
             "Title": "authRegisterDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterDescription",
+            "LocalizationSet": "sr013",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17456,7 +17456,7 @@
             "Title": "authDisplayNameLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authDisplayNameLabel",
+            "LocalizationSet": "sr014",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17490,7 +17490,7 @@
             "Title": "authUsernameLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authUsernameLabel",
+            "LocalizationSet": "sr015",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17524,7 +17524,7 @@
             "Title": "authPhoneLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPhoneLabel",
+            "LocalizationSet": "sr016",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17558,7 +17558,7 @@
             "Title": "authEmailLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authEmailLabel",
+            "LocalizationSet": "sr017",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17592,7 +17592,7 @@
             "Title": "authPasswordMinLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authPasswordMinLabel",
+            "LocalizationSet": "sr018",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17626,7 +17626,7 @@
             "Title": "authRegisterButton (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegisterButton",
+            "LocalizationSet": "sr019",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17660,7 +17660,7 @@
             "Title": "authRegistering (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authRegistering",
+            "LocalizationSet": "sr01a",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17694,7 +17694,7 @@
             "Title": "authAlreadyRegistered (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authAlreadyRegistered",
+            "LocalizationSet": "sr01b",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17728,7 +17728,7 @@
             "Title": "authChangeTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangeTitle",
+            "LocalizationSet": "sr01c",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17762,7 +17762,7 @@
             "Title": "authChangeDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authChangeDescription",
+            "LocalizationSet": "sr01d",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17796,7 +17796,7 @@
             "Title": "authCurrentPasswordLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authCurrentPasswordLabel",
+            "LocalizationSet": "sr01e",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17830,7 +17830,7 @@
             "Title": "authNewPasswordLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authNewPasswordLabel",
+            "LocalizationSet": "sr01f",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17864,7 +17864,7 @@
             "Title": "authConfirmPasswordLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authConfirmPasswordLabel",
+            "LocalizationSet": "sr01g",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17898,7 +17898,7 @@
             "Title": "authSavePassword (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authSavePassword",
+            "LocalizationSet": "sr01h",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17932,7 +17932,7 @@
             "Title": "authSaving (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authSaving",
+            "LocalizationSet": "sr01i",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -17966,7 +17966,7 @@
             "Title": "authBackProfile (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authBackProfile",
+            "LocalizationSet": "sr01j",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18000,7 +18000,7 @@
             "Title": "ordersEyebrow (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersEyebrow",
+            "LocalizationSet": "sr01k",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18034,7 +18034,7 @@
             "Title": "ordersTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersTitle",
+            "LocalizationSet": "sr01l",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18068,7 +18068,7 @@
             "Title": "ordersDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersDescription",
+            "LocalizationSet": "sr01m",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18102,7 +18102,7 @@
             "Title": "ordersAccountLink (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersAccountLink",
+            "LocalizationSet": "sr01n",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18136,7 +18136,7 @@
             "Title": "ordersLoadingProducts (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersLoadingProducts",
+            "LocalizationSet": "sr01o",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18170,7 +18170,7 @@
             "Title": "ordersQuantity (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersQuantity",
+            "LocalizationSet": "sr01p",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18204,7 +18204,7 @@
             "Title": "ordersNote (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersNote",
+            "LocalizationSet": "sr01q",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18238,7 +18238,7 @@
             "Title": "ordersCaptchaHint (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaHint",
+            "LocalizationSet": "sr01r",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18272,7 +18272,7 @@
             "Title": "ordersCaptchaRefresh (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaRefresh",
+            "LocalizationSet": "sr01s",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18306,7 +18306,7 @@
             "Title": "ordersCaptchaAnswerPlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersCaptchaAnswerPlaceholder",
+            "LocalizationSet": "sr01t",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18340,7 +18340,7 @@
             "Title": "ordersSubmit (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSubmit",
+            "LocalizationSet": "sr01u",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18374,7 +18374,7 @@
             "Title": "ordersSubmitting (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSubmitting",
+            "LocalizationSet": "sr01v",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18408,7 +18408,7 @@
             "Title": "ordersSelectAtLeastOne (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersSelectAtLeastOne",
+            "LocalizationSet": "sr01w",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18442,7 +18442,7 @@
             "Title": "ordersWaitMessage (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-ordersWaitMessage",
+            "LocalizationSet": "sr01x",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18476,7 +18476,7 @@
             "Title": "profileEyebrow (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileEyebrow",
+            "LocalizationSet": "sr01y",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18510,7 +18510,7 @@
             "Title": "profileTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileTitle",
+            "LocalizationSet": "sr01z",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18544,7 +18544,7 @@
             "Title": "profileDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileDescription",
+            "LocalizationSet": "sr020",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18578,7 +18578,7 @@
             "Title": "profileChangePassword (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileChangePassword",
+            "LocalizationSet": "sr021",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18612,7 +18612,7 @@
             "Title": "profileNewOrder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNewOrder",
+            "LocalizationSet": "sr022",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18646,7 +18646,7 @@
             "Title": "profileCustomerInfo (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileCustomerInfo",
+            "LocalizationSet": "sr023",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18680,7 +18680,7 @@
             "Title": "profileName (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileName",
+            "LocalizationSet": "sr024",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18714,7 +18714,7 @@
             "Title": "profileEmail (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileEmail",
+            "LocalizationSet": "sr025",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18748,7 +18748,7 @@
             "Title": "profilePhone (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profilePhone",
+            "LocalizationSet": "sr026",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18782,7 +18782,7 @@
             "Title": "profileSave (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSave",
+            "LocalizationSet": "sr027",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18816,7 +18816,7 @@
             "Title": "profileOrderHistory (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileOrderHistory",
+            "LocalizationSet": "sr028",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18850,7 +18850,7 @@
             "Title": "profileOrderHistoryDesc (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileOrderHistoryDesc",
+            "LocalizationSet": "sr029",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18884,7 +18884,7 @@
             "Title": "profileSurveyTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSurveyTitle",
+            "LocalizationSet": "sr02a",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18918,7 +18918,7 @@
             "Title": "profileSurveyDesc (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileSurveyDesc",
+            "LocalizationSet": "sr02b",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18952,7 +18952,7 @@
             "Title": "profileFeedbackTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackTitle",
+            "LocalizationSet": "sr02c",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -18986,7 +18986,7 @@
             "Title": "profileFeedbackDesc (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackDesc",
+            "LocalizationSet": "sr02d",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19020,7 +19020,7 @@
             "Title": "profileFeedbackPlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackPlaceholder",
+            "LocalizationSet": "sr02e",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19054,7 +19054,7 @@
             "Title": "profileFeedbackSubmit (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackSubmit",
+            "LocalizationSet": "sr02f",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19088,7 +19088,7 @@
             "Title": "profileFeedbackOrderOptional (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileFeedbackOrderOptional",
+            "LocalizationSet": "sr02g",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19122,7 +19122,7 @@
             "Title": "profileNoOrders (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoOrders",
+            "LocalizationSet": "sr02h",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19156,7 +19156,7 @@
             "Title": "profileNoSurveys (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoSurveys",
+            "LocalizationSet": "sr02i",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19190,7 +19190,7 @@
             "Title": "profileNoFeedback (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-profileNoFeedback",
+            "LocalizationSet": "sr02j",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19224,7 +19224,7 @@
             "Title": "heroCta (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-heroCta",
+            "LocalizationSet": "sr02k",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19258,7 +19258,7 @@
             "Title": "contact (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contact",
+            "LocalizationSet": "sr02l",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19292,7 +19292,7 @@
             "Title": "gallery (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-gallery",
+            "LocalizationSet": "sr02m",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19326,7 +19326,7 @@
             "Title": "catalogSearchPlaceholder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogSearchPlaceholder",
+            "LocalizationSet": "sr02n",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19360,7 +19360,7 @@
             "Title": "catalogAllCategories (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogAllCategories",
+            "LocalizationSet": "sr02o",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19394,7 +19394,7 @@
             "Title": "catalogDetails (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogDetails",
+            "LocalizationSet": "sr02p",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19428,7 +19428,7 @@
             "Title": "catalogSpecifications (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogSpecifications",
+            "LocalizationSet": "sr02q",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19462,7 +19462,7 @@
             "Title": "catalogFaq (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogFaq",
+            "LocalizationSet": "sr02r",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19496,7 +19496,7 @@
             "Title": "catalogOrderButton (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogOrderButton",
+            "LocalizationSet": "sr02s",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19530,7 +19530,7 @@
             "Title": "catalogLoading (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogLoading",
+            "LocalizationSet": "sr02t",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19564,7 +19564,7 @@
             "Title": "catalogEmpty (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogEmpty",
+            "LocalizationSet": "sr02u",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19598,7 +19598,7 @@
             "Title": "yes (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-yes",
+            "LocalizationSet": "sr02v",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19632,7 +19632,7 @@
             "Title": "no (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-no",
+            "LocalizationSet": "sr02w",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19666,7 +19666,7 @@
             "Title": "selectRating (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-selectRating",
+            "LocalizationSet": "sr02x",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19700,7 +19700,7 @@
             "Title": "selectOption (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-selectOption",
+            "LocalizationSet": "sr02y",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19734,7 +19734,7 @@
             "Title": "npsLow (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsLow",
+            "LocalizationSet": "sr02z",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19768,7 +19768,7 @@
             "Title": "npsNeutral (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsNeutral",
+            "LocalizationSet": "sr030",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19802,7 +19802,7 @@
             "Title": "npsHigh (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsHigh",
+            "LocalizationSet": "sr031",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19836,7 +19836,7 @@
             "Title": "npsLegend (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-npsLegend",
+            "LocalizationSet": "sr032",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19870,7 +19870,7 @@
             "Title": "managementTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementTitle",
+            "LocalizationSet": "sr033",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19904,7 +19904,7 @@
             "Title": "managementOverview (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementOverview",
+            "LocalizationSet": "sr034",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19938,7 +19938,7 @@
             "Title": "managementContent (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementContent",
+            "LocalizationSet": "sr035",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -19972,7 +19972,7 @@
             "Title": "managementOrders (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementOrders",
+            "LocalizationSet": "sr036",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20006,7 +20006,7 @@
             "Title": "managementCustomers (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementCustomers",
+            "LocalizationSet": "sr037",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20040,7 +20040,7 @@
             "Title": "managementFeedback (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementFeedback",
+            "LocalizationSet": "sr038",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20074,7 +20074,7 @@
             "Title": "managementSurveys (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveys",
+            "LocalizationSet": "sr039",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20108,7 +20108,7 @@
             "Title": "managementMessages (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementMessages",
+            "LocalizationSet": "sr03a",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20142,7 +20142,7 @@
             "Title": "managementLiveData (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementLiveData",
+            "LocalizationSet": "sr03b",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20176,7 +20176,7 @@
             "Title": "managementLatestOrders (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementLatestOrders",
+            "LocalizationSet": "sr03c",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20210,7 +20210,7 @@
             "Title": "managementDatabaseInfo (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementDatabaseInfo",
+            "LocalizationSet": "sr03d",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20244,7 +20244,7 @@
             "Title": "managementViewAll (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementViewAll",
+            "LocalizationSet": "sr03e",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20278,7 +20278,7 @@
             "Title": "managementSurveyBuilder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyBuilder",
+            "LocalizationSet": "sr03f",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20312,7 +20312,7 @@
             "Title": "managementSurveyBuilderDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyBuilderDescription",
+            "LocalizationSet": "sr03g",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20346,7 +20346,7 @@
             "Title": "managementSurveyResults (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyResults",
+            "LocalizationSet": "sr03h",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20380,7 +20380,7 @@
             "Title": "managementSurveyResultsDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSurveyResultsDescription",
+            "LocalizationSet": "sr03i",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20414,7 +20414,7 @@
             "Title": "managementSave (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSave",
+            "LocalizationSet": "sr03j",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20448,7 +20448,7 @@
             "Title": "managementStatusCurrent (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementStatusCurrent",
+            "LocalizationSet": "sr03k",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20482,7 +20482,7 @@
             "Title": "managementStatusNext (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementStatusNext",
+            "LocalizationSet": "sr03l",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20516,7 +20516,7 @@
             "Title": "managementCustomerMessage (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementCustomerMessage",
+            "LocalizationSet": "sr03m",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20550,7 +20550,7 @@
             "Title": "managementSubmit (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementSubmit",
+            "LocalizationSet": "sr03n",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20584,7 +20584,7 @@
             "Title": "managementNoSurveys (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementNoSurveys",
+            "LocalizationSet": "sr03o",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20618,7 +20618,7 @@
             "Title": "managementNoOrders (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-managementNoOrders",
+            "LocalizationSet": "sr03p",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20652,7 +20652,7 @@
             "Title": "statusSubmitted (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusSubmitted",
+            "LocalizationSet": "sr03q",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20686,7 +20686,7 @@
             "Title": "statusUnderReview (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusUnderReview",
+            "LocalizationSet": "sr03r",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20720,7 +20720,7 @@
             "Title": "statusApproved (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusApproved",
+            "LocalizationSet": "sr03s",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20754,7 +20754,7 @@
             "Title": "statusPreparing (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusPreparing",
+            "LocalizationSet": "sr03t",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20788,7 +20788,7 @@
             "Title": "statusShipped (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusShipped",
+            "LocalizationSet": "sr03u",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20822,7 +20822,7 @@
             "Title": "statusDelivered (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusDelivered",
+            "LocalizationSet": "sr03v",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20856,7 +20856,7 @@
             "Title": "statusRejected (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusRejected",
+            "LocalizationSet": "sr03w",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20890,7 +20890,7 @@
             "Title": "statusCancelled (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-statusCancelled",
+            "LocalizationSet": "sr03x",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20924,7 +20924,7 @@
             "Title": "contentTypeHomePage (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHomePage",
+            "LocalizationSet": "sr03y",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20958,7 +20958,7 @@
             "Title": "contentTypeSiteConfiguration (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeSiteConfiguration",
+            "LocalizationSet": "sr03z",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -20992,7 +20992,7 @@
             "Title": "contentTypeSiteMenuItem (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeSiteMenuItem",
+            "LocalizationSet": "sr040",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21026,7 +21026,7 @@
             "Title": "contentTypeHeroSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHeroSection",
+            "LocalizationSet": "sr041",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21060,7 +21060,7 @@
             "Title": "fieldHeroSlide (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldHeroSlide",
+            "LocalizationSet": "sr042",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21094,7 +21094,7 @@
             "Title": "contentTypeAboutSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeAboutSection",
+            "LocalizationSet": "sr043",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21128,7 +21128,7 @@
             "Title": "contentTypeServicesSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeServicesSection",
+            "LocalizationSet": "sr044",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21162,7 +21162,7 @@
             "Title": "contentTypeServiceItem (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeServiceItem",
+            "LocalizationSet": "sr045",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21196,7 +21196,7 @@
             "Title": "contentTypeApproachSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeApproachSection",
+            "LocalizationSet": "sr046",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21230,7 +21230,7 @@
             "Title": "contentTypeProductShowcaseSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductShowcaseSection",
+            "LocalizationSet": "sr047",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21264,7 +21264,7 @@
             "Title": "contentTypeGallerySection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeGallerySection",
+            "LocalizationSet": "sr048",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21298,7 +21298,7 @@
             "Title": "contentTypeTestimonialsSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeTestimonialsSection",
+            "LocalizationSet": "sr049",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21332,7 +21332,7 @@
             "Title": "contentTypeContactSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeContactSection",
+            "LocalizationSet": "sr04a",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21366,7 +21366,7 @@
             "Title": "contentTypeCallToActionSection (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeCallToActionSection",
+            "LocalizationSet": "sr04b",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21400,7 +21400,7 @@
             "Title": "contentTypeProductCategory (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductCategory",
+            "LocalizationSet": "sr04c",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21434,7 +21434,7 @@
             "Title": "contentTypeProduct (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProduct",
+            "LocalizationSet": "sr04d",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21468,7 +21468,7 @@
             "Title": "contentTypeProductSpecification (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductSpecification",
+            "LocalizationSet": "sr04e",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21502,7 +21502,7 @@
             "Title": "contentTypeProductFaq (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeProductFaq",
+            "LocalizationSet": "sr04f",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21536,7 +21536,7 @@
             "Title": "contentTypeTestimonial (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeTestimonial",
+            "LocalizationSet": "sr04g",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21570,7 +21570,7 @@
             "Title": "contentTypeContactMessage (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeContactMessage",
+            "LocalizationSet": "sr04h",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21604,7 +21604,7 @@
             "Title": "fieldTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTitle",
+            "LocalizationSet": "sr04i",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21638,7 +21638,7 @@
             "Title": "fieldDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldDescription",
+            "LocalizationSet": "sr04j",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21672,7 +21672,7 @@
             "Title": "fieldBody (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldBody",
+            "LocalizationSet": "sr04k",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21706,7 +21706,7 @@
             "Title": "fieldEyebrow (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldEyebrow",
+            "LocalizationSet": "sr04l",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21740,7 +21740,7 @@
             "Title": "fieldDisplayOrder (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldDisplayOrder",
+            "LocalizationSet": "sr04m",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21774,7 +21774,7 @@
             "Title": "fieldImage (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldImage",
+            "LocalizationSet": "sr04n",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21808,7 +21808,7 @@
             "Title": "fieldGallery (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldGallery",
+            "LocalizationSet": "sr04o",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21842,7 +21842,7 @@
             "Title": "fieldImages (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldImages",
+            "LocalizationSet": "sr04p",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21876,7 +21876,7 @@
             "Title": "fieldMedia (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldMedia",
+            "LocalizationSet": "sr04q",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21910,7 +21910,7 @@
             "Title": "fieldPoster (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPoster",
+            "LocalizationSet": "sr04r",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21944,7 +21944,7 @@
             "Title": "fieldMediaType (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldMediaType",
+            "LocalizationSet": "sr04s",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -21978,7 +21978,7 @@
             "Title": "fieldTextPosition (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTextPosition",
+            "LocalizationSet": "sr04t",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22012,7 +22012,7 @@
             "Title": "fieldAnimation (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldAnimation",
+            "LocalizationSet": "sr04u",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22046,7 +22046,7 @@
             "Title": "fieldPrimaryButtonLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPrimaryButtonLabel",
+            "LocalizationSet": "sr04v",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22080,7 +22080,7 @@
             "Title": "fieldPrimaryButtonUrl (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPrimaryButtonUrl",
+            "LocalizationSet": "sr04w",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22114,7 +22114,7 @@
             "Title": "fieldSecondaryButtonLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSecondaryButtonLabel",
+            "LocalizationSet": "sr04x",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22148,7 +22148,7 @@
             "Title": "fieldSecondaryButtonUrl (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSecondaryButtonUrl",
+            "LocalizationSet": "sr04y",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22182,7 +22182,7 @@
             "Title": "fieldServices (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldServices",
+            "LocalizationSet": "sr04z",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22216,7 +22216,7 @@
             "Title": "fieldProducts (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldProducts",
+            "LocalizationSet": "sr050",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22250,7 +22250,7 @@
             "Title": "fieldSlides (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSlides",
+            "LocalizationSet": "sr051",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22284,7 +22284,7 @@
             "Title": "fieldTestimonials (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTestimonials",
+            "LocalizationSet": "sr052",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22318,7 +22318,7 @@
             "Title": "fieldEmail (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldEmail",
+            "LocalizationSet": "sr053",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22352,7 +22352,7 @@
             "Title": "fieldPhone (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldPhone",
+            "LocalizationSet": "sr054",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22386,7 +22386,7 @@
             "Title": "fieldAddress (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldAddress",
+            "LocalizationSet": "sr055",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22420,7 +22420,7 @@
             "Title": "fieldRating (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldRating",
+            "LocalizationSet": "sr056",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22454,7 +22454,7 @@
             "Title": "fieldQuote (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldQuote",
+            "LocalizationSet": "sr057",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22488,7 +22488,7 @@
             "Title": "fieldCustomerName (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCustomerName",
+            "LocalizationSet": "sr058",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22522,7 +22522,7 @@
             "Title": "fieldRole (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldRole",
+            "LocalizationSet": "sr059",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22556,7 +22556,7 @@
             "Title": "fieldIcon (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldIcon",
+            "LocalizationSet": "sr05a",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22590,7 +22590,7 @@
             "Title": "fieldSKU (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSKU",
+            "LocalizationSet": "sr05b",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22624,7 +22624,7 @@
             "Title": "fieldUnitPrice (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldUnitPrice",
+            "LocalizationSet": "sr05c",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22658,7 +22658,7 @@
             "Title": "fieldCurrencyCode (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCurrencyCode",
+            "LocalizationSet": "sr05d",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22692,7 +22692,7 @@
             "Title": "fieldStockQuantity (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldStockQuantity",
+            "LocalizationSet": "sr05e",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22726,7 +22726,7 @@
             "Title": "fieldSummary (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSummary",
+            "LocalizationSet": "sr05f",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22760,7 +22760,7 @@
             "Title": "fieldSeoTitle (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSeoTitle",
+            "LocalizationSet": "sr05g",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22794,7 +22794,7 @@
             "Title": "fieldSeoDescription (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSeoDescription",
+            "LocalizationSet": "sr05h",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22828,7 +22828,7 @@
             "Title": "fieldHeaderMenu (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldHeaderMenu",
+            "LocalizationSet": "sr05i",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22862,7 +22862,7 @@
             "Title": "fieldFooterLinks (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFooterLinks",
+            "LocalizationSet": "sr05j",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22896,7 +22896,7 @@
             "Title": "fieldLogo (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldLogo",
+            "LocalizationSet": "sr05k",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22930,7 +22930,7 @@
             "Title": "fieldFavicon (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFavicon",
+            "LocalizationSet": "sr05l",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22964,7 +22964,7 @@
             "Title": "fieldSpecifications (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldSpecifications",
+            "LocalizationSet": "sr05m",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -22998,7 +22998,7 @@
             "Title": "fieldFaqs (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFaqs",
+            "LocalizationSet": "sr05n",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23032,7 +23032,7 @@
             "Title": "fieldCategory (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldCategory",
+            "LocalizationSet": "sr05o",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23066,7 +23066,7 @@
             "Title": "fieldBrandName (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldBrandName",
+            "LocalizationSet": "sr05p",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23100,7 +23100,7 @@
             "Title": "fieldTagline (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldTagline",
+            "LocalizationSet": "sr05q",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23134,7 +23134,7 @@
             "Title": "fieldFooterText (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFooterText",
+            "LocalizationSet": "sr05r",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23168,7 +23168,7 @@
             "Title": "fieldExperienceLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldExperienceLabel",
+            "LocalizationSet": "sr05s",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23202,7 +23202,7 @@
             "Title": "fieldExperienceYears (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldExperienceYears",
+            "LocalizationSet": "sr05t",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23236,7 +23236,7 @@
             "Title": "fieldFeature1Title (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature1Title",
+            "LocalizationSet": "sr05u",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23270,7 +23270,7 @@
             "Title": "fieldFeature1Text (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature1Text",
+            "LocalizationSet": "sr05v",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23304,7 +23304,7 @@
             "Title": "fieldFeature2Title (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature2Title",
+            "LocalizationSet": "sr05w",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23338,7 +23338,7 @@
             "Title": "fieldFeature2Text (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldFeature2Text",
+            "LocalizationSet": "sr05x",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23372,7 +23372,7 @@
             "Title": "fieldButtonLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldButtonLabel",
+            "LocalizationSet": "sr05y",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23406,7 +23406,7 @@
             "Title": "fieldButtonUrl (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-fieldButtonUrl",
+            "LocalizationSet": "sr05z",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23440,7 +23440,7 @@
             "Title": "contentTypeHeroSlide (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-contentTypeHeroSlide",
+            "LocalizationSet": "sr060",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23474,7 +23474,7 @@
             "Title": "authLanguageLabel (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-authLanguageLabel",
+            "LocalizationSet": "sr061",
             "Culture": "ar-SA"
           },
           "SiteResource": {
@@ -23508,7 +23508,7 @@
             "Title": "catalogLoadError (ar-SA)"
           },
           "LocalizationPart": {
-            "LocalizationSet": "site-resource-catalogLoadError",
+            "LocalizationSet": "sr062",
             "Culture": "ar-SA"
           },
           "SiteResource": {
