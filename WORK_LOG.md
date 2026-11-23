@@ -229,3 +229,15 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Scope: inspect server culture metadata, remove the frontend's fixed culture list/default culture assumptions, reuse one server-driven culture selector across homepage/auth/catalog, align the catalog header control with the homepage styling, and remove user-visible fixed catalog error text.
 - Preserve OrchardCore as the authority for supported cultures and culture switching; do not add frontend-owned language configuration or editorial data.
 - No live Tenant, CRUD, Recipe, SQL, or browser tests will be run by the assistant.
+
+## Dynamic culture selector and catalog header correction — implemented 2026-11-23
+- Added a shared `CultureSelector` component. It obtains its options from the server-provided `supportedCultures`, displays culture names through `Intl.DisplayNames`, and delegates validation, persistence, and navigation to OrchardCore's `RedirectToLocalizedContent` endpoint.
+- Replaced the fixed `fa`/`en`/`ar` option array and narrowed culture prop in the legacy auth selector; the old component path now re-exports the shared implementation for compatibility.
+- Login and registration now pass the resolved BCP 47 culture tag and supported-culture list from `loadSiteContent`; no hard-coded language options or Persian language fallback remain in those selector calls.
+- Homepage now uses the same shared selector as auth/catalog. Its culture, supported cultures, and text direction are validated from `/api/site/culture`; removed the hard-coded `fa-IR` initial culture fallback.
+- `/api/site/culture` now returns server-derived `direction` using the resolved .NET `CultureInfo`, alongside culture/defaultCulture/supportedCultures.
+- `SiteContent` now carries `cultureTag`, `direction`, and `supportedCultures`; `loadSiteContent` requires the server culture endpoint, validates the resolved culture against the server's supported list, and applies server-provided direction.
+- Reworked the catalog header to use the shared selector and homepage header styling. Removed its independent three-language cycling logic, hard-coded Persian request error, and decorative no-image product fallback. Catalog load error is now supplied by the localized resource dictionaries.
+- Added `catalogLoadError` to fa-IR, en-US, and ar-SA UI resources. Added `navHome` to the shared site-content resource key list.
+- Automated CI and runtime verification have not yet been observed for this change. No browser test, Tenant operation, Recipe import, SQL operation, or CRUD was run by the assistant.
+
