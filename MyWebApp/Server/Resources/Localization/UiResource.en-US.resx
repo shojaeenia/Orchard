@@ -99,4 +99,12 @@
   <data name="heroCta" xml:space="preserve"><value>View products</value></data>
   <data name="contact" xml:space="preserve"><value>Contact</value></data>
   <data name="gallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="catalogSearchPlaceholder" xml:space="preserve"><value>Search products...</value></data>
+  <data name="catalogAllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="catalogDetails" xml:space="preserve"><value>View details</value></data>
+  <data name="catalogSpecifications" xml:space="preserve"><value>Specifications</value></data>
+  <data name="catalogFaq" xml:space="preserve"><value>Frequently asked questions</value></data>
+  <data name="catalogOrderButton" xml:space="preserve"><value>Request / place an order</value></data>
+  <data name="catalogLoading" xml:space="preserve"><value>Loading products...</value></data>
+  <data name="catalogEmpty" xml:space="preserve"><value>No products match your search.</value></data>
 </root>
