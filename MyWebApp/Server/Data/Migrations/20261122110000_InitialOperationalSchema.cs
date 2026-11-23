@@ -25,6 +25,7 @@ public sealed class InitialOperationalSchema : Migration
             CREATE TABLE dbo.Orders (
                 Id bigint IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
                 OrderNumber nvarchar(40) NOT NULL,
+                Culture nvarchar(35) NOT NULL,
                 CustomerProfileId int NOT NULL,
                 Status nvarchar(32) NOT NULL,
                 CustomerNote nvarchar(max) NULL,
