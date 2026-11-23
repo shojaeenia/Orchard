@@ -61,7 +61,7 @@ public static class OrchardContentManagementEndpoints
 
             var items = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == contentType && x.Latest)
-                .Take(MaxItemsPerType)
+                .Take(contentType == "SiteResource" ? 1000 : MaxItemsPerType)
                 .ListAsync();
 
             return Results.Ok(new
