@@ -200,3 +200,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Added the localized `authLanguageLabel` UI resource for `fa-IR`, `en-US`, and `ar-SA`, and styled the shared selector.
 - The selected culture remains in the culture cookie while navigating between login and registration. Identity endpoints and request payloads are unchanged.
 - Source changes are committed on `phase-2/implementation-ci`. CI/build and browser behavior have not yet been verified; no live login/register test is claimed.
+
+
+## Follow-up: Auth culture persistence and product index route — Started 2026-11-23
+- User reports that choosing a language on login/register returns to the default culture. Investigate the culture cookie write/read path and request-localization middleware before changing behavior.
+- User asks where default data is configured; identify exact Recipe/resource/configuration files from the active branch.
+- User's third point contains only the path `products/index.html` with no description. Inspect the route source, but do not guess the reported defect; ask for the observed behavior if it is not clear from source.
+- No live browser, Tenant, Recipe import, or SQL tests are performed in this workstream.
