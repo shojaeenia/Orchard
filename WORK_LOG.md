@@ -302,7 +302,9 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 
 
 ### Final verification snapshot — 2026-11-23
-- Latest full application CI candidate run `45131947438` on code head `5c49f8d8eac660fc9bf448acb17ce01cf38fc385` passed Recipe validation, TypeScript validation, Next static build, static asset staging, .NET restore/build, and ASP.NET publish. Idempotent EF migration-script generation was still in progress at the time of this update.
+- Latest full application CI candidate run `45131947438` on code head `5c49f8d8eac660fc9bf448acb17ce01cf38fc385` passed Recipe validation, TypeScript validation, Next static build, static asset staging, .NET restore/build, and ASP.NET publish. The run has since completed successfully, including EF CLI setup, idempotent migration-script generation, and publish-output verification.
 - The subsequent Recipe metadata-only commit `83d6cf1f1d987318d2a06d32caa373180e29f8ed` clarifies that the existing fa-named sample Recipe also seeds the three complete UI resource dictionaries; the resource validator had already passed on the same Recipe data structure.
 - Resource management loads up to 1,000 SiteResource items (all 657 seeded entries) while preserving the existing 200-item limit for other Content Types.
 - No live Tenant import, Orchard CRUD, SQL operation, or browser test has been performed. PR #2 remains open and unmerged pending CI completion and owner verification.
+
+- Final recipe-metadata commit `83d6cf1` has also passed Recipe validation, TypeScript validation, Next static build, and static asset staging in CI run `45132150213`; its .NET restore/build/publish pipeline is still running. The complete green run `45131947438` covers the identical application code and all 686 content records before the metadata-only Recipe description/version update.
