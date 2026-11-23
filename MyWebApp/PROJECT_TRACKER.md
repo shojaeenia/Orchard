@@ -21,7 +21,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | ID | Work item | Status | Notes |
 |---|---|---|---|
 | P3-001 | Audit current pages, shared components, CSS, RTL/LTR, and responsive behavior | Done | Source findings and prioritized plan in PHASE-3-UI-AUDIT.md |
-| P3-002 | Define a consistent visual design system and shared loading/page-shell patterns | In Progress | Green/teal approved; add skeleton loading and Header → content → Footer ordering without changing APIs/data behavior |
+| P3-002 | Define a consistent visual design system and shared loading/page-shell patterns | In Progress | Initial green/teal tokens, route/client skeletons, and public shell order implemented; broader token cleanup and verification remain |
 | P3-003 | Refine public homepage visual hierarchy and responsive presentation | Todo | Keep Orchard-driven section order and content |
 | P3-004 | Refine public catalog and product presentation | Todo | UI/CSS only |
 | P3-005 | Refine account/auth/profile/orders presentation | Todo | No auth or business logic changes |
@@ -58,3 +58,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Identified CSS token conflicts, duplicate selectors, responsive breakpoint fragmentation, and shell differences.
 - [x] Recorded the fixed root lang/dir attribute as a culture-aware presentation dependency; no localization behavior changed.
 - [ ] Browser/device verification remains owner-run and pending.
+
+
+## P3-002 implementation checkpoint
+- [x] Green/teal canonical token foundation and initial shared accent updates.
+- [x] Shared public shell now places route content between Header and Footer on products/orders.
+- [x] Added Next.js route `loading.tsx` fallbacks for products and orders.
+- [x] Added local skeleton states for client-effect data loading in catalog and order product lists.
+- [x] Added reduced-motion handling and verification scenarios.
+- [ ] Complete remaining hard-coded legacy color cleanup across page families.
+- [ ] Run frontend typecheck and production build.
+- [ ] Owner browser verification at mobile/tablet/desktop widths and RTL/LTR.
