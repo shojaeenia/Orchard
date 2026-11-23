@@ -89,8 +89,12 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
         .ToArray() ?? [];
     var pathCulture = context.Request.Query["pathCulture"].ToString();
     var selectedPathCulture = supportedCultures.FirstOrDefault(culture =>
-        string.Equals(culture, pathCulture, StringComparison.OrdinalIgnoreCase));
-    var currentCulture = selectedPathCulture ?? requestCulture?.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+        string.Equals(culture, pathCulture, StringComparison.OrdinalIgnoreCase))
+        ?? supportedCultures.FirstOrDefault(culture =>
+            culture.StartsWith(pathCulture + "-", StringComparison.OrdinalIgnoreCase));
+    var currentCulture = supportedCultures.FirstOrDefault(culture =>
+        string.Equals(culture, requestCulture?.UICulture.Name, StringComparison.OrdinalIgnoreCase))
+        ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
 
     // Static Next.js locale entry routes (/en and /ar) are presentation routes.
     // When one is opened directly, let the server validate it against Orchard's
@@ -115,6 +119,7 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
     return Results.Ok(new
     {
         culture = currentCulture,
+        defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name,
         supportedCultures
     });
 });
