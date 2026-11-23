@@ -291,3 +291,11 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Adjusted the culture selector to display the flag only (native culture name remains available as a tooltip), matching the explicit UI request.
 - Strengthened the Recipe validator further: every Content Picker must resolve to an existing item, target an allowed Content Type, and remain within the source item's culture.
 - Latest validation CI runs are in progress on the updated branch. Earlier run `45131093704` has passed Recipe validation, TypeScript, Next static build, .NET restore/build, and ASP.NET publish; idempotent EF script generation was still running when last checked.
+
+
+### Delivery candidate and remaining verification — 2026-11-23
+- The management editor now has an explicit shortcut to open the `SiteResource` type. Resource items remain managed through the same OrchardCore-backed CRUD flow as other Content Items.
+- The culture selector displays only the flag emoji. Native culture names are retained as option tooltips for clarity/accessibility; if metadata is still loading or a valid culture has no geographic region, a neutral globe is shown instead of a language-name fallback.
+- Server flag generation now tolerates supported cultures without an associated RegionInfo rather than failing the entire culture endpoint.
+- The source Recipes contain 686 items total: 29 fa-IR editorial items and 657 SiteResource items. The Recipe validator has passed in CI on the resource-enabled commits, including the cross-culture Content Picker checks.
+- Latest application commits include `d4c6096` and `45421ba`; CI for the final head is being checked. Earlier .NET build/publish and EF script steps have passed on the prior code head; final-head pipeline conclusion remains pending.
