@@ -192,3 +192,11 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - User confirmed the current application is otherwise working except for test data and `/products/index.html`, and requested language selection on both login and registration pages.
 - Scope: add a shared language selector to `/login/` and `/register/` for `fa-IR`, `en-US`, and `ar-SA`; persist the choice through the existing server culture endpoint/cookie so OrchardCore/ASP.NET Core remains authoritative. Preserve the selected culture when navigating between the two auth pages.
 - No auth behavior, identity provider, user records, or operational data will be changed. No live browser/runtime test is claimed.
+
+
+### Authentication Language Selection — Implemented 2026-11-23
+- Added a shared language selector to `/login/` and `/register/` with native labels for Persian, English, and Arabic.
+- The selector calls the existing `GET /api/site/culture?pathCulture=...` endpoint. The server validates the requested short language code against Orchard/ASP.NET Core supported cultures, writes the standard ASP.NET Core request-culture cookie, and the page reloads to retrieve culture-resolved content and UI resources. No client-side localization authority or new culture persistence mechanism was introduced.
+- Added the localized `authLanguageLabel` UI resource for `fa-IR`, `en-US`, and `ar-SA`, and styled the shared selector.
+- The selected culture remains in the culture cookie while navigating between login and registration. Identity endpoints and request payloads are unchanged.
+- Source changes are committed on `phase-2/implementation-ci`. CI/build and browser behavior have not yet been verified; no live login/register test is claimed.
