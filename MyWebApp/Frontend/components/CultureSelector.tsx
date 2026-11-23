@@ -26,7 +26,7 @@ export default function CultureSelector({
     window.location.assign(`/RedirectToLocalizedContent?${query.toString()}`);
   }
 
-  const displayNames = new Intl.DisplayNames([cultureTag], { type: "language" });
+  const displayNames = new Intl.DisplayNames(cultureTag ? [cultureTag] : undefined, { type: "language" });
 
   const selector = (
     <select
