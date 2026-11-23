@@ -91,7 +91,7 @@
 | P2-005 | Design dynamic homepage rendering contract | Done | HomePage.Sections drives nine ordered sections through server-resolved API |
 | P2-006 | Classify SQL operational fields as language-neutral or culture-specific | Done | Orders.Culture stores localized snapshots; Surveys use Code+Culture; other operational tables remain language-neutral |
 | P2-007 | Define application/UI resource localization strategy | Done | Resx/API consumed by homepage, account/catalog/profile/orders, management navigation/status, and dynamic editor type/field labels; some low-use media/editor microcopy retains Persian fallback |
-| P2-008 | Review SEO, navigation, routes, and language switching for localization | Todo | Server/OrchardCore owns culture behavior |
+| P2-008 | Review SEO, navigation, routes, and language switching for localization | In Progress | Login and registration now expose a server-backed selector for fa-IR/en-US/ar-SA; remaining SEO/navigation route review is pending |
 | P2-009 | Remove Fa/En/Ar parallel properties from target API/frontend design | Done | Source audit found no language-suffixed data properties in frontend, APIs, SQL models, or Recipes |
 | P2-010 | Produce user-run CRUD and manual test scenarios | Todo | User executes tests |
 | P2-011 | Review fresh-install schema setup and existing DDL script purpose | Done | No legacy-data migration script |
@@ -130,3 +130,11 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - 2026-11-23: Phase 2 point-zero baseline established from repository source audit.
 - 2026-11-23: User decisions on Culture-based localization, CRUD/test ownership, and no legacy data migration recorded.
 - 2026-11-23: Phase 1 work log and tracker archived unchanged.
+
+
+### Authentication language selection (2026-11-23)
+- [x] Login page includes a selector for Persian, English, and Arabic.
+- [x] Registration page includes the same selector.
+- [x] Selection is validated and persisted by the existing server culture endpoint and ASP.NET Core culture cookie.
+- [x] The selector label is localized in all three supported UI resource dictionaries.
+- [ ] CI and owner-run browser verification remain pending.
