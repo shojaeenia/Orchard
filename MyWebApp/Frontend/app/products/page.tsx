@@ -60,7 +60,7 @@ export default function ProductsPage() {
           imageUrl: item.imageUrl || "",
           specifications: Array.isArray(item.specifications) ? item.specifications : [],
           faqs: Array.isArray(item.faqs) ? item.faqs : []
-        })).sort((a, b) => a.displayOrder - b.displayOrder);
+        })).sort((a: Product, b: Product) => a.displayOrder - b.displayOrder);
 
         if (!active) return;
         setProducts(mapped);
