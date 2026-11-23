@@ -207,3 +207,18 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - User asks where default data is configured; identify exact Recipe/resource/configuration files from the active branch.
 - User's third point contains only the path `products/index.html` with no description. Inspect the route source, but do not guess the reported defect; ask for the observed behavior if it is not clear from source.
 - No live browser, Tenant, Recipe import, or SQL tests are performed in this workstream.
+
+
+### Auth culture persistence — correction 2026-11-23
+- Root cause in the previous implementation approach: the custom selector wrote `.AspNetCore.Culture` directly through `/api/site/culture`, while OrchardCore's ContentCulturePicker is already enabled and configured to manage the culture cookie. This duplicated responsibility and did not follow the CMS's established culture-switching flow.
+- Updated `AuthLanguageSelector` to use OrchardCore's existing `/RedirectToLocalizedContent` route with the full target culture (`fa-IR`, `en-US`, `ar-SA`) and the current login/register URL. This is the same server-owned switching mechanism already used by the products page. OrchardCore now owns setting the culture cookie and redirecting back to the current page.
+- The selector no longer attempts to manage culture persistence from the browser or call the custom culture endpoint as a state-changing GET. No identity/authentication behavior was changed.
+- Verification remains pending: CI and the owner-run browser check must confirm that the cookie survives the redirect and navigation between `/login/` and `/register/`.
+
+### Default data file locations — audited 2026-11-23
+- Orchard structure/settings/default culture and Content Type/Field definitions: `MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppContentSettings.recipe.json` (currently default `fa-IR`, supported `fa-IR`, `en-US`, `ar-SA`).
+- Persian sample content items: `MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppTestData.fa.recipe.json` (Recipe `MyWebAppTestDataFa`, version `1.2.0`; includes the seeded SiteConfiguration, homepage sections, slides, products and other sample content items). These files define import payloads; actual editable content after import is stored in the OrchardCore Tenant database.
+- UI resource defaults: `MyWebApp/Server/Resources/Api/UiResource.fa-IR.resx`, `UiResource.en-US.resx`, and `UiResource.ar-SA.resx`.
+- Runtime/host configuration (including connection strings): `MyWebApp/Server/appsettings.json` plus environment-specific configuration supplied at deployment. It is not the source of the website's editorial/sample content.
+- Static products route: `MyWebApp/Frontend/app/products/page.tsx`; `next.config.ts` uses `output: "export"` and `trailingSlash: true`, so the build emits `out/products/index.html` for the public route `/products/`. `Program.cs` enables default/static files, so the URL users should normally visit is `/products/`, not the generated physical filename.
+- User's third message only supplied the path `products/index.html` without the actual observed problem; no speculative change was made to this page.
