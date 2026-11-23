@@ -2,7 +2,7 @@
 
 > **Phase:** 2  
 > **Point-zero baseline:** 2026-11-23  
-  > **Status:** Phase 2 design and implementation work items are complete. CI run 45116252906 passed the full build/publish/EF-script pipeline. Owner-run Tenant, SQL, CRUD, and browser verification remains pending.
+  > **Status:** Phase 2 design and implementation work items are complete. CI run 45116759422 passed the full build/publish/EF-script pipeline. Owner-run Tenant, SQL, CRUD, and browser verification remains pending.
 > **Current design:** [Phase 2 Design](../docs/phase-2/PHASE-2-DESIGN.md) · [Owner Test Plan](../docs/phase-2/PHASE-2-TEST-PLAN.md)  
 > **Source of truth:** This tracker and the active root `WORK_LOG.md`. Historical Phase 1 records are archived under `docs/archive/phase-1/`.
 
