@@ -1,8 +1,8 @@
-export type SiteContent = Record<string, string> & { culture: "fa" | "en" | "ar"; cultureTag: string };
+export type SiteContent = Record<string, string> & { cultureTag: string; direction: "ltr" | "rtl"; supportedCultures: string[] };
 
 const fields = [
-  "brandName", "tagline", "phone", "secondaryPhone", "email", "address",
-  "catalogEyebrow", "catalogTitle", "catalogDescription", "catalogSearchPlaceholder",
+  "brandName", "tagline", "phone", "secondaryPhone", "email", "address", "navHome",
+  "catalogEyebrow", "catalogTitle", "catalogDescription", "catalogSearchPlaceholder", "catalogLoadError",
   "catalogAllCategories", "catalogDetails", "catalogSpecifications", "catalogFaq",
   "catalogOrderButton", "catalogLoading", "catalogEmpty",
   "authLanguageLabel", "authWelcomeEyebrow", "authLoginTitle", "authLoginDescription", "authIdentifierLabel",
@@ -52,7 +52,7 @@ export async function loadSiteContent(): Promise<SiteContent> {
     fetch("/api/site/culture", { credentials: "same-origin", cache: "no-store" })
   ]);
   if (!homeResponse.ok) throw new Error(`OrchardCore content request failed: HTTP ${homeResponse.status}`);
-  if (!resourceResponse.ok) throw new Error(`UI resource request failed: HTTP ${resourceResponse.status}`);
+  if (!resourceResponse.ok) throw new Error(`UI resource request failed: HTTP ${resourceResponse.status}`);\n  if (!cultureResponse.ok) throw new Error(`Culture configuration request failed: HTTP ${cultureResponse.status}`);
   const [home, ui, culturePayload] = await Promise.all([homeResponse.json(), resourceResponse.json(), cultureResponse.ok ? cultureResponse.json() : Promise.resolve(null)]);
   if (!home?.site?.fields) throw new Error("No published SiteConfiguration exists for the active culture.");
 
@@ -70,5 +70,5 @@ export async function loadSiteContent(): Promise<SiteContent> {
     document.documentElement.dir = culture === "en" ? "ltr" : "rtl";
     document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
   }
-  return { ...content, culture, cultureTag };
+  return { ...content, cultureTag, direction, supportedCultures };
 }
