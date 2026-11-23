@@ -5,7 +5,7 @@ const fields = [
   "catalogEyebrow", "catalogTitle", "catalogDescription", "catalogSearchPlaceholder",
   "catalogAllCategories", "catalogDetails", "catalogSpecifications", "catalogFaq",
   "catalogOrderButton", "catalogLoading", "catalogEmpty",
-  "authWelcomeEyebrow", "authLoginTitle", "authLoginDescription", "authIdentifierLabel",
+  "authLanguageLabel", "authWelcomeEyebrow", "authLoginTitle", "authLoginDescription", "authIdentifierLabel",
   "authPasswordLabel", "authIdentifierPlaceholder", "authRememberLabel", "authLoginButton", "authLoggingIn",
   "authRegisterLink", "authChangePasswordLink", "authOrchardNote", "authRegisterTitle",
   "authRegisterDescription", "authDisplayNameLabel", "authUsernameLabel", "authPhoneLabel",
