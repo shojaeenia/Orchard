@@ -150,8 +150,10 @@ public static class OperationalEndpoints
         }).RequireAuthorization();
 
         endpoints.MapPost("/api/orders", async Task<IResult> (
-            CreateOrderRequest request, ClaimsPrincipal user, MyWebAppDbContext db,
-            ILocalCaptchaService captcha, [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
+            CreateOrderRequest request, ClaimsPrincipal user, HttpContext context,
+            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Localization.RequestLocalizationOptions> localizationOptions,
+            MyWebAppDbContext db, ILocalCaptchaService captcha,
+            [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
         {
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userId)) return Results.Unauthorized();
@@ -171,12 +173,25 @@ public static class OperationalEndpoints
             if (!captcha.Validate(request.CaptchaToken, request.CaptchaAnswer))
                 return Results.BadRequest(new { error = "پاسخ کپچا اشتباه است یا اعتبار آن تمام شده است. کپچای تازه دریافت کنید." });
             var requestedContentIds = request.Items.Select(x => x.OrchardContentItemId).ToHashSet(StringComparer.Ordinal);
+            var culture = context.Features.Get<Microsoft.AspNetCore.Localization.IRequestCultureFeature>()?
+                .RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
             var catalogItems = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == "Product" && x.Published).ListAsync();
-            var products = catalogItems.Where(x => requestedContentIds.Contains(x.ContentItemId))
-                .ToDictionary(x => x.ContentItemId, x => JsonSerializer.SerializeToNode(x), StringComparer.Ordinal);
+            var catalogNodes = catalogItems.ToDictionary(x => x.ContentItemId,
+                x => JsonSerializer.SerializeToNode(x), StringComparer.Ordinal);
+            string ItemCulture(ContentItem item) => catalogNodes[item.ContentItemId]?["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? string.Empty;
+            string? ItemSet(ContentItem item) => catalogNodes[item.ContentItemId]?["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+            var availableProducts = catalogItems
+                .GroupBy(x => string.IsNullOrWhiteSpace(ItemSet(x)) ? x.ContentItemId : ItemSet(x)!,
+                    StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.FirstOrDefault(x => string.Equals(ItemCulture(x), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(x => string.Equals(ItemCulture(x), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(x => x is not null).Cast<ContentItem>();
+            var products = availableProducts.Where(x => requestedContentIds.Contains(x.ContentItemId))
+                .ToDictionary(x => x.ContentItemId, x => catalogNodes[x.ContentItemId], StringComparer.Ordinal);
             if (products.Count != requestedContentIds.Count)
-                return Results.BadRequest(new { error = "یک یا چند محصول منتشرشده یافت نشد. فهرست محصولات را تازه‌سازی کنید." });
+                return Results.BadRequest(new { error = "یک یا چند محصول برای فرهنگ فعال منتشر نشده است. فهرست محصولات را تازه‌سازی کنید." });
             var order = new CustomerOrder
             {
                 OrderNumber = $"ORD-{now:yyyyMMdd}-{Guid.NewGuid().ToString("N")[..8].ToUpperInvariant()}",
