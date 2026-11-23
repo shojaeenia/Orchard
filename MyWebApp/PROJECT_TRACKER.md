@@ -196,3 +196,6 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Product catalog and order pages now show the public header/footer. Homepage keeps its existing shell; management, profile, login, registration, and change-password routes remain excluded.
 - [x] No content schema, Recipe, database schema, or frontend localization authority was changed.
 - [ ] CI and owner-run browser verification pending; no Tenant CRUD or browser test is claimed.
+
+- [x] Extended modal behavior to the other admin create/edit workflows: CRM survey creation and order status/customer-message editing.
+- [ ] CI and owner-run browser verification pending.
