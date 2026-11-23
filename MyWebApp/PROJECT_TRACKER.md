@@ -172,3 +172,10 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Validator compares all 657 seeded resource values to the three RESX source dictionaries (219 exact entries per culture).
 - [x] Tenant guide and Phase 2 test plan explain the difference between export record wrapper names and Recipe step properties, and provide 302 Location-header triage.
 - [ ] Run the resulting CI and verify the actual Tenant response/redirect headers with the project owner.
+
+
+### Orchard Recipe ContentItemId length correction — 2026-11-23
+- [x] Shortened all 16 overlength seeded ContentItemIds; all 686 IDs are unique and no longer than 26 characters.
+- [x] Updated every ContentItemId reference in the Recipe, including HomeRoute and Content Picker arrays; source audit found zero unresolved references.
+- [x] Added a validator guard for the 26-character maximum.
+- [ ] Owner must rerun `MyWebAppTestDataFa` in the target Tenant and confirm the `ContentItemIndex.ContentItemId` / `LocalizedContentItemIndex.ContentItemId` truncation error is gone. No Tenant/database test has been run by the assistant.
