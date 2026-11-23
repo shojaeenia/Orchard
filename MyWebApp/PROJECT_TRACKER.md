@@ -208,3 +208,11 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Phase 2 PR #2 is ready to merge; mergeability is clean and the branch is ahead of main with no base divergence at closure review.
 - [ ] Owner-run Tenant import/CRUD, SQL execution, permissions, and browser verification remain owner responsibilities and are not claimed as completed. These are deployment/runtime verification tasks, not an authorization to change server scope during Phase 3.
 - [x] Phase 3 boundary: UI and CSS only. Server, APIs, database, Recipes, OrchardCore models, and data contracts are frozen unless the user explicitly reauthorizes a change.
+
+
+## Phase 2 Closure — 2026-11-23
+- [x] PR #2 merged to main (squash merge).
+- [x] Merge commit: `04f2f9ea605b3914a51156c759cdd714bd6dfbe1`.
+- [x] Full application CI passed on final application source; later tracking-only commits do not change application code.
+- [ ] Owner-run Tenant import, live CRUD/permissions, SQL application, and browser verification remain outstanding and are not claimed as completed.
+- [x] Phase 3 is opened on `phase-3/ui-css` and is restricted to UI/CSS/presentation. Backend, API, database, Recipe, OrchardCore, localization logic, and data contracts are frozen unless separately authorized.
