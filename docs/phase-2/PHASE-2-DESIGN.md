@@ -14,7 +14,7 @@ No legacy-data transfer is required. The initial schema is a fresh-install schem
 
 ### 2.1 OrchardCore Recipes and content definitions
 
-The content settings Recipe defines 16 Content Types:
+The baseline content settings Recipe defined 16 Content Types. Phase 2 retains those types and adds four justified types because the baseline had no structured model for Services, Approach, and Call-to-Action sections:
 
 - `HomePage`
 - `SiteConfiguration`
@@ -32,8 +32,12 @@ The content settings Recipe defines 16 Content Types:
 - `Testimonial`
 - `ProductFaq`
 - `ContactMessage`
+- `ServicesSection`
+- `ServiceItem`
+- `ApproachSection`
+- `CallToActionSection`
 
-All types except `ContactMessage` include `LocalizationPart`. The Persian sample Recipe has 22 Content Items and every seeded item currently has `LocalizationPart.Culture = "fa"`. It includes one `HomePage`, one `SiteConfiguration`, three `HeroSlide` items and the other section/catalog items. The current culture tag is `fa`; target tags will be full BCP 47 values, beginning with `fa-IR`, `en-US`, and `ar-SA` when those cultures are enabled in the Orchard Tenant.
+All editorial types except `ContactMessage` include `LocalizationPart`. The four added types are not duplicates: they model previously fixed homepage blocks and service cards as managed Content Items. The Persian sample Recipe has 22 Content Items and every seeded item currently has `LocalizationPart.Culture = "fa"`. It includes one `HomePage`, one `SiteConfiguration`, three `HeroSlide` items and the other section/catalog items. The current culture tag is `fa`; target tags will be full BCP 47 values, beginning with `fa-IR`, `en-US`, and `ar-SA` when those cultures are enabled in the Orchard Tenant.
 
 The Recipe also contains `SiteConfiguration.ProfileAddressFa` and `ProfileAddressEn`; these are UI label strings, not distinct business facts, and must move to application UI resources.
 
@@ -65,7 +69,7 @@ Survey title/description and question/prompt text are genuinely culture-specific
 
 ## 3. P2-002 — Canonical Orchard Content Model
 
-1. Keep the existing 16 Content Types; do not add duplicate section types.
+1. Keep all existing Content Types and add only the four missing structured types: `ServicesSection`, `ServiceItem`, `ApproachSection`, and `CallToActionSection`. These are required because the baseline had no existing model for these homepage blocks.
 2. Keep `LocalizationPart` on editorial types. A localized variant has one canonical field name and a full BCP 47 culture tag.
 3. Use `LocalizationSet` to associate translations of the same logical content item.
 4. Keep `ContactMessage` outside editorial localization. It is a user-submitted operational message, not a translated variant of another message.
@@ -85,7 +89,7 @@ Survey title/description and question/prompt text are genuinely culture-specific
 
 ## 5. P2-004 / P2-005 — Homepage Ownership and Contract
 
-The `HomePage` item is the root page document. Its ordered `Sections` Content Picker is the only authority for which sections appear and in what order. The server resolves each referenced section using the active culture and returns a normalized payload:
+The `HomePage` item is the root page document. Its ordered `Sections` Content Picker is the only authority for which sections appear and in what order. It now supports Hero, About, Services, Approach, Product Showcase, Gallery, Testimonials, Contact, and Call-to-Action. ServicesSection references ordered ServiceItem Content Items. The server resolves each referenced section using the active culture and returns a normalized payload:
 
 - `culture`: resolved request culture.
 - `contentCulture`: culture of the returned root/section item.
@@ -113,8 +117,9 @@ Use BCP 47 values and a unique index on `(Code, Culture)` for survey variants. D
 ## 7. P2-007 — UI Resource Localization
 
 - Use ASP.NET Core localization resources (resx) for application chrome: labels, placeholders, validation, status captions, and action messages.
-- Expose a read-only `/api/site/ui-resources` endpoint that returns only the resolved culture's resource dictionary.
-- The frontend uses canonical resource keys and never reads UI strings from Orchard SiteConfiguration.
+- Implemented `UiResource` resx dictionaries for `fa-IR`, `en-US`, and `ar-SA`, and a read-only `/api/site/ui-resources` endpoint that returns the request culture's resource dictionary.
+- The shared account/catalog loader and homepage consume the server resource contract. Auth, orders, profile, product-catalog, and homepage chrome labels have been moved out of SiteConfiguration.
+- Editorial marketing copy remains in OrchardCore Content Items. Remaining management-dashboard hard-coded labels/statuses are still part of the UI-resource audit and must be completed before P2-007 is marked Done.
 - Editorial marketing copy remains in OrchardCore Content Items.
 - Management UI labels/status captions must use the same resource contract; business status values remain culture-neutral enum/code values.
 
@@ -137,8 +142,8 @@ Use BCP 47 values and a unique index on `(Code, Culture)` for survey variants. D
 ## 10. P2-010 — User-Run Verification Scenarios
 
 1. Import the content settings Recipe, then the Persian test-data Recipe into a fresh Orchard Tenant.
-2. Confirm the 16 Content Types and their expected fields exist; confirm ContactMessage is not seeded.
-3. Confirm each editorial item has LocalizationPart.Culture and a LocalizationSet; create English and Arabic variants and associate them with the Persian source item.
+2. Confirm the 20 Content Types and their expected fields exist; confirm ContactMessage is not seeded.
+3. Confirm each editorial item has LocalizationPart.Culture and a LocalizationSet; seed culture is `fa-IR`. Create English and Arabic variants using `en-US` and `ar-SA` and associate them with the Persian source item.
 4. Configure supported cultures in Orchard Tenant settings; verify unsupported culture values are rejected.
 5. Load the homepage in each supported culture; verify only that culture's HomePage, SiteConfiguration, sections, slides, products, menus, and testimonials are returned.
 6. Remove one translated section variant and verify the documented fallback behavior without mixed-language fields.
