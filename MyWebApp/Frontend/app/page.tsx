@@ -81,7 +81,6 @@ export default function HomePage() {
     const key = name.charAt(0).toLowerCase() + name.slice(1);
     return uiResources[key] || field(site[name]) || fallback;
   };
-  const cultureCode = culture.split("-")[0];
   const rtl = direction === "rtl";
   const navigation = (payload?.site?.headerMenu || []).map(item => ({
     label: field(item.fields?.Label), url: field(item.fields?.Url), target: field(item.fields?.Target)
