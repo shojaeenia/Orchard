@@ -673,3 +673,9 @@ html { scroll-padding-top: 0 !important; }
   .order-cart-row { align-items: flex-start; }
   .order-cart-controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
 }
+
+.site .product-card > a {
+  position: static;
+  display: inline-flex;
+  margin-top: 8px;
+}
