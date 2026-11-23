@@ -159,7 +159,7 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Added `SiteResource` Content Type with Key, Value, Category, and Description fields and OrchardCore LocalizationPart.
 - [x] Seeded the complete UI resource dictionaries from the three existing resx cultures into 657 published Orchard Content Items (219 per culture), sharing LocalizationSet by resource key.
 - [x] Updated `GET /api/site/ui-resources` to resolve active-culture Orchard SiteResource items first and use application resx as fallback.
-- [x] Reused the existing schema-driven Orchard content manager for SiteResource CRUD; API now assigns culture/LocalizationSet and rejects duplicate keys within a culture.
+- [x] Reused the existing schema-driven Orchard content manager for SiteResource CRUD, added a direct management shortcut, and made the API assign culture/LocalizationSet while rejecting duplicate keys within a culture.
 - [x] Extended `GET /api/site/culture` with server-generated native names, region codes, and flag emoji; shared culture selector renders those values without a frontend mapping.
 - [x] Expanded Recipe validator to check all three resource dictionaries, cross-culture keys/LocalizationSets, all Content Picker references, and allowed target Content Types.
 - [x] Corrected Tenant verification and owner test plan for full BCP 47 culture tags and 686 seeded items.
