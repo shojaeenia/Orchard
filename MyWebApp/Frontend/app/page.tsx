@@ -75,6 +75,10 @@ export default function HomePage() {
   const navigation = (payload?.site?.headerMenu || []).map(item => ({
     label: field(item.fields?.Label), url: field(item.fields?.Url), target: field(item.fields?.Target)
   })).filter(item => item.label && item.url);
+  const footerItems = (payload?.site?.footerMenu || []).map(item => ({
+    id: item.id, label: field(item.fields?.Label), url: field(item.fields?.Url)
+  })).filter(item => item.label && item.url);
+  const footerLinks = footerItems.length ? footerItems : navigation.map((item, index) => ({ id: String(index), label: item.label, url: item.url }));
   const slides = payload?.sections.find(x => x.contentType === "HeroSection")?.items || [];
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -238,7 +242,7 @@ export default function HomePage() {
     {payload?.sections?.map(renderSection)}
     <footer className="footer"><div className="container footer-main">
       <div className="footer-brand"><a className="brand" href="#home"><span className="brand-mark">N</span><span>{read("BrandName")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
-      <div><h4>{read("QuickLinksLabel")}</h4>{(payload?.site?.footerMenu || navigation).map(item => <a key={item.id} href={field(item.fields?.Url)}>{field(item.fields?.Label)}</a>)}</div>
+      <div><h4>{read("QuickLinksLabel")}</h4>{footerLinks.map(item => <a key={item.id} href={item.url}>{item.label}</a>)}</div>
       <div><h4>{read("Contact")}</h4><p>{read("Address")}</p><p>{read("Phone")}</p><p>{read("Email")}</p></div>
       <div><h4>{read("CustomerAccessLabel")}</h4><a href="/login/">{read("LoginLabel")}</a><a href="/orders/">{read("OrdersLabel")}</a><a href="/profile/">{read("OrderHistoryLabel")}</a><a href="/management/">{read("FooterManagementLabel")}</a></div>
     </div><div className="container footer-bottom"><span>© {new Date().getFullYear()} {read("BrandName")}. {read("FooterText")}</span><a href="/management/">{read("FooterManagementLabel")}</a></div></footer>
