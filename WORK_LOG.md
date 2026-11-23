@@ -86,3 +86,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Scope: homepage presentation markup/CSS only; improve hero hierarchy, section rhythm, cards, calls to action, footer presentation, and responsive behavior. Add localized skeleton presentation only if a homepage data-loading boundary already exists and can be enhanced without changing data-fetch semantics.
 - Continue P3-002 token cleanup only where needed by homepage styles; remaining cross-page legacy color cleanup and CI/build validation remain tracked separately.
 - No browser testing is claimed until performed.
+
+
+### P3-003 implementation checkpoint — 2026-11-23
+- Refined homepage presentation with scoped `.site` styles: improved hero scale/contrast, section rhythm, green/teal accents, card surfaces, CTA treatment, contact form, footer, and responsive spacing.
+- Added homepage-local skeleton presentation for the existing client-side culture/home/UI-resource loading sequence. Placeholders reserve space for top strip, navigation, hero, representative content sections, and footer. Existing fetch endpoints, request options, server-resolved culture, and content rendering order are unchanged.
+- Kept homepage sections data-driven: `payload.sections.map(renderSection)` remains the success path, preserving OrchardCore section order and all existing field mappings.
+- Added homepage loading and visual review scenarios to `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md`.
+- No app-level `loading.tsx` was added for the homepage because its content arrives after mount through client effects; a local skeleton is the accurate boundary for this architecture.
+- Source review only. Browser checks and frontend typecheck/production build remain pending.
