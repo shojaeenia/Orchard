@@ -316,3 +316,11 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Compared every seeded SiteResource key and value against all three checked-in .resx dictionaries: fa-IR, en-US, and ar-SA each contain 219 entries; the Recipe has the exact same 219 keys and values in each culture (no missing, extra, or mismatched values).
 - GET /api/site/ui-resources is explicitly marked AllowAnonymous; the endpoint returns JSON 200 when reached. A 302 cannot be diagnosed from the status alone: its Location header is required to distinguish an auth/login redirect from a canonical/host redirect or a normal POST/redirect/GET after recipe execution.
 - Starting a focused hardening pass: make the validator enforce the supplied SiteResource Content Definition contract and exact RESX-to-Recipe parity; clarify the verification guide about HTTP 302 and the endpoint's expected status. No live Tenant request/import has been run.
+
+
+### Focused Recipe/Resource hardening completed — 2026-11-23
+- Strengthened validate-recipe.mjs to assert the supplied SiteResource contract: attached custom part + TitlePart + LocalizationPart, required Key/Value, and exactly the four TextField fields.
+- Added exact per-culture parity checks between every SiteResource Content Item and the three checked-in RESX dictionaries. This catches missing/extra keys and value drift, not only item counts.
+- Updated TENANT-VERIFICATION.md and PHASE-2-TEST-PLAN.md to distinguish Orchard's exported ContentTypeDefinitionRecords/ContentPartDefinitionRecords wrapper from the Recipe ContentDefinition step's ContentTypes/ContentParts arrays, and documented how to inspect the Location header when a 302 occurs.
+- Static source audit confirms 219 keys and exact values per culture in the current Recipe (657 total); no missing, extra, or mismatched entries were found.
+- CI is triggered by these changes; automated Recipe validator execution and live Tenant verification remain pending. No 302 response was reproduced because no Tenant URL/response headers were supplied.
