@@ -52,6 +52,7 @@ For each of `fa-IR`, `en-US`, and `ar-SA`:
 1. Confirm OrchardCore contains 219 published `SiteResource` Content Items for the culture, with the same 219 unique keys and matching `LocalizationSet` values across cultures.
 2. In the management content editor, create, edit, publish, and delete a disposable `SiteResource`; confirm duplicate Key values are rejected within the same culture and a translated key joins the existing LocalizationSet.
 3. Request `/api/site/ui-resources`; confirm Orchard `SiteResource.Value` values override the application fallback dictionary. If a translation is absent, confirm whole-key fallback to the default culture.
+   - Use the Tenant's canonical HTTPS origin. Expected final response: HTTP 200 JSON; the endpoint is anonymous. If the first response is 302, inspect its `Location` header and final destination before classifying it as failure. A redirect to login is different from the normal POST/redirect/GET after executing a Recipe in Orchard Admin.
 4. Confirm the response culture matches the active culture and the resource dictionary contains common, auth, orders, profile, catalog, management-navigation, and order-status keys.
 5. Open login, registration, change-password, product catalog, order, profile, and management pages.
 6. Confirm labels, placeholders, status captions, and date formatting follow the active culture.
