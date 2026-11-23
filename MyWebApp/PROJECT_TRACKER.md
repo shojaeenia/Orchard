@@ -163,4 +163,12 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Extended `GET /api/site/culture` with server-generated native names, region codes, and flag emoji; shared culture selector renders those values without a frontend mapping.
 - [x] Expanded Recipe validator to check all three resource dictionaries, cross-culture keys/LocalizationSets, all Content Picker references, and allowed target Content Types.
 - [x] Corrected Tenant verification and owner test plan for full BCP 47 culture tags and 686 seeded items.
-- [x] Full CI run 45131947438 passed all steps on the implementation code head; final Recipe metadata-only update also passed Recipe validation, TypeScript, and Next static build in run 45132150213 (remaining .NET steps in progress).\n- [ ] Owner-run Tenant import, Resource CRUD, culture-switching, and browser verification remain pending.
+- [x] Full CI run 45131947438 passed all steps on the implementation code head; final Recipe metadata-only update also passed Recipe validation, TypeScript, and Next static build in run 45132150213 (remaining .NET steps in progress).
+- [ ] Owner-run Tenant import, Resource CRUD, culture-switching, and browser verification remain pending.
+
+
+## SiteResource Recipe Contract Hardening — 2026-11-23
+- [x] Validator enforces the supplied Orchard SiteResource Content Definition shape and required fields.
+- [x] Validator compares all 657 seeded resource values to the three RESX source dictionaries (219 exact entries per culture).
+- [x] Tenant guide and Phase 2 test plan explain the difference between export record wrapper names and Recipe step properties, and provide 302 Location-header triage.
+- [ ] Run the resulting CI and verify the actual Tenant response/redirect headers with the project owner.
