@@ -160,3 +160,10 @@ Record the following after owner execution:
 4. Change to العربية on registration; verify Arabic UI and RTL direction, then navigate back to `/login/` and verify the selection persists.
 5. Repeat for Persian. Verify login and registration requests still use the existing `/api/auth/login` and `/api/auth/register` contracts.
 6. Verify the server's `/api/site/culture` response reports the matching full BCP 47 culture (`fa-IR`, `en-US`, or `ar-SA`) and that a reload keeps the selected culture.
+
+
+### Login/register culture switching (OrchardCore-owned)
+1. Open `/login/`, choose English, and verify the browser is redirected through `/RedirectToLocalizedContent` back to `/login/` with English selected.
+2. Verify the `.AspNetCore.Culture`/Orchard culture selection persists after a full reload and the server APIs report `en-US`.
+3. Navigate to `/register/` and verify the language remains English; repeat for Arabic (`ar-SA`) and Persian (`fa-IR`).
+4. Verify no client-side language state is needed and no authentication request payload or identity behavior changes.
