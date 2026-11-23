@@ -115,4 +115,35 @@
   <data name="npsNeutral" xml:space="preserve"><value>احتمال متوسط للتوصية</value></data>
   <data name="npsHigh" xml:space="preserve"><value>احتمال مرتفع للتوصية</value></data>
   <data name="npsLegend" xml:space="preserve"><value>من 0 إلى 6 منتقدون، 7 و8 محايدون، 9 و10 مروجون</value></data>
+  <data name="managementTitle" xml:space="preserve"><value>إدارة الموقع</value></data>
+  <data name="managementOverview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="managementContent" xml:space="preserve"><value>إدارة المحتوى</value></data>
+  <data name="managementOrders" xml:space="preserve"><value>الطلبات والحالة</value></data>
+  <data name="managementCustomers" xml:space="preserve"><value>العملاء</value></data>
+  <data name="managementFeedback" xml:space="preserve"><value>ملاحظات العملاء</value></data>
+  <data name="managementSurveys" xml:space="preserve"><value>استبيانات CRM</value></data>
+  <data name="managementMessages" xml:space="preserve"><value>رسائل التواصل</value></data>
+  <data name="managementLiveData" xml:space="preserve"><value>بيانات مباشرة</value></data>
+  <data name="managementLatestOrders" xml:space="preserve"><value>أحدث الطلبات</value></data>
+  <data name="managementDatabaseInfo" xml:space="preserve"><value>بيانات من قاعدة البيانات التشغيلية</value></data>
+  <data name="managementViewAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="managementSurveyBuilder" xml:space="preserve"><value>إنشاء استبيان تجربة العميل</value></data>
+  <data name="managementSurveyBuilderDescription" xml:space="preserve"><value>يرتبط كل استبيان بملف العميل ويمكن تشغيله بعد طلب أو حدث CRM.</value></data>
+  <data name="managementSurveyResults" xml:space="preserve"><value>أداء استبيانات العملاء</value></data>
+  <data name="managementSurveyResultsDescription" xml:space="preserve"><value>يتم حساب المؤشرات من الإجابات المرتبطة بملفات العملاء.</value></data>
+  <data name="managementSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="managementStatusCurrent" xml:space="preserve"><value>الحالة الحالية</value></data>
+  <data name="managementStatusNext" xml:space="preserve"><value>الحالة الجديدة</value></data>
+  <data name="managementCustomerMessage" xml:space="preserve"><value>رسالة إلى العميل</value></data>
+  <data name="managementSubmit" xml:space="preserve"><value>إرسال</value></data>
+  <data name="managementNoSurveys" xml:space="preserve"><value>لم يتم إنشاء استبيانات تجربة العملاء بعد.</value></data>
+  <data name="managementNoOrders" xml:space="preserve"><value>لا توجد طلبات مسجلة.</value></data>
+  <data name="statusSubmitted" xml:space="preserve"><value>تم الإرسال</value></data>
+  <data name="statusUnderReview" xml:space="preserve"><value>قيد المراجعة</value></data>
+  <data name="statusApproved" xml:space="preserve"><value>تمت الموافقة</value></data>
+  <data name="statusPreparing" xml:space="preserve"><value>قيد التجهيز</value></data>
+  <data name="statusShipped" xml:space="preserve"><value>تم الشحن</value></data>
+  <data name="statusDelivered" xml:space="preserve"><value>تم التسليم</value></data>
+  <data name="statusRejected" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="statusCancelled" xml:space="preserve"><value>ملغى</value></data>
 </root>
