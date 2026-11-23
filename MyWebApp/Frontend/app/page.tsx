@@ -93,21 +93,31 @@ export default function HomePage() {
   })).filter(item => item.label && item.url);
   const footerLinks = footerItems.length ? footerItems : navigation.map((item, index) => ({ id: String(index), label: item.label, url: item.url }));
   const slides = payload?.sections.find(x => x.contentType === "HeroSection")?.items || [];
-  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const go = (id: string) => {
+    setActiveSection(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 70);
-      const ids = ["home", "about", "services", "approach", "products", "gallery", "testimonials", "contact"];
+      const ids = (payload?.sections || [])
+        .map(section => sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "")
+        .filter(Boolean);
       const current = ids.reduce((selected, id) => {
         const element = document.getElementById(id);
-        return element && element.getBoundingClientRect().top < window.innerHeight * .45 ? id : selected;
-      }, "home");
+        return element && element.getBoundingClientRect().top <= window.innerHeight * .45 ? id : selected;
+      }, ids[0] || "home");
       setActiveSection(current);
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [payload?.sections]);
 
   useEffect(() => {
     if (slides.length < 2) return;
@@ -251,7 +261,15 @@ export default function HomePage() {
         {payload ? <><a className="login-link" href={account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/"}>{account === "admin" ? read("AdminLabel") : account === "customer" ? read("AccountLabel") : read("LoginLabel")}</a><a className="orders-link" href="/orders/">{read("OrdersLabel")}</a></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-short"/></>}<button className="menu-toggle" aria-label={read("MenuLabel")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>☰</button>
       </div>
     </div></header>
-    {payload ? payload.sections.map(renderSection) : <div className="home-skeleton-content" aria-label="Loading homepage content"><section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section></div>}
+    {payload ? payload.sections.map((section, index) => {
+      const next = payload.sections[index + 1];
+      const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
+      const nextLabel = next?.displayText || nextId;
+      return <div className="home-section-shell" key={section.id}>
+        {renderSection(section)}
+        {nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true">↓</span></button>}
+      </div>;
+    }) : <div className="home-skeleton-content" aria-label="Loading homepage content"><section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section></div>}
     <footer className="footer">
       <div className="container footer-main">
         <div className="footer-brand">
