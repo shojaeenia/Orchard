@@ -107,4 +107,12 @@
   <data name="catalogOrderButton" xml:space="preserve"><value>درخواست / ثبت سفارش</value></data>
   <data name="catalogLoading" xml:space="preserve"><value>در حال دریافت محصولات...</value></data>
   <data name="catalogEmpty" xml:space="preserve"><value>محصولی با این مشخصات پیدا نشد.</value></data>
+  <data name="yes" xml:space="preserve"><value>بله</value></data>
+  <data name="no" xml:space="preserve"><value>خیر</value></data>
+  <data name="selectRating" xml:space="preserve"><value>انتخاب امتیاز</value></data>
+  <data name="selectOption" xml:space="preserve"><value>انتخاب کنید</value></data>
+  <data name="npsLow" xml:space="preserve"><value>احتمال معرفی کم</value></data>
+  <data name="npsNeutral" xml:space="preserve"><value>احتمال معرفی متوسط</value></data>
+  <data name="npsHigh" xml:space="preserve"><value>احتمال معرفی زیاد</value></data>
+  <data name="npsLegend" xml:space="preserve"><value>۰ تا ۶ منتقد، ۷ و ۸ خنثی، ۹ و ۱۰ مروج</value></data>
 </root>
