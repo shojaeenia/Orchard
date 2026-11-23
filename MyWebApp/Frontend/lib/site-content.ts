@@ -57,9 +57,12 @@ export async function loadSiteContent(): Promise<SiteContent> {
   const [home, ui, culturePayload] = await Promise.all([homeResponse.json(), resourceResponse.json(), cultureResponse.json()]);
   if (!home?.site?.fields) throw new Error("No published SiteConfiguration exists for the active culture.");
 
-  const cultureTag = String(home.culture || culturePayload?.culture || "fa-IR");
-  const cultureCode = cultureTag.split("-")[0];
-  const culture = (["fa", "en", "ar"].includes(cultureCode) ? cultureCode : "fa") as SiteContent["culture"];
+  const cultureTag = String(home.culture || culturePayload.culture || "");
+  if (!cultureTag) throw new Error("The server did not resolve an active culture.");
+  const direction = culturePayload.direction === "rtl" ? "rtl" : "ltr";
+  const supportedCultures = Array.isArray(culturePayload.supportedCultures)
+    ? culturePayload.supportedCultures.filter((value: unknown): value is string => typeof value === "string")
+    : [];
   const site = home.site.fields as Record<string, unknown>;
   const resources = (ui?.resources || {}) as Record<string, string>;
   const content: Record<string, string> = {};
