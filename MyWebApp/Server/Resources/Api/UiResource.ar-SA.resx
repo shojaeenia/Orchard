@@ -222,4 +222,5 @@
   <data name="fieldButtonUrl" xml:space="preserve"><value>رابط الزر</value></data>
   <data name="contentTypeHeroSlide" xml:space="preserve"><value>شريحة الواجهة</value></data>
   <data name="authLanguageLabel" xml:space="preserve"><value>اللغة</value></data>
+    <data name="catalogLoadError" xml:space="preserve"><value>تعذر تحميل قائمة المنتجات.</value></data>
 </root>
