@@ -67,8 +67,8 @@ export default function CultureSelector({
       {supportedCultures.map(culture => {
         const option = cultureOptions[culture];
         return (
-          <option key={culture} value={culture}>
-            {option ? `${option.flagEmoji} ${option.nativeName}` : culture}
+          <option key={culture} value={culture} title={option?.nativeName || culture}>
+            {option?.flagEmoji || culture}
           </option>
         );
       })}
