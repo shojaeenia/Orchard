@@ -221,4 +221,5 @@
   <data name="fieldButtonLabel" xml:space="preserve"><value>عنوان الزر</value></data>
   <data name="fieldButtonUrl" xml:space="preserve"><value>رابط الزر</value></data>
   <data name="contentTypeHeroSlide" xml:space="preserve"><value>شريحة الواجهة</value></data>
+  <data name="authLanguageLabel" xml:space="preserve"><value>اللغة</value></data>
 </root>
