@@ -347,3 +347,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Source audit found 489 SiteResource records across 163 distinct `LocalizationSet` values longer than 26 characters (maximum 48); each long set is shared by the three fa-IR/en-US/ar-SA translations of the same resource key. No non-SiteResource editorial LocalizationSet exceeds the observed limit.
 - The current validator explicitly requires the overlength `site-resource-${Key}` pattern, so the Recipe and validator contract both need correction.
 - Planned fix: assign compact deterministic set IDs to all 219 SiteResource translation groups, preserve the same ID across all three cultures, enforce uniqueness/key grouping and the 26-character limit in validation, and leave ContentItemIds/content values unchanged. No database schema modification or data deletion.
+
+
+### Orchard Recipe LocalizationSet Length Correction — 2026-11-23
+- Corrected the second SQL truncation issue reported by the project owner: `LocalizedContentItemIndex.LocalizationSet` was receiving verbose `site-resource-${Key}` values (up to 48 characters).
+- Replaced all 219 SiteResource translation-group identifiers with compact deterministic IDs (`sr000`…`sr066` in base-36 sequence; five characters maximum). Each of the three culture variants for a resource key retains the same LocalizationSet, and every distinct resource key has its own set.
+- Extended the Recipe validator to enforce the 26-character LocalizationSet limit, same-set-across-translations rule, and unique-set-per-resource-key rule. Existing ContentItemIds remain unchanged by this correction.
+- Source audit: 686 items; 657 SiteResource records; 219 resource keys/LocalizationSets; max LocalizationSet length 5; zero overlength sets or translation-group collisions. CI and owner-run Tenant import remain pending.
