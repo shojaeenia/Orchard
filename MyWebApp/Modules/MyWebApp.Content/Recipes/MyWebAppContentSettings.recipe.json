@@ -4,7 +4,7 @@
   "description": "تعریف Featureها، فرهنگ پیش‌فرض، نقش عمومی و تمام Content Typeها و Fieldهای موردنیاز سایت؛ بدون داده نمونه.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -919,6 +919,48 @@
             {
               "Name": "CallToActionSection",
               "PartName": "CallToActionSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteResource",
+          "DisplayName": "منبع متنی سایت",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "SiteResource",
+              "PartName": "SiteResource",
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "0"
@@ -2672,6 +2714,59 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "پیوند دکمه",
                   "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteResource",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Key",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "کلید یکتا",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Required": true
+                }
+              }
+            },
+            {
+              "Name": "Value",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مقدار منبع",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {
+                  "Required": true
+                }
+              }
+            },
+            {
+              "Name": "Category",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "دسته‌بندی",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "3"
                 },
                 "TextFieldSettings": {}
               }
