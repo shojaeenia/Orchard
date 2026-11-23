@@ -186,3 +186,9 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 
 - Resolution: `SiteContentEndpoints.cs` now groups UI resource entries by key using `OrdinalIgnoreCase` and keeps the first resolved value before building the dictionary. This prevents duplicate keys (including parent-culture duplicates and case-only collisions) from throwing. Commit: `360af923225cbea922d0ea37786b5c1c1a6f28ba`.
 - CI run `45119573003` was triggered for the fix. Recipe validation has passed; the full workflow is still running. The user's localhost endpoint has not been directly exercised from this environment.
+
+
+## Authentication Language Selection — Started 2026-11-23
+- User confirmed the current application is otherwise working except for test data and `/products/index.html`, and requested language selection on both login and registration pages.
+- Scope: add a shared language selector to `/login/` and `/register/` for `fa-IR`, `en-US`, and `ar-SA`; persist the choice through the existing server culture endpoint/cookie so OrchardCore/ASP.NET Core remains authoritative. Preserve the selected culture when navigating between the two auth pages.
+- No auth behavior, identity provider, user records, or operational data will be changed. No live browser/runtime test is claimed.
