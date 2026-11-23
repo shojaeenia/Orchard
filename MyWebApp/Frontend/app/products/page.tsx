@@ -34,44 +34,23 @@ export default function ProductsPage() {
         setContent(cms);
         document.documentElement.lang = cms.culture;
         document.documentElement.dir = cms.culture === "en" ? "ltr" : "rtl";
-        const query = `query ProductCatalog($culture: String!) {
-          product(where: { localization: { culture: $culture } }) {
-            contentItemId displayText summary description displayOrder
-            primaryImage { files { url } }
-            category { contentItems { ... on ProductCategory { contentItemId displayText description } } }
-            specifications { contentItems { ... on ProductSpecification { contentItemId displayText label value unit displayOrder } } }
-            faqs { contentItems { ... on ProductFaq { contentItemId displayText question answer displayOrder } } }
-          }
-        }`;
-        const response = await fetch("/api/graphql", {
-          method: "POST", credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query, variables: { culture: cms.culture } })
-        });
+        const response = await fetch("/api/products", { credentials: "same-origin", cache: "no-store" });
         if (!response.ok) throw new Error(`دریافت کاتالوگ ناموفق بود (HTTP ${response.status}).`);
         const payload = await response.json();
-        if (payload?.errors?.length) throw new Error(payload.errors.map((x: any) => x.message).join("; "));
-        const rows = payload?.data?.product || [];
-        const mapped: Product[] = rows.map((item: any) => {
-          const cat = item.category?.contentItems?.[0];
-          return {
-            id: item.contentItemId,
-            code: "",
-            name: item.displayText || "",
-            summary: text(item.summary),
-            displayOrder: Number(text(item.displayOrder)) || 0,
-            description: text(item.description) || text(item.summary),
-            categoryId: cat?.contentItemId || "",
-            categoryName: cat?.displayText || text(cat?.description),
-            imageUrl: item.primaryImage?.files?.[0]?.url || "",
-            specifications: (item.specifications?.contentItems || [])
-              .map((x: any) => ({ id: x.contentItemId, label: text(x.label), value: text(x.value), unit: text(x.unit), order: Number(text(x.displayOrder)) || 0 }))
-              .sort((a: any, b: any) => a.order - b.order),
-            faqs: (item.faqs?.contentItems || [])
-              .map((x: any) => ({ id: x.contentItemId, question: text(x.question), answer: text(x.answer), order: Number(text(x.displayOrder)) || 0 }))
-              .sort((a: any, b: any) => a.order - b.order)
-          };
-        }).sort((a: Product, b: Product) => a.displayOrder - b.displayOrder);
+        const rows = payload?.products || [];
+        const mapped: Product[] = rows.map((item: any) => ({
+          id: item.id,
+          code: item.code || "",
+          name: item.name || item.displayText || "",
+          summary: item.summary || "",
+          displayOrder: Number(item.displayOrder) || 0,
+          description: item.description || item.summary || "",
+          categoryId: item.categoryId || "",
+          categoryName: item.categoryName || "",
+          imageUrl: item.imageUrl || "",
+          specifications: item.specifications || [],
+          faqs: item.faqs || []
+        })).sort((a: Product, b: Product) => a.displayOrder - b.displayOrder);
         if (!active) return;
         setProducts(mapped);
         const unique = new Map<string, string>();
