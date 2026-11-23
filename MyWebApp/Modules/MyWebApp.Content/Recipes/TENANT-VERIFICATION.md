@@ -20,6 +20,19 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 - Confirm `SiteResource` has 219 unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
 - Confirm ContactMessage has no seeded item; it is created only by runtime submission.
 
+## Recipe format and SiteResource definition contract
+- The JSON supplied from Orchard's Content Definitions export uses the wrapper names `ContentTypeDefinitionRecords` and `ContentPartDefinitionRecords`. Inside an Orchard Recipe, the same records are represented by the supported `ContentDefinition` step arrays `ContentTypes` and `ContentParts`; do not paste the export wrapper object as a Recipe step.
+- `SiteResource` attaches parts in this order: `SiteResource`, `TitlePart`, `LocalizationPart`.
+- The reusable `SiteResource` part contains exactly four TextFields: `Key` (required), `Value` (required), `Category`, and `Description`.
+- The Recipe validator compares all three Orchard dictionaries against the corresponding checked-in `UiResource.fa-IR.resx`, `UiResource.en-US.resx`, and `UiResource.ar-SA.resx` files, including every key and value.
+
+## Understanding HTTP 302 during verification
+- A 302 response by itself does not prove that a Recipe or resource request failed. The browser's Recipe execution form may use POST/redirect/GET after execution; inspect the `Location` response header and the destination page/result message.
+- The public resource endpoint is `GET /api/site/ui-resources` and is configured with `AllowAnonymous`. When requested on the canonical HTTPS Tenant origin, its expected result is HTTP 200 with JSON containing `culture`, `defaultCulture`, `source`, and `resources`.
+- Check the redirect without automatically following it: `curl -i https://YOUR-TENANT-HOST/api/site/ui-resources`. Then follow it to inspect the final response: `curl -i -L https://YOUR-TENANT-HOST/api/site/ui-resources`.
+- If `Location` points to a login page, record the full request URL, method, response `Location`, and whether the response came from the app/API or Orchard Admin. If it points to the HTTPS or canonical host, retry directly at that destination. Do not treat the intermediate 302 as a failed import without checking the final response.
+- Do not share cookies, authorization headers, passwords, or other credentials when reporting the redirect.
+
 ## Resource management checks
 - Sign in as Administrator or SiteManager and open the Orchard Content management area in the application.
 - Select the `SiteResource` Content Type. Create, edit, publish, and delete a test resource item.
