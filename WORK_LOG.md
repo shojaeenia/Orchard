@@ -354,3 +354,9 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Replaced all 219 SiteResource translation-group identifiers with compact deterministic IDs (`sr000`…`sr062` in base-36 sequence; five characters maximum). Each of the three culture variants for a resource key retains the same LocalizationSet, and every distinct resource key has its own set.
 - Extended the Recipe validator to enforce the 26-character LocalizationSet limit, same-set-across-translations rule, and unique-set-per-resource-key rule. Existing ContentItemIds remain unchanged by this correction.
 - Source audit: 686 items; 657 SiteResource records; 219 resource keys/LocalizationSets; max LocalizationSet length 5; zero overlength sets or translation-group collisions. CI and owner-run Tenant import remain pending.
+
+
+## Admin Modal, SiteResource Grid, and Shared Shell Refinement — Started — 2026-11-23
+- User approved three UI refinements: open create/edit experiences in modal dialogs throughout the admin management area; show the SiteResource Value field in its grid; and render the public site header/footer on normal public pages while suppressing them on admin, profile, login, registration, and change-password routes.
+- Planned source audit: inspect the shared Next.js layout and management route composition, the schema-driven Orchard content manager and its list/editor states, and the SiteResource resource/API contract. Preserve OrchardCore as the content/localization authority and keep operational/authentication routes outside the public site shell where specified.
+- No Tenant CRUD, browser interaction, or runtime test will be performed by the assistant; implementation will be verified with repository source checks and CI where available.
