@@ -273,7 +273,11 @@ public static class OrchardContentManagementEndpoints
         node["DisplayText"] = request.DisplayText.Trim();
 
         foreach (var part in request.Content)
+        {
+            // Culture and LocalizationSet are server-owned Orchard metadata, not editable field payload.
+            if (string.Equals(part.Key, "LocalizationPart", StringComparison.OrdinalIgnoreCase)) continue;
             node[part.Key] = part.Value?.DeepClone();
+        }
     }
 
     private static JsonObject ToJson(ContentItem item)
