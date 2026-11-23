@@ -241,3 +241,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Added `catalogLoadError` to fa-IR, en-US, and ar-SA UI resources. Added `navHome` to the shared site-content resource key list.
 - Automated CI and runtime verification have not yet been observed for this change. No browser test, Tenant operation, Recipe import, SQL operation, or CRUD was run by the assistant.
 
+
+
+## Culture selector verification update — 2026-11-23
+- CI exposed TypeScript compatibility issues while the shared culture metadata was added to the existing SiteContent contract and while removing the catalog's implicit any sort comparator. These were corrected; the shared contract retains existing culture-code consumers while adding the server-resolved BCP 47 tag, direction, and supported-culture list.
+- Updated change-password, orders, profile, and management page direction handling to consume the server-provided direction rather than treating only English as LTR. Date locale fallbacks that assumed fa-IR were removed from the management/profile formatting paths touched in this pass.
+- Latest relevant CI run: 45127684319 on commit 6b88dd0211ff35288bc3cba9de108a4c5b4e546a. Recipe validation, TypeScript validation, Next static build, and static asset staging have passed; .NET build/publish and EF script verification are still in progress at the time of this entry.
+- Browser verification remains the project owner's task; no Tenant/SQL/Recipe import/CRUD/browser operation was performed by the assistant.
