@@ -15,9 +15,9 @@
    - ProductShowcaseSection, GallerySection, TestimonialsSection, ContactSection, CallToActionSection
    - ProductCategory, Product, ProductSpecification, ProductFaq, Testimonial, ContactMessage
 5. Import `MyWebAppTestData.fa.recipe.json`.
-6. Confirm there are 29 seeded Content Items, three published HeroSlide items, six navigation items, and nine ordered HomePage.Sections references.
+6. Confirm there are 686 seeded Content Items: 29 Persian editorial items plus 657 SiteResource items (219 for each of fa-IR, en-US, and ar-SA); also confirm three published HeroSlide items, six navigation items, and nine ordered HomePage.Sections references.
 7. Confirm ContactMessage has no seeded item and is available for runtime submission.
-8. Confirm no duplicate Content Item IDs and no broken Content Picker references.
+8. Confirm no duplicate Content Item IDs, no broken Content Picker references, and no picker references to an unsupported target Content Type.
 
 **Expected:** Settings import succeeds before data import; all seeded editorial items use `LocalizationPart.Culture = fa-IR`; each localized item has a LocalizationSet.
 
@@ -49,12 +49,12 @@
 
 For each of `fa-IR`, `en-US`, and `ar-SA`:
 
-1. Request `/api/site/ui-resources` after switching the Tenant culture.
-2. Confirm the response culture matches the active culture and the resource dictionary contains common, auth, orders, profile, catalog, management-navigation, and order-status keys.
-3. Open login, registration, change-password, product catalog, order, profile, and management pages.
-4. Confirm labels, placeholders, status captions, and date formatting follow the active culture.
+4. Request `/api/site/ui-resources` after switching the Tenant culture.
+5. Confirm the response culture matches the active culture and the resource dictionary contains common, auth, orders, profile, catalog, management-navigation, and order-status keys.
+6. Open login, registration, change-password, product catalog, order, profile, and management pages.
+7. Confirm labels, placeholders, status captions, and date formatting follow the active culture.
 
-**Expected:** Application chrome comes from ASP.NET Core resources; editorial copy comes from OrchardCore Content Items.
+**Expected:** OrchardCore `SiteResource` Content Items are the editable source for UI resource values; ASP.NET Core resx dictionaries remain a safe fallback for missing keys and framework/application diagnostics. Orchard content is resolved on the server by active culture with default-culture fallback.
 
 ## 5. Product catalog and media
 
