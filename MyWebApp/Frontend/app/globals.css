@@ -159,3 +159,12 @@ html{scroll-padding-top:82px}
 .dynamic-media-grid.standard .dynamic-media-choice img,.dynamic-media-grid.standard .dynamic-media-icon { width: 54px; height: 46px; flex: 0 0 54px; object-fit: contain; }
 
 .auth-language{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}.auth-language label{font-size:11px;font-weight:700}.auth-language select{min-width:145px;border:1px solid #e8e7f0;border-radius:6px;padding:9px 12px;background:#fcfcfe;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.auth-language select:disabled{opacity:.6;cursor:wait}
+
+
+/* Orchard content editor modal */
+.dynamic-editor-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(12,20,34,.62);backdrop-filter:blur(5px)}
+.dynamic-editor-modal{width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#172033);border:1px solid var(--line,#e8eaf0);border-radius:20px;padding:26px;box-shadow:0 28px 90px rgba(0,0,0,.28)}
+.dynamic-editor-modal>.panel-heading{position:sticky;top:-26px;z-index:2;margin:-26px -26px 22px;padding:22px 26px;background:var(--surface,#fff);border-bottom:1px solid var(--line,#e8eaf0);border-radius:20px 20px 0 0}
+.dynamic-editor-modal .dynamic-schema-part{min-width:0}
+.site-resource-value{max-width:420px;min-width:180px;white-space:normal;overflow-wrap:anywhere;line-height:1.8}
+@media(max-width:700px){.dynamic-editor-backdrop{padding:10px;align-items:flex-end}.dynamic-editor-modal{max-height:calc(100vh - 20px);padding:18px;border-radius:18px}.dynamic-editor-modal>.panel-heading{top:-18px;margin:-18px -18px 18px;padding:16px 18px}}
