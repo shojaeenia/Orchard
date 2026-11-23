@@ -22,7 +22,14 @@ const fields = [
   "profileSave", "yes", "no", "selectRating", "selectOption", "npsLow", "npsNeutral", "npsHigh", "npsLegend", "profileOrderHistory",
   "profileOrderHistoryDesc", "profileSurveyTitle", "profileSurveyDesc", "profileFeedbackTitle",
   "profileFeedbackDesc", "profileFeedbackPlaceholder", "profileFeedbackSubmit", "profileFeedbackOrderOptional",
-  "profileNoOrders", "profileNoSurveys", "profileNoFeedback"
+  "profileNoOrders", "profileNoSurveys", "profileNoFeedback",
+  "managementTitle", "managementOverview", "managementContent", "managementOrders", "managementCustomers",
+  "managementFeedback", "managementSurveys", "managementMessages", "managementLiveData", "managementLatestOrders",
+  "managementDatabaseInfo", "managementViewAll", "managementSurveyBuilder", "managementSurveyBuilderDescription",
+  "managementSurveyResults", "managementSurveyResultsDescription", "managementSave", "managementStatusCurrent",
+  "managementStatusNext", "managementCustomerMessage", "managementSubmit", "managementNoSurveys", "managementNoOrders",
+  "statusSubmitted", "statusUnderReview", "statusApproved", "statusPreparing", "statusShipped", "statusDelivered",
+  "statusRejected", "statusCancelled"
 ] as const;
 
 function readText(value: unknown): string {
