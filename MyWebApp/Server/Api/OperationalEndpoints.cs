@@ -23,41 +23,80 @@ public static class OperationalEndpoints
             var culture = context.Features.Get<Microsoft.AspNetCore.Localization.IRequestCultureFeature>()?
                 .RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
             var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
-            var items = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "Product" && x.Published).ListAsync();
-            var localizedItems = items.Select(item =>
+            var items = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var nodes = items.ToDictionary(x => x.ContentItemId,
+                x => JsonSerializer.SerializeToNode(x)!.AsObject(), StringComparer.OrdinalIgnoreCase);
+
+            string ItemCulture(ContentItem item) =>
+                nodes[item.ContentItemId]["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? string.Empty;
+            string? LocalizationSet(ContentItem item) =>
+                nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+
+            ContentItem? Resolve(ContentItem? item)
             {
-                var node = JsonSerializer.SerializeToNode(item);
-                return new
-                {
-                    Item = item,
-                    Node = node,
-                    Culture = node?["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? string.Empty,
-                    Set = node?["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>()
-                };
-            });
-            var selected = localizedItems
-                .GroupBy(x => string.IsNullOrWhiteSpace(x.Set) ? x.Item.ContentItemId : x.Set,
+                if (item is null) return null;
+                if (string.Equals(ItemCulture(item), culture, StringComparison.OrdinalIgnoreCase)) return item;
+                var set = LocalizationSet(item);
+                if (string.IsNullOrWhiteSpace(set)) return null;
+                var candidates = items.Where(x => string.Equals(LocalizationSet(x), set, StringComparison.OrdinalIgnoreCase)).ToArray();
+                return candidates.FirstOrDefault(x => string.Equals(ItemCulture(x), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? candidates.FirstOrDefault(x => string.Equals(ItemCulture(x), defaultCulture, StringComparison.OrdinalIgnoreCase));
+            }
+
+            ContentItem? Find(string? id) => !string.IsNullOrWhiteSpace(id) &&
+                items.FirstOrDefault(x => string.Equals(x.ContentItemId, id, StringComparison.OrdinalIgnoreCase)) is { } source
+                    ? Resolve(source) : null;
+            JsonObject? Part(ContentItem? item) => item is null ? null : nodes[item.ContentItemId][item.ContentType] as JsonObject;
+            string Text(JsonObject? part, string field) =>
+                part?[field]?["Text"]?.GetValue<string>() ?? part?[field]?["Value"]?.ToString() ?? string.Empty;
+            IEnumerable<string> References(JsonObject? part, string field) =>
+                (part?[field]?["ContentItemIds"] as JsonArray ?? new JsonArray())
+                    .Select(x => x?.GetValue<string>()).Where(x => !string.IsNullOrWhiteSpace(x))!;
+            string? MediaUrl(JsonObject? field)
+            {
+                var path = (field?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+                if (string.IsNullOrWhiteSpace(path)) return null;
+                return path.StartsWith("/", StringComparison.Ordinal) ? path : "/media/" + path.TrimStart('/');
+            }
+
+            var selected = items.Where(x => x.ContentType == "Product")
+                .GroupBy(x => string.IsNullOrWhiteSpace(LocalizationSet(x)) ? x.ContentItemId : LocalizationSet(x)!,
                     StringComparer.OrdinalIgnoreCase)
-                .Select(group => group.FirstOrDefault(x => string.Equals(x.Culture, culture, StringComparison.OrdinalIgnoreCase))
-                    ?? group.FirstOrDefault(x => string.Equals(x.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase)))
-                .Where(x => x is not null)
-                .Select(x =>
+                .Select(group => group.FirstOrDefault(x => string.Equals(ItemCulture(x), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(x => string.Equals(ItemCulture(x), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(x => x is not null).Cast<ContentItem>()
+                .Select(item =>
                 {
-                    var part = x!.Node?["Product"];
+                    var part = Part(item);
+                    var category = Find(References(part, "Category").FirstOrDefault());
+                    var categoryPart = Part(category);
+                    var specifications = References(part, "Specifications").Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                        .Select(x => new { id = x.ContentItemId, label = Text(Part(x), "Label"), value = Text(Part(x), "Value"),
+                            unit = Text(Part(x), "Unit"), displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
+                        .OrderBy(x => x.displayOrder).ToArray();
+                    var faqs = References(part, "Faqs").Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                        .Select(x => new { id = x.ContentItemId, question = Text(Part(x), "Question"), answer = Text(Part(x), "Answer"),
+                            displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
+                        .OrderBy(x => x.displayOrder).ToArray();
+                    var primaryImage = part?["PrimaryImage"] as JsonObject;
                     return new
                     {
-                        id = x.Item.ContentItemId,
-                        orchardContentItemId = x.Item.ContentItemId,
-                        contentCulture = x.Culture,
-                        code = ReadText(part, "SKU", 64) ?? "PRD-" + x.Item.ContentItemId,
-                        name = Limit(x.Item.DisplayText ?? "Product", 250),
-                        description = ReadText(part, "Description", 4000) ?? ReadText(part, "Summary", 4000),
-                        unitPrice = ReadDecimal(part, "UnitPrice"),
-                        currencyCode = ReadText(part, "CurrencyCode", 8) ?? "IRR"
+                        id = item.ContentItemId,
+                        orchardContentItemId = item.ContentItemId,
+                        contentCulture = ItemCulture(item),
+                        code = Text(part, "SKU"),
+                        name = Limit(item.DisplayText ?? "Product", 250),
+                        description = Text(part, "Description"),
+                        summary = Text(part, "Summary"),
+                        displayOrder = int.TryParse(Text(part, "DisplayOrder"), out var displayOrder) ? displayOrder : int.MaxValue,
+                        categoryId = category?.ContentItemId ?? string.Empty,
+                        categoryName = category?.DisplayText ?? Text(categoryPart, "Description"),
+                        imageUrl = MediaUrl(primaryImage),
+                        specifications,
+                        faqs
                     };
                 })
-                .OrderBy(x => x.name, StringComparer.Ordinal)
+                .OrderBy(x => x.displayOrder)
                 .ToList();
             context.Response.Headers.CacheControl = "no-store";
             return Results.Ok(new { culture, products = selected });
