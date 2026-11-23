@@ -123,3 +123,27 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 ### Verification boundary
 - A local clone/build could not run because the current execution environment could not resolve github.com. The code is being changed through the connected GitHub interface; CI/build verification is still pending.
 - No Recipe import, Tenant CRUD, SQL execution, or live browser test is claimed.
+
+
+## Phase 2 Implementation Update — 2026-11-23 (continued)
+
+### Orchard localization and content model
+- Updated Tenant LocalizationSettings to use full BCP 47 culture tags: default `fa-IR`; supported `fa-IR`, `en-US`, `ar-SA`.
+- Updated Persian sample items to `LocalizationPart.Culture = fa-IR` and revised the test-data Recipe to version `1.2.0`; settings Recipe is version `3.1.0`.
+- Kept the original content types and added four justified models that did not exist in the baseline: `ServicesSection`, `ServiceItem`, `ApproachSection`, and `CallToActionSection`. Added section-owned About features/experience fields and a ProductShowcase eyebrow.
+- HomePage.Sections now defines the full order: Hero, About, Services, Approach, Product Showcase, Gallery, Testimonials, Contact, Call-to-Action.
+- Seeded four ServiceItem records and the three additional section records in Persian test data. The Recipe validator now verifies all 20 Content Types, all 29 seeded items, full BCP 47 culture tags, all picker references, all nine section order entries, and absence of Fa/En/Ar-suffixed content fields.
+
+### Server and frontend implementation
+- Added `GET /api/site/ui-resources` backed by ASP.NET Core `IStringLocalizer<UiResource>` and resx dictionaries for `fa-IR`, `en-US`, and `ar-SA`.
+- Moved application UI chrome (auth, orders, profile, catalog, common labels, management navigation/status captions) out of Orchard SiteConfiguration and into resources. Shared account/catalog loading and the homepage consume the resource API.
+- Replaced the homepage browser GraphQL query with `GET /api/site/home`; the page now renders the ordered HomePage.Sections graph and the new structured section types.
+- Replaced the public product page GraphQL query with the culture-resolved `GET /api/products` contract. Product details include category, specifications, FAQs, and primary media path data.
+- Culture selection now maps short route hints to full Tenant culture tags; the API returns the path-selected culture on the first request. Order submission validates Product Content Item IDs against the server-selected culture/default fallback.
+- Updated customer profile and survey models/APIs to canonical Address, Title, Description, Text, and FollowUpPrompt fields. Survey variants are keyed by Code+Culture; questions inherit the survey culture. Profile and management pages now consume the new contracts and localized status/date labels.
+
+### Verification
+- Programmatic Recipe consistency check passed locally in the connected GitHub execution: 20 types, 29 seed items, all cultures `fa-IR`, all Content Picker references resolve, expected section order matches, and no language-suffixed fields remain.
+- CI run `45115575276` on PR #2 has passed the Recipe validator. Frontend dependency installation, TypeScript validation, Next static build, .NET build/publish, and EF script generation are still running/pending at the time of this log entry.
+- PR #2 is the active draft review/CI branch: `phase-2/implementation-ci`. Superseded draft PR #1 was closed without merging.
+- No Tenant Recipe import, runtime CRUD, SQL execution, or live browser test has been performed or claimed.
