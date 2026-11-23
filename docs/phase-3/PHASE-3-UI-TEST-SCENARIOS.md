@@ -45,3 +45,37 @@
 - [ ] Check RTL and LTR alignment, especially hero text positions and navigation.
 - [ ] Check 360px, 768px, 1024px, and wide desktop widths.
 - [ ] Verify reduced-motion preference suppresses decorative hover transforms and skeleton shimmer.
+
+
+## P3-004 — Catalog and product details
+- [ ] Verify catalog search and category filtering preserve current result behavior and can be operated by keyboard.
+- [ ] Verify product cards at 360px, 480px, 768px, 1024px, and wide desktop; confirm images do not distort.
+- [ ] Verify empty, error, loading, and populated catalog states.
+- [ ] Open product details using keyboard and pointer; confirm dialog name, modal semantics, specification/FAQ readability, close button, backdrop close, and Escape close.
+- [ ] Verify the order CTA still navigates to /orders/ and all product data remains Orchard/API-driven.
+
+## P3-005 — Profile, orders, and authentication
+- [ ] Verify account panels and profile fields at mobile/tablet/desktop widths in RTL and LTR.
+- [ ] Verify order history, status history, surveys, feedback, and empty states with real account data.
+- [ ] Verify profile save, feedback submission, survey submission, and order links retain existing API behavior.
+- [ ] Verify login/register/change-password autocomplete, keyboard navigation, validation, busy/disabled states, and announced errors/success.
+- [ ] Verify culture selector still uses server-provided culture options and selection behavior.
+
+## P3-006 — Management and Orchard content manager
+- [ ] Verify management sidebar expanded/collapsed states, active navigation, topbar actions, and access redirect behavior.
+- [ ] Verify dashboard, orders, customers, feedback, surveys, and messages tables remain horizontally usable on narrow screens.
+- [ ] Verify order status update, survey create, and contact-message status actions.
+- [ ] Verify Orchard content type selection, item list, search, create/edit/delete, field editors, media picker, content picker, and JSON field sizing.
+- [ ] Verify editor and media-picker dialogs fit small viewports and remain scrollable without hiding actions.
+- [ ] Confirm no content type, field value, Content Item payload, API endpoint, or CRUD semantics changed.
+
+## P3-007 — Accessibility and responsive polish
+- [ ] Complete keyboard-only traversal on homepage, catalog, profile, auth, management, and Orchard editor.
+- [ ] Verify visible focus on all interactive elements and sufficient contrast for text, controls, badges, alerts, and disabled states.
+- [ ] Verify status/error announcements with a screen reader; check dialog naming and modal behavior.
+- [ ] Verify reduced-motion preference suppresses decorative transitions and skeleton shimmer.
+- [ ] Verify layouts at 360px, 480px, 768px, 1024px, and wide desktop, in RTL and LTR.
+- [ ] Confirm no horizontal page overflow; data tables may scroll within their own wrapper.
+- [ ] Run frontend TypeScript check and Next.js production build.
+
+> P3-004 through P3-007 source implementation has been recorded. All checks above remain pending until executed with evidence; this document does not claim browser, assistive-technology, or build verification.
