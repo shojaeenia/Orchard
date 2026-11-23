@@ -107,4 +107,12 @@
   <data name="catalogOrderButton" xml:space="preserve"><value>Request / place an order</value></data>
   <data name="catalogLoading" xml:space="preserve"><value>Loading products...</value></data>
   <data name="catalogEmpty" xml:space="preserve"><value>No products match your search.</value></data>
+  <data name="yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="no" xml:space="preserve"><value>No</value></data>
+  <data name="selectRating" xml:space="preserve"><value>Select a rating</value></data>
+  <data name="selectOption" xml:space="preserve"><value>Choose an option</value></data>
+  <data name="npsLow" xml:space="preserve"><value>Unlikely to recommend</value></data>
+  <data name="npsNeutral" xml:space="preserve"><value>Neutral likelihood</value></data>
+  <data name="npsHigh" xml:space="preserve"><value>Likely to recommend</value></data>
+  <data name="npsLegend" xml:space="preserve"><value>0–6 detractors, 7–8 passives, 9–10 promoters</value></data>
 </root>
