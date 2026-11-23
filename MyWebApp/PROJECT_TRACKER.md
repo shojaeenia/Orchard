@@ -110,8 +110,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Added next-section arrows in Orchard section order.
 - [x] Hero occupies the initial viewport with top strip and header overlaid.
 - [x] Added a reusable localStorage cart helper storing Orchard Content Item IDs and quantities only.
-- [x] Added catalog add/increment/decrement/remove controls and matching order-page cart editing/removal.
-- [x] Reused the existing /api/orders payload and submission flow; successful submission clears the cart, errors retain it.
+- [x] Added homepage and catalog add/increment/decrement/remove controls and matching order-page cart editing/removal.
+- [x] Reused the existing /api/orders payload and submission flow; successful submission clears the cart, errors retain it. Product-list loading failures do not erase saved cart data.
 - [x] Updated owner test scenarios.
 - [ ] TypeScript and Next.js production build.
 - [ ] Owner browser checks for section alignment, CTA active state, hero, responsive RTL/LTR, and cart persistence.
