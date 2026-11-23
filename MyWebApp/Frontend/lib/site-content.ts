@@ -1,4 +1,4 @@
-export type SiteContent = Record<string, string> & { culture: "fa" | "en" | "ar" };
+export type SiteContent = Record<string, string> & { culture: "fa" | "en" | "ar"; cultureTag: string; supportedCultures: string[] };
 
 const fields = [
   "brandName", "tagline", "phone", "secondaryPhone", "email", "address",
@@ -27,8 +27,8 @@ const fields = [
 
 function readText(value: unknown): string {
   if (typeof value === "string") return value;
-  if (value && typeof value === "object" && "text" in value) {
-    const text = (value as { text?: unknown }).text;
+  if (value && typeof value === "object" && ("Text" in value || "text" in value)) {
+    const text = (value as { Text?: unknown; text?: unknown }).Text ?? (value as { text?: unknown }).text;
     return typeof text === "string" ? text : "";
   }
   return "";
@@ -38,25 +38,34 @@ function toPascalCase(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-export async function loadSiteContent(): Promise<SiteContent> {
-  const response = await fetch("/api/site/home", {
-    credentials: "same-origin",
-    cache: "no-store"
-  });
-  if (!response.ok) throw new Error(`OrchardCore content request failed: HTTP ${response.status}`);
-  const payload = await response.json();
-  if (!payload?.site?.fields) throw new Error("No published SiteConfiguration exists for the active culture.");
+function toPascalCase(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
 
-  const cultureTag = String(payload.culture || "fa-IR");
+export async function loadSiteContent(): Promise<SiteContent> {
+  const [homeResponse, resourceResponse, cultureResponse] = await Promise.all([
+    fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" }),
+    fetch("/api/site/ui-resources", { credentials: "same-origin", cache: "no-store" }),
+    fetch("/api/site/culture", { credentials: "same-origin", cache: "no-store" })
+  ]);
+  if (!homeResponse.ok) throw new Error(`OrchardCore content request failed: HTTP ${homeResponse.status}`);
+  if (!resourceResponse.ok) throw new Error(`UI resource request failed: HTTP ${resourceResponse.status}`);
+  const [home, ui, culturePayload] = await Promise.all([homeResponse.json(), resourceResponse.json(), cultureResponse.ok ? cultureResponse.json() : Promise.resolve(null)]);
+  if (!home?.site?.fields) throw new Error("No published SiteConfiguration exists for the active culture.");
+
+  const cultureTag = String(home.culture || culturePayload?.culture || "fa-IR");
   const cultureCode = cultureTag.split("-")[0];
   const culture = (["fa", "en", "ar"].includes(cultureCode) ? cultureCode : "fa") as SiteContent["culture"];
-  const site = payload.site.fields as Record<string, unknown>;
+  const site = home.site.fields as Record<string, unknown>;
+  const resources = (ui?.resources || {}) as Record<string, string>;
   const content: Record<string, string> = {};
-  for (const field of fields) content[field] = readText(site[toPascalCase(field)]);
+  for (const key of fields) {
+    content[key] = typeof resources[key] === "string" ? resources[key] : readText(site[toPascalCase(key)]);
+  }
   if (typeof document !== "undefined") {
     document.documentElement.lang = cultureTag;
     document.documentElement.dir = culture === "en" ? "ltr" : "rtl";
     document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
   }
-  return { ...content, culture };
+  return { ...content, culture, cultureTag, supportedCultures: culturePayload?.supportedCultures || [] };
 }
