@@ -179,3 +179,11 @@ Record the following after owner execution:
 5. Confirm text direction follows the `direction` returned by `/api/site/culture`, including any supported culture beyond the currently configured set.
 6. Confirm catalog API failures display the active culture's `catalogLoadError` resource.
 
+
+
+## Admin UI and public site shell refinements
+- [ ] In Orchard Content Manager, create and edit a Content Item: verify each opens in a centered responsive modal; test field validation, Media/Content Picker, publish checkbox, save, cancel, close button, and backdrop dismissal.
+- [ ] Open SiteResource items: verify the grid shows the “مقدار منبع” column and displays the correct Value for Persian, English, and Arabic records; verify other Content Type grids do not show this column.
+- [ ] Verify public header/footer appear on the homepage, product catalog, and order page.
+- [ ] Verify the public header/footer do not appear on management, profile, login, registration, and change-password pages.
+- [ ] Verify the shared header/footer navigation, culture selector, media logo, and links work in each supported culture.
