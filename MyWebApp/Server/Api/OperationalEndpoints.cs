@@ -3,6 +3,7 @@ using MyWebApp.Data;
 using MyWebApp.Security;
 using System.Security.Claims;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using YesSql;
@@ -17,36 +18,89 @@ public static class OperationalEndpoints
     {
         endpoints.MapGet("/api/products", async (
             HttpContext context,
-            [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
+            [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session,
+            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Builder.RequestLocalizationOptions> localizationOptions) =>
         {
-            // Product names and descriptions are localized OrchardCore Content Items.
-            // Only return the version matching the active server-side request culture.
             var culture = context.Features.Get<Microsoft.AspNetCore.Localization.IRequestCultureFeature>()?
-                .RequestCulture.UICulture.Name ?? "fa";
-            culture = culture.Split('-')[0];
-            var items = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "Product" && x.Published).ListAsync();
-            var products = items.Select(item =>
+                .RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var items = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var nodes = items.ToDictionary(x => x.ContentItemId,
+                x => JsonSerializer.SerializeToNode(x)!.AsObject(), StringComparer.OrdinalIgnoreCase);
+
+            string ItemCulture(ContentItem item) =>
+                nodes[item.ContentItemId]["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? string.Empty;
+            string? LocalizationSet(ContentItem item) =>
+                nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+
+            ContentItem? Resolve(ContentItem? item)
             {
-                var root = JsonSerializer.SerializeToNode(item);
-                var itemCulture = root?["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? "fa";
-                if (!string.Equals(itemCulture, culture, StringComparison.OrdinalIgnoreCase)) return null;
-                var part = root?["Product"];
-                var name = Limit(item.DisplayText ?? (culture == "en" ? "Product" : "محصول"), 250);
-                return new
+                if (item is null) return null;
+                if (string.Equals(ItemCulture(item), culture, StringComparison.OrdinalIgnoreCase)) return item;
+                var set = LocalizationSet(item);
+                if (string.IsNullOrWhiteSpace(set)) return null;
+                var candidates = items.Where(x => string.Equals(LocalizationSet(x), set, StringComparison.OrdinalIgnoreCase)).ToArray();
+                return candidates.FirstOrDefault(x => string.Equals(ItemCulture(x), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? candidates.FirstOrDefault(x => string.Equals(ItemCulture(x), defaultCulture, StringComparison.OrdinalIgnoreCase));
+            }
+
+            ContentItem? Find(string? id) => !string.IsNullOrWhiteSpace(id) &&
+                items.FirstOrDefault(x => string.Equals(x.ContentItemId, id, StringComparison.OrdinalIgnoreCase)) is { } source
+                    ? Resolve(source) : null;
+            JsonObject? Part(ContentItem? item) => item is null ? null : nodes[item.ContentItemId][item.ContentType] as JsonObject;
+            string Text(JsonObject? part, string field) =>
+                part?[field]?["Text"]?.GetValue<string>() ?? part?[field]?["Value"]?.ToString() ?? string.Empty;
+            IEnumerable<string> References(JsonObject? part, string field) =>
+                (part?[field]?["ContentItemIds"] as JsonArray ?? new JsonArray())
+                    .Select(x => x?.GetValue<string>()).OfType<string>();
+            string? MediaUrl(JsonObject? field)
+            {
+                var path = (field?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+                if (string.IsNullOrWhiteSpace(path)) return null;
+                return path.StartsWith("/", StringComparison.Ordinal) ? path : "/media/" + path.TrimStart('/');
+            }
+
+            var selected = items.Where(x => x.ContentType == "Product")
+                .GroupBy(x => string.IsNullOrWhiteSpace(LocalizationSet(x)) ? x.ContentItemId : LocalizationSet(x)!,
+                    StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.FirstOrDefault(x => string.Equals(ItemCulture(x), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(x => string.Equals(ItemCulture(x), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(x => x is not null).Cast<ContentItem>()
+                .Select(item =>
                 {
-                    id = item.ContentItemId,
-                    orchardContentItemId = item.ContentItemId,
-                    code = ReadText(part, "SKU", 64) ?? "PRD-" + item.ContentItemId,
-                    name,
-                    nameFa = name,
-                    nameEn = name,
-                    description = ReadText(part, "Description", 4000) ?? ReadText(part, "Summary", 4000),
-                    unitPrice = ReadDecimal(part, "UnitPrice"),
-                    currencyCode = ReadText(part, "CurrencyCode", 8) ?? "IRR"
-                };
-            }).Where(x => x is not null).OrderBy(x => x!.name, StringComparer.Ordinal).ToList();
-            return Results.Ok(products);
+                    var part = Part(item);
+                    var category = Find(References(part, "Category").FirstOrDefault());
+                    var categoryPart = Part(category);
+                    var specifications = References(part, "Specifications").Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                        .Select(x => new { id = x.ContentItemId, label = Text(Part(x), "Label"), value = Text(Part(x), "Value"),
+                            unit = Text(Part(x), "Unit"), displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
+                        .OrderBy(x => x.displayOrder).ToArray();
+                    var faqs = References(part, "Faqs").Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                        .Select(x => new { id = x.ContentItemId, question = Text(Part(x), "Question"), answer = Text(Part(x), "Answer"),
+                            displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
+                        .OrderBy(x => x.displayOrder).ToArray();
+                    var primaryImage = part?["PrimaryImage"] as JsonObject;
+                    return new
+                    {
+                        id = item.ContentItemId,
+                        orchardContentItemId = item.ContentItemId,
+                        contentCulture = ItemCulture(item),
+                        code = Text(part, "SKU"),
+                        name = Limit(item.DisplayText ?? "Product", 250),
+                        description = Text(part, "Description"),
+                        summary = Text(part, "Summary"),
+                        displayOrder = int.TryParse(Text(part, "DisplayOrder"), out var displayOrder) ? displayOrder : int.MaxValue,
+                        categoryId = category?.ContentItemId ?? string.Empty,
+                        categoryName = category?.DisplayText ?? Text(categoryPart, "Description"),
+                        imageUrl = MediaUrl(primaryImage),
+                        specifications,
+                        faqs
+                    };
+                })
+                .OrderBy(x => x.displayOrder)
+                .ToList();
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new { culture, products = selected });
         });
 
         endpoints.MapGet("/api/profile", async Task<IResult> (ClaimsPrincipal user, MyWebAppDbContext db) =>
@@ -54,7 +108,7 @@ public static class OperationalEndpoints
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userId)) return Results.Unauthorized();
             var profile = await db.CustomerProfiles.AsNoTracking().Where(x => x.OrchardUserId == userId)
-                .Select(x => new { x.DisplayName, x.Email, x.PhoneNumber, x.AddressFa, x.AddressEn }).SingleOrDefaultAsync();
+                .Select(x => new { x.DisplayName, x.Email, x.PhoneNumber, x.Address }).SingleOrDefaultAsync();
             return profile is null ? Results.NotFound() : Results.Ok(profile);
         }).RequireAuthorization();
 
@@ -65,10 +119,9 @@ public static class OperationalEndpoints
             if (string.IsNullOrEmpty(userId)) return Results.Unauthorized();
             var profile = await db.CustomerProfiles.SingleOrDefaultAsync(x => x.OrchardUserId == userId);
             if (profile is null) return Results.NotFound();
-            profile.DisplayName = request.DisplayName.Trim(); profile.AddressFa = request.AddressFa;
-            profile.AddressEn = request.AddressEn; profile.UpdatedUtc = DateTime.UtcNow;
+            profile.DisplayName = request.DisplayName.Trim(); profile.Address = request.Address?.Trim(); profile.UpdatedUtc = DateTime.UtcNow;
             await db.SaveChangesAsync();
-            return Results.Ok(new { profile.DisplayName, profile.AddressFa, profile.AddressEn });
+            return Results.Ok(new { profile.DisplayName, profile.Address });
         }).RequireAuthorization();
 
         endpoints.MapGet("/api/orders/eligibility", async Task<IResult> (ClaimsPrincipal user, MyWebAppDbContext db) =>
@@ -90,7 +143,7 @@ public static class OperationalEndpoints
             var profileId = await db.CustomerProfiles.Where(x => x.OrchardUserId == userId).Select(x => (int?)x.Id).SingleOrDefaultAsync();
             if (profileId is null) return Results.Ok(Array.Empty<object>());
             var orders = await db.Orders.AsNoTracking().Where(x => x.CustomerProfileId == profileId).OrderByDescending(x => x.CreatedUtc)
-                .Select(x => new { x.Id, x.OrderNumber, status = x.Status.ToString(), x.CreatedUtc, x.CustomerNote,
+                .Select(x => new { x.Id, x.OrderNumber, x.Culture, status = x.Status.ToString(), x.CreatedUtc, x.CustomerNote,
                     itemCount = x.Items.Count, items = x.Items.Select(i => new { i.OrchardContentItemId, i.ProductName, i.ProductCode, i.ProductDescription, i.UnitPrice, i.CurrencyCode, i.Quantity }),
                     history = x.StatusHistory.OrderByDescending(h => h.ChangedUtc).Select(h => new { status = h.NewStatus.ToString(), h.PublicMessage, h.ChangedUtc }) })
                 .ToListAsync();
@@ -98,8 +151,10 @@ public static class OperationalEndpoints
         }).RequireAuthorization();
 
         endpoints.MapPost("/api/orders", async Task<IResult> (
-            CreateOrderRequest request, ClaimsPrincipal user, MyWebAppDbContext db,
-            ILocalCaptchaService captcha, [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
+            CreateOrderRequest request, ClaimsPrincipal user, HttpContext context,
+            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Builder.RequestLocalizationOptions> localizationOptions,
+            MyWebAppDbContext db, ILocalCaptchaService captcha,
+            [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
         {
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userId)) return Results.Unauthorized();
@@ -119,12 +174,25 @@ public static class OperationalEndpoints
             if (!captcha.Validate(request.CaptchaToken, request.CaptchaAnswer))
                 return Results.BadRequest(new { error = "پاسخ کپچا اشتباه است یا اعتبار آن تمام شده است. کپچای تازه دریافت کنید." });
             var requestedContentIds = request.Items.Select(x => x.OrchardContentItemId).ToHashSet(StringComparer.Ordinal);
+            var culture = context.Features.Get<Microsoft.AspNetCore.Localization.IRequestCultureFeature>()?
+                .RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
             var catalogItems = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == "Product" && x.Published).ListAsync();
-            var products = catalogItems.Where(x => requestedContentIds.Contains(x.ContentItemId))
-                .ToDictionary(x => x.ContentItemId, x => JsonSerializer.SerializeToNode(x), StringComparer.Ordinal);
+            var catalogNodes = catalogItems.ToDictionary(x => x.ContentItemId,
+                x => JsonSerializer.SerializeToNode(x), StringComparer.Ordinal);
+            string ItemCulture(ContentItem item) => catalogNodes[item.ContentItemId]?["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? string.Empty;
+            string? ItemSet(ContentItem item) => catalogNodes[item.ContentItemId]?["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+            var availableProducts = catalogItems
+                .GroupBy(x => string.IsNullOrWhiteSpace(ItemSet(x)) ? x.ContentItemId : ItemSet(x)!,
+                    StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.FirstOrDefault(x => string.Equals(ItemCulture(x), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(x => string.Equals(ItemCulture(x), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(x => x is not null).Cast<ContentItem>();
+            var products = availableProducts.Where(x => requestedContentIds.Contains(x.ContentItemId))
+                .ToDictionary(x => x.ContentItemId, x => catalogNodes[x.ContentItemId], StringComparer.Ordinal);
             if (products.Count != requestedContentIds.Count)
-                return Results.BadRequest(new { error = "یک یا چند محصول منتشرشده یافت نشد. فهرست محصولات را تازه‌سازی کنید." });
+                return Results.BadRequest(new { error = "یک یا چند محصول برای فرهنگ فعال منتشر نشده است. فهرست محصولات را تازه‌سازی کنید." });
             var order = new CustomerOrder
             {
                 OrderNumber = $"ORD-{now:yyyyMMdd}-{Guid.NewGuid().ToString("N")[..8].ToUpperInvariant()}",
@@ -169,7 +237,7 @@ public static class OperationalEndpoints
             .OrderByDescending(x => x.CreatedUtc).Select(x => new { x.Id, x.DisplayName, x.Email, x.PhoneNumber, x.CreatedUtc }).Take(200).ToListAsync()));
         admin.MapGet("/orders", async (MyWebAppDbContext db) => Results.Ok(await db.Orders.AsNoTracking().Include(x => x.Customer).Include(x => x.Items)
             .OrderByDescending(x => x.CreatedUtc).Take(200).Select(x => new {
-                x.Id, x.OrderNumber, customer = x.Customer.DisplayName, email = x.Customer.Email,
+                x.Id, x.OrderNumber, culture = x.Culture, customer = x.Customer.DisplayName, email = x.Customer.Email,
                 phone = x.Customer.PhoneNumber, status = x.Status.ToString(), x.CustomerNote,
                 x.CreatedUtc, x.UpdatedUtc, itemCount = x.Items.Count,
                 items = x.Items.Select(i => new { i.OrchardContentItemId, i.ProductName, i.ProductCode, i.ProductDescription, i.UnitPrice, i.CurrencyCode, i.Quantity })
@@ -201,7 +269,7 @@ public static class OperationalEndpoints
     }
 
     public sealed record UpdateOrderStatusRequest(string Status, string? PublicMessage, string? InternalNote);
-    public sealed record ProfileUpdateRequest(string DisplayName, string? AddressFa, string? AddressEn);
+    public sealed record ProfileUpdateRequest(string DisplayName, string? Address);
     public sealed record CreateOrderRequest(List<CreateOrderItem> Items, string? CustomerNote, string? CaptchaToken, string? CaptchaAnswer);
     public sealed record CreateOrderItem(string OrchardContentItemId, int Quantity);
     private static string? ReadText(System.Text.Json.Nodes.JsonNode? part, string field, int maxLength = 4000)

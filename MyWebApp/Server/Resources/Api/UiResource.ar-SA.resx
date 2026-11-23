@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="send" xml:space="preserve"><value>إرسال الرسالة</value></data>
+  <data name="more" xml:space="preserve"><value>اعرف المزيد</value></data>
+  <data name="messageSent" xml:space="preserve"><value>تم إرسال رسالتك بنجاح.</value></data>
+  <data name="messageError" xml:space="preserve"><value>تعذر إرسال الرسالة.</value></data>
+  <data name="addressLabel" xml:space="preserve"><value>العنوان</value></data>
+  <data name="phoneLabel" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="emailLabel" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="namePlaceholder" xml:space="preserve"><value>اسمك</value></data>
+  <data name="emailPlaceholder" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="phonePlaceholder" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="subjectPlaceholder" xml:space="preserve"><value>الموضوع</value></data>
+  <data name="messagePlaceholder" xml:space="preserve"><value>اكتب رسالتك...</value></data>
+  <data name="loginLabel" xml:space="preserve"><value>تسجيل الدخول / إنشاء حساب</value></data>
+  <data name="ordersLabel" xml:space="preserve"><value>طلب المنتجات</value></data>
+  <data name="quickLinksLabel" xml:space="preserve"><value>روابط سريعة</value></data>
+  <data name="customerAccessLabel" xml:space="preserve"><value>حساب العميل</value></data>
+  <data name="adminLabel" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="accountLabel" xml:space="preserve"><value>حسابي</value></data>
+  <data name="orderHistoryLabel" xml:space="preserve"><value>سجل الطلبات</value></data>
+  <data name="productDetailsLabel" xml:space="preserve"><value>تفاصيل المنتج</value></data>
+  <data name="footerManagementLabel" xml:space="preserve"><value>إدارة الموقع</value></data>
+  <data name="backToTopLabel" xml:space="preserve"><value>العودة إلى الأعلى</value></data>
+  <data name="menuLabel" xml:space="preserve"><value>القائمة</value></data>
+  <data name="productsEmpty" xml:space="preserve"><value>لا توجد منتجات للعرض.</value></data>
+  <data name="testimonialsEmpty" xml:space="preserve"><value>لا توجد آراء معتمدة للعرض.</value></data>
+  <data name="profileAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="authWelcomeEyebrow" xml:space="preserve"><value>مرحباً</value></data>
+  <data name="authLoginTitle" xml:space="preserve"><value>تسجيل الدخول إلى حسابك</value></data>
+  <data name="authLoginDescription" xml:space="preserve"><value>أدخل بيانات حسابك للمتابعة.</value></data>
+  <data name="authIdentifierLabel" xml:space="preserve"><value>البريد الإلكتروني أو اسم المستخدم</value></data>
+  <data name="authPasswordLabel" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="authIdentifierPlaceholder" xml:space="preserve"><value>example@email.com</value></data>
+  <data name="authRememberLabel" xml:space="preserve"><value>تذكرني</value></data>
+  <data name="authLoginButton" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="authLoggingIn" xml:space="preserve"><value>جارٍ تسجيل الدخول...</value></data>
+  <data name="authRegisterLink" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="authChangePasswordLink" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="authOrchardNote" xml:space="preserve"><value>تتم إدارة تسجيل الدخول عبر حساب OrchardCore.</value></data>
+  <data name="authRegisterTitle" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="authRegisterDescription" xml:space="preserve"><value>أنشئ حساباً للوصول إلى الخدمات وإرسال الطلبات.</value></data>
+  <data name="authDisplayNameLabel" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="authUsernameLabel" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="authPhoneLabel" xml:space="preserve"><value>رقم الهاتف المحمول</value></data>
+  <data name="authEmailLabel" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="authPasswordMinLabel" xml:space="preserve"><value>كلمة المرور (٨ أحرف على الأقل)</value></data>
+  <data name="authRegisterButton" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="authRegistering" xml:space="preserve"><value>جارٍ التسجيل...</value></data>
+  <data name="authAlreadyRegistered" xml:space="preserve"><value>لديك حساب بالفعل؟ تسجيل الدخول</value></data>
+  <data name="authChangeTitle" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="authChangeDescription" xml:space="preserve"><value>أدخل كلمة المرور الحالية والجديدة.</value></data>
+  <data name="authCurrentPasswordLabel" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="authNewPasswordLabel" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="authConfirmPasswordLabel" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="authSavePassword" xml:space="preserve"><value>حفظ كلمة المرور</value></data>
+  <data name="authSaving" xml:space="preserve"><value>جارٍ الحفظ...</value></data>
+  <data name="authBackProfile" xml:space="preserve"><value>العودة إلى الملف الشخصي</value></data>
+  <data name="ordersEyebrow" xml:space="preserve"><value>طلب المنتجات</value></data>
+  <data name="ordersTitle" xml:space="preserve"><value>إرسال طلب</value></data>
+  <data name="ordersDescription" xml:space="preserve"><value>اختر منتجاً واحداً أو أكثر وحدد الكمية لكل منتج.</value></data>
+  <data name="ordersAccountLink" xml:space="preserve"><value>حسابي</value></data>
+  <data name="ordersLoadingProducts" xml:space="preserve"><value>جارٍ تحميل المنتجات...</value></data>
+  <data name="ordersQuantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="ordersNote" xml:space="preserve"><value>ملاحظات الطلب</value></data>
+  <data name="ordersCaptchaHint" xml:space="preserve"><value>صلاحية رمز التحقق خمس دقائق ويستخدم مرة واحدة.</value></data>
+  <data name="ordersCaptchaRefresh" xml:space="preserve"><value>رمز تحقق جديد</value></data>
+  <data name="ordersCaptchaAnswerPlaceholder" xml:space="preserve"><value>إجابة رمز التحقق</value></data>
+  <data name="ordersSubmit" xml:space="preserve"><value>إرسال الطلب</value></data>
+  <data name="ordersSubmitting" xml:space="preserve"><value>جارٍ الإرسال...</value></data>
+  <data name="ordersSelectAtLeastOne" xml:space="preserve"><value>يرجى اختيار منتج واحد على الأقل.</value></data>
+  <data name="ordersWaitMessage" xml:space="preserve"><value>يمكنك إرسال طلبك التالي خلال {minutes} دقيقة.</value></data>
+  <data name="profileEyebrow" xml:space="preserve"><value>علاقات العملاء</value></data>
+  <data name="profileTitle" xml:space="preserve"><value>ملف العميل وتجربة التعاون</value></data>
+  <data name="profileDescription" xml:space="preserve"><value>بيانات الاتصال والطلبات والملاحظات والاستبيانات المرتبطة بتعاملك معنا.</value></data>
+  <data name="profileChangePassword" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="profileNewOrder" xml:space="preserve"><value>طلب جديد</value></data>
+  <data name="profileCustomerInfo" xml:space="preserve"><value>معلومات العميل</value></data>
+  <data name="profileName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="profileEmail" xml:space="preserve"><value>البريد الإلكتروني (تتم إدارته من الحساب)</value></data>
+  <data name="profilePhone" xml:space="preserve"><value>رقم الهاتف المحمول</value></data>
+  <data name="profileSave" xml:space="preserve"><value>حفظ المعلومات</value></data>
+  <data name="profileOrderHistory" xml:space="preserve"><value>سجل الطلبات</value></data>
+  <data name="profileOrderHistoryDesc" xml:space="preserve"><value>تابع حالات الطلبات ورسائل فريق العمل.</value></data>
+  <data name="profileSurveyTitle" xml:space="preserve"><value>استبيانات تجربة العميل</value></data>
+  <data name="profileSurveyDesc" xml:space="preserve"><value>تظهر الاستبيانات وفقاً للطلبات أو أحداث التواصل مع العميل.</value></data>
+  <data name="profileFeedbackTitle" xml:space="preserve"><value>إرسال ملاحظة أو طلب دعم</value></data>
+  <data name="profileFeedbackDesc" xml:space="preserve"><value>استخدم هذا القسم لكتابة ملاحظة حرة منفصلة عن استبيانات التقييم.</value></data>
+  <data name="profileFeedbackPlaceholder" xml:space="preserve"><value>اكتب ملاحظتك أو طلبك أو استفسارك...</value></data>
+  <data name="profileFeedbackSubmit" xml:space="preserve"><value>إرسال الملاحظة</value></data>
+  <data name="profileFeedbackOrderOptional" xml:space="preserve"><value>غير مرتبط بطلب محدد</value></data>
+  <data name="profileNoOrders" xml:space="preserve"><value>لم تقم بإرسال أي طلب بعد.</value></data>
+  <data name="profileNoSurveys" xml:space="preserve"><value>لا توجد استبيانات نشطة لحسابك حالياً.</value></data>
+  <data name="profileNoFeedback" xml:space="preserve"><value>لم ترسل أي ملاحظة بعد.</value></data>
+  <data name="heroCta" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="contact" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="gallery" xml:space="preserve"><value>معرض الصور</value></data>
+  <data name="catalogSearchPlaceholder" xml:space="preserve"><value>ابحث عن المنتجات...</value></data>
+  <data name="catalogAllCategories" xml:space="preserve"><value>جميع الفئات</value></data>
+  <data name="catalogDetails" xml:space="preserve"><value>عرض التفاصيل</value></data>
+  <data name="catalogSpecifications" xml:space="preserve"><value>المواصفات</value></data>
+  <data name="catalogFaq" xml:space="preserve"><value>الأسئلة الشائعة</value></data>
+  <data name="catalogOrderButton" xml:space="preserve"><value>طلب المنتج</value></data>
+  <data name="catalogLoading" xml:space="preserve"><value>جارٍ تحميل المنتجات...</value></data>
+  <data name="catalogEmpty" xml:space="preserve"><value>لا توجد منتجات تطابق البحث.</value></data>
+  <data name="yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="no" xml:space="preserve"><value>لا</value></data>
+  <data name="selectRating" xml:space="preserve"><value>اختر تقييماً</value></data>
+  <data name="selectOption" xml:space="preserve"><value>اختر خياراً</value></data>
+  <data name="npsLow" xml:space="preserve"><value>احتمال منخفض للتوصية</value></data>
+  <data name="npsNeutral" xml:space="preserve"><value>احتمال متوسط للتوصية</value></data>
+  <data name="npsHigh" xml:space="preserve"><value>احتمال مرتفع للتوصية</value></data>
+  <data name="npsLegend" xml:space="preserve"><value>من 0 إلى 6 منتقدون، 7 و8 محايدون، 9 و10 مروجون</value></data>
+  <data name="managementTitle" xml:space="preserve"><value>إدارة الموقع</value></data>
+  <data name="managementOverview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="managementContent" xml:space="preserve"><value>إدارة المحتوى</value></data>
+  <data name="managementOrders" xml:space="preserve"><value>الطلبات والحالة</value></data>
+  <data name="managementCustomers" xml:space="preserve"><value>العملاء</value></data>
+  <data name="managementFeedback" xml:space="preserve"><value>ملاحظات العملاء</value></data>
+  <data name="managementSurveys" xml:space="preserve"><value>استبيانات CRM</value></data>
+  <data name="managementMessages" xml:space="preserve"><value>رسائل التواصل</value></data>
+  <data name="managementLiveData" xml:space="preserve"><value>بيانات مباشرة</value></data>
+  <data name="managementLatestOrders" xml:space="preserve"><value>أحدث الطلبات</value></data>
+  <data name="managementDatabaseInfo" xml:space="preserve"><value>بيانات من قاعدة البيانات التشغيلية</value></data>
+  <data name="managementViewAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="managementSurveyBuilder" xml:space="preserve"><value>إنشاء استبيان تجربة العميل</value></data>
+  <data name="managementSurveyBuilderDescription" xml:space="preserve"><value>يرتبط كل استبيان بملف العميل ويمكن تشغيله بعد طلب أو حدث CRM.</value></data>
+  <data name="managementSurveyResults" xml:space="preserve"><value>أداء استبيانات العملاء</value></data>
+  <data name="managementSurveyResultsDescription" xml:space="preserve"><value>يتم حساب المؤشرات من الإجابات المرتبطة بملفات العملاء.</value></data>
+  <data name="managementSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="managementStatusCurrent" xml:space="preserve"><value>الحالة الحالية</value></data>
+  <data name="managementStatusNext" xml:space="preserve"><value>الحالة الجديدة</value></data>
+  <data name="managementCustomerMessage" xml:space="preserve"><value>رسالة إلى العميل</value></data>
+  <data name="managementSubmit" xml:space="preserve"><value>إرسال</value></data>
+  <data name="managementNoSurveys" xml:space="preserve"><value>لم يتم إنشاء استبيانات تجربة العملاء بعد.</value></data>
+  <data name="managementNoOrders" xml:space="preserve"><value>لا توجد طلبات مسجلة.</value></data>
+  <data name="statusSubmitted" xml:space="preserve"><value>تم الإرسال</value></data>
+  <data name="statusUnderReview" xml:space="preserve"><value>قيد المراجعة</value></data>
+  <data name="statusApproved" xml:space="preserve"><value>تمت الموافقة</value></data>
+  <data name="statusPreparing" xml:space="preserve"><value>قيد التجهيز</value></data>
+  <data name="statusShipped" xml:space="preserve"><value>تم الشحن</value></data>
+  <data name="statusDelivered" xml:space="preserve"><value>تم التسليم</value></data>
+  <data name="statusRejected" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="statusCancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="contentTypeHomePage" xml:space="preserve"><value>الصفحة الرئيسية</value></data>
+  <data name="contentTypeSiteConfiguration" xml:space="preserve"><value>إعدادات الموقع</value></data>
+  <data name="contentTypeSiteMenuItem" xml:space="preserve"><value>عنصر القائمة</value></data>
+  <data name="contentTypeHeroSection" xml:space="preserve"><value>قسم الواجهة</value></data>
+  <data name="fieldHeroSlide" xml:space="preserve"><value>شريحة الواجهة</value></data>
+  <data name="contentTypeAboutSection" xml:space="preserve"><value>قسم من نحن</value></data>
+  <data name="contentTypeServicesSection" xml:space="preserve"><value>قسم الخدمات</value></data>
+  <data name="contentTypeServiceItem" xml:space="preserve"><value>خدمة</value></data>
+  <data name="contentTypeApproachSection" xml:space="preserve"><value>قسم النهج</value></data>
+  <data name="contentTypeProductShowcaseSection" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="contentTypeGallerySection" xml:space="preserve"><value>المعرض</value></data>
+  <data name="contentTypeTestimonialsSection" xml:space="preserve"><value>آراء العملاء</value></data>
+  <data name="contentTypeContactSection" xml:space="preserve"><value>قسم التواصل</value></data>
+  <data name="contentTypeCallToActionSection" xml:space="preserve"><value>دعوة لاتخاذ إجراء</value></data>
+  <data name="contentTypeProductCategory" xml:space="preserve"><value>فئة المنتج</value></data>
+  <data name="contentTypeProduct" xml:space="preserve"><value>المنتج</value></data>
+  <data name="contentTypeProductSpecification" xml:space="preserve"><value>مواصفات المنتج</value></data>
+  <data name="contentTypeProductFaq" xml:space="preserve"><value>أسئلة المنتج</value></data>
+  <data name="contentTypeTestimonial" xml:space="preserve"><value>رأي العميل</value></data>
+  <data name="contentTypeContactMessage" xml:space="preserve"><value>رسالة التواصل</value></data>
+  <data name="fieldTitle" xml:space="preserve"><value>العنوان</value></data>
+  <data name="fieldDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="fieldBody" xml:space="preserve"><value>النص</value></data>
+  <data name="fieldEyebrow" xml:space="preserve"><value>عنوان تمهيدي</value></data>
+  <data name="fieldDisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
+  <data name="fieldImage" xml:space="preserve"><value>الصورة</value></data>
+  <data name="fieldGallery" xml:space="preserve"><value>المعرض</value></data>
+  <data name="fieldImages" xml:space="preserve"><value>الصور</value></data>
+  <data name="fieldMedia" xml:space="preserve"><value>الوسائط</value></data>
+  <data name="fieldPoster" xml:space="preserve"><value>الملصق</value></data>
+  <data name="fieldMediaType" xml:space="preserve"><value>نوع الوسائط</value></data>
+  <data name="fieldTextPosition" xml:space="preserve"><value>موضع النص</value></data>
+  <data name="fieldAnimation" xml:space="preserve"><value>الحركة</value></data>
+  <data name="fieldPrimaryButtonLabel" xml:space="preserve"><value>عنوان الزر الرئيسي</value></data>
+  <data name="fieldPrimaryButtonUrl" xml:space="preserve"><value>رابط الزر الرئيسي</value></data>
+  <data name="fieldSecondaryButtonLabel" xml:space="preserve"><value>عنوان الزر الثانوي</value></data>
+  <data name="fieldSecondaryButtonUrl" xml:space="preserve"><value>رابط الزر الثانوي</value></data>
+  <data name="fieldServices" xml:space="preserve"><value>الخدمات</value></data>
+  <data name="fieldProducts" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="fieldSlides" xml:space="preserve"><value>الشرائح</value></data>
+  <data name="fieldTestimonials" xml:space="preserve"><value>آراء العملاء</value></data>
+  <data name="fieldEmail" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="fieldPhone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="fieldAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="fieldRating" xml:space="preserve"><value>التقييم</value></data>
+  <data name="fieldQuote" xml:space="preserve"><value>الاقتباس</value></data>
+  <data name="fieldCustomerName" xml:space="preserve"><value>اسم العميل</value></data>
+  <data name="fieldRole" xml:space="preserve"><value>الصفة</value></data>
+  <data name="fieldIcon" xml:space="preserve"><value>الأيقونة</value></data>
+  <data name="fieldSKU" xml:space="preserve"><value>رمز المنتج</value></data>
+  <data name="fieldUnitPrice" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="fieldCurrencyCode" xml:space="preserve"><value>رمز العملة</value></data>
+  <data name="fieldStockQuantity" xml:space="preserve"><value>المخزون</value></data>
+  <data name="fieldSummary" xml:space="preserve"><value>ملخص</value></data>
+  <data name="fieldSeoTitle" xml:space="preserve"><value>عنوان SEO</value></data>
+  <data name="fieldSeoDescription" xml:space="preserve"><value>وصف SEO</value></data>
+  <data name="fieldHeaderMenu" xml:space="preserve"><value>قائمة الرأس</value></data>
+  <data name="fieldFooterLinks" xml:space="preserve"><value>روابط التذييل</value></data>
+  <data name="fieldLogo" xml:space="preserve"><value>الشعار</value></data>
+  <data name="fieldFavicon" xml:space="preserve"><value>أيقونة الموقع</value></data>
+  <data name="fieldSpecifications" xml:space="preserve"><value>المواصفات</value></data>
+  <data name="fieldFaqs" xml:space="preserve"><value>الأسئلة الشائعة</value></data>
+  <data name="fieldCategory" xml:space="preserve"><value>الفئة</value></data>
+  <data name="fieldBrandName" xml:space="preserve"><value>اسم العلامة</value></data>
+  <data name="fieldTagline" xml:space="preserve"><value>الشعار النصي</value></data>
+  <data name="fieldFooterText" xml:space="preserve"><value>نص التذييل</value></data>
+  <data name="fieldExperienceLabel" xml:space="preserve"><value>عنوان الخبرة</value></data>
+  <data name="fieldExperienceYears" xml:space="preserve"><value>سنوات الخبرة</value></data>
+  <data name="fieldFeature1Title" xml:space="preserve"><value>عنوان الميزة الأولى</value></data>
+  <data name="fieldFeature1Text" xml:space="preserve"><value>وصف الميزة الأولى</value></data>
+  <data name="fieldFeature2Title" xml:space="preserve"><value>عنوان الميزة الثانية</value></data>
+  <data name="fieldFeature2Text" xml:space="preserve"><value>وصف الميزة الثانية</value></data>
+  <data name="fieldButtonLabel" xml:space="preserve"><value>عنوان الزر</value></data>
+  <data name="fieldButtonUrl" xml:space="preserve"><value>رابط الزر</value></data>
+  <data name="contentTypeHeroSlide" xml:space="preserve"><value>شريحة الواجهة</value></data>
+  <data name="authLanguageLabel" xml:space="preserve"><value>اللغة</value></data>
+    <data name="catalogLoadError" xml:space="preserve"><value>تعذر تحميل قائمة المنتجات.</value></data>
+</root>

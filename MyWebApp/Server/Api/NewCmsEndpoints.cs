@@ -14,7 +14,7 @@ public static class NewCmsEndpoints
             var userId = UserId(user);
             if (userId is null) return Results.Unauthorized();
             var profile = await db.CustomerProfiles.AsNoTracking().Where(x => x.OrchardUserId == userId)
-                .Select(x => new { x.DisplayName, x.PhoneNumber, x.Email, x.AddressFa, x.AddressEn })
+                .Select(x => new { x.DisplayName, x.PhoneNumber, x.Email, x.Address })
                 .SingleOrDefaultAsync();
             return profile is null ? Results.NotFound() : Results.Ok(profile);
         }).RequireAuthorization();
@@ -24,18 +24,16 @@ public static class NewCmsEndpoints
             var userId = UserId(user);
             if (userId is null) return Results.Unauthorized();
             if (string.IsNullOrWhiteSpace(request.DisplayName) || request.DisplayName.Length > 200 ||
-                (request.PhoneNumber?.Length ?? 0) > 32 || (request.AddressFa?.Length ?? 0) > 4000 ||
-                (request.AddressEn?.Length ?? 0) > 4000)
+                (request.PhoneNumber?.Length ?? 0) > 32 || (request.Address?.Length ?? 0) > 4000)
                 return Results.BadRequest(new { error = "اطلاعات پروفایل نامعتبر یا بیش از حد مجاز است." });
             var profile = await db.CustomerProfiles.SingleOrDefaultAsync(x => x.OrchardUserId == userId);
             if (profile is null) return Results.NotFound();
             profile.DisplayName = request.DisplayName.Trim();
             profile.PhoneNumber = Clean(request.PhoneNumber);
-            profile.AddressFa = Clean(request.AddressFa);
-            profile.AddressEn = Clean(request.AddressEn);
+            profile.Address = Clean(request.Address);
             profile.UpdatedUtc = DateTime.UtcNow;
             await db.SaveChangesAsync();
-            return Results.Ok(new { profile.DisplayName, profile.PhoneNumber, profile.Email, profile.AddressFa, profile.AddressEn });
+            return Results.Ok(new { profile.DisplayName, profile.PhoneNumber, profile.Email, profile.Address });
         }).RequireAuthorization();
 
         endpoints.MapGet("/api/newcms/feedback", async (ClaimsPrincipal user, MyWebAppDbContext db) =>
@@ -104,6 +102,6 @@ public static class NewCmsEndpoints
     private static string? Clean(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
-    public sealed record ProfileDetailsRequest(string DisplayName, string? PhoneNumber, string? AddressFa, string? AddressEn);
+    public sealed record ProfileDetailsRequest(string DisplayName, string? PhoneNumber, string? Address);
     public sealed record CreateFeedbackRequest(long? OrderId, string Comment);
 }

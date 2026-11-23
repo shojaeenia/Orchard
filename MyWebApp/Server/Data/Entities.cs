@@ -8,8 +8,7 @@ public sealed class CustomerProfile
     public string DisplayName { get; set; } = "";
     public string? PhoneNumber { get; set; }
     public string? Email { get; set; }
-    public string? AddressFa { get; set; }
-    public string? AddressEn { get; set; }
+    public string? Address { get; set; }
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
     public DateTime? LastOrderSubmittedUtc { get; set; }
@@ -21,6 +20,8 @@ public sealed class CustomerOrder
 {
     public long Id { get; set; }
     public string OrderNumber { get; set; } = "";
+    // Product name/description snapshots and customer-facing order messages use this culture.
+    public string Culture { get; set; } = "fa-IR";
     public int CustomerProfileId { get; set; }
     public CustomerProfile Customer { get; set; } = null!;
     public OrderStatus Status { get; set; } = OrderStatus.Submitted;
@@ -74,10 +75,9 @@ public sealed class CustomerSurvey
 {
     public long Id { get; set; }
     public string Code { get; set; } = "";
-    public string TitleFa { get; set; } = "";
-    public string TitleEn { get; set; } = "";
-    public string? DescriptionFa { get; set; }
-    public string? DescriptionEn { get; set; }
+    public string Culture { get; set; } = "fa-IR";
+    public string Title { get; set; } = "";
+    public string? Description { get; set; }
     // CRM instrument: NPS, CSAT, CES or CUSTOM.
     public string MetricType { get; set; } = "CUSTOM";
     // Manual, AfterOrderDelivered or Periodic.
@@ -97,8 +97,7 @@ public sealed class SurveyQuestion
     public long Id { get; set; }
     public long CustomerSurveyId { get; set; }
     public CustomerSurvey Survey { get; set; } = null!;
-    public string TextFa { get; set; } = "";
-    public string TextEn { get; set; } = "";
+    public string Text { get; set; } = "";
     // Nps, Csat, Ces, Rating, SingleChoice, MultiChoice, YesNo or Text.
     public string QuestionType { get; set; } = "Text";
     public string? MetricKey { get; set; }
@@ -107,8 +106,7 @@ public sealed class SurveyQuestion
     public int ScaleMax { get; set; } = 5;
     public int SortOrder { get; set; }
     public bool IsRequired { get; set; }
-    public string? FollowUpPromptFa { get; set; }
-    public string? FollowUpPromptEn { get; set; }
+    public string? FollowUpPrompt { get; set; }
 }
 
 public sealed class SurveyResponse

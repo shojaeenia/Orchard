@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="send" xml:space="preserve"><value>Send message</value></data>
+  <data name="more" xml:space="preserve"><value>Learn more</value></data>
+  <data name="messageSent" xml:space="preserve"><value>Your message was sent successfully.</value></data>
+  <data name="messageError" xml:space="preserve"><value>The message could not be sent.</value></data>
+  <data name="addressLabel" xml:space="preserve"><value>Address</value></data>
+  <data name="phoneLabel" xml:space="preserve"><value>Phone</value></data>
+  <data name="emailLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="namePlaceholder" xml:space="preserve"><value>Your name</value></data>
+  <data name="emailPlaceholder" xml:space="preserve"><value>Email address</value></data>
+  <data name="phonePlaceholder" xml:space="preserve"><value>Phone number</value></data>
+  <data name="subjectPlaceholder" xml:space="preserve"><value>Subject</value></data>
+  <data name="messagePlaceholder" xml:space="preserve"><value>Your message...</value></data>
+  <data name="loginLabel" xml:space="preserve"><value>Sign in / Register</value></data>
+  <data name="ordersLabel" xml:space="preserve"><value>Place an order</value></data>
+  <data name="quickLinksLabel" xml:space="preserve"><value>Quick links</value></data>
+  <data name="customerAccessLabel" xml:space="preserve"><value>Customer access</value></data>
+  <data name="adminLabel" xml:space="preserve"><value>Management</value></data>
+  <data name="accountLabel" xml:space="preserve"><value>My account</value></data>
+  <data name="orderHistoryLabel" xml:space="preserve"><value>Order history</value></data>
+  <data name="productDetailsLabel" xml:space="preserve"><value>Product details</value></data>
+  <data name="footerManagementLabel" xml:space="preserve"><value>Site management</value></data>
+  <data name="backToTopLabel" xml:space="preserve"><value>Back to top</value></data>
+  <data name="menuLabel" xml:space="preserve"><value>Menu</value></data>
+  <data name="productsEmpty" xml:space="preserve"><value>There are no products to display.</value></data>
+  <data name="testimonialsEmpty" xml:space="preserve"><value>There are no approved testimonials to display.</value></data>
+  <data name="profileAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="authWelcomeEyebrow" xml:space="preserve"><value>Welcome</value></data>
+  <data name="authLoginTitle" xml:space="preserve"><value>Sign in to your account</value></data>
+  <data name="authLoginDescription" xml:space="preserve"><value>Enter your account details to continue.</value></data>
+  <data name="authIdentifierLabel" xml:space="preserve"><value>Email or username</value></data>
+  <data name="authPasswordLabel" xml:space="preserve"><value>Password</value></data>
+  <data name="authIdentifierPlaceholder" xml:space="preserve"><value>example@email.com</value></data>
+  <data name="authRememberLabel" xml:space="preserve"><value>Remember me</value></data>
+  <data name="authLoginButton" xml:space="preserve"><value>Sign in</value></data>
+  <data name="authLoggingIn" xml:space="preserve"><value>Signing in...</value></data>
+  <data name="authRegisterLink" xml:space="preserve"><value>Create an account</value></data>
+  <data name="authChangePasswordLink" xml:space="preserve"><value>Change password</value></data>
+  <data name="authOrchardNote" xml:space="preserve"><value>Authentication is managed by your OrchardCore account.</value></data>
+  <data name="authRegisterTitle" xml:space="preserve"><value>Create an account</value></data>
+  <data name="authRegisterDescription" xml:space="preserve"><value>Create an account to access services and place orders.</value></data>
+  <data name="authDisplayNameLabel" xml:space="preserve"><value>Full name</value></data>
+  <data name="authUsernameLabel" xml:space="preserve"><value>Username</value></data>
+  <data name="authPhoneLabel" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="authEmailLabel" xml:space="preserve"><value>Email</value></data>
+  <data name="authPasswordMinLabel" xml:space="preserve"><value>Password (at least 8 characters)</value></data>
+  <data name="authRegisterButton" xml:space="preserve"><value>Register</value></data>
+  <data name="authRegistering" xml:space="preserve"><value>Registering...</value></data>
+  <data name="authAlreadyRegistered" xml:space="preserve"><value>Already registered? Sign in</value></data>
+  <data name="authChangeTitle" xml:space="preserve"><value>Change password</value></data>
+  <data name="authChangeDescription" xml:space="preserve"><value>Enter your current and new password.</value></data>
+  <data name="authCurrentPasswordLabel" xml:space="preserve"><value>Current password</value></data>
+  <data name="authNewPasswordLabel" xml:space="preserve"><value>New password</value></data>
+  <data name="authConfirmPasswordLabel" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="authSavePassword" xml:space="preserve"><value>Save password</value></data>
+  <data name="authSaving" xml:space="preserve"><value>Saving...</value></data>
+  <data name="authBackProfile" xml:space="preserve"><value>Back to profile</value></data>
+  <data name="ordersEyebrow" xml:space="preserve"><value>Order request</value></data>
+  <data name="ordersTitle" xml:space="preserve"><value>Place an order</value></data>
+  <data name="ordersDescription" xml:space="preserve"><value>Select one or more products and specify the quantity for each.</value></data>
+  <data name="ordersAccountLink" xml:space="preserve"><value>My account</value></data>
+  <data name="ordersLoadingProducts" xml:space="preserve"><value>Loading products...</value></data>
+  <data name="ordersQuantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="ordersNote" xml:space="preserve"><value>Order notes</value></data>
+  <data name="ordersCaptchaHint" xml:space="preserve"><value>Each CAPTCHA is valid for five minutes and can be used once.</value></data>
+  <data name="ordersCaptchaRefresh" xml:space="preserve"><value>New CAPTCHA</value></data>
+  <data name="ordersCaptchaAnswerPlaceholder" xml:space="preserve"><value>CAPTCHA answer</value></data>
+  <data name="ordersSubmit" xml:space="preserve"><value>Submit order</value></data>
+  <data name="ordersSubmitting" xml:space="preserve"><value>Submitting...</value></data>
+  <data name="ordersSelectAtLeastOne" xml:space="preserve"><value>Select at least one product.</value></data>
+  <data name="ordersWaitMessage" xml:space="preserve"><value>You can place your next order in {minutes} minutes.</value></data>
+  <data name="profileEyebrow" xml:space="preserve"><value>Customer relations</value></data>
+  <data name="profileTitle" xml:space="preserve"><value>Customer profile and experience</value></data>
+  <data name="profileDescription" xml:space="preserve"><value>Your contact details, orders, feedback and related surveys.</value></data>
+  <data name="profileChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="profileNewOrder" xml:space="preserve"><value>New order</value></data>
+  <data name="profileCustomerInfo" xml:space="preserve"><value>Customer information</value></data>
+  <data name="profileName" xml:space="preserve"><value>Full name</value></data>
+  <data name="profileEmail" xml:space="preserve"><value>Email (managed by your account)</value></data>
+  <data name="profilePhone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="profileSave" xml:space="preserve"><value>Save information</value></data>
+  <data name="profileOrderHistory" xml:space="preserve"><value>Order history</value></data>
+  <data name="profileOrderHistoryDesc" xml:space="preserve"><value>Follow order statuses and messages from the team.</value></data>
+  <data name="profileSurveyTitle" xml:space="preserve"><value>Surveys about your experience</value></data>
+  <data name="profileSurveyDesc" xml:space="preserve"><value>Surveys are shown based on orders or customer engagement events.</value></data>
+  <data name="profileFeedbackTitle" xml:space="preserve"><value>Send a note or support request</value></data>
+  <data name="profileFeedbackDesc" xml:space="preserve"><value>Use this area for a free-form note, separate from scored surveys.</value></data>
+  <data name="profileFeedbackPlaceholder" xml:space="preserve"><value>Write your note, request or follow-up...</value></data>
+  <data name="profileFeedbackSubmit" xml:space="preserve"><value>Submit note</value></data>
+  <data name="profileFeedbackOrderOptional" xml:space="preserve"><value>Not linked to a specific order</value></data>
+  <data name="profileNoOrders" xml:space="preserve"><value>You have not placed an order yet.</value></data>
+  <data name="profileNoSurveys" xml:space="preserve"><value>There are no active surveys for your account.</value></data>
+  <data name="profileNoFeedback" xml:space="preserve"><value>You have not submitted a note yet.</value></data>
+  <data name="heroCta" xml:space="preserve"><value>View products</value></data>
+  <data name="contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="gallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="catalogSearchPlaceholder" xml:space="preserve"><value>Search products...</value></data>
+  <data name="catalogAllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="catalogDetails" xml:space="preserve"><value>View details</value></data>
+  <data name="catalogSpecifications" xml:space="preserve"><value>Specifications</value></data>
+  <data name="catalogFaq" xml:space="preserve"><value>Frequently asked questions</value></data>
+  <data name="catalogOrderButton" xml:space="preserve"><value>Request / place an order</value></data>
+  <data name="catalogLoading" xml:space="preserve"><value>Loading products...</value></data>
+  <data name="catalogEmpty" xml:space="preserve"><value>No products match your search.</value></data>
+  <data name="yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="no" xml:space="preserve"><value>No</value></data>
+  <data name="selectRating" xml:space="preserve"><value>Select a rating</value></data>
+  <data name="selectOption" xml:space="preserve"><value>Choose an option</value></data>
+  <data name="npsLow" xml:space="preserve"><value>Unlikely to recommend</value></data>
+  <data name="npsNeutral" xml:space="preserve"><value>Neutral likelihood</value></data>
+  <data name="npsHigh" xml:space="preserve"><value>Likely to recommend</value></data>
+  <data name="npsLegend" xml:space="preserve"><value>0–6 detractors, 7–8 passives, 9–10 promoters</value></data>
+  <data name="managementTitle" xml:space="preserve"><value>Website management</value></data>
+  <data name="managementOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="managementContent" xml:space="preserve"><value>Content management</value></data>
+  <data name="managementOrders" xml:space="preserve"><value>Orders and status</value></data>
+  <data name="managementCustomers" xml:space="preserve"><value>Customers</value></data>
+  <data name="managementFeedback" xml:space="preserve"><value>Customer feedback</value></data>
+  <data name="managementSurveys" xml:space="preserve"><value>CRM surveys</value></data>
+  <data name="managementMessages" xml:space="preserve"><value>Contact messages</value></data>
+  <data name="managementLiveData" xml:space="preserve"><value>Live data</value></data>
+  <data name="managementLatestOrders" xml:space="preserve"><value>Latest orders</value></data>
+  <data name="managementDatabaseInfo" xml:space="preserve"><value>Data from the operational database</value></data>
+  <data name="managementViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="managementSurveyBuilder" xml:space="preserve"><value>Create a customer experience survey</value></data>
+  <data name="managementSurveyBuilderDescription" xml:space="preserve"><value>Each survey is linked to a customer profile and can be triggered by an order or CRM event.</value></data>
+  <data name="managementSurveyResults" xml:space="preserve"><value>Customer survey performance</value></data>
+  <data name="managementSurveyResultsDescription" xml:space="preserve"><value>Metrics are calculated from responses linked to customer profiles.</value></data>
+  <data name="managementSave" xml:space="preserve"><value>Save</value></data>
+  <data name="managementStatusCurrent" xml:space="preserve"><value>Current status</value></data>
+  <data name="managementStatusNext" xml:space="preserve"><value>New status</value></data>
+  <data name="managementCustomerMessage" xml:space="preserve"><value>Message to customer</value></data>
+  <data name="managementSubmit" xml:space="preserve"><value>Submit</value></data>
+  <data name="managementNoSurveys" xml:space="preserve"><value>No customer experience surveys have been created yet.</value></data>
+  <data name="managementNoOrders" xml:space="preserve"><value>No orders have been submitted.</value></data>
+  <data name="statusSubmitted" xml:space="preserve"><value>Submitted</value></data>
+  <data name="statusUnderReview" xml:space="preserve"><value>Under review</value></data>
+  <data name="statusApproved" xml:space="preserve"><value>Approved</value></data>
+  <data name="statusPreparing" xml:space="preserve"><value>Preparing</value></data>
+  <data name="statusShipped" xml:space="preserve"><value>Shipped</value></data>
+  <data name="statusDelivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="statusRejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="statusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="contentTypeHomePage" xml:space="preserve"><value>Home page</value></data>
+  <data name="contentTypeSiteConfiguration" xml:space="preserve"><value>Site configuration</value></data>
+  <data name="contentTypeSiteMenuItem" xml:space="preserve"><value>Menu item</value></data>
+  <data name="contentTypeHeroSection" xml:space="preserve"><value>Hero section</value></data>
+  <data name="fieldHeroSlide" xml:space="preserve"><value>Hero slide</value></data>
+  <data name="contentTypeAboutSection" xml:space="preserve"><value>About section</value></data>
+  <data name="contentTypeServicesSection" xml:space="preserve"><value>Services section</value></data>
+  <data name="contentTypeServiceItem" xml:space="preserve"><value>Service item</value></data>
+  <data name="contentTypeApproachSection" xml:space="preserve"><value>Approach section</value></data>
+  <data name="contentTypeProductShowcaseSection" xml:space="preserve"><value>Product showcase</value></data>
+  <data name="contentTypeGallerySection" xml:space="preserve"><value>Gallery section</value></data>
+  <data name="contentTypeTestimonialsSection" xml:space="preserve"><value>Testimonials section</value></data>
+  <data name="contentTypeContactSection" xml:space="preserve"><value>Contact section</value></data>
+  <data name="contentTypeCallToActionSection" xml:space="preserve"><value>Call to action</value></data>
+  <data name="contentTypeProductCategory" xml:space="preserve"><value>Product category</value></data>
+  <data name="contentTypeProduct" xml:space="preserve"><value>Product</value></data>
+  <data name="contentTypeProductSpecification" xml:space="preserve"><value>Product specification</value></data>
+  <data name="contentTypeProductFaq" xml:space="preserve"><value>Product FAQ</value></data>
+  <data name="contentTypeTestimonial" xml:space="preserve"><value>Testimonial</value></data>
+  <data name="contentTypeContactMessage" xml:space="preserve"><value>Contact message</value></data>
+  <data name="fieldTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="fieldDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="fieldBody" xml:space="preserve"><value>Body</value></data>
+  <data name="fieldEyebrow" xml:space="preserve"><value>Eyebrow</value></data>
+  <data name="fieldDisplayOrder" xml:space="preserve"><value>Display order</value></data>
+  <data name="fieldImage" xml:space="preserve"><value>Image</value></data>
+  <data name="fieldGallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="fieldImages" xml:space="preserve"><value>Images</value></data>
+  <data name="fieldMedia" xml:space="preserve"><value>Media</value></data>
+  <data name="fieldPoster" xml:space="preserve"><value>Poster</value></data>
+  <data name="fieldMediaType" xml:space="preserve"><value>Media type</value></data>
+  <data name="fieldTextPosition" xml:space="preserve"><value>Text position</value></data>
+  <data name="fieldAnimation" xml:space="preserve"><value>Animation</value></data>
+  <data name="fieldPrimaryButtonLabel" xml:space="preserve"><value>Primary button label</value></data>
+  <data name="fieldPrimaryButtonUrl" xml:space="preserve"><value>Primary button URL</value></data>
+  <data name="fieldSecondaryButtonLabel" xml:space="preserve"><value>Secondary button label</value></data>
+  <data name="fieldSecondaryButtonUrl" xml:space="preserve"><value>Secondary button URL</value></data>
+  <data name="fieldServices" xml:space="preserve"><value>Services</value></data>
+  <data name="fieldProducts" xml:space="preserve"><value>Products</value></data>
+  <data name="fieldSlides" xml:space="preserve"><value>Slides</value></data>
+  <data name="fieldTestimonials" xml:space="preserve"><value>Testimonials</value></data>
+  <data name="fieldEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="fieldPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="fieldAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="fieldRating" xml:space="preserve"><value>Rating</value></data>
+  <data name="fieldQuote" xml:space="preserve"><value>Quote</value></data>
+  <data name="fieldCustomerName" xml:space="preserve"><value>Customer name</value></data>
+  <data name="fieldRole" xml:space="preserve"><value>Role</value></data>
+  <data name="fieldIcon" xml:space="preserve"><value>Icon</value></data>
+  <data name="fieldSKU" xml:space="preserve"><value>SKU</value></data>
+  <data name="fieldUnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="fieldCurrencyCode" xml:space="preserve"><value>Currency code</value></data>
+  <data name="fieldStockQuantity" xml:space="preserve"><value>Stock quantity</value></data>
+  <data name="fieldSummary" xml:space="preserve"><value>Summary</value></data>
+  <data name="fieldSeoTitle" xml:space="preserve"><value>SEO title</value></data>
+  <data name="fieldSeoDescription" xml:space="preserve"><value>SEO description</value></data>
+  <data name="fieldHeaderMenu" xml:space="preserve"><value>Header menu</value></data>
+  <data name="fieldFooterLinks" xml:space="preserve"><value>Footer links</value></data>
+  <data name="fieldLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="fieldFavicon" xml:space="preserve"><value>Favicon</value></data>
+  <data name="fieldSpecifications" xml:space="preserve"><value>Specifications</value></data>
+  <data name="fieldFaqs" xml:space="preserve"><value>FAQs</value></data>
+  <data name="fieldCategory" xml:space="preserve"><value>Category</value></data>
+  <data name="fieldBrandName" xml:space="preserve"><value>Brand name</value></data>
+  <data name="fieldTagline" xml:space="preserve"><value>Tagline</value></data>
+  <data name="fieldFooterText" xml:space="preserve"><value>Footer text</value></data>
+  <data name="fieldExperienceLabel" xml:space="preserve"><value>Experience label</value></data>
+  <data name="fieldExperienceYears" xml:space="preserve"><value>Years of experience</value></data>
+  <data name="fieldFeature1Title" xml:space="preserve"><value>Feature one title</value></data>
+  <data name="fieldFeature1Text" xml:space="preserve"><value>Feature one description</value></data>
+  <data name="fieldFeature2Title" xml:space="preserve"><value>Feature two title</value></data>
+  <data name="fieldFeature2Text" xml:space="preserve"><value>Feature two description</value></data>
+  <data name="fieldButtonLabel" xml:space="preserve"><value>Button label</value></data>
+  <data name="fieldButtonUrl" xml:space="preserve"><value>Button URL</value></data>
+  <data name="contentTypeHeroSlide" xml:space="preserve"><value>Hero slide</value></data>
+  <data name="authLanguageLabel" xml:space="preserve"><value>Language</value></data>
+    <data name="catalogLoadError" xml:space="preserve"><value>Unable to load the product catalog.</value></data>
+</root>

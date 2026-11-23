@@ -24,11 +24,13 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.Property(x => x.DisplayName).HasMaxLength(200).IsRequired();
             b.Property(x => x.PhoneNumber).HasMaxLength(32);
             b.Property(x => x.Email).HasMaxLength(320);
+            b.Property(x => x.Address).HasMaxLength(4000);
         });
         modelBuilder.Entity<CustomerOrder>(b =>
         {
             b.HasIndex(x => x.OrderNumber).IsUnique();
             b.Property(x => x.OrderNumber).HasMaxLength(40).IsRequired();
+            b.Property(x => x.Culture).HasMaxLength(35).IsRequired();
             b.Property(x => x.Status).HasConversion<string>().HasMaxLength(32);
             b.HasOne(x => x.Customer).WithMany().HasForeignKey(x => x.CustomerProfileId).OnDelete(DeleteBehavior.Restrict);
         });
@@ -60,11 +62,12 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
         modelBuilder.Entity<CustomerSurvey>(b =>
         {
             b.Property(x => x.Code).HasMaxLength(80).IsRequired();
-            b.Property(x => x.TitleFa).HasMaxLength(250).IsRequired();
-            b.Property(x => x.TitleEn).HasMaxLength(250).IsRequired();
+            b.Property(x => x.Culture).HasMaxLength(35).IsRequired();
+            b.Property(x => x.Title).HasMaxLength(250).IsRequired();
+            b.Property(x => x.Description).HasMaxLength(2000);
             b.Property(x => x.MetricType).HasMaxLength(16).IsRequired();
             b.Property(x => x.TriggerEvent).HasMaxLength(40).IsRequired();
-            b.HasIndex(x => x.Code).IsUnique();
+            b.HasIndex(x => new { x.Code, x.Culture }).IsUnique();
             b.HasIndex(x => new { x.IsPublished, x.StartsUtc, x.EndsUtc });
         });
         modelBuilder.Entity<SurveyQuestion>(b =>
@@ -72,10 +75,8 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.Property(x => x.QuestionType).HasMaxLength(24).IsRequired();
             b.Property(x => x.MetricKey).HasMaxLength(16);
             b.Property(x => x.OptionsJson).HasMaxLength(4000);
-            b.Property(x => x.TextFa).HasMaxLength(1000).IsRequired();
-            b.Property(x => x.TextEn).HasMaxLength(1000).IsRequired();
-            b.Property(x => x.FollowUpPromptFa).HasMaxLength(500);
-            b.Property(x => x.FollowUpPromptEn).HasMaxLength(500);
+            b.Property(x => x.Text).HasMaxLength(1000).IsRequired();
+            b.Property(x => x.FollowUpPrompt).HasMaxLength(500);
             b.HasIndex(x => new { x.CustomerSurveyId, x.SortOrder });
             b.HasOne(x => x.Survey).WithMany(x => x.Questions).HasForeignKey(x => x.CustomerSurveyId).OnDelete(DeleteBehavior.Cascade);
         });

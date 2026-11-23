@@ -16,8 +16,7 @@ public sealed class InitialOperationalSchema : Migration
                 DisplayName nvarchar(200) NOT NULL,
                 PhoneNumber nvarchar(32) NULL,
                 Email nvarchar(320) NULL,
-                AddressFa nvarchar(max) NULL,
-                AddressEn nvarchar(max) NULL,
+                Address nvarchar(4000) NULL,
                 CreatedUtc datetime2 NOT NULL,
                 UpdatedUtc datetime2 NOT NULL,
                 LastOrderSubmittedUtc datetime2 NULL
@@ -26,6 +25,7 @@ public sealed class InitialOperationalSchema : Migration
             CREATE TABLE dbo.Orders (
                 Id bigint IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
                 OrderNumber nvarchar(40) NOT NULL,
+                Culture nvarchar(35) NOT NULL,
                 CustomerProfileId int NOT NULL,
                 Status nvarchar(32) NOT NULL,
                 CustomerNote nvarchar(max) NULL,
@@ -77,10 +77,9 @@ public sealed class InitialOperationalSchema : Migration
             CREATE TABLE dbo.Surveys (
                 Id bigint IDENTITY(1,1) NOT NULL CONSTRAINT PK_Surveys PRIMARY KEY,
                 Code nvarchar(80) NOT NULL,
-                TitleFa nvarchar(250) NOT NULL,
-                TitleEn nvarchar(250) NOT NULL,
-                DescriptionFa nvarchar(max) NULL,
-                DescriptionEn nvarchar(max) NULL,
+                Culture nvarchar(35) NOT NULL,
+                Title nvarchar(250) NOT NULL,
+                Description nvarchar(2000) NULL,
                 MetricType nvarchar(16) NOT NULL,
                 TriggerEvent nvarchar(40) NOT NULL,
                 IsPublished bit NOT NULL,
@@ -94,8 +93,7 @@ public sealed class InitialOperationalSchema : Migration
             CREATE TABLE dbo.SurveyQuestions (
                 Id bigint IDENTITY(1,1) NOT NULL CONSTRAINT PK_SurveyQuestions PRIMARY KEY,
                 CustomerSurveyId bigint NOT NULL,
-                TextFa nvarchar(1000) NOT NULL,
-                TextEn nvarchar(1000) NOT NULL,
+                Text nvarchar(1000) NOT NULL,
                 QuestionType nvarchar(24) NOT NULL,
                 MetricKey nvarchar(16) NULL,
                 OptionsJson nvarchar(4000) NULL,
@@ -103,8 +101,7 @@ public sealed class InitialOperationalSchema : Migration
                 ScaleMax int NOT NULL,
                 SortOrder int NOT NULL,
                 IsRequired bit NOT NULL,
-                FollowUpPromptFa nvarchar(500) NULL,
-                FollowUpPromptEn nvarchar(500) NULL,
+                FollowUpPrompt nvarchar(500) NULL,
                 CONSTRAINT FK_SurveyQuestions_Surveys_CustomerSurveyId
                     FOREIGN KEY (CustomerSurveyId) REFERENCES dbo.Surveys(Id) ON DELETE CASCADE
             );
@@ -146,7 +143,7 @@ public sealed class InitialOperationalSchema : Migration
             CREATE INDEX IX_OrderStatusHistory_CustomerOrderId_ChangedUtc ON dbo.OrderStatusHistory(CustomerOrderId, ChangedUtc);
             CREATE INDEX IX_CustomerFeedback_CustomerProfileId_CreatedUtc ON dbo.CustomerFeedback(CustomerProfileId, CreatedUtc);
             CREATE INDEX IX_CustomerFeedback_CustomerOrderId ON dbo.CustomerFeedback(CustomerOrderId);
-            CREATE UNIQUE INDEX IX_Surveys_Code ON dbo.Surveys(Code);
+            CREATE UNIQUE INDEX IX_Surveys_Code_Culture ON dbo.Surveys(Code, Culture);
             CREATE INDEX IX_Surveys_IsPublished_StartsUtc_EndsUtc ON dbo.Surveys(IsPublished, StartsUtc, EndsUtc);
             CREATE INDEX IX_SurveyQuestions_CustomerSurveyId_SortOrder ON dbo.SurveyQuestions(CustomerSurveyId, SortOrder);
             CREATE INDEX IX_SurveyResponses_CustomerSurveyId_CustomerProfileId_SubmittedUtc ON dbo.SurveyResponses(CustomerSurveyId, CustomerProfileId, SubmittedUtc);

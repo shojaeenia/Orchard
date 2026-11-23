@@ -1,4 +1,8 @@
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Localization;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
@@ -9,31 +13,194 @@ namespace MyWebApp.Api;
 
 public static class SiteContentEndpoints
 {
+    private static readonly string[] HomepageSectionTypes =
+    [
+        "HeroSection", "AboutSection", "ServicesSection", "ApproachSection",
+        "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection"
+    ];
+
     public static IEndpointRouteBuilder MapSiteContentEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/site/home", async ([FromServices] YesSql.ISession session) =>
+        endpoints.MapGet("/api/site/ui-resources", async (
+            HttpContext context,
+            IStringLocalizer<UiResource> localizer,
+            [FromServices] YesSql.ISession session,
+            [FromServices] IOptions<RequestLocalizationOptions> localizationOptions) =>
         {
-            var pages = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "LandingPage" && x.Published).ListAsync();
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            context.Response.Headers.CacheControl = "no-store";
 
-            var products = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "Product" && x.Published).ListAsync();
+            // Framework/application chrome remains available as a safe fallback.
+            // Orchard SiteResource Content Items override those values per culture.
+            var resources = localizer.GetAllStrings(includeParentCultures: true)
+                .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.OrdinalIgnoreCase);
 
-            var heroSlides = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "HeroSlide" && x.Published).ListAsync();
+            var orchardResources = await session.Query<ContentItem, ContentItemIndex>(
+                x => x.ContentType == "SiteResource" && x.Published).ListAsync();
+            var selected = orchardResources
+                .Select(item => new
+                {
+                    Culture = ReadCulture(ToNode(item)),
+                    Key = ReadText(ToNode(item)["SiteResource"] as JsonObject, "Key"),
+                    Value = ReadText(ToNode(item)["SiteResource"] as JsonObject, "Value")
+                })
+                .Where(item => !string.IsNullOrWhiteSpace(item.Key) && !string.IsNullOrWhiteSpace(item.Value))
+                .Where(item => string.Equals(item.Culture, culture, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(item.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase))
+                .GroupBy(item => item.Key, StringComparer.OrdinalIgnoreCase);
 
-            var testimonials = await session.Query<ContentItem, ContentItemIndex>(
-                x => x.ContentType == "Testimonial" && x.Published).ListAsync();
+            foreach (var group in selected)
+            {
+                var exact = group.FirstOrDefault(item => string.Equals(item.Culture, culture, StringComparison.OrdinalIgnoreCase));
+                var fallback = group.FirstOrDefault(item => string.Equals(item.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase));
+                var chosen = exact ?? fallback;
+                if (chosen is not null) resources[group.Key] = chosen.Value;
+            }
 
+            return Results.Ok(new { culture, defaultCulture, source = "OrchardCore+ApplicationFallback", resources });
+        }).AllowAnonymous();
+
+        endpoints.MapGet("/api/site/home", async (
+            HttpContext context,
+            [FromServices] YesSql.ISession session,
+            [FromServices] IOptions<RequestLocalizationOptions> localizationOptions) =>
+        {
+            var localization = localizationOptions.Value;
+            var supportedCultures = localization.SupportedUICultures?.Select(x => x.Name).ToArray() ?? [];
+            var defaultCulture = localization.DefaultRequestCulture.UICulture.Name;
+            var requestedCulture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
+                ?? CultureInfo.CurrentUICulture.Name;
+            var culture = supportedCultures.FirstOrDefault(x =>
+                string.Equals(x, requestedCulture, StringComparison.OrdinalIgnoreCase)) ?? defaultCulture;
+
+            // Query published Orchard content once, then resolve every picker reference
+            // against the active Tenant culture. No client-supplied culture is trusted.
+            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var byId = published.Where(x => !string.IsNullOrWhiteSpace(x.ContentItemId))
+                .ToDictionary(x => x.ContentItemId, StringComparer.OrdinalIgnoreCase);
+            var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
+
+            ContentItem? Resolve(ContentItem? source)
+            {
+                if (source is null) return null;
+                var sourceNode = nodes[source.ContentItemId];
+                var sourceCulture = ReadCulture(sourceNode);
+                if (string.Equals(sourceCulture, culture, StringComparison.OrdinalIgnoreCase)) return source;
+
+                var localizationSet = sourceNode["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+                if (string.IsNullOrWhiteSpace(localizationSet)) return null;
+
+                var candidates = published.Where(candidate =>
+                {
+                    var node = nodes[candidate.ContentItemId];
+                    return string.Equals(
+                        node["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>(),
+                        localizationSet,
+                        StringComparison.OrdinalIgnoreCase);
+                }).ToArray();
+
+                return candidates.FirstOrDefault(candidate =>
+                           string.Equals(ReadCulture(nodes[candidate.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
+                       ?? candidates.FirstOrDefault(candidate =>
+                           string.Equals(ReadCulture(nodes[candidate.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase));
+            }
+
+            ContentItem? Find(string? id)
+            {
+                if (string.IsNullOrWhiteSpace(id) || !byId.TryGetValue(id, out var item)) return null;
+                return Resolve(item);
+            }
+
+            JsonObject? Node(ContentItem? item) => item is null ? null : nodes[item.ContentItemId].DeepClone().AsObject();
+
+            JsonArray? PickerIds(JsonObject? part, string field) =>
+                part?[field]?["ContentItemIds"] as JsonArray;
+
+            object[] ResolvePicker(JsonObject? part, string field) =>
+                (PickerIds(part, field)?.Select(x => x?.GetValue<string>()).Where(x => !string.IsNullOrWhiteSpace(x))
+                    .Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                    .Select(ToPublicItem).ToArray()) ?? [];
+
+            var homePage = published.Where(x => x.ContentType == "HomePage")
+                .Select(Resolve).FirstOrDefault(x => x is not null);
+            var homeNode = Node(homePage);
+            var homePart = homeNode?["HomePage"] as JsonObject;
+
+            var siteConfiguration = published.Where(x => x.ContentType == "SiteConfiguration")
+                .Select(Resolve).FirstOrDefault(x => x is not null);
+            var siteNode = Node(siteConfiguration);
+            var sitePart = siteNode?["SiteConfiguration"] as JsonObject;
+
+            var headerMenu = ResolvePicker(sitePart, "HeaderMenu");
+            var footerMenu = ResolvePicker(sitePart, "FooterLinks");
+
+            var sections = new List<object>();
+            var products = new List<object>();
+            var testimonials = new List<object>();
+
+            foreach (var sectionId in PickerIds(homePart, "Sections")?.Select(x => x?.GetValue<string>()) ?? [])
+            {
+                var sectionItem = Find(sectionId);
+                if (sectionItem is null || !HomepageSectionTypes.Contains(sectionItem.ContentType, StringComparer.Ordinal))
+                    continue;
+
+                var sectionNode = Node(sectionItem)!;
+                var part = sectionNode[sectionItem.ContentType] as JsonObject;
+                var sectionItems = new object[] { };
+
+                if (sectionItem.ContentType == "HeroSection")
+                    sectionItems = ResolvePicker(part, "Slides");
+                else if (sectionItem.ContentType == "ServicesSection")
+                    sectionItems = ResolvePicker(part, "Services");
+                else if (sectionItem.ContentType == "ProductShowcaseSection")
+                {
+                    sectionItems = ResolvePicker(part, "Products");
+                    products.AddRange(sectionItems);
+                }
+                else if (sectionItem.ContentType == "TestimonialsSection")
+                {
+                    sectionItems = ResolvePicker(part, "Testimonials");
+                    testimonials.AddRange(sectionItems);
+                }
+
+                sections.Add(new
+                {
+                    contentType = sectionItem.ContentType,
+                    contentItemId = sectionItem.ContentItemId,
+                    displayText = sectionItem.DisplayText,
+                    contentCulture = ReadCulture(sectionNode),
+                    fields = part?.DeepClone(),
+                    items = sectionItems
+                });
+            }
+
+            context.Response.Headers.CacheControl = "no-store";
             return Results.Ok(new
             {
-                page = pages.OrderByDescending(x => x.PublishedUtc).Select(ToPublicItem).FirstOrDefault(),
-                products = products.OrderBy(x => ReadText(x, "Product", "DisplayOrder"))
-                    .Select(ToPublicItem),
-                heroSlides = heroSlides.OrderBy(x => int.TryParse(ReadText(x, "HeroSlide", "DisplayOrder"), out var order) ? order : int.MaxValue)
-                    .Select(ToPublicItem),
-                testimonials = testimonials.OrderBy(x => int.TryParse(ReadText(x, "Testimonial", "DisplayOrder"), out var order) ? order : int.MaxValue)
-                    .Select(ToPublicItem)
+                culture,
+                defaultCulture,
+                page = homePage is null ? null : new
+                {
+                    contentItemId = homePage.ContentItemId,
+                    displayText = homePage.DisplayText,
+                    contentCulture = ReadCulture(homeNode!),
+                    seoTitle = ReadText(homePart, "SeoTitle"),
+                    seoDescription = ReadText(homePart, "SeoDescription")
+                },
+                site = siteConfiguration is null ? null : new
+                {
+                    contentItemId = siteConfiguration.ContentItemId,
+                    displayText = siteConfiguration.DisplayText,
+                    contentCulture = ReadCulture(siteNode!),
+                    fields = sitePart?.DeepClone(),
+                    headerMenu,
+                    footerMenu
+                },
+                sections,
+                products = products.DistinctBy(x => JsonSerializer.Serialize(x)).ToArray(),
+                testimonials = testimonials.DistinctBy(x => JsonSerializer.Serialize(x)).ToArray()
             });
         }).AllowAnonymous();
 
@@ -84,17 +251,17 @@ public static class SiteContentEndpoints
         {
             var messages = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == "ContactMessage" && x.Latest).ListAsync();
-            return Results.Ok(messages.OrderByDescending(x => ReadText(x, "ContactMessage", "SubmittedUtc"))
+            return Results.Ok(messages.OrderByDescending(x => ReadText(ToNode(x)["ContactMessage"] as JsonObject, "SubmittedUtc"))
                 .Take(200).Select(item => new {
                     id = item.ContentItemId,
-                    name = ReadText(item, "ContactMessage", "Name"),
-                    email = ReadText(item, "ContactMessage", "Email"),
-                    phone = ReadText(item, "ContactMessage", "Phone"),
-                    subject = ReadText(item, "ContactMessage", "Subject"),
-                    message = ReadText(item, "ContactMessage", "Message"),
-                    submittedUtc = ReadText(item, "ContactMessage", "SubmittedUtc"),
+                    name = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Name"),
+                    email = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Email"),
+                    phone = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Phone"),
+                    subject = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Subject"),
+                    message = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Message"),
+                    submittedUtc = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "SubmittedUtc"),
                     status = item.Published ? "Published" : "Pending",
-                    adminStatus = ReadText(item, "ContactMessage", "AdminStatus") is { Length: > 0 } status ? status : "Unread"
+                    adminStatus = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "AdminStatus") is { Length: > 0 } status ? status : "Unread"
                 }));
         });
 
@@ -104,7 +271,7 @@ public static class SiteContentEndpoints
             if (request.Status is not ("Unread" or "Read" or "Archived")) return Results.BadRequest();
             var item = await manager.GetAsync(id, VersionOptions.DraftRequired);
             if (item is null || item.ContentType != "ContactMessage") return Results.NotFound();
-            var node = JsonSerializer.SerializeToNode(item)!.AsObject();
+            var node = ToNode(item);
             if (node["ContactMessage"] is not JsonObject part) return Results.BadRequest();
             part["AdminStatus"] = new JsonObject { ["Text"] = request.Status };
             item = node.Deserialize<ContentItem>()!;
@@ -116,18 +283,26 @@ public static class SiteContentEndpoints
         return endpoints;
     }
 
-    private static object ToPublicItem(ContentItem item) => new
-    {
-        id = item.ContentItemId,
-        displayText = item.DisplayText,
-        // ContentItemConverter writes custom parts as top-level JSON properties.
-        content = JsonSerializer.SerializeToNode(item)
-    };
+    private static JsonObject ToNode(ContentItem item) =>
+        JsonSerializer.SerializeToNode(item)!.AsObject();
 
-    private static string ReadText(ContentItem item, string part, string field)
+    private static string ReadCulture(JsonObject item) =>
+        item["LocalizationPart"]?["Culture"]?.GetValue<string>() ?? string.Empty;
+
+    private static string ReadText(JsonObject? part, string field) =>
+        part?[field]?["Text"]?.GetValue<string>() ?? string.Empty;
+
+    private static object ToPublicItem(ContentItem item)
     {
-        var content = JsonSerializer.SerializeToNode(item);
-        return content?[part]?[field]?["Text"]?.GetValue<string>() ?? string.Empty;
+        var node = ToNode(item);
+        return new
+        {
+            id = item.ContentItemId,
+            contentType = item.ContentType,
+            displayText = item.DisplayText,
+            contentCulture = ReadCulture(node),
+            fields = node[item.ContentType]?.DeepClone()
+        };
     }
 
     public sealed record ContactStatusRequest(string Status);
@@ -140,3 +315,6 @@ public static class SiteContentEndpoints
         string Message,
         string? Website);
 }
+
+/// <summary>Marker type for server-owned UI resource dictionaries.</summary>
+public sealed class UiResource { }

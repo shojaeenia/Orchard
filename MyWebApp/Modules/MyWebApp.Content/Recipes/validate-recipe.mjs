@@ -10,20 +10,53 @@ assert.equal(settings.name, "MyWebAppContentSettings");
 assert.equal(testData.name, "MyWebAppTestDataFa");
 const settingsSteps = settings.steps ?? [];
 const localization = settingsSteps.find(x => x.name === "settings")?.LocalizationSettings;
-assert.equal(localization?.DefaultCulture, "fa", "DefaultCulture must be fa");
-assert.deepEqual([...(localization?.SupportedCultures ?? [])].sort(), ["ar", "en", "fa"]);
+assert.equal(localization?.DefaultCulture, "fa-IR", "DefaultCulture must be fa-IR");
+assert.deepEqual([...(localization?.SupportedCultures ?? [])].sort(), ["ar-SA", "en-US", "fa-IR"]);
 assert(!settingsSteps.some(x => x.name === "content"), "Settings recipe must not seed content items");
 
 const features = settingsSteps.find(x => x.name === "feature")?.enable ?? [];
-for (const feature of ["OrchardCore.Contents","OrchardCore.ContentTypes","OrchardCore.ContentFields","OrchardCore.Media","OrchardCore.ContentLocalization","OrchardCore.Apis.GraphQL"]) {
+for (const feature of ["OrchardCore.Contents", "OrchardCore.ContentTypes", "OrchardCore.ContentFields", "OrchardCore.Media", "OrchardCore.ContentLocalization", "OrchardCore.Apis.GraphQL"]) {
   assert(features.includes(feature), `Missing feature: ${feature}`);
 }
 const definitions = settingsSteps.find(x => x.name === "ContentDefinition");
 assert(definitions, "ContentDefinition step is missing");
+const expectedTypes = [
+  "HomePage", "SiteConfiguration", "SiteMenuItem", "HeroSection", "HeroSlide", "AboutSection",
+  "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection",
+  "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "ContactMessage",
+  "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection"
+];
 const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
-for (const name of ["HomePage","SiteConfiguration","SiteMenuItem","HeroSection","HeroSlide","AboutSection","ProductShowcaseSection","GallerySection","TestimonialsSection","ContactSection","ProductCategory","Product","ProductSpecification","ProductFaq","Testimonial","ContactMessage"]) {
-  assert(typeNames.has(name), `Missing Content Type: ${name}`);
+for (const name of expectedTypes) assert(typeNames.has(name), `Missing Content Type: ${name}`);
+expectedTypes.push("SiteResource");
+assert(typeNames.has("SiteResource"), "SiteResource Content Type is required");
+assert.equal(typeNames.size, expectedTypes.length, "Unexpected Content Type was added");
+
+// Match the SiteResource definition to the Orchard Content Definitions export contract.
+// Export record wrappers are represented in a Recipe by ContentTypes/ContentParts arrays.
+const siteResourceType = definitions.ContentTypes.find(x => x.Name === "SiteResource");
+assert.deepEqual(
+  (siteResourceType.ContentTypePartDefinitionRecords ?? []).map(x => x.PartName),
+  ["SiteResource", "TitlePart", "LocalizationPart"],
+  "SiteResource must attach its custom part, TitlePart, and Orchard LocalizationPart"
+);
+assert.deepEqual(
+  siteResourceType.Settings?.ContentTypeSettings,
+  { Creatable: true, Listable: true, Draftable: true, Versionable: true, Securable: true },
+  "SiteResource ContentTypeSettings differ from the supplied Orchard definition"
+);
+const siteResourcePart = definitions.ContentParts.find(x => x.Name === "SiteResource");
+assert(siteResourcePart, "SiteResource ContentPart definition is missing");
+assert.deepEqual(
+  (siteResourcePart.ContentPartFieldDefinitionRecords ?? []).map(x => [x.Name, x.FieldName]),
+  [["Key", "TextField"], ["Value", "TextField"], ["Category", "TextField"], ["Description", "TextField"]],
+  "SiteResource fields must be Key, Value, Category, Description, all TextField"
+);
+for (const requiredField of ["Key", "Value"]) {
+  const field = siteResourcePart.ContentPartFieldDefinitionRecords.find(x => x.Name === requiredField);
+  assert.equal(field.Settings?.TextFieldSettings?.Required, true, `SiteResource.${requiredField} must be required`);
 }
+
 const allFieldDefinitions = (definitions.ContentParts ?? []).flatMap(part =>
   (part.ContentPartFieldDefinitionRecords ?? []).map(field => ({ part: part.Name, ...field }))
 );
@@ -32,18 +65,31 @@ for (const field of allFieldDefinitions) {
   assert(field.FieldName.length > 0, `FieldName is empty: ${field.part}.${field.Name}`);
   assert(field.Settings?.[`${field.FieldName}Settings`] !== undefined,
     `Missing matching ${field.FieldName}Settings: ${field.part}.${field.Name}`);
+  assert(!/(Fa|En|Ar)$/.test(field.Name), `Language-suffixed field is not allowed: ${field.part}.${field.Name}`);
 }
+
 const contentSteps = testData.steps ?? [];
 assert.equal(contentSteps.length, 1, "Test-data recipe must contain only the content step");
 assert.equal(contentSteps[0].name, "content");
 const items = contentSteps[0].Data ?? [];
 assert(items.length > 0, "Persian test data is empty");
+for (const item of items) {
+  assert.equal(typeof item.ContentItemId, "string", "ContentItemId must be a string");
+  assert(item.ContentItemId.length <= 26, `ContentItemId exceeds Orchard/YesSQL index capacity (26): ${item.ContentItemId} (${item.ContentItemId.length})`);
+}
 const ids = new Set(items.map(x => x.ContentItemId));
 assert.equal(ids.size, items.length, "Duplicate ContentItemId");
+assert(!items.some(x => x.ContentType === "ContactMessage"), "ContactMessage must be runtime-created, not seeded");
 for (const item of items) {
   assert(typeNames.has(item.ContentType), `Undefined Content Type: ${item.ContentType}`);
-  assert.equal(item.LocalizationPart?.Culture, "fa", `Non-fa test item: ${item.ContentItemId}`);
+  const itemCulture = item.LocalizationPart?.Culture;
+  assert(["fa-IR", "en-US", "ar-SA"].includes(itemCulture), `Unsupported test culture: ${item.ContentItemId}`);
+  if (item.ContentType !== "SiteResource") assert.equal(itemCulture, "fa-IR", `Non-fa-IR editorial item: ${item.ContentItemId}`);
+  for (const key of Object.keys(item[item.ContentType] ?? {})) {
+    assert(!/(Fa|En|Ar)$/.test(key), `Language-suffixed seed field is not allowed: ${item.ContentType}.${key}`);
+  }
 }
+
 function validateReferences(value, key = "") {
   if (key === "ContentItemIds") {
     for (const id of value ?? []) assert(ids.has(id), `Broken or cross-culture ContentPicker reference: ${id}`);
@@ -54,19 +100,114 @@ function validateReferences(value, key = "") {
   for (const [k, v] of Object.entries(value)) validateReferences(v, k);
 }
 items.forEach(item => validateReferences(item));
+
+// Validate every Content Picker against both the seeded ID and the field allowed target types.
+const contentTypesByName = new Map((definitions.ContentTypes ?? []).map(type => [type.Name, type]));
+for (const item of items) {
+  const typeDefinition = contentTypesByName.get(item.ContentType);
+  for (const partRecord of typeDefinition?.ContentTypePartDefinitionRecords ?? []) {
+    const partDefinition = definitions.ContentParts.find(part => part.Name === partRecord.Name);
+    const partValue = item[partRecord.PartName] ?? item[partRecord.Name];
+    for (const field of partDefinition?.ContentPartFieldDefinitionRecords ?? []) {
+      if (field.FieldName !== "ContentPickerField") continue;
+      const allowedTypes = field.Settings?.ContentPickerFieldSettings?.DisplayedContentTypes ?? [];
+      const targetIds = partValue?.[field.Name]?.ContentItemIds ?? [];
+      for (const targetId of targetIds) {
+        const target = items.find(candidate => candidate.ContentItemId === targetId);
+        assert(target, `Broken Content Picker reference ${item.ContentItemId}.${field.Name} -> ${targetId}`);
+        if (allowedTypes.length) assert(allowedTypes.includes(target.ContentType),
+          `Invalid Content Picker target type ${target.ContentType} for ${item.ContentType}.${field.Name}`);
+        assert.equal(target.LocalizationPart?.Culture, item.LocalizationPart?.Culture,
+          `Cross-culture Content Picker reference ${item.ContentItemId}.${field.Name} -> ${targetId}`);
+      }
+    }
+  }
+}
+
 for (const typeName of typeNames) {
   if (typeName === "ContactMessage") continue;
-  assert(items.some(x => x.ContentType === typeName), `No fa test item for Content Type: ${typeName}`);
+  assert(items.some(x => x.ContentType === typeName && x.LocalizationPart?.Culture === "fa-IR"), `No fa-IR test item for Content Type: ${typeName}`);
 }
+const resources = items.filter(x => x.ContentType === "SiteResource");
+const resourceCultures = ["fa-IR", "en-US", "ar-SA"];
+for (const culture of resourceCultures) {
+  const cultureResources = resources.filter(x => x.LocalizationPart?.Culture === culture);
+  assert.equal(cultureResources.length, 219, `Expected all 219 UI resource items for ${culture}`);
+  const keys = cultureResources.map(x => x.SiteResource?.Key?.Text);
+  assert.equal(new Set(keys).size, keys.length, `Duplicate SiteResource key in ${culture}`);
+  assert.equal(new Set(keys).size, 219, `Incomplete SiteResource dictionary for ${culture}`);
+}
+// The .resx files remain the checked-in source dictionary used as a framework fallback.
+// Ensure the Orchard Content Items are an exact, culture-by-culture copy, not a stale subset.
+function decodeXml(value) {
+  return value
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#([0-9]+);/g, (_, code) => String.fromCodePoint(parseInt(code, 10)))
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+}
+function readResxEntries(xml, culture) {
+  const entries = [...xml.matchAll(/<data\b[^>]*\bname="([^"]+)"[^>]*>[\s\S]*?<value>([\s\S]*?)<\/value>[\s\S]*?<\/data>/g)]
+    .map(match => [match[1], decodeXml(match[2])]);
+  assert(entries.length > 0, `No UI resources found in the ${culture} RESX source`);
+  assert.equal(new Set(entries.map(([key]) => key)).size, entries.length, `Duplicate RESX key in ${culture}`);
+  return new Map(entries);
+}
+for (const culture of resourceCultures) {
+  const resxUrl = new URL(`../../../Server/Resources/Api/UiResource.${culture}.resx`, base);
+  const resx = readResxEntries(await readFile(resxUrl, "utf8"), culture);
+  const orchardItems = resources.filter(x => x.LocalizationPart?.Culture === culture);
+  const orchardValues = new Map(orchardItems.map(x => [x.SiteResource.Key.Text, x.SiteResource.Value.Text]));
+  assert.equal(orchardValues.size, resx.size, `SiteResource count differs from RESX for ${culture}`);
+  for (const [key, value] of resx) {
+    assert(orchardValues.has(key), `SiteResource key missing from Orchard recipe for ${culture}: ${key}`);
+    assert.equal(orchardValues.get(key), value, `SiteResource value differs from RESX for ${culture}: ${key}`);
+  }
+}
+const resourceKeysByCulture = resourceCultures.map(culture => new Set(resources.filter(x => x.LocalizationPart?.Culture === culture).map(x => x.SiteResource?.Key?.Text)));
+for (const key of resourceKeysByCulture[0]) {
+  assert(resourceKeysByCulture.every(keys => keys.has(key)), `Missing translated SiteResource key: ${key}`);
+}
+const localizationSetByResourceKey = new Map();
+const resourceKeyByLocalizationSet = new Map();
+for (const resource of resources) {
+  const key = resource.SiteResource?.Key?.Text;
+  const localizationSet = resource.LocalizationPart?.LocalizationSet;
+  assert(key, `SiteResource key missing: ${resource.ContentItemId}`);
+  assert(resource.SiteResource?.Value?.Text !== undefined, `SiteResource value missing: ${resource.ContentItemId}`);
+  assert.equal(typeof localizationSet, "string", `SiteResource LocalizationSet missing: ${resource.ContentItemId}`);
+  assert(localizationSet.length <= 26, `LocalizationSet exceeds Orchard/YesSQL index capacity (26): ${localizationSet} (${localizationSet.length})`);
+  if (localizationSetByResourceKey.has(key)) {
+    assert.equal(localizationSetByResourceKey.get(key), localizationSet, `Translations do not share a LocalizationSet: ${key}`);
+  } else {
+    localizationSetByResourceKey.set(key, localizationSet);
+  }
+  if (resourceKeyByLocalizationSet.has(localizationSet)) {
+    assert.equal(resourceKeyByLocalizationSet.get(localizationSet), key, `LocalizationSet is shared by different SiteResource keys: ${localizationSet}`);
+  } else {
+    resourceKeyByLocalizationSet.set(localizationSet, key);
+  }
+}
+assert.equal(localizationSetByResourceKey.size, 219, "Expected 219 distinct SiteResource LocalizationSets");
+assert.equal(resourceKeyByLocalizationSet.size, 219, "SiteResource LocalizationSets must be unique per resource key");
 const configs = items.filter(x => x.ContentType === "SiteConfiguration");
-assert.equal(configs.length, 1, "Expected exactly one fa SiteConfiguration");
+assert.equal(configs.length, 1, "Expected exactly one fa-IR SiteConfiguration");
 const home = items.find(x => x.ContentType === "HomePage");
-assert(home, "fa HomePage is missing");
-assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa HomePage");
+assert(home, "fa-IR HomePage is missing");
+assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa-IR HomePage");
+
+const expectedSections = [
+  "HeroSection", "AboutSection", "ServicesSection", "ApproachSection", "ProductShowcaseSection",
+  "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection"
+];
+const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
+const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
+assert.deepEqual(actualSections, expectedSections, "HomePage.Sections must contain every managed section in the configured order");
+
 const heroSlides = items.filter(x => x.ContentType === "HeroSlide");
-assert.equal(heroSlides.length, 3, "Expected exactly three fa HeroSlide items");
+assert.equal(heroSlides.length, 3, "Expected exactly three fa-IR HeroSlide items");
 const heroSection = items.find(x => x.ContentType === "HeroSection");
-assert(heroSection, "fa HeroSection is missing");
+assert(heroSection, "fa-IR HeroSection is missing");
 const heroSlideIds = heroSection.HeroSection?.Slides?.ContentItemIds ?? [];
 assert.equal(heroSlideIds.length, 3, "HeroSection must reference exactly three slides");
 assert.equal(new Set(heroSlideIds).size, 3, "HeroSection slide references must be unique");
@@ -74,7 +215,7 @@ for (const [index, id] of heroSlideIds.entries()) {
   const slide = items.find(x => x.ContentItemId === id);
   assert(slide, `Broken HeroSlide reference: ${id}`);
   assert.equal(slide.ContentType, "HeroSlide", `Hero reference is not a HeroSlide: ${id}`);
-  assert.equal(slide.LocalizationPart?.Culture, "fa", `Non-fa HeroSlide: ${id}`);
+  assert.equal(slide.LocalizationPart?.Culture, "fa-IR", `Non-fa-IR HeroSlide: ${id}`);
   assert.equal(slide.HeroSlide?.DisplayOrder?.Text, String(index + 1), `Unexpected HeroSlide order: ${id}`);
 }
 const heroDefinition = definitions.ContentParts.find(x => x.Name === "HeroSlide");
@@ -85,6 +226,7 @@ for (const slide of heroSlides) {
   }
 }
 const menuIds = configs[0].SiteConfiguration?.HeaderMenu?.ContentItemIds ?? [];
-assert.equal(menuIds.length, 6, "Expected six fa navigation items");
+assert.equal(menuIds.length, 6, "Expected six fa-IR navigation items");
 for (const id of menuIds) assert.equal(items.find(x => x.ContentItemId === id)?.ContentType, "SiteMenuItem");
-console.log(`Recipes OK: ${typeNames.size} content types; ${items.length} fa-only test items; DefaultCulture=fa.`);
+
+console.log(`Recipes OK: ${typeNames.size} content types; ${items.length} test items (including ${resources.length} localized SiteResource items); DefaultCulture=fa-IR; ${actualSections.length} ordered homepage sections.`);

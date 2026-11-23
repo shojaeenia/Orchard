@@ -154,8 +154,9 @@ function MediaPicker({ field, value, onChange }: {
   </div>;
 }
 
-function ContentPicker({ field, value, definitions, onChange }: {
+function ContentPicker({ field, value, definitions, onChange, typeLabel }: {
   field: FieldDefinition; value: any; definitions: ContentTypeDefinition[]; onChange: (next: any) => void;
+  typeLabel: (type: ContentTypeDefinition) => string;
 }) {
   const settings = getFieldSettings(field);
   const allowed: string[] = settings.DisplayedContentTypes || [];
@@ -198,12 +199,13 @@ function ContentPicker({ field, value, definitions, onChange }: {
       {!multiple && <option value="">انتخاب آیتم...</option>}
       {items.map(item => <option key={item.ContentItemId} value={item.ContentItemId}>{item.DisplayText || "بدون عنوان"} — {item.ContentType}{item.Published ? "" : " (پیش‌نویس)"}</option>)}
     </select>
-    <small>{loading ? "در حال دریافت آیتم‌ها..." : `انواع مجاز: ${types.map(x => x.displayName).join("، ") || "تعریف نشده"}`}</small>
+    <small>{loading ? "در حال دریافت آیتم‌ها..." : `انواع مجاز: ${types.map(typeLabel).join("، ") || "تعریف نشده"}`}</small>
   </div>;
 }
 
-function FieldEditor({ field, value, definitions, onChange }: {
+function FieldEditor({ field, value, definitions, onChange, typeLabel }: {
   field: FieldDefinition; value: any; definitions: ContentTypeDefinition[]; onChange: (next: any) => void;
+  typeLabel: (type: ContentTypeDefinition) => string;
 }) {
   const type = field.fieldType;
   const label = field.displayName || field.name;
@@ -226,7 +228,7 @@ function FieldEditor({ field, value, definitions, onChange }: {
   if (type === "MediaField") return <div className="admin-field"><span>{label}{required ? " *" : ""}</span>
     <MediaPicker field={field} value={value || { Paths: [], MediaTexts: [] }} onChange={onChange} /></div>;
   if (type === "ContentPickerField") return <div className="admin-field"><span>{label}{required ? " *" : ""}</span>
-    <ContentPicker field={field} value={value || { ContentItemIds: [] }} definitions={definitions} onChange={onChange} /></div>;
+    <ContentPicker field={field} value={value || { ContentItemIds: [] }} definitions={definitions} onChange={onChange} typeLabel={typeLabel} /></div>;
   return <div className="dynamic-field-note"><b>{label} — {type}</b><p>ویرایش مستقیم این نوع فیلد در فرم عمومی هنوز پشتیبانی نمی‌شود. مقدار فعلی بدون تغییر حفظ می‌شود تا داده OrchardCore آسیب نبیند.</p></div>;
 }
 
@@ -243,6 +245,10 @@ export default function DynamicContentManager() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
+  const [uiResources, setUiResources] = useState<Record<string, string>>({});
+  const [uiCulture, setUiCulture] = useState("fa-IR");
+  const fieldLabel = (field: FieldDefinition) => uiResources["field" + field.name] || (uiCulture.startsWith("fa") ? field.displayName || field.name : field.name);
+  const typeLabel = (type: ContentTypeDefinition) => uiResources["contentType" + type.name] || (uiCulture.startsWith("fa") ? type.displayName || type.name : type.name);
 
   const selectedDefinition = useMemo(() => definitions.find(x => x.name === contentType), [definitions, contentType]);
   const filteredItems = useMemo(() => items.filter(item => (item.DisplayText || "").toLowerCase().includes(search.toLowerCase()) ||
@@ -256,6 +262,10 @@ export default function DynamicContentManager() {
 
   useEffect(() => {
     let active = true;
+    fetch("/api/site/ui-resources", { credentials: "same-origin", cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => { if (active && payload) { setUiResources(payload.resources || {}); setUiCulture(payload.culture || "fa-IR"); } })
+      .catch(() => {});
     request<{ items: ContentTypeDefinition[] }>("/api/cms/definitions")
       .then(result => {
         if (!active) return;
@@ -310,7 +320,7 @@ export default function DynamicContentManager() {
             field.fieldType === "MarkdownField" ? !value?.Markdown?.trim() :
             field.fieldType === "DateTimeField" ? !value?.Value :
             !value?.Text?.trim();
-          if (isEmpty) throw new Error("فیلد الزامی «" + (field.displayName || field.name) + "» در بخش «" + part.name + "» تکمیل نشده است.");
+          if (isEmpty) throw new Error("فیلد الزامی «" + fieldLabel(field) + "» در بخش «" + part.name + "» تکمیل نشده است.");
         }
       }
       const payload = { displayText, content, published };
@@ -336,25 +346,29 @@ export default function DynamicContentManager() {
     <section className="admin-panel">
       <div className="panel-heading">
         <div><h3>مدیریت محتوای OrchardCore</h3><p>تعریف‌ها و آیتم‌ها مستقیماً از OrchardCore خوانده می‌شوند؛ ذخیره و انتشار نیز روی همان Content Item انجام می‌شود.</p></div>
-        <button className="subtle-button" type="button" disabled={busy || !contentType} onClick={() => loadItems().catch(e => setError(String(e)))}>↻ بازخوانی</button>
+        <div className="form-actions">
+          {definitions.some(definition => definition.name === "SiteResource") && <button className="subtle-button" type="button"
+            disabled={busy} onClick={() => setContentType("SiteResource")}>مدیریت منابع سایت</button>}
+          <button className="subtle-button" type="button" disabled={busy || !contentType} onClick={() => loadItems().catch(e => setError(String(e)))}>↻ بازخوانی</button>
+        </div>
       </div>
       {error && <div className="admin-alert error">{error}</div>}
       {notice && <div className="admin-alert success">{notice}</div>}
       <div className="admin-form-grid">
         <label className="admin-field"><span>نوع محتوا</span><select value={contentType} onChange={e => setContentType(e.target.value)}>
-          {definitions.map(def => <option key={def.name} value={def.name}>{def.displayName} — {def.name}</option>)}
+          {definitions.map(def => <option key={def.name} value={def.name}>{typeLabel(def)}</option>)}
         </select></label>
         <label className="admin-field"><span>جستجوی آیتم</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="عنوان یا شناسه..." /></label>
-        <div className="admin-field"><span>آیتم‌های بارگذاری‌شده</span><strong>{items.length} / 200</strong></div>
+        <div className="admin-field"><span>آیتم‌های بارگذاری‌شده</span><strong>{items.length} / {contentType === "SiteResource" ? 1000 : 200}</strong></div>
       </div>
       <div className="panel-heading dynamic-items-heading">
         <div><h3>آیتم‌های محتوا</h3><p>فهرست شامل آخرین نسخه‌های Content Item در OrchardCore است.</p></div>
         <button className="btn btn-primary" type="button" disabled={!selectedDefinition || busy} onClick={createItem}>＋ آیتم جدید</button>
       </div>
       <div className="table-wrap">
-        <table><thead><tr><th>عنوان</th><th>زبان</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <table><thead><tr><th>عنوان</th>{contentType === "SiteResource" && <th>مقدار منبع</th>}<th>زبان</th><th>شناسه</th><th>وضعیت</th><th>عملیات</th></tr></thead>
           <tbody>{filteredItems.map(item => <tr key={item.ContentItemId}>
-            <td>{item.DisplayText || "بدون عنوان"}</td><td>{item.LocalizationPart?.Culture || "—"}</td><td><code>{item.ContentItemId}</code></td>
+            <td>{item.DisplayText || "بدون عنوان"}</td>{contentType === "SiteResource" && <td className="site-resource-value">{item.SiteResource?.Value?.Text || "—"}</td>}<td>{item.LocalizationPart?.Culture || "—"}</td><td><code>{item.ContentItemId}</code></td>
             <td><span className={`status ${item.Published ? "green" : "orange"}`}>{item.Published ? "منتشرشده" : "پیش‌نویس"}</span></td>
             <td><button className="table-action" type="button" disabled={busy} onClick={() => editItem(item.ContentItemId)}>ویرایش</button>
               <button className="table-action danger" type="button" disabled={busy} onClick={() => deleteItem(item.ContentItemId)}>حذف</button></td>
@@ -362,22 +376,25 @@ export default function DynamicContentManager() {
         {!filteredItems.length && <div className="empty-state">آیتمی مطابق جستجو وجود ندارد.</div>}
       </div>
     </section>
-    {editing && selectedDefinition && <section className="admin-panel admin-editor">
-      <div className="panel-heading"><div><h3>{selectedId ? "ویرایش Content Item" : "ایجاد Content Item"}</h3>
-        <p>فیلدهای شناخته‌شده بر اساس Field Type و Settings واقعی OrchardCore نمایش داده می‌شوند.</p></div>
-        <button type="button" className="table-action" onClick={() => setEditing(false)}>بستن ×</button></div>
-      <form className="admin-form-grid" onSubmit={saveItem}>
-        <label className="admin-field"><span>عنوان نمایشی</span><input required maxLength={500} value={displayText} onChange={e => setDisplayText(e.target.value)} /></label>
-        {selectedDefinition.parts.map(part => <fieldset className="dynamic-schema-part dynamic-edit-part" key={part.name}>
-          <legend>{part.name}</legend>
-          {part.fields.length ? part.fields.map(field => <FieldEditor key={field.name} field={field}
-            value={content[part.name]?.[field.name] ?? fieldValue(field)} definitions={definitions}
-            onChange={next => updateField(part.name, field.name, next)} />) : <small>بخش سیستمی یا بدون فیلد قابل ویرایش.</small>}
-        </fieldset>)}
-        <label className="check-field"><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} /> انتشار پس از ذخیره</label>
-        <div className="form-actions"><button className="btn btn-primary" disabled={busy}>{busy ? "در حال ذخیره..." : "ذخیره در OrchardCore"}</button>
-          <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setEditing(false)}>انصراف</button></div>
-      </form>
-    </section>}
+    {editing && selectedDefinition && <div className="dynamic-editor-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !busy) setEditing(false); }}>
+      <section className="dynamic-editor-modal" role="dialog" aria-modal="true" aria-labelledby="dynamic-editor-title">
+        <div className="panel-heading"><div><h3 id="dynamic-editor-title">{selectedId ? "ویرایش Content Item" : "ایجاد Content Item"}</h3>
+          <p>فیلدهای شناخته‌شده بر اساس Field Type و Settings واقعی OrchardCore نمایش داده می‌شوند.</p></div>
+          <button type="button" className="table-action" disabled={busy} onClick={() => setEditing(false)}>بستن ×</button></div>
+        {error && <div className="admin-alert error">{error}</div>}
+        <form className="admin-form-grid" onSubmit={saveItem}>
+          <label className="admin-field"><span>عنوان نمایشی</span><input required maxLength={500} value={displayText} onChange={e => setDisplayText(e.target.value)} /></label>
+          {selectedDefinition.parts.map(part => <fieldset className="dynamic-schema-part dynamic-edit-part" key={part.name}>
+            <legend>{part.name}</legend>
+            {part.fields.length ? part.fields.map(field => <FieldEditor key={field.name} field={{ ...field, displayName: fieldLabel(field) }}
+              value={content[part.name]?.[field.name] ?? fieldValue(field)} definitions={definitions} typeLabel={typeLabel}
+              onChange={next => updateField(part.name, field.name, next)} />) : <small>بخش سیستمی یا بدون فیلد قابل ویرایش.</small>}
+          </fieldset>)}
+          <label className="check-field"><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} /> انتشار پس از ذخیره</label>
+          <div className="form-actions"><button className="btn btn-primary" disabled={busy}>{busy ? "در حال ذخیره..." : "ذخیره در OrchardCore"}</button>
+            <button type="button" className="btn btn-quiet" disabled={busy} onClick={() => setEditing(false)}>انصراف</button></div>
+        </form>
+      </section>
+    </div>}
   </div>;
 }

@@ -10,6 +10,7 @@ using System.Threading.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 
 // Orchard Core remains the single identity, CMS, role and cookie-authentication provider.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddOrchardCms();
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<ILocalCaptchaService, LocalCaptchaService>();
@@ -89,8 +90,13 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
         .ToArray() ?? [];
     var pathCulture = context.Request.Query["pathCulture"].ToString();
     var selectedPathCulture = supportedCultures.FirstOrDefault(culture =>
-        string.Equals(culture, pathCulture, StringComparison.OrdinalIgnoreCase));
-    var currentCulture = selectedPathCulture ?? requestCulture?.UICulture.Name ?? CultureInfo.CurrentUICulture.Name;
+        string.Equals(culture, pathCulture, StringComparison.OrdinalIgnoreCase))
+        ?? supportedCultures.FirstOrDefault(culture =>
+            culture.StartsWith(pathCulture + "-", StringComparison.OrdinalIgnoreCase));
+    var currentCulture = selectedPathCulture
+        ?? supportedCultures.FirstOrDefault(culture =>
+            string.Equals(culture, requestCulture?.UICulture.Name, StringComparison.OrdinalIgnoreCase))
+        ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
 
     // Static Next.js locale entry routes (/en and /ar) are presentation routes.
     // When one is opened directly, let the server validate it against Orchard's
@@ -112,10 +118,40 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
             });
     }
 
+    var direction = CultureInfo.GetCultureInfo(currentCulture).TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var supportedCultureOptions = supportedCultures.Select(tag =>
+    {
+        var cultureInfo = CultureInfo.GetCultureInfo(tag);
+        string? regionCode = null;
+        try
+        {
+            regionCode = new RegionInfo(tag).TwoLetterISORegionName.ToUpperInvariant();
+        }
+        catch (ArgumentException)
+        {
+            // Some valid cultures are not associated with a geographic region.
+        }
+        var flagEmoji = string.IsNullOrWhiteSpace(regionCode)
+            ? null
+            : string.Concat(regionCode.Select(character =>
+                char.ConvertFromUtf32(0x1F1E6 + character - 'A')));
+        return new
+        {
+            culture = tag,
+            nativeName = cultureInfo.NativeName,
+            englishName = cultureInfo.EnglishName,
+            regionCode,
+            flagEmoji
+        };
+    }).ToArray();
+
     return Results.Ok(new
     {
         culture = currentCulture,
-        supportedCultures
+        defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name,
+        direction,
+        supportedCultures,
+        supportedCultureOptions
     });
 });
 
