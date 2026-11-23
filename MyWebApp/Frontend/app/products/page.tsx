@@ -56,7 +56,7 @@ export default function ProductsPage() {
         const payload = await response.json();
         const rows = Array.isArray(payload?.products) ? payload.products : [];
         const mapped: Product[] = rows.map((item: any) => ({
-          id: item.id,
+          id: item.id || item.orchardContentItemId,
           orchardContentItemId: item.orchardContentItemId || item.id,
           code: item.code || "",
           name: item.name || item.displayText || "",
