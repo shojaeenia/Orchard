@@ -117,3 +117,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner reported Next.js production compilation failure in `app/page.tsx`, with parser diagnostics pointing at the homepage Footer JSX (around line 255).
 - Scope: inspect and correct only the malformed/ambiguous homepage presentation JSX; preserve all API requests, data mapping, culture resolution, navigation, and footer content.
 - Re-run a frontend parser/build check only if the repository execution environment is available; otherwise record source-level correction and ask the owner to rerun the build.
+
+
+### Build error correction checkpoint — 2026-11-23
+- Reworked the homepage Footer JSX into explicit multiline conditional blocks, and hoisted the resolved logo URL into a local presentation constant. This removes the dense nested inline JSX around the Footer brand and makes tag/conditional boundaries unambiguous to the TSX parser.
+- Preserved Footer logo fallback, brand name/tagline, social links, Orchard-driven footer links, contact details, account links, and copyright content.
+- No API calls, data contracts, culture resolution, routing, or business logic changed.
+- Correction committed as `3096ecd97a531e95771769437d1b342c92d06382`.
+- The source was re-reviewed after the edit. A local Next.js production build could not be run from the GitHub source-edit environment; the owner must rerun `npm run build` to confirm the reported parser failure is resolved. No build success is claimed.
