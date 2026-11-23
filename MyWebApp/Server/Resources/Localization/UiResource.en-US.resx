@@ -115,4 +115,35 @@
   <data name="npsNeutral" xml:space="preserve"><value>Neutral likelihood</value></data>
   <data name="npsHigh" xml:space="preserve"><value>Likely to recommend</value></data>
   <data name="npsLegend" xml:space="preserve"><value>0–6 detractors, 7–8 passives, 9–10 promoters</value></data>
+  <data name="managementTitle" xml:space="preserve"><value>Website management</value></data>
+  <data name="managementOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="managementContent" xml:space="preserve"><value>Content management</value></data>
+  <data name="managementOrders" xml:space="preserve"><value>Orders and status</value></data>
+  <data name="managementCustomers" xml:space="preserve"><value>Customers</value></data>
+  <data name="managementFeedback" xml:space="preserve"><value>Customer feedback</value></data>
+  <data name="managementSurveys" xml:space="preserve"><value>CRM surveys</value></data>
+  <data name="managementMessages" xml:space="preserve"><value>Contact messages</value></data>
+  <data name="managementLiveData" xml:space="preserve"><value>Live data</value></data>
+  <data name="managementLatestOrders" xml:space="preserve"><value>Latest orders</value></data>
+  <data name="managementDatabaseInfo" xml:space="preserve"><value>Data from the operational database</value></data>
+  <data name="managementViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="managementSurveyBuilder" xml:space="preserve"><value>Create a customer experience survey</value></data>
+  <data name="managementSurveyBuilderDescription" xml:space="preserve"><value>Each survey is linked to a customer profile and can be triggered by an order or CRM event.</value></data>
+  <data name="managementSurveyResults" xml:space="preserve"><value>Customer survey performance</value></data>
+  <data name="managementSurveyResultsDescription" xml:space="preserve"><value>Metrics are calculated from responses linked to customer profiles.</value></data>
+  <data name="managementSave" xml:space="preserve"><value>Save</value></data>
+  <data name="managementStatusCurrent" xml:space="preserve"><value>Current status</value></data>
+  <data name="managementStatusNext" xml:space="preserve"><value>New status</value></data>
+  <data name="managementCustomerMessage" xml:space="preserve"><value>Message to customer</value></data>
+  <data name="managementSubmit" xml:space="preserve"><value>Submit</value></data>
+  <data name="managementNoSurveys" xml:space="preserve"><value>No customer experience surveys have been created yet.</value></data>
+  <data name="managementNoOrders" xml:space="preserve"><value>No orders have been submitted.</value></data>
+  <data name="statusSubmitted" xml:space="preserve"><value>Submitted</value></data>
+  <data name="statusUnderReview" xml:space="preserve"><value>Under review</value></data>
+  <data name="statusApproved" xml:space="preserve"><value>Approved</value></data>
+  <data name="statusPreparing" xml:space="preserve"><value>Preparing</value></data>
+  <data name="statusShipped" xml:space="preserve"><value>Shipped</value></data>
+  <data name="statusDelivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="statusRejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="statusCancelled" xml:space="preserve"><value>Cancelled</value></data>
 </root>
