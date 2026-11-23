@@ -255,3 +255,11 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Preserve OrchardCore as the source of truth for localized resource/content items and culture metadata. Do not hard-code culture lists or ContentItemIds in Next.js or server logic.
 - First inspect the current Recipe import format, Content Picker references, content-management API/editor, culture API, and management navigation before defining the resource Content Type or editing seed references.
 - Runtime Tenant import, CRUD, and browser verification remain owner-run; repository/Recipe consistency validation and CI are the assistant's verification scope.
+
+
+## Orchard-managed UI Resources and Culture Flags — Started 2026-11-23
+
+- User authorized implementation items 1–8 as one coordinated change: model editorial/site resources as OrchardCore Content Items, seed culture-specific Recipe data, expose server-resolved resource APIs, add management CRUD, provide server-driven culture flag metadata, harden Recipe identity/reference validation, and update documentation/CI.
+- Before editing, re-read the active Phase 2 work log and project tracker. Existing project rules remain binding: OrchardCore owns editorial content/localization; Next.js is presentation only; user owns Tenant import/CRUD/browser/runtime tests; no live data or SQL is to be changed.
+- Implementation begins with a source audit of the current UI-resource API, management content editor, culture API/selector, Recipe definitions/data, and CI workflow. Existing ASP.NET Core resx resources remain appropriate for application chrome and fallback/error messages; the new Orchard Content Type is for editable site/editorial resource entries, not a blanket replacement for framework diagnostics.
+- Runtime Recipe import, Orchard CRUD, and browser verification are explicitly pending owner execution and will not be claimed as completed.
