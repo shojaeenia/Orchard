@@ -4,7 +4,7 @@
   "description": "تعریف Featureها، فرهنگ پیش‌فرض، نقش عمومی و تمام Content Typeها و Fieldهای موردنیاز سایت؛ بدون داده نمونه.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -1292,72 +1292,6 @@
               }
             },
             {
-              "Name": "AboutFeature1",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "AboutFeature1",
-                  "Position": "24"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AboutFeature2",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "AboutFeature2",
-                  "Position": "25"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Feature1",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Feature1",
-                  "Position": "26"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Feature2",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Feature2",
-                  "Position": "27"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Cta",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Cta",
-                  "Position": "28"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "CtaText",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "CtaText",
-                  "Position": "29"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
               "Name": "Footer",
               "FieldName": "TextField",
               "Settings": {
@@ -1386,160 +1320,6 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "MessageError",
                   "Position": "32"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ServicesEyebrow",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ServicesEyebrow",
-                  "Position": "33"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ServicesTitle",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ServicesTitle",
-                  "Position": "34"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service1Title",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service1Title",
-                  "Position": "35"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service1Text",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service1Text",
-                  "Position": "36"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service2Title",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service2Title",
-                  "Position": "37"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service2Text",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service2Text",
-                  "Position": "38"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service3Title",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service3Title",
-                  "Position": "39"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service3Text",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service3Text",
-                  "Position": "40"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service4Title",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service4Title",
-                  "Position": "41"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Service4Text",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "Service4Text",
-                  "Position": "42"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ApproachEyebrow",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ApproachEyebrow",
-                  "Position": "43"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ApproachTitle",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ApproachTitle",
-                  "Position": "44"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "ApproachText",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ApproachText",
-                  "Position": "45"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "CtaButton",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "CtaButton",
-                  "Position": "46"
                 },
                 "TextFieldSettings": {}
               }
@@ -1903,17 +1683,6 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "TestimonialsEmpty",
                   "Position": "161"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "WorkTogetherLabel",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "WorkTogetherLabel",
-                  "Position": "162"
                 },
                 "TextFieldSettings": {}
               }
