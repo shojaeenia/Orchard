@@ -99,6 +99,6 @@
 - [ ] Verify failed submission preserves the cart; successful submission clears it and displays the order number.
 - [ ] Verify quantities are constrained to integer values from 1 to 1000 and stale product IDs are discarded when products reload.
 - [ ] Verify existing CAPTCHA, eligibility lockout, customer note, and server-side order validation remain unchanged.
-- [ ] Verify behavior when localStorage is unavailable; catalog and order page remain usable for the current session.
+- [ ] Verify localStorage access failures do not crash either page or erase previously stored data; cross-route cart persistence requires browser storage to be available.
 
 > P3-009 implementation is source-reviewed only. Build/typecheck, browser navigation, persistence, and real order submission checks remain pending until executed by the owner or CI with evidence.
