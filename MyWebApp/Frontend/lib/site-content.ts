@@ -1,5 +1,3 @@
-export type SiteContent = Record<string, string> & { cultureTag: string; direction: "ltr" | "rtl"; supportedCultures: string[] };
-
 const fields = [
   "brandName", "tagline", "phone", "secondaryPhone", "email", "address", "navHome",
   "catalogEyebrow", "catalogTitle", "catalogDescription", "catalogSearchPlaceholder", "catalogLoadError",
@@ -31,6 +29,12 @@ const fields = [
   "statusSubmitted", "statusUnderReview", "statusApproved", "statusPreparing", "statusShipped", "statusDelivered",
   "statusRejected", "statusCancelled"
 ] as const;
+
+export type SiteContent = Record<typeof fields[number], string> & {
+  cultureTag: string;
+  direction: "ltr" | "rtl";
+  supportedCultures: string[];
+};
 
 function readText(value: unknown): string {
   if (typeof value === "string") return value;
