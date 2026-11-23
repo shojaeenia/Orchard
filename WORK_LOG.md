@@ -331,3 +331,12 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Initial source inspection found 16 overlength explicit ContentItemId values in the 686-item test-data Recipe; several are 27–30 characters. The reported failing examples match these seeded IDs.
 - Planned fix: replace only the overlength stable IDs with unique IDs within the supported 26-character limit, update every Content Picker/HomeRoute reference through a complete JSON string replacement, and add a validator assertion for every ContentItemId length. No database schema alteration or data deletion is planned.
 - Before/after verification will be source-level Recipe validation and CI only. Tenant import remains owner-run and will not be claimed as tested.
+
+
+### Orchard Recipe ContentItemId Length Fix — 2026-11-23
+- Replaced the 16 overlength stable IDs in `MyWebAppTestData.fa.recipe.json` with shorter unique IDs (21–24 characters); all existing IDs are now at most 26 characters, matching the Orchard/YesSQL index capacity indicated by the SQL truncation error.
+- Applied the ID mapping throughout the complete Recipe JSON, including `ContentPickerField.ContentItemIds`, HomeRoute, and other references. No content records were removed and no field values, cultures, or resource dictionary entries were changed.
+- Added a validator assertion rejecting any seeded ContentItemId longer than 26 characters.
+- Source-level audit after the update: 686 items, 686 unique IDs, maximum ID length 26, zero overlength IDs, and zero unresolved Content Picker/ContentItemId references.
+- This is a Recipe-source correction only. The project owner must rerun the Persian test-data Recipe in the Tenant to confirm the SQL 2628 import error is resolved; no live database or Tenant operation was performed by the assistant.
+- CI was triggered by the Recipe and validator commits; final run status will be checked separately.
