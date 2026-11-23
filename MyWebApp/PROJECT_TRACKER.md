@@ -22,7 +22,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 |---|---|---|---|
 | P3-001 | Audit current pages, shared components, CSS, RTL/LTR, and responsive behavior | Done | Source findings and prioritized plan in PHASE-3-UI-AUDIT.md |
 | P3-002 | Define a consistent visual design system and shared loading/page-shell patterns | In Progress | Initial green/teal tokens, route/client skeletons, and public shell order implemented; broader token cleanup and verification remain |
-| P3-003 | Refine public homepage visual hierarchy and responsive presentation | Todo | Keep Orchard-driven section order and content |
+| P3-003 | Refine public homepage visual hierarchy and responsive presentation | In Progress | Homepage green/teal styling and client-data skeleton implemented; owner browser/build verification pending |
 | P3-004 | Refine public catalog and product presentation | Todo | UI/CSS only |
 | P3-005 | Refine account/auth/profile/orders presentation | Todo | No auth or business logic changes |
 | P3-006 | Refine management/admin UI presentation | Todo | Preserve Orchard CRUD and operational API behavior |
@@ -69,3 +69,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Complete remaining hard-coded legacy color cleanup across page families.
 - [ ] Run frontend typecheck and production build.
 - [ ] Owner browser verification at mobile/tablet/desktop widths and RTL/LTR.
+
+
+## P3-003 implementation checkpoint
+- [x] Scoped homepage visual refinement for hero, section rhythm, cards, CTA, contact form, and footer.
+- [x] Responsive homepage presentation adjustments and reduced-motion behavior.
+- [x] Local skeleton for the homepage's client-effect culture/content/resource loading.
+- [x] Preserve Orchard-driven section order and content mapping.
+- [x] Add homepage loading and visual test scenarios.
+- [ ] Owner browser verification for RTL/LTR and responsive breakpoints.
+- [ ] Frontend typecheck and production build.
