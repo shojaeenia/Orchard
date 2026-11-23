@@ -3,6 +3,7 @@ using MyWebApp.Data;
 using MyWebApp.Security;
 using System.Security.Claims;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using YesSql;
@@ -18,7 +19,7 @@ public static class OperationalEndpoints
         endpoints.MapGet("/api/products", async (
             HttpContext context,
             [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session,
-            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Localization.RequestLocalizationOptions> localizationOptions) =>
+            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Builder.RequestLocalizationOptions> localizationOptions) =>
         {
             var culture = context.Features.Get<Microsoft.AspNetCore.Localization.IRequestCultureFeature>()?
                 .RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
@@ -151,7 +152,7 @@ public static class OperationalEndpoints
 
         endpoints.MapPost("/api/orders", async Task<IResult> (
             CreateOrderRequest request, ClaimsPrincipal user, HttpContext context,
-            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Localization.RequestLocalizationOptions> localizationOptions,
+            Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Builder.RequestLocalizationOptions> localizationOptions,
             MyWebAppDbContext db, ILocalCaptchaService captcha,
             [Microsoft.AspNetCore.Mvc.FromServices] YesSql.ISession session) =>
         {
