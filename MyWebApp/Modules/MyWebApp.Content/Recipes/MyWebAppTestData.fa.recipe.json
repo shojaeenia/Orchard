@@ -32,7 +32,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-config-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteConfiguration": {
             "BrandName": {
@@ -95,24 +95,6 @@
             "More": {
               "Text": "اطلاعات بیشتر"
             },
-            "AboutFeature1": {
-              "Text": "کیفیت و اعتماد"
-            },
-            "AboutFeature2": {
-              "Text": "پشتیبانی همراه"
-            },
-            "Feature1": {
-              "Text": "تعهد به استانداردهای حرفه‌ای"
-            },
-            "Feature2": {
-              "Text": "در تمام مراحل کنار شما هستیم"
-            },
-            "Cta": {
-              "Text": "برای قدم بعدی آماده‌اید؟"
-            },
-            "CtaText": {
-              "Text": "تیم ما آماده پاسخ‌گویی به پرسش‌های شماست."
-            },
             "Footer": {
               "Text": "تمام حقوق این وب‌سایت محفوظ است."
             },
@@ -121,48 +103,6 @@
             },
             "MessageError": {
               "Text": "ارسال پیام انجام نشد."
-            },
-            "ServicesEyebrow": {
-              "Text": "خدمات ما"
-            },
-            "ServicesTitle": {
-              "Text": "از انتخاب تا پشتیبانی، همراه شما هستیم"
-            },
-            "Service1Title": {
-              "Text": "مشاوره و انتخاب"
-            },
-            "Service1Text": {
-              "Text": "شناخت نیاز و کمک به انتخاب راهکار متناسب با شرایط مشتری."
-            },
-            "Service2Title": {
-              "Text": "ارائه محصولات"
-            },
-            "Service2Text": {
-              "Text": "دسترسی به کاتالوگ محصولات، مشخصات و پاسخ پرسش‌های متداول."
-            },
-            "Service3Title": {
-              "Text": "ثبت و پیگیری سفارش"
-            },
-            "Service3Text": {
-              "Text": "ثبت چندمحصولی سفارش و مشاهده روند بررسی و تحویل در حساب مشتری."
-            },
-            "Service4Title": {
-              "Text": "ارتباط و تجربه مشتری"
-            },
-            "Service4Text": {
-              "Text": "ثبت بازخورد و سنجش رضایت و تجربه مشتری در تعاملات مختلف."
-            },
-            "ApproachEyebrow": {
-              "Text": "نگاه ما"
-            },
-            "ApproachTitle": {
-              "Text": "فناوری، وقتی ارزشمند است که زندگی را ساده‌تر کند."
-            },
-            "ApproachText": {
-              "Text": "راهکارهای دقیق، تجربه‌ای روان و ارتباطی ماندگار."
-            },
-            "CtaButton": {
-              "Text": "ثبت سفارش"
             },
             "AddressLabel": {
               "Text": "آدرس"
@@ -535,7 +475,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "hero-slide-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "HeroSlide": {
             "Eyebrow": {
@@ -596,7 +536,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "hero-section-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "HeroSection": {
             "Eyebrow": {
@@ -634,7 +574,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "about-section-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "AboutSection": {
             "Title": {
@@ -642,6 +582,21 @@
             },
             "Body": {
               "Text": "ما با تکیه بر تجربه، کیفیت و نوآوری، در کنار کسب‌وکار شما هستیم."
+            },
+            "Eyebrow": {
+              "Text": "درباره ما"
+            },
+            "Feature1Title": {
+              "Text": "کیفیت و اعتماد"
+            },
+            "Feature1Text": {
+              "Text": "تعهد به استانداردهای حرفه‌ای"
+            },
+            "Feature2Title": {
+              "Text": "پشتیبانی همراه"
+            },
+            "Feature2Text": {
+              "Text": "در تمام مراحل کنار شما هستیم"
             }
           }
         },
@@ -662,7 +617,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "product-spec-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "ProductSpecification": {
             "Label": {
@@ -703,7 +658,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "sample-product-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "Product": {
             "SKU": {
@@ -755,7 +710,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "products-section-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "ProductShowcaseSection": {
             "Title": {
@@ -791,7 +746,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "contact-section-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "ContactSection": {
             "Title": {
@@ -826,17 +781,20 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "home-page-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "HomePage": {
             "Sections": {
               "ContentItemIds": [
                 "herosectionfa00000000000001",
                 "aboutsectionfa0000000000001",
+                "servicessectionfa0000000000001",
+                "approachsectionfa0000000000001",
                 "productsectionfa0000000000001",
-                "contactsectionfa0000000000001",
                 "gallerysectionfa00000000001",
-                "testimonialssectionfa000000001"
+                "testimonialssectionfa000000001",
+                "contactsectionfa0000000000001",
+                "ctasectionfa000000000000001"
               ]
             },
             "SeoTitle": {
@@ -864,7 +822,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "sample-product-faq-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "ProductFaq": {
             "Question": {
@@ -895,7 +853,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-menu-1",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteMenuItem": {
             "Label": {
@@ -926,7 +884,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-menu-2",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteMenuItem": {
             "Label": {
@@ -957,7 +915,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-menu-3",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteMenuItem": {
             "Label": {
@@ -988,7 +946,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-menu-4",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteMenuItem": {
             "Label": {
@@ -1019,7 +977,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-menu-5",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteMenuItem": {
             "Label": {
@@ -1050,7 +1008,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "site-menu-6",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "SiteMenuItem": {
             "Label": {
@@ -1081,7 +1039,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "product-category-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "ProductCategory": {
             "Description": {
@@ -1106,7 +1064,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "testimonial-sample-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "Testimonial": {
             "CustomerName": {
@@ -1143,7 +1101,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "gallery-section-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "GallerySection": {
             "Title": {
@@ -1171,7 +1129,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "testimonials-section-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "TestimonialsSection": {
             "Title": {
@@ -1204,7 +1162,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "hero-slides-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "HeroSlide": {
             "Eyebrow": {
@@ -1277,7 +1235,7 @@
           },
           "LocalizationPart": {
             "LocalizationSet": "hero-slides-main",
-            "Culture": "fa"
+            "Culture": "fa-IR"
           },
           "HeroSlide": {
             "Eyebrow": {
@@ -1330,6 +1288,246 @@
             },
             "DisplayOrder": {
               "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "servicessectionfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ServicesSection",
+          "DisplayText": "خدمات ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "خدمات ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "services-section-main",
+            "Culture": "fa-IR"
+          },
+          "ServicesSection": {
+            "Eyebrow": {
+              "Text": "خدمات ما"
+            },
+            "Title": {
+              "Text": "از انتخاب تا پشتیبانی، همراه شما هستیم"
+            },
+            "Services": {
+              "ContentItemIds": [
+                "serviceitemfa00000000000001",
+                "serviceitemfa00000000000002",
+                "serviceitemfa00000000000003",
+                "serviceitemfa00000000000004"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "serviceitemfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ServiceItem",
+          "DisplayText": "مشاوره و انتخاب",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "مشاوره و انتخاب"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "service-item-1",
+            "Culture": "fa-IR"
+          },
+          "ServiceItem": {
+            "Title": {
+              "Text": "مشاوره و انتخاب"
+            },
+            "Description": {
+              "Text": "شناخت نیاز و کمک به انتخاب راهکار متناسب با شرایط مشتری."
+            },
+            "Icon": {
+              "Text": "search"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "serviceitemfa00000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ServiceItem",
+          "DisplayText": "ارائه محصولات",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ارائه محصولات"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "service-item-2",
+            "Culture": "fa-IR"
+          },
+          "ServiceItem": {
+            "Title": {
+              "Text": "ارائه محصولات"
+            },
+            "Description": {
+              "Text": "دسترسی به کاتالوگ محصولات، مشخصات و پاسخ پرسش‌های متداول."
+            },
+            "Icon": {
+              "Text": "box"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "serviceitemfa00000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ServiceItem",
+          "DisplayText": "ثبت و پیگیری سفارش",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ثبت و پیگیری سفارش"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "service-item-3",
+            "Culture": "fa-IR"
+          },
+          "ServiceItem": {
+            "Title": {
+              "Text": "ثبت و پیگیری سفارش"
+            },
+            "Description": {
+              "Text": "ثبت چندمحصولی سفارش و مشاهده روند بررسی و تحویل در حساب مشتری."
+            },
+            "Icon": {
+              "Text": "clipboard-list"
+            },
+            "DisplayOrder": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "serviceitemfa00000000000004",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ServiceItem",
+          "DisplayText": "ارتباط و تجربه مشتری",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "ارتباط و تجربه مشتری"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "service-item-4",
+            "Culture": "fa-IR"
+          },
+          "ServiceItem": {
+            "Title": {
+              "Text": "ارتباط و تجربه مشتری"
+            },
+            "Description": {
+              "Text": "ثبت بازخورد و سنجش رضایت و تجربه مشتری در تعاملات مختلف."
+            },
+            "Icon": {
+              "Text": "heart-handshake"
+            },
+            "DisplayOrder": {
+              "Text": "4"
+            }
+          }
+        },
+        {
+          "ContentItemId": "approachsectionfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "ApproachSection",
+          "DisplayText": "نگاه ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "نگاه ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "approach-section-main",
+            "Culture": "fa-IR"
+          },
+          "ApproachSection": {
+            "Eyebrow": {
+              "Text": "نگاه ما"
+            },
+            "Title": {
+              "Text": "فناوری، وقتی ارزشمند است که زندگی را ساده‌تر کند."
+            },
+            "Body": {
+              "Text": "راهکارهای دقیق، تجربه‌ای روان و ارتباطی ماندگار."
+            }
+          }
+        },
+        {
+          "ContentItemId": "ctasectionfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "CallToActionSection",
+          "DisplayText": "برای قدم بعدی آماده‌اید؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-22T00:00:00Z",
+          "ModifiedUtc": "2026-11-22T00:00:00Z",
+          "PublishedUtc": "2026-11-22T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "برای قدم بعدی آماده‌اید؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "cta-section-main",
+            "Culture": "fa-IR"
+          },
+          "CallToActionSection": {
+            "Eyebrow": {
+              "Text": "بیایید با هم همکاری کنیم"
+            },
+            "Title": {
+              "Text": "برای قدم بعدی آماده‌اید؟"
+            },
+            "Body": {
+              "Text": "تیم ما آماده پاسخ‌گویی به پرسش‌های شماست."
+            },
+            "ButtonLabel": {
+              "Text": "ثبت سفارش"
+            },
+            "ButtonUrl": {
+              "Text": "/orders/"
             }
           }
         }
