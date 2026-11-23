@@ -94,4 +94,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Kept homepage sections data-driven: `payload.sections.map(renderSection)` remains the success path, preserving OrchardCore section order and all existing field mappings.
 - Added homepage loading and visual review scenarios to `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md`.
 - No app-level `loading.tsx` was added for the homepage because its content arrives after mount through client effects; a local skeleton is the accurate boundary for this architecture.
+- Follow-up review kept the shared sticky header as a sibling of the top strip (rather than wrapping it in a short-lived parent), so its sticky behavior is not constrained by a wrapper ending at the header. Completed placeholder geometry for header actions and all footer columns.
 - Source review only. Browser checks and frontend typecheck/production build remain pending.
