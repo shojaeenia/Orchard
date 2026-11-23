@@ -20,6 +20,8 @@ public sealed class CustomerOrder
 {
     public long Id { get; set; }
     public string OrderNumber { get; set; } = "";
+    // Product name/description snapshots and customer-facing order messages use this culture.
+    public string Culture { get; set; } = "fa-IR";
     public int CustomerProfileId { get; set; }
     public CustomerProfile Customer { get; set; } = null!;
     public OrderStatus Status { get; set; } = OrderStatus.Submitted;
