@@ -1,6 +1,8 @@
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.Extensions.Options;
 using MyWebApp.Data;
 
 namespace MyWebApp.Api;
@@ -35,7 +37,7 @@ public static class CustomerSurveyEndpoints
                     (nps.Count(x => x >= 9) - nps.Count(x => x <= 6)) * 100d / nps.Length;
                 return new
                 {
-                    s.Id, s.Code, s.TitleFa, s.TitleEn, s.DescriptionFa, s.DescriptionEn,
+                    s.Id, s.Code, s.Culture, s.Title, s.Description,
                     s.MetricType, s.TriggerEvent, s.IsPublished, s.AllowMultipleResponses,
                     s.StartsUtc, s.EndsUtc, s.CreatedUtc,
                     questionCount = s.Questions.Count, responseCount = customerResponses.Count,
@@ -43,35 +45,35 @@ public static class CustomerSurveyEndpoints
                     cesAverage = ces.Length == 0 ? (double?)null : ces.Average(),
                     questions = s.Questions.OrderBy(q => q.SortOrder).Select(q => new
                     {
-                        q.Id, q.TextFa, q.TextEn, q.QuestionType, q.MetricKey,
+                        q.Id, q.Text, q.QuestionType, q.MetricKey,
                         options = string.IsNullOrWhiteSpace(q.OptionsJson) ? Array.Empty<string>() : JsonSerializer.Deserialize<string[]>(q.OptionsJson) ?? Array.Empty<string>(),
                         q.ScaleMin, q.ScaleMax, q.SortOrder, q.IsRequired,
-                        q.FollowUpPromptFa, q.FollowUpPromptEn
+                        q.FollowUpPrompt
                     })
                 };
             }));
         });
 
-        admin.MapPost("/", async (CreateCustomerSurveyRequest request, MyWebAppDbContext db) =>
+        admin.MapPost("/", async (CreateCustomerSurveyRequest request, HttpContext context, IOptions<RequestLocalizationOptions> localizationOptions, MyWebAppDbContext db) =>
         {
             if (string.IsNullOrWhiteSpace(request.Code) || request.Code.Trim().Length > 80 ||
-                string.IsNullOrWhiteSpace(request.TitleFa) || string.IsNullOrWhiteSpace(request.TitleEn) ||
-                request.TitleFa.Length > 250 || request.TitleEn.Length > 250 ||
+                string.IsNullOrWhiteSpace(request.Title) ||
+                request.Title.Length > 250 || (request.Description?.Length ?? 0) > 2000 ||
                 request.Questions is null || request.Questions.Count is < 1 or > 30)
                 return Results.BadRequest(new { error = "کد، عنوان دوزبانه و حداقل یک پرسش (حداکثر ۳۰ پرسش) الزامی است." });
 
             var code = request.Code.Trim();
-            if (await db.Surveys.AnyAsync(x => x.Code == code))
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            if (await db.Surveys.AnyAsync(x => x.Code == code && x.Culture == culture))
                 return Results.Conflict(new { error = "کد این نظرسنجی قبلاً استفاده شده است." });
 
             var allowedTypes = new[] { "Nps", "Csat", "Ces", "Rating", "SingleChoice", "MultiChoice", "YesNo", "Text" };
             var survey = new CustomerSurvey
             {
                 Code = code,
-                TitleFa = request.TitleFa.Trim(),
-                TitleEn = request.TitleEn.Trim(),
-                DescriptionFa = request.DescriptionFa?.Trim(),
-                DescriptionEn = request.DescriptionEn?.Trim(),
+                Culture = culture,
+                Title = request.Title.Trim(),
+                Description = request.Description?.Trim(),
                 MetricType = request.MetricType is "NPS" or "CSAT" or "CES" ? request.MetricType : "CUSTOM",
                 TriggerEvent = request.TriggerEvent is "AfterOrderDelivered" or "Periodic" ? request.TriggerEvent : "Manual",
                 IsPublished = request.IsPublished,
@@ -85,8 +87,7 @@ public static class CustomerSurveyEndpoints
             for (var i = 0; i < request.Questions.Count; i++)
             {
                 var q = request.Questions[i];
-                if (string.IsNullOrWhiteSpace(q.TextFa) || string.IsNullOrWhiteSpace(q.TextEn) ||
-                    q.TextFa.Length > 1000 || q.TextEn.Length > 1000 ||
+                if (string.IsNullOrWhiteSpace(q.Text) || q.Text.Length > 1000 || (q.FollowUpPrompt?.Length ?? 0) > 500 ||
                     !allowedTypes.Contains(q.QuestionType) ||
                     q.ScaleMin < 0 || q.ScaleMax > 10 || q.ScaleMax <= q.ScaleMin ||
                     (q.Options?.Count ?? 0) > 30 || (q.Options ?? new List<string>()).Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 180) ||
@@ -98,14 +99,13 @@ public static class CustomerSurveyEndpoints
                     q.QuestionType switch { "Nps" => "NPS", "Csat" => "CSAT", "Ces" => "CES", _ => null };
                 survey.Questions.Add(new SurveyQuestion
                 {
-                    TextFa = q.TextFa.Trim(), TextEn = q.TextEn.Trim(),
+                    Text = q.Text.Trim(),
                     QuestionType = q.QuestionType, MetricKey = metric,
                     OptionsJson = q.Options is { Count: > 0 } ? JsonSerializer.Serialize(q.Options) : null,
                     ScaleMin = q.ScaleMin, ScaleMax = q.ScaleMax,
                     SortOrder = q.SortOrder == 0 ? i : q.SortOrder,
                     IsRequired = q.IsRequired,
-                    FollowUpPromptFa = q.FollowUpPromptFa,
-                    FollowUpPromptEn = q.FollowUpPromptEn
+                    FollowUpPrompt = q.FollowUpPrompt?.Trim()
                 });
             }
 
@@ -114,7 +114,7 @@ public static class CustomerSurveyEndpoints
             return Results.Created($"/api/admin/customer-surveys/{survey.Id}", new { survey.Id, survey.Code });
         });
 
-        endpoints.MapGet("/api/customer-surveys/available", async (ClaimsPrincipal user, MyWebAppDbContext db) =>
+        endpoints.MapGet("/api/customer-surveys/available", async (ClaimsPrincipal user, HttpContext context, IOptions<RequestLocalizationOptions> localizationOptions, MyWebAppDbContext db) =>
         {
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrWhiteSpace(userId)) return Results.Unauthorized();
@@ -129,7 +129,10 @@ public static class CustomerSurveyEndpoints
                 .Where(x => x.CustomerProfileId == customer.Id)
                 .Select(x => x.CustomerSurveyId).Distinct().ToListAsync();
             var deliveredOrderExists = await db.Orders.AnyAsync(x => x.CustomerProfileId == customer.Id && x.Status == OrderStatus.Delivered);
-            var available = surveys.Where(x => (x.AllowMultipleResponses || !completedIds.Contains(x.Id)) &&
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var cultureSurveys = surveys.GroupBy(x => x.Code, StringComparer.OrdinalIgnoreCase).Select(group => group.FirstOrDefault(x => string.Equals(x.Culture, culture, StringComparison.OrdinalIgnoreCase)) ?? group.FirstOrDefault(x => string.Equals(x.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase))).Where(x => x is not null).Cast<CustomerSurvey>();
+            var available = cultureSurveys.Where(x => (x.AllowMultipleResponses || !completedIds.Contains(x.Id)) &&
                 (x.TriggerEvent != "AfterOrderDelivered" || deliveredOrderExists));
             var orders = await db.Orders.AsNoTracking().Where(x => x.CustomerProfileId == customer.Id)
                 .OrderByDescending(x => x.CreatedUtc).Select(x => new { x.Id, x.OrderNumber, status = x.Status.ToString(), x.CreatedUtc }).ToListAsync();
@@ -138,20 +141,20 @@ public static class CustomerSurveyEndpoints
                 orders,
                 surveys = available.Select(s => new
                 {
-                    s.Id, s.Code, s.TitleFa, s.TitleEn, s.DescriptionFa, s.DescriptionEn,
+                    s.Id, s.Code, s.Culture, s.Title, s.Description,
                     s.MetricType, s.TriggerEvent,
                     questions = s.Questions.OrderBy(q => q.SortOrder).Select(q => new
                     {
-                        q.Id, q.TextFa, q.TextEn, q.QuestionType, q.MetricKey,
+                        q.Id, q.Text, q.QuestionType, q.MetricKey,
                         options = string.IsNullOrWhiteSpace(q.OptionsJson) ? Array.Empty<string>() : JsonSerializer.Deserialize<string[]>(q.OptionsJson) ?? Array.Empty<string>(),
-                        q.ScaleMin, q.ScaleMax, q.IsRequired, q.FollowUpPromptFa, q.FollowUpPromptEn
+                        q.ScaleMin, q.ScaleMax, q.IsRequired, q.FollowUpPrompt
                     })
                 })
             });
         }).RequireAuthorization();
 
         endpoints.MapPost("/api/customer-surveys/{surveyId:long}/responses", async (
-            long surveyId, SubmitCustomerSurveyRequest request, ClaimsPrincipal user, MyWebAppDbContext db) =>
+            long surveyId, SubmitCustomerSurveyRequest request, ClaimsPrincipal user, HttpContext context, IOptions<RequestLocalizationOptions> localizationOptions, MyWebAppDbContext db) =>
         {
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrWhiteSpace(userId)) return Results.Unauthorized();
@@ -161,6 +164,9 @@ public static class CustomerSurveyEndpoints
             var survey = await db.Surveys.Include(x => x.Questions)
                 .SingleOrDefaultAsync(x => x.Id == surveyId && x.IsPublished);
             if (survey is null) return Results.NotFound();
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            if (!string.Equals(survey.Culture, culture, StringComparison.OrdinalIgnoreCase) && !string.Equals(survey.Culture, defaultCulture, StringComparison.OrdinalIgnoreCase)) return Results.Conflict(new { error = "Survey culture does not match the active culture." });
             var now = DateTime.UtcNow;
             if ((survey.StartsUtc != null && survey.StartsUtc > now) || (survey.EndsUtc != null && survey.EndsUtc < now))
                 return Results.BadRequest(new { error = "مهلت پاسخ‌گویی به این نظرسنجی فعال نیست." });
@@ -196,7 +202,7 @@ public static class CustomerSurveyEndpoints
                 {
                     if (!decimal.TryParse(value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var score) ||
                         score < q.ScaleMin || score > q.ScaleMax)
-                        return Results.BadRequest(new { error = $"امتیاز پرسش «{q.TextFa}» خارج از محدوده است." });
+                        return Results.BadRequest(new { error = $"امتیاز پرسش «{q.Text}» خارج از محدوده است." });
                     numeric = score;
                 }
                 else if (q.QuestionType is "SingleChoice" or "MultiChoice")
@@ -211,7 +217,7 @@ public static class CustomerSurveyEndpoints
                         }
                         catch (JsonException)
                         {
-                            return Results.BadRequest(new { error = $"قالب پاسخ چندگزینه‌ای برای «{q.TextFa}» معتبر نیست." });
+                            return Results.BadRequest(new { error = $"قالب پاسخ چندگزینه‌ای برای «{q.Text}» معتبر نیست." });
                         }
                     }
                     else
@@ -221,10 +227,10 @@ public static class CustomerSurveyEndpoints
 
                     if (selected.Length == 0 || selected.Any(x => string.IsNullOrWhiteSpace(x) || !options.Contains(x)) ||
                         selected.Distinct(StringComparer.Ordinal).Count() != selected.Length)
-                        return Results.BadRequest(new { error = $"گزینه انتخاب‌شده برای «{q.TextFa}» معتبر نیست." });
+                        return Results.BadRequest(new { error = $"گزینه انتخاب‌شده برای «{q.Text}» معتبر نیست." });
                 }
                 else if (q.QuestionType == "YesNo" && value is not ("Yes" or "No"))
-                    return Results.BadRequest(new { error = $"پاسخ پرسش «{q.TextFa}» معتبر نیست." });
+                    return Results.BadRequest(new { error = $"پاسخ پرسش «{q.Text}» معتبر نیست." });
                 else if (q.QuestionType == "Text" && value.Length > 2000)
                     return Results.BadRequest(new { error = "پاسخ متنی حداکثر ۲۰۰۰ نویسه است." });
 
@@ -242,13 +248,13 @@ public static class CustomerSurveyEndpoints
         return endpoints;
     }
 
-    public sealed record CreateCustomerSurveyRequest(string Code, string TitleFa, string TitleEn,
-        string? DescriptionFa, string? DescriptionEn, string MetricType, string TriggerEvent,
+    public sealed record CreateCustomerSurveyRequest(string Code, string Title,
+        string? Description, string MetricType, string TriggerEvent,
         bool IsPublished, bool AllowMultipleResponses, DateTime? StartsUtc, DateTime? EndsUtc,
         List<SurveyQuestionInput>? Questions);
-    public sealed record SurveyQuestionInput(string TextFa, string TextEn, string QuestionType, string? MetricKey,
+    public sealed record SurveyQuestionInput(string Text, string QuestionType, string? MetricKey,
         List<string>? Options, int ScaleMin, int ScaleMax, int SortOrder, bool IsRequired,
-        string? FollowUpPromptFa, string? FollowUpPromptEn);
+        string? FollowUpPrompt);
     public sealed record SubmitCustomerSurveyRequest(long? OrderId, int? CompletionDurationSeconds,
         List<SurveyAnswerInput>? Answers);
     public sealed record SurveyAnswerInput(long QuestionId, string? Value);
