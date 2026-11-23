@@ -222,4 +222,5 @@
   <data name="fieldButtonUrl" xml:space="preserve"><value>پیوند دکمه</value></data>
   <data name="contentTypeHeroSlide" xml:space="preserve"><value>اسلاید قهرمان</value></data>
   <data name="authLanguageLabel" xml:space="preserve"><value>انتخاب زبان</value></data>
+    <data name="catalogLoadError" xml:space="preserve"><value>دریافت فهرست محصولات ناموفق بود.</value></data>
 </root>
