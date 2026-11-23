@@ -62,3 +62,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Homepage, catalog/orders, profile, auth, and management use distinct shell/layout patterns; Phase 3 should align their visual language without changing route boundaries or behavior.
 - `app/layout.tsx` currently hard-codes `lang="fa"` and `dir="rtl"`; culture-aware document metadata may require server-resolved values and is recorded as a dependency, not changed in this UI-only phase.
 - No code, CSS, API, server, database, Recipe, OrchardCore, or data-contract changes were made during the audit. This was source review only; browser/device verification remains pending.
+
+
+## P3-002 — Design foundation and shared page-shell corrections — Started — 2026-11-23
+- Owner approved the green/teal visual identity as the canonical Phase 3 direction.
+- Added requirements: use Next.js route loading UI and/or Suspense boundaries for polished skeleton placeholders that preserve page geometry while server/API-dependent sections load; keep loading localized to the data-dependent region rather than blanking the whole page.
+- Added layout requirement: shared public pages must render Header → page content → Footer. Source review found `SiteChrome` currently renders both header and footer together, while catalog/orders mount it before their content; this is the direct cause of the footer appearing between the header and page body. Refactor the presentation component boundary without changing data fetching or API behavior.
+- Scope of this workstream: design tokens and shared shell/loading presentation only; page-specific visual refinement remains in subsequent work items.
+- Browser validation has not yet been performed.
