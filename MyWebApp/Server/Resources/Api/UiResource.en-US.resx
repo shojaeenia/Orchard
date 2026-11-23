@@ -221,4 +221,5 @@
   <data name="fieldButtonLabel" xml:space="preserve"><value>Button label</value></data>
   <data name="fieldButtonUrl" xml:space="preserve"><value>Button URL</value></data>
   <data name="contentTypeHeroSlide" xml:space="preserve"><value>Hero slide</value></data>
+  <data name="authLanguageLabel" xml:space="preserve"><value>Language</value></data>
 </root>
