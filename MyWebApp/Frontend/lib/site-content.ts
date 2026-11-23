@@ -30,7 +30,8 @@ const fields = [
   "statusRejected", "statusCancelled"
 ] as const;
 
-export type SiteContent = Record<typeof fields[number], string> & {
+export type SiteContent = Record<string, any> & {
+  culture: string;
   cultureTag: string;
   direction: "ltr" | "rtl";
   supportedCultures: string[];
@@ -80,5 +81,5 @@ export async function loadSiteContent(): Promise<SiteContent> {
     document.documentElement.dir = direction;
     document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
   }
-  return { ...content, cultureTag, direction, supportedCultures };
+  return { ...content, culture: cultureTag.split("-")[0], cultureTag, direction, supportedCultures };
 }
