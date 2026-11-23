@@ -299,3 +299,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Server flag generation now tolerates supported cultures without an associated RegionInfo rather than failing the entire culture endpoint.
 - The source Recipes contain 686 items total: 29 fa-IR editorial items and 657 SiteResource items. The Recipe validator has passed in CI on the resource-enabled commits, including the cross-culture Content Picker checks.
 - Latest application commits include `d4c6096` and `45421ba`; CI for the final head is being checked. Earlier .NET build/publish and EF script steps have passed on the prior code head; final-head pipeline conclusion remains pending.
+
+
+### Final verification snapshot — 2026-11-23
+- Latest full application CI candidate run `45131947438` on code head `5c49f8d8eac660fc9bf448acb17ce01cf38fc385` passed Recipe validation, TypeScript validation, Next static build, static asset staging, .NET restore/build, and ASP.NET publish. Idempotent EF migration-script generation was still in progress at the time of this update.
+- The subsequent Recipe metadata-only commit `83d6cf1f1d987318d2a06d32caa373180e29f8ed` clarifies that the existing fa-named sample Recipe also seeds the three complete UI resource dictionaries; the resource validator had already passed on the same Recipe data structure.
+- Resource management loads up to 1,000 SiteResource items (all 657 seeded entries) while preserving the existing 200-item limit for other Content Types.
+- No live Tenant import, Orchard CRUD, SQL operation, or browser test has been performed. PR #2 remains open and unmerged pending CI completion and owner verification.
