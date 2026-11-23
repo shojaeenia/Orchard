@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import type { ChangeEvent } from "react";
 
 type AuthLanguageSelectorProps = {
   culture: "fa" | "en" | "ar";
@@ -8,35 +8,27 @@ type AuthLanguageSelectorProps = {
 };
 
 const languages = [
-  { code: "fa", name: "فارسی" },
-  { code: "en", name: "English" },
-  { code: "ar", name: "العربية" }
+  { code: "fa", culture: "fa-IR", name: "فارسی" },
+  { code: "en", culture: "en-US", name: "English" },
+  { code: "ar", culture: "ar-SA", name: "العربية" }
 ] as const;
 
 export default function AuthLanguageSelector({ culture, label }: AuthLanguageSelectorProps) {
-  const [busy, setBusy] = useState(false);
+  function changeCulture(event: ChangeEvent<HTMLSelectElement>) {
+    const selected = languages.find(language => language.code === event.target.value);
+    if (!selected) return;
 
-  async function changeCulture(event: ChangeEvent<HTMLSelectElement>) {
-    const nextCulture = event.target.value;
-    setBusy(true);
-    try {
-      const response = await fetch(`/api/site/culture?pathCulture=${encodeURIComponent(nextCulture)}`, {
-        credentials: "same-origin",
-        cache: "no-store"
-      });
-      if (!response.ok) throw new Error("Culture selection failed.");
-      const result = await response.json();
-      if (!result?.culture) throw new Error("The server did not resolve the requested culture.");
-      window.location.reload();
-    } catch {
-      setBusy(false);
-    }
+    // Use OrchardCore's ContentCulturePicker endpoint so its own culture
+    // cookie/provider remains the single source of truth for the next request.
+    const contentItemUrl = window.location.pathname + window.location.search;
+    const redirectUrl = `/RedirectToLocalizedContent?targetculture=${encodeURIComponent(selected.culture)}&contentItemUrl=${encodeURIComponent(contentItemUrl)}`;
+    window.location.assign(redirectUrl);
   }
 
   return (
     <div className="auth-language">
       <label htmlFor="auth-language">{label}</label>
-      <select id="auth-language" value={culture} disabled={busy} onChange={changeCulture}>
+      <select id="auth-language" value={culture} onChange={changeCulture}>
         {languages.map(language => (
           <option key={language.code} value={language.code}>{language.name}</option>
         ))}
