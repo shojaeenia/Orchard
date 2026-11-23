@@ -308,3 +308,11 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - No live Tenant import, Orchard CRUD, SQL operation, or browser test has been performed. PR #2 remains open and unmerged pending CI completion and owner verification.
 
 - Final recipe-metadata commit `83d6cf1` has also passed Recipe validation, TypeScript validation, Next static build, and static asset staging in CI run `45132150213`; its .NET restore/build/publish pipeline is still running. The complete green run `45131947438` covers the identical application code and all 686 content records before the metadata-only Recipe description/version update.
+
+
+## Orchard Recipe / SiteResource Import Diagnosis — 2026-11-23
+- User supplied an OrchardCore Content Definitions export containing ContentTypeDefinitionRecords and ContentPartDefinitionRecords, including the exact SiteResource type/part/field contract.
+- Audited the active MyWebAppContentSettings Recipe: its ContentDefinition step already uses Orchard's Recipe import contract (ContentTypes and ContentParts), and the SiteResource type, attached TitlePart/LocalizationPart, and four TextField definitions match the supplied export. Do not replace the Recipe step with the export wrapper keys; those are deployment/export record names, not the Recipe step schema.
+- Compared every seeded SiteResource key and value against all three checked-in .resx dictionaries: fa-IR, en-US, and ar-SA each contain 219 entries; the Recipe has the exact same 219 keys and values in each culture (no missing, extra, or mismatched values).
+- GET /api/site/ui-resources is explicitly marked AllowAnonymous; the endpoint returns JSON 200 when reached. A 302 cannot be diagnosed from the status alone: its Location header is required to distinguish an auth/login redirect from a canonical/host redirect or a normal POST/redirect/GET after recipe execution.
+- Starting a focused hardening pass: make the validator enforce the supplied SiteResource Content Definition contract and exact RESX-to-Recipe parity; clarify the verification guide about HTTP 302 and the endpoint's expected status. No live Tenant request/import has been run.
