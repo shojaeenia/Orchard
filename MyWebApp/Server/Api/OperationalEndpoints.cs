@@ -51,7 +51,7 @@ public static class OperationalEndpoints
                 part?[field]?["Text"]?.GetValue<string>() ?? part?[field]?["Value"]?.ToString() ?? string.Empty;
             IEnumerable<string> References(JsonObject? part, string field) =>
                 (part?[field]?["ContentItemIds"] as JsonArray ?? new JsonArray())
-                    .Select(x => x?.GetValue<string>()).Where(x => !string.IsNullOrWhiteSpace(x))!;
+                    .Select(x => x?.GetValue<string>()).OfType<string>();
             string? MediaUrl(JsonObject? field)
             {
                 var path = (field?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
