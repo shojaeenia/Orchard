@@ -119,13 +119,30 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
     }
 
     var direction = CultureInfo.GetCultureInfo(currentCulture).TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var supportedCultureOptions = supportedCultures.Select(tag =>
+    {
+        var cultureInfo = CultureInfo.GetCultureInfo(tag);
+        var region = new RegionInfo(tag);
+        var regionCode = region.TwoLetterISORegionName.ToUpperInvariant();
+        var flagEmoji = string.Concat(regionCode.Select(character =>
+            char.ConvertFromUtf32(0x1F1E6 + character - 'A')));
+        return new
+        {
+            culture = tag,
+            nativeName = cultureInfo.NativeName,
+            englishName = cultureInfo.EnglishName,
+            regionCode,
+            flagEmoji
+        };
+    }).ToArray();
 
     return Results.Ok(new
     {
         culture = currentCulture,
         defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name,
         direction,
-        supportedCultures
+        supportedCultures,
+        supportedCultureOptions
     });
 });
 
