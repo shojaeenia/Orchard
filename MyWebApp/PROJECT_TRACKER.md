@@ -199,3 +199,12 @@ The files at the former active paths have been retained as the new Phase 2 activ
 
 - [x] Extended modal behavior to the other admin create/edit workflows: CRM survey creation and order status/customer-message editing.
 - [ ] CI and owner-run browser verification pending.
+
+
+## Phase 2 Closure — 2026-11-23
+- [x] User-approved Phase 2 implementation scope is closed: server/API integration, OrchardCore content/localization, Recipes, operational contracts, and the supporting UI integrations are considered complete for this milestone.
+- [x] Latest Phase 2 UI refinements include modal-based Orchard Content Item create/edit, modal survey creation, modal order status/message editing, the SiteResource Value grid column, and shared public chrome on the catalog/orders routes.
+- [x] CI run 45140990209 passed on the preceding complete source/doc head; all Phase 2 application changes have a successful CI run (including TypeScript, Next static build, .NET build/publish, EF script generation, and publish verification in the full pipeline).
+- [x] Phase 2 PR #2 is ready to merge; mergeability is clean and the branch is ahead of main with no base divergence at closure review.
+- [ ] Owner-run Tenant import/CRUD, SQL execution, permissions, and browser verification remain owner responsibilities and are not claimed as completed. These are deployment/runtime verification tasks, not an authorization to change server scope during Phase 3.
+- [x] Phase 3 boundary: UI and CSS only. Server, APIs, database, Recipes, OrchardCore models, and data contracts are frozen unless the user explicitly reauthorizes a change.
