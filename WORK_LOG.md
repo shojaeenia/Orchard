@@ -251,7 +251,7 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 
 
 ## UI Resources as Orchard Content, Culture Flags, and Recipe Identity Repair — Started 2026-11-23
-- User requested a coordinated change: migrate UI resources from resx-only dictionaries into culture-localized OrchardCore Content Items seeded by Recipes; expose resource management in the site management UI; render culture selectors with flags instead of language names; and remove brittle hard-coded ContentItemId references from test data, especially HeroSlide relationships.
+- User requested a coordinated change: migrate UI resources from resx-only dictionaries into culture-localized OrchardCore Content Items seeded by Recipes; expose resource management in the site management UI; render culture selectors with flags instead of language names; and investigate the reported fixed ContentItemId concern; the initial source audit found HeroSlide IDs and picker references matched, so the validator was strengthened instead of churning stable IDs.
 - Preserve OrchardCore as the source of truth for localized resource/content items and culture metadata. Do not hard-code culture lists or ContentItemIds in Next.js or server logic.
 - First inspect the current Recipe import format, Content Picker references, content-management API/editor, culture API, and management navigation before defining the resource Content Type or editing seed references.
 - Runtime Tenant import, CRUD, and browser verification remain owner-run; repository/Recipe consistency validation and CI are the assistant's verification scope.
@@ -263,3 +263,24 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Before editing, re-read the active Phase 2 work log and project tracker. Existing project rules remain binding: OrchardCore owns editorial content/localization; Next.js is presentation only; user owns Tenant import/CRUD/browser/runtime tests; no live data or SQL is to be changed.
 - Implementation begins with a source audit of the current UI-resource API, management content editor, culture API/selector, Recipe definitions/data, and CI workflow. Existing ASP.NET Core resx resources remain appropriate for application chrome and fallback/error messages; the new Orchard Content Type is for editable site/editorial resource entries, not a blanket replacement for framework diagnostics.
 - Runtime Recipe import, Orchard CRUD, and browser verification are explicitly pending owner execution and will not be claimed as completed.
+
+
+## Orchard-managed UI Resources and Culture Flags — Implementation Update — 2026-11-23
+
+### Implemented in source
+- Added the `SiteResource` Content Type to the settings Recipe with canonical Key, Value, Category, and Description fields plus OrchardCore LocalizationPart.
+- Migrated the complete existing UI resource dictionaries into the test-data Recipe: 219 resource keys for each of `fa-IR`, `en-US`, and `ar-SA` (657 published SiteResource Content Items). Each translation set is grouped by the same `LocalizationSet`; values remain culture-specific Content Items.
+- Updated `GET /api/site/ui-resources`: Orchard SiteResource values are the editable source and override the existing ASP.NET Core resource dictionary; the latter remains fallback for missing keys and application/framework diagnostics.
+- Reused the schema-driven `/api/cms` management endpoints and DynamicContentManager for SiteResource listing and CRUD. The management API now assigns the active Culture, groups translations by resource Key, and rejects duplicate keys within one culture.
+- Extended `GET /api/site/culture` with native display names, region codes, and region-derived flag emoji. The shared Next.js CultureSelector consumes these server-provided options; no culture-to-flag mapping is hard-coded in the frontend.
+- Expanded Recipe validation to check 21 Content Types, unique IDs, supported culture tags, all 657 resource records, same-key translations/LocalizationSets, every Content Picker reference, and each picker's allowed target Content Types.
+- Corrected Tenant verification and owner test plan: settings Recipe first, then data Recipe; 686 total sample items (29 editorial + 657 resources); full BCP 47 culture tags; Resource CRUD and flag checks.
+
+### Automated verification
+- CI run `45131093704` on application commit `a27f066cf6996b3867624feb4e8c7d40f44f65a7` has passed Recipe validation, frontend dependency installation, TypeScript validation, Next static build, static asset staging, and .NET restore. .NET build is still running at this log update.
+- CI run `45130972361` also passed Recipe validation, TypeScript validation, and Next static build but is an earlier head.
+- No local build was possible through the connected repository interface. Do not treat the in-progress .NET build as a pass.
+
+### Verification boundary
+- No Tenant import, Resource CRUD, browser test, SQL operation, or live Orchard verification was performed. These remain owner-run scenarios in `docs/phase-2/PHASE-2-TEST-PLAN.md`.
+- The source-level HeroSlide IDs were already consistent with the picker references. The validator now checks all Content Picker IDs and target types rather than regenerating stable item IDs.
