@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 import SiteChrome from "../../components/SiteChrome";
+import { readOrderCart, writeOrderCart, type OrderCart } from "../../lib/order-cart";
 
 type Specification = { id: string; label: string; value: string; unit: string };
 type Faq = { id: string; question: string; answer: string };
@@ -30,6 +31,11 @@ export default function ProductsPage() {
   const [selected, setSelected] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [cart, setCart] = useState<OrderCart>({});
+
+  useEffect(() => {
+    setCart(readOrderCart());
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -91,6 +97,16 @@ export default function ProductsPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selected]);
 
+  function updateCart(productId: string, quantity: number) {
+    setCart(current => {
+      const next = { ...current };
+      if (quantity <= 0) delete next[productId];
+      else next[productId] = Math.min(1000, Math.floor(quantity));
+      writeOrderCart(next);
+      return next;
+    });
+  }
+
   const shown = useMemo(() => products.filter(product =>
     (category === "all" || product.categoryId === category) &&
     [product.name, product.code, product.summary, product.description, product.categoryName]
@@ -137,6 +153,18 @@ export default function ProductsPage() {
                   <button type="button" className="text-link" aria-haspopup="dialog" onClick={() => setSelected(product)}>
                     {content?.catalogDetails || ""} ↗
                   </button>
+                  <div className="catalog-cart-actions" aria-label="Product order quantity">
+                    {(cart[product.id] || 0) > 0 ? (
+                      <>
+                        <button type="button" aria-label="Decrease quantity" onClick={() => updateCart(product.id, (cart[product.id] || 0) - 1)}>−</button>
+                        <output aria-live="polite">{cart[product.id]}</output>
+                        <button type="button" aria-label="Increase quantity" onClick={() => updateCart(product.id, (cart[product.id] || 0) + 1)}>+</button>
+                        <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateCart(product.id, 0)}>×</button>
+                      </>
+                    ) : (
+                      <button type="button" className="cart-add" onClick={() => updateCart(product.id, 1)}>{content?.catalogOrderButton || "Add to order"}</button>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
@@ -180,7 +208,7 @@ export default function ProductsPage() {
                 ))}
               </>
             )}
-            <a className="btn btn-primary" href="/orders/">{content?.catalogOrderButton || ""}</a>
+            <a className="btn btn-primary" href="/orders/" onClick={() => updateCart(selected.id, Math.max(1, cart[selected.id] || 0))}>{content?.catalogOrderButton || ""}</a>
           </section>
         </div>
       )}
