@@ -168,11 +168,28 @@ const resourceKeysByCulture = resourceCultures.map(culture => new Set(resources.
 for (const key of resourceKeysByCulture[0]) {
   assert(resourceKeysByCulture.every(keys => keys.has(key)), `Missing translated SiteResource key: ${key}`);
 }
+const localizationSetByResourceKey = new Map();
+const resourceKeyByLocalizationSet = new Map();
 for (const resource of resources) {
-  assert(resource.SiteResource?.Key?.Text, `SiteResource key missing: ${resource.ContentItemId}`);
+  const key = resource.SiteResource?.Key?.Text;
+  const localizationSet = resource.LocalizationPart?.LocalizationSet;
+  assert(key, `SiteResource key missing: ${resource.ContentItemId}`);
   assert(resource.SiteResource?.Value?.Text !== undefined, `SiteResource value missing: ${resource.ContentItemId}`);
-  assert.equal(resource.LocalizationPart?.LocalizationSet, `site-resource-${resource.SiteResource.Key.Text}`, `Invalid resource LocalizationSet: ${resource.ContentItemId}`);
+  assert.equal(typeof localizationSet, "string", `SiteResource LocalizationSet missing: ${resource.ContentItemId}`);
+  assert(localizationSet.length <= 26, `LocalizationSet exceeds Orchard/YesSQL index capacity (26): ${localizationSet} (${localizationSet.length})`);
+  if (localizationSetByResourceKey.has(key)) {
+    assert.equal(localizationSetByResourceKey.get(key), localizationSet, `Translations do not share a LocalizationSet: ${key}`);
+  } else {
+    localizationSetByResourceKey.set(key, localizationSet);
+  }
+  if (resourceKeyByLocalizationSet.has(localizationSet)) {
+    assert.equal(resourceKeyByLocalizationSet.get(localizationSet), key, `LocalizationSet is shared by different SiteResource keys: ${localizationSet}`);
+  } else {
+    resourceKeyByLocalizationSet.set(localizationSet, key);
+  }
 }
+assert.equal(localizationSetByResourceKey.size, 219, "Expected 219 distinct SiteResource LocalizationSets");
+assert.equal(resourceKeyByLocalizationSet.size, 219, "SiteResource LocalizationSets must be unique per resource key");
 const configs = items.filter(x => x.ContentType === "SiteConfiguration");
 assert.equal(configs.length, 1, "Expected exactly one fa-IR SiteConfiguration");
 const home = items.find(x => x.ContentType === "HomePage");
