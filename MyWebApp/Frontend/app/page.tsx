@@ -136,11 +136,32 @@ export default function HomePage() {
         </div>
       </section>;
     }
+    if (section.contentType === "ServicesSection") {
+      return <section id="services" className="section services-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2></div></div>
+        <div className="services-grid">{items.map(item => <article className="service-card" key={item.id}>
+          <div className="service-icon">{field(item.fields?.Icon) || "◈"}</div><h3>{field(item.fields?.Title)}</h3><p>{field(item.fields?.Description)}</p>
+        </article>)}</div>
+      </div></section>;
+    }
+    if (section.contentType === "ApproachSection") {
+      const background = media(f.BackgroundImage);
+      return <section id="approach" className="parallax-band" key={section.id}>
+        <div className="parallax-bg" style={background ? { backgroundImage: 'url("' + background + '")' } : undefined}/><div className="parallax-shade"/>
+        <div className="container parallax-content"><span className="eyebrow light">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Body)}</p></div>
+      </section>;
+    }
+    if (section.contentType === "CallToActionSection") {
+      return <section className="cta-band" id="call-to-action" key={section.id}><div className="container cta-inner">
+        <div><span className="eyebrow light">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Body)}</p></div>
+        <a className="btn btn-white" href={field(f.ButtonUrl) || "/orders/"}>{field(f.ButtonLabel)} <span>←</span></a>
+      </div></section>;
+    }
     if (section.contentType === "AboutSection") {
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
         <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong>{read("ExperienceYears")}</strong><span>{read("ExperienceLabel")}</span></div><div className="visual-outline"/></div>
-        <div className="about-copy"><span className="eyebrow">{read("About")}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><p>{field(f.Body)}</p>
-          <div className="feature-list"><div><span>✓</span><b>{read("AboutFeature1")}</b><small>{read("Feature1")}</small></div><div><span>✓</span><b>{read("AboutFeature2")}</b><small>{read("Feature2")}</small></div></div>
+        <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><p>{field(f.Body)}</p>
+          <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>
           <a className="text-link" href="#contact">{read("More")} <span>←</span></a></div>
       </div></section>;
     }
@@ -205,7 +226,6 @@ export default function HomePage() {
       </div>
     </div></header>
     {payload?.sections?.map(renderSection)}
-    <section className="cta-band"><div className="container cta-inner"><div><span className="eyebrow light">{read("WorkTogetherLabel")}</span><h2>{read("Cta")}</h2><p>{read("CtaText")}</p></div><a className="btn btn-white" href="/orders/">{read("CtaButton")} <span>←</span></a></div></section>
     <footer className="footer"><div className="container footer-main">
       <div className="footer-brand"><a className="brand" href="#home"><span className="brand-mark">N</span><span>{read("BrandName")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
       <div><h4>{read("QuickLinksLabel")}</h4>{(payload?.site?.footerMenu || navigation).map(item => <a key={item.id} href={field(item.fields?.Url)}>{field(item.fields?.Label)}</a>)}</div>
