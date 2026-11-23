@@ -81,3 +81,10 @@
 - No API, server, data contract, database, Recipe, OrchardCore, or localization behavior was changed during this audit.
 - Browser/device verification remains pending and must be reported separately from source review and CI.
 - Any request that needs new content/data from the server must be paused for separate approval.
+
+
+## 7. P3-002 follow-up source findings and implementation
+- Confirmed the catalog/orders footer-order issue: `SiteChrome` originally returned both the header and footer as a single fragment, and both routes mounted that fragment before their own page content. The component now accepts route children and renders them between the shared header and footer.
+- Added a green/teal token foundation and shared focus/skeleton styles. Some legacy hard-coded violet declarations remain in page-specific rules and are scheduled for later page-family refinement; this checkpoint is not a claim that every selector has been fully recolored.
+- Added route-level Next.js loading fallbacks for catalog and orders. Since their API requests currently execute in client-side effects, route fallbacks are complemented by local skeleton states around the actual data-dependent regions.
+- Source changes do not establish visual correctness. Browser validation and frontend CI remain pending.
