@@ -262,3 +262,120 @@ body { color: var(--ink); background: #fff; }
   .route-loading-title { height: 28px; }
   .route-loading-footer .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Phase 3 — homepage visual system */
+.site {
+  --home-gutter: clamp(20px, 5vw, 72px);
+  --home-ink: #183d36;
+  --home-muted: #687d76;
+  color: var(--home-ink);
+}
+.site .section { padding-block: clamp(68px, 8vw, 112px); }
+.site .section-heading { margin-bottom: clamp(28px, 4vw, 48px); align-items: end; gap: 24px; }
+.site .section-heading h2,
+.site .about-copy h2,
+.site .contact-grid h2 {
+  color: var(--home-ink);
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.site .eyebrow { color: #0b8878; font-weight: 750; letter-spacing: .06em; }
+.site .hero {
+  min-height: clamp(570px, 76vh, 790px);
+  isolation: isolate;
+  background-color: #123d35;
+}
+.site .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(5,45,38,.82), rgba(8,93,78,.28) 58%, rgba(7,40,35,.18));
+}
+.site .hero-content { max-width: 760px; padding-block: clamp(90px, 13vh, 150px); }
+.site .hero-content h1 { max-width: 760px; font-size: clamp(2.35rem, 5.4vw, 5rem); line-height: 1.18; letter-spacing: -.045em; text-wrap: balance; }
+.site .hero-content p { max-width: 620px; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 2; color: rgba(255,255,255,.84); }
+.site .hero-buttons { gap: 16px; margin-top: 30px; }
+.site .btn-primary { border-radius: 999px; padding: 14px 26px; }
+.site .service-card, .site .product-card, .site .testimonial-card {
+  border: 1px solid #e2eee9;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(14,66,55,.055);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.site .service-card:hover, .site .product-card:hover, .site .testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: #b7ddd2;
+  box-shadow: 0 20px 44px rgba(14,66,55,.1);
+}
+.site .service-icon, .site .product-icon {
+  color: #087f70;
+  background: #e8f6f2;
+  border-radius: 16px;
+}
+.site .about-grid { align-items: center; gap: clamp(36px, 7vw, 96px); }
+.site .about-photo { border-radius: 26px; box-shadow: 0 24px 60px rgba(14,66,55,.12); }
+.site .experience-card { background: linear-gradient(135deg, #087f70, #19a99a); border-radius: 18px; }
+.site .feature-list > div { border-bottom: 1px solid #e7efeb; padding-block: 12px; }
+.site .text-link { color: #087f70; font-weight: 750; }
+.site .parallax-band { min-height: 390px; display: grid; align-items: center; }
+.site .parallax-content { padding-block: 88px; }
+.site .cta-band { background: linear-gradient(115deg, #075f53, #0c9583 68%, #20b4a1); }
+.site .cta-inner { gap: 30px; padding-block: clamp(38px, 5vw, 64px); }
+.site .btn-white { border-radius: 999px; padding: 14px 24px; }
+.site .gallery-grid img { border-radius: 18px; transition: transform .3s ease, box-shadow .3s ease; }
+.site .gallery-grid img:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(14,66,55,.14); }
+.site .testimonial-card { padding: clamp(22px, 3vw, 34px); }
+.site .testimonial-stars { color: #d49a27; letter-spacing: .12em; }
+.site .contact-form { padding: clamp(22px, 3vw, 38px); border: 1px solid #e3eee9; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(14,66,55,.07); }
+.site .contact-form input, .site .contact-form textarea { border-radius: 11px; border-color: #dce9e3; background: #fbfdfc; }
+.site .contact-form input:focus, .site .contact-form textarea:focus { border-color: #19a99a; box-shadow: 0 0 0 3px rgba(25,169,154,.14); }
+.site .footer { background: #123b34; }
+.site .footer-main { padding-block: 58px 42px; }
+.site .footer a:hover { color: #8de0d2; }
+.site .back-top { background: #087f70; box-shadow: 0 10px 28px rgba(8,127,112,.25); }
+
+.home-loading .skeleton { background: rgba(220,239,232,.23); }
+.home-loading .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); }
+.home-loading .top-strip .skeleton { height: 9px; }
+.home-loading .nav-inner nav .skeleton { width: 54px; height: 10px; }
+.home-loading .home-skeleton-hero {
+  min-height: clamp(520px, 70vh, 700px);
+  display: flex;
+  align-items: center;
+  padding-block: 80px;
+  background: linear-gradient(120deg, #123d35, #176f61);
+}
+.home-skeleton-hero .container { display: grid; justify-items: start; gap: 18px; }
+.home-skeleton-hero .skeleton-title { width: min(650px, 82vw); height: clamp(30px, 5vw, 58px); }
+.home-skeleton-hero .skeleton-medium { width: min(470px, 70vw); }
+.home-skeleton-hero .skeleton-line { height: 12px; }
+.home-skeleton-actions { display: flex; gap: 14px; margin-top: 12px; }
+.home-skeleton-actions .skeleton { width: 142px; height: 46px; border-radius: 999px; }
+.home-skeleton-heading { width: min(360px, 75vw); height: 30px; margin-block: 14px 28px; }
+.home-loading .footer .skeleton { background: rgba(220,239,232,.15); }
+@media (max-width: 900px) {
+  .site .hero-content { max-width: 680px; }
+  .site .section-heading { align-items: start; }
+}
+@media (max-width: 680px) {
+  .site .section { padding-block: 58px; }
+  .site .hero { min-height: 620px; }
+  .site .hero-content { padding-block: 110px 90px; }
+  .site .hero-content h1 { font-size: clamp(2.15rem, 10vw, 3.2rem); }
+  .site .hero-content p { font-size: .98rem; }
+  .site .hero-bottom { bottom: 22px; }
+  .site .service-card, .site .product-card, .site .testimonial-card { border-radius: 16px; }
+  .site .about-grid { gap: 34px; }
+  .site .contact-form { padding: 18px; }
+  .home-skeleton-hero { min-height: 570px !important; }
+  .home-skeleton-hero .skeleton-title { width: 88vw; }
+  .home-skeleton-actions .skeleton { width: 118px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .service-card, .site .product-card, .site .testimonial-card, .site .gallery-grid img { transition: none; }
+  .site .service-card:hover, .site .product-card:hover, .site .testimonial-card:hover, .site .gallery-grid img:hover { transform: none; }
+}
