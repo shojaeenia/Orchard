@@ -346,7 +346,11 @@ export default function DynamicContentManager() {
     <section className="admin-panel">
       <div className="panel-heading">
         <div><h3>مدیریت محتوای OrchardCore</h3><p>تعریف‌ها و آیتم‌ها مستقیماً از OrchardCore خوانده می‌شوند؛ ذخیره و انتشار نیز روی همان Content Item انجام می‌شود.</p></div>
-        <button className="subtle-button" type="button" disabled={busy || !contentType} onClick={() => loadItems().catch(e => setError(String(e)))}>↻ بازخوانی</button>
+        <div className="panel-actions">
+          {definitions.some(definition => definition.name === "SiteResource") && <button className="subtle-button" type="button"
+            disabled={busy} onClick={() => setContentType("SiteResource")}>مدیریت منابع سایت</button>}
+          <button className="subtle-button" type="button" disabled={busy || !contentType} onClick={() => loadItems().catch(e => setError(String(e)))}>↻ بازخوانی</button>
+        </div>
       </div>
       {error && <div className="admin-alert error">{error}</div>}
       {notice && <div className="admin-alert success">{notice}</div>}
