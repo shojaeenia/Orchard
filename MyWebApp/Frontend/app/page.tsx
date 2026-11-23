@@ -248,7 +248,7 @@ export default function HomePage() {
     </div></header>
     {payload?.sections?.map(renderSection)}
     <footer className="footer"><div className="container footer-main">
-      <div className="footer-brand"><a className="brand" href="#home"><span className="brand-mark">N</span><span>{read("BrandName")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
+      <div className="footer-brand"><a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{read("BrandName")}</span></a><p>{read("Tagline")}</p><div className="social-links">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div></div>
       <div><h4>{read("QuickLinksLabel")}</h4>{footerLinks.map(item => <a key={item.id} href={item.url}>{item.label}</a>)}</div>
       <div><h4>{read("Contact")}</h4><p>{read("Address")}</p><p>{read("Phone")}</p><p>{read("Email")}</p></div>
       <div><h4>{read("CustomerAccessLabel")}</h4><a href="/login/">{read("LoginLabel")}</a><a href="/orders/">{read("OrdersLabel")}</a><a href="/profile/">{read("OrderHistoryLabel")}</a><a href="/management/">{read("FooterManagementLabel")}</a></div>
