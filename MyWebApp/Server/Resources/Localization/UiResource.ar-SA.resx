@@ -96,4 +96,7 @@
   <data name="profileNoOrders" xml:space="preserve"><value>لم تقم بإرسال أي طلب بعد.</value></data>
   <data name="profileNoSurveys" xml:space="preserve"><value>لا توجد استبيانات نشطة لحسابك حالياً.</value></data>
   <data name="profileNoFeedback" xml:space="preserve"><value>لم ترسل أي ملاحظة بعد.</value></data>
+  <data name="heroCta" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="contact" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="gallery" xml:space="preserve"><value>معرض الصور</value></data>
 </root>
