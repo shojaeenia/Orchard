@@ -9,7 +9,7 @@
 1. Create/use a fresh OrchardCore Tenant with the configured SQL Server connection.
 2. Import `MyWebAppContentSettings.recipe.json`.
 3. In OrchardCore settings, confirm the default culture is `fa-IR` and supported cultures are `fa-IR`, `en-US`, and `ar-SA`.
-4. Confirm these 20 Content Types exist:
+4. Confirm these 21 Content Types exist:
    - HomePage, SiteConfiguration, SiteMenuItem
    - HeroSection, HeroSlide, AboutSection, ServicesSection, ServiceItem, ApproachSection
    - ProductShowcaseSection, GallerySection, TestimonialsSection, ContactSection, CallToActionSection
@@ -49,10 +49,12 @@
 
 For each of `fa-IR`, `en-US`, and `ar-SA`:
 
-4. Request `/api/site/ui-resources` after switching the Tenant culture.
-5. Confirm the response culture matches the active culture and the resource dictionary contains common, auth, orders, profile, catalog, management-navigation, and order-status keys.
-6. Open login, registration, change-password, product catalog, order, profile, and management pages.
-7. Confirm labels, placeholders, status captions, and date formatting follow the active culture.
+1. Confirm OrchardCore contains 219 published `SiteResource` Content Items for the culture, with the same 219 unique keys and matching `LocalizationSet` values across cultures.
+2. In the management content editor, create, edit, publish, and delete a disposable `SiteResource`; confirm duplicate Key values are rejected within the same culture and a translated key joins the existing LocalizationSet.
+3. Request `/api/site/ui-resources`; confirm Orchard `SiteResource.Value` values override the application fallback dictionary. If a translation is absent, confirm whole-key fallback to the default culture.
+4. Confirm the response culture matches the active culture and the resource dictionary contains common, auth, orders, profile, catalog, management-navigation, and order-status keys.
+5. Open login, registration, change-password, product catalog, order, profile, and management pages.
+6. Confirm labels, placeholders, status captions, and date formatting follow the active culture.
 
 **Expected:** OrchardCore `SiteResource` Content Items are the editable source for UI resource values; ASP.NET Core resx dictionaries remain a safe fallback for missing keys and framework/application diagnostics. Orchard content is resolved on the server by active culture with default-culture fallback.
 
