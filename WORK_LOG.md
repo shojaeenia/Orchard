@@ -125,3 +125,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No API calls, data contracts, culture resolution, routing, or business logic changed.
 - Correction committed as `3096ecd97a531e95771769437d1b342c92d06382`.
 - The source was re-reviewed after the edit. A local Next.js production build could not be run from the GitHub source-edit environment; the owner must rerun `npm run build` to confirm the reported parser failure is resolved. No build success is claimed.
+
+
+## P3-009 — Homepage section navigation and client-side order cart — Started — 2026-11-23
+- Owner reported four refinements: correct active section-rail state for the hero CTA; precise section alignment for header/rail navigation; add next-section affordances; make the hero occupy the initial viewport beneath an overlaid header; and allow product quantities to be added/edited/removed in a persistent pre-submit cart.
+- Plan to keep the first three changes within homepage presentation/scroll behavior.
+- For the cart, inspect the existing product/order UI and current order submission contract first. Use browser localStorage only for temporary product IDs and quantities if the existing order API already supports the required submission shape; do not change API/server/data contracts. If the contract does not support multi-product submission, stop and report the dependency rather than inventing a payload.
+- Preserve OrchardCore-driven product and homepage content, existing routes, server-owned culture, and order validation/submission behavior.
+- Verification is source-level unless a runnable frontend environment is available; owner browser/API tests remain explicit.
