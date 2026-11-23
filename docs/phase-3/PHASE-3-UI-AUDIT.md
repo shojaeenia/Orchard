@@ -88,3 +88,11 @@
 - Added a green/teal token foundation and shared focus/skeleton styles. Some legacy hard-coded violet declarations remain in page-specific rules and are scheduled for later page-family refinement; this checkpoint is not a claim that every selector has been fully recolored.
 - Added route-level Next.js loading fallbacks for catalog and orders. Since their API requests currently execute in client-side effects, route fallbacks are complemented by local skeleton states around the actual data-dependent regions.
 - Source changes do not establish visual correctness. Browser validation and frontend CI remain pending.
+
+
+## 8. P3-003 homepage refinement checkpoint
+- Homepage's content, culture, and UI-resource data are fetched in a client-side effect. Added a local geometry-preserving skeleton for the existing loading interval rather than changing data fetching or introducing a mismatched route-level loading boundary.
+- The homepage success path still renders `payload.sections.map(renderSection)`; Orchard-provided section ordering and field bindings remain the source of truth.
+- Added scoped homepage styling for the hero, section spacing, cards, CTA, contact form, and footer, with responsive and reduced-motion adjustments.
+- Shared catalog/orders shell correction keeps the sticky header unconstrained and places route children before the footer.
+- Remaining work: complete cross-page legacy palette cleanup, run the existing frontend CI/typecheck/build, and perform owner browser validation. No browser verification is claimed.
