@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
-import CultureSelector from "../../components/CultureSelector";
+import SiteChrome from "../../components/SiteChrome";
 
 type Specification = { id: string; label: string; value: string; unit: string };
 type Faq = { id: string; question: string; answer: string };
@@ -92,23 +92,7 @@ export default function ProductsPage() {
 
   return (
     <main className="products-page" dir={content?.direction}>
-      <header className="main-header">
-        <div className="container nav-inner">
-          <a className="brand" href="/">
-            <span>{content?.brandName || ""}</span>
-          </a>
-          <div className="nav-actions">
-            {content && (
-              <CultureSelector
-                cultureTag={content.cultureTag}
-                supportedCultures={content.supportedCultures}
-                label={content.authLanguageLabel}
-              />
-            )}
-            <a className="login-link" href="/">{content?.navHome || ""}</a>
-          </div>
-        </div>
-      </header>
+      <SiteChrome content={content}/>
 
       <section className="section products-section">
         <div className="container">
