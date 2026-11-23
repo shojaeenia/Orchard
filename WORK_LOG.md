@@ -284,3 +284,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 ### Verification boundary
 - No Tenant import, Resource CRUD, browser test, SQL operation, or live Orchard verification was performed. These remain owner-run scenarios in `docs/phase-2/PHASE-2-TEST-PLAN.md`.
 - The source-level HeroSlide IDs were already consistent with the picker references. The validator now checks all Content Picker IDs and target types rather than regenerating stable item IDs.
+
+
+### Final UI and validator refinements — 2026-11-23
+- Added a direct **مدیریت منابع سایت** action to the management content editor so SiteResource is explicitly discoverable rather than only available in the generic Content Type dropdown.
+- Adjusted the culture selector to display the flag only (native culture name remains available as a tooltip), matching the explicit UI request.
+- Strengthened the Recipe validator further: every Content Picker must resolve to an existing item, target an allowed Content Type, and remain within the source item's culture.
+- Latest validation CI runs are in progress on the updated branch. Earlier run `45131093704` has passed Recipe validation, TypeScript, Next static build, .NET restore/build, and ASP.NET publish; idempotent EF script generation was still running when last checked.
