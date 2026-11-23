@@ -118,10 +118,13 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
             });
     }
 
+    var direction = CultureInfo.GetCultureInfo(currentCulture).TextInfo.IsRightToLeft ? "rtl" : "ltr";
+
     return Results.Ok(new
     {
         culture = currentCulture,
         defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name,
+        direction,
         supportedCultures
     });
 });
