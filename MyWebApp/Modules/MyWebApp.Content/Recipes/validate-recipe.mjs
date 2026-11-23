@@ -32,6 +32,31 @@ expectedTypes.push("SiteResource");
 assert(typeNames.has("SiteResource"), "SiteResource Content Type is required");
 assert.equal(typeNames.size, expectedTypes.length, "Unexpected Content Type was added");
 
+// Match the SiteResource definition to the Orchard Content Definitions export contract.
+// Export record wrappers are represented in a Recipe by ContentTypes/ContentParts arrays.
+const siteResourceType = definitions.ContentTypes.find(x => x.Name === "SiteResource");
+assert.deepEqual(
+  (siteResourceType.ContentTypePartDefinitionRecords ?? []).map(x => x.PartName),
+  ["SiteResource", "TitlePart", "LocalizationPart"],
+  "SiteResource must attach its custom part, TitlePart, and Orchard LocalizationPart"
+);
+assert.deepEqual(
+  siteResourceType.Settings?.ContentTypeSettings,
+  { Creatable: true, Listable: true, Draftable: true, Versionable: true, Securable: true },
+  "SiteResource ContentTypeSettings differ from the supplied Orchard definition"
+);
+const siteResourcePart = definitions.ContentParts.find(x => x.Name === "SiteResource");
+assert(siteResourcePart, "SiteResource ContentPart definition is missing");
+assert.deepEqual(
+  (siteResourcePart.ContentPartFieldDefinitionRecords ?? []).map(x => [x.Name, x.FieldName]),
+  [["Key", "TextField"], ["Value", "TextField"], ["Category", "TextField"], ["Description", "TextField"]],
+  "SiteResource fields must be Key, Value, Category, Description, all TextField"
+);
+for (const requiredField of ["Key", "Value"]) {
+  const field = siteResourcePart.ContentPartFieldDefinitionRecords.find(x => x.Name === requiredField);
+  assert.equal(field.Settings?.TextFieldSettings?.Required, true, `SiteResource.${requiredField} must be required`);
+}
+
 const allFieldDefinitions = (definitions.ContentParts ?? []).flatMap(part =>
   (part.ContentPartFieldDefinitionRecords ?? []).map(field => ({ part: part.Name, ...field }))
 );
@@ -107,6 +132,33 @@ for (const culture of resourceCultures) {
   const keys = cultureResources.map(x => x.SiteResource?.Key?.Text);
   assert.equal(new Set(keys).size, keys.length, `Duplicate SiteResource key in ${culture}`);
   assert.equal(new Set(keys).size, 219, `Incomplete SiteResource dictionary for ${culture}`);
+}
+// The .resx files remain the checked-in source dictionary used as a framework fallback.
+// Ensure the Orchard Content Items are an exact, culture-by-culture copy, not a stale subset.
+function decodeXml(value) {
+  return value
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#([0-9]+);/g, (_, code) => String.fromCodePoint(parseInt(code, 10)))
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+}
+function readResxEntries(xml, culture) {
+  const entries = [...xml.matchAll(/<data\\b[^>]*\\bname="([^"]+)"[^>]*>[\\s\\S]*?<value>([\\s\\S]*?)<\\/value>[\\s\\S]*?<\\/data>/g)]
+    .map(match => [match[1], decodeXml(match[2])]);
+  assert(entries.length > 0, `No UI resources found in the ${culture} RESX source`);
+  assert.equal(new Set(entries.map(([key]) => key)).size, entries.length, `Duplicate RESX key in ${culture}`);
+  return new Map(entries);
+}
+for (const culture of resourceCultures) {
+  const resxUrl = new URL(`../../../Server/Resources/Api/UiResource.${culture}.resx`, base);
+  const resx = readResxEntries(await readFile(resxUrl, "utf8"), culture);
+  const orchardItems = resources.filter(x => x.LocalizationPart?.Culture === culture);
+  const orchardValues = new Map(orchardItems.map(x => [x.SiteResource.Key.Text, x.SiteResource.Value.Text]));
+  assert.equal(orchardValues.size, resx.size, `SiteResource count differs from RESX for ${culture}`);
+  for (const [key, value] of resx) {
+    assert(orchardValues.has(key), `SiteResource key missing from Orchard recipe for ${culture}: ${key}`);
+    assert.equal(orchardValues.get(key), value, `SiteResource value differs from RESX for ${culture}: ${key}`);
+  }
 }
 const resourceKeysByCulture = resourceCultures.map(culture => new Set(resources.filter(x => x.LocalizationPart?.Culture === culture).map(x => x.SiteResource?.Key?.Text)));
 for (const key of resourceKeysByCulture[0]) {
