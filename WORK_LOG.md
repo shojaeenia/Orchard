@@ -147,3 +147,14 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - CI run `45115575276` on PR #2 has passed the Recipe validator. Frontend dependency installation, TypeScript validation, Next static build, .NET build/publish, and EF script generation are still running/pending at the time of this log entry.
 - PR #2 is the active draft review/CI branch: `phase-2/implementation-ci`. Superseded draft PR #1 was closed without merging.
 - No Tenant Recipe import, runtime CRUD, SQL execution, or live browser test has been performed or claimed.
+
+
+## Phase 2 Verification and Data Classification Update — 2026-11-23
+
+- Added `Orders.Culture` to record the language of immutable localized ProductName/ProductDescription snapshots and customer-facing order messages. Customer profiles and free-text feedback remain language-neutral; Survey variants retain Culture and responses inherit it.
+- Updated the EF model and fresh-install initial schema for Orders.Culture. No data migration or database execution was added.
+- Added `docs/phase-2/PHASE-2-TEST-PLAN.md` with owner-run scenarios for Recipe import, localization/fallback, homepage CRUD, UI resources, catalog/media, order snapshots, profile/feedback, surveys, contact permissions, fresh SQL schema, and SEO/routing.
+- CI run 45115769937 passed Recipe validation, TypeScript validation, and Next static build; its .NET build failed on the UI resource marker namespace. The marker has been moved into the API namespace and resource files now follow the matching Resources/Api path. A new CI run is in progress.
+- CI also reports pre-existing package vulnerability warnings (including HtmlSanitizer, ImageSharp, AngleSharp, MySqlConnector, and System.Security.Cryptography.Pkcs) and Roslyn dependency-version warnings. These are recorded for separate dependency remediation; they are not runtime test results.
+- SEO boundary documented: static export currently applies metadata after hydration, which is not equivalent to server-rendered metadata for every crawler.
+- Owner test plan is prepared but not executed. No Tenant CRUD, Recipe import, SQL execution, or browser end-to-end test is claimed.
