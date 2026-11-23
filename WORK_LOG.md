@@ -111,3 +111,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - **P3-007 — Accessibility/responsive polish:** consolidated final green/teal tokens at the end of the stylesheet, strengthened visible keyboard focus, disabled states, status badges, reduced-motion behavior, and 1024/760/480px responsive adjustments.
 - Updated the tracker and verification scenarios. No backend, API, data contract, auth/business rule, database, OrchardCore schema, Recipe, or culture-resolution changes were made.
 - **Verification boundary:** this was a GitHub source edit/review. No local package install, TypeScript check, Next.js production build, browser session, keyboard-only run, screen-reader test, or RTL/LTR viewport test was executed. These remain explicit verification tasks, not completed claims.
+
+
+## Build error correction — homepage JSX parse failure — Started — 2026-11-23
+- Owner reported Next.js production compilation failure in `app/page.tsx`, with parser diagnostics pointing at the homepage Footer JSX (around line 255).
+- Scope: inspect and correct only the malformed/ambiguous homepage presentation JSX; preserve all API requests, data mapping, culture resolution, navigation, and footer content.
+- Re-run a frontend parser/build check only if the repository execution environment is available; otherwise record source-level correction and ask the owner to rerun the build.
