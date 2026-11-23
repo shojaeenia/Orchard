@@ -53,3 +53,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Created branch `phase-3/ui-css` from the Phase 2 merge commit.
 - Established the UI/CSS-only boundary above.
 - Next workstream: audit the current frontend pages, shared components, and CSS to identify a coherent visual design system and prioritize page-by-page refinements.
+
+
+## P3-001 — Frontend UI source audit — Completed — 2026-11-23
+- Audited global CSS, app layout, homepage, catalog, orders, profile, authentication, management, Orchard Content Manager, SiteChrome, and culture selectors.
+- Findings and prioritized recommendations are documented in `docs/phase-3/PHASE-3-UI-AUDIT.md`.
+- Key findings: one ~40 KB global stylesheet with 171 dense lines, ~514 selector blocks, repeated selectors, two conflicting global color-token declarations (violet and green), 13 media-query blocks across four width breakpoints, and shared generic classes spanning public/account/admin UI.
+- Homepage, catalog/orders, profile, auth, and management use distinct shell/layout patterns; Phase 3 should align their visual language without changing route boundaries or behavior.
+- `app/layout.tsx` currently hard-codes `lang="fa"` and `dir="rtl"`; culture-aware document metadata may require server-resolved values and is recorded as a dependency, not changed in this UI-only phase.
+- No code, CSS, API, server, database, Recipe, OrchardCore, or data-contract changes were made during the audit. This was source review only; browser/device verification remains pending.
