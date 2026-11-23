@@ -70,3 +70,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added layout requirement: shared public pages must render Header → page content → Footer. Source review found `SiteChrome` currently renders both header and footer together, while catalog/orders mount it before their content; this is the direct cause of the footer appearing between the header and page body. Refactor the presentation component boundary without changing data fetching or API behavior.
 - Scope of this workstream: design tokens and shared shell/loading presentation only; page-specific visual refinement remains in subsequent work items.
 - Browser validation has not yet been performed.
+
+### P3-002 implementation checkpoint — 2026-11-23
+- Established canonical green/teal CSS tokens (primary `#087f70`, accent `#19a99a`), updated key shared accents/surfaces, added visible keyboard focus styling, and added reduced-motion-aware skeleton shimmer.
+- Refactored `SiteChrome` to accept route content between its header and footer. Updated catalog and order pages to use Header → main content → Footer; API calls and server data contracts remain unchanged.
+- Added reusable route-level skeleton UI and Next.js `loading.tsx` boundaries for products and orders. Because these pages currently fetch their data in client-side effects, added local data-region skeletons as well; route-level loading UI alone would not represent those client fetches.
+- Catalog loading now shows six card-shaped placeholders. Order product loading shows placeholder rows, and order submission remains disabled until the initial loading completes.
+- Added `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md` with build, loading, ordering, RTL/LTR, responsive, accessibility, and owner-browser checks.
+- Source review only at this checkpoint. TypeScript/build CI and browser checks have not yet been verified. P3-002 remains In Progress while the broader token cleanup and verification are pending.
