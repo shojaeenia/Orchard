@@ -46,12 +46,13 @@ export default function HomePage() {
         const [home, ui] = await Promise.all([response.json(), uiResponse.json()]);
         const resources = ui?.resources || {};
         if (!active) return;
-        setCulture(selectedCulture);
+        const resolvedCulture = home.culture || selectedCulture;
+        setCulture(resolvedCulture);
         setSupportedCultures(cultureData.supportedCultures || []);
         setPayload(home);
         setUiResources(resources);
-        document.documentElement.lang = selectedCulture;
-        document.documentElement.dir = selectedCulture.startsWith("en") ? "ltr" : "rtl";
+        document.documentElement.lang = resolvedCulture;
+        document.documentElement.dir = resolvedCulture.startsWith("en") ? "ltr" : "rtl";
         document.title = home.page?.seoTitle || [field(home.site?.fields?.BrandName), field(home.site?.fields?.Tagline)].filter(Boolean).join(" | ");
         const meta = document.querySelector('meta[name="description"]');
         if (meta && home.page?.seoDescription) meta.setAttribute("content", home.page.seoDescription);
