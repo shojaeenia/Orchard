@@ -102,3 +102,18 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Make the hero fill the initial viewport with the header overlaid.
 - [ ] Inspect the existing order API contract; if supported, implement a localStorage-backed multi-product quantity cart with increment/decrement/removal and existing order submission.
 - [ ] Add test scenarios and source-review notes; owner browser and order submission verification pending.
+
+
+### P3-009 implementation checkpoint — 2026-11-23
+- [x] Section-rail active state now includes all Orchard-provided section IDs, including the CTA section.
+- [x] Header/rail navigation aligns target sections to the viewport top.
+- [x] Added next-section arrows in Orchard section order.
+- [x] Hero occupies the initial viewport with top strip and header overlaid.
+- [x] Added a reusable localStorage cart helper storing Orchard Content Item IDs and quantities only.
+- [x] Added catalog add/increment/decrement/remove controls and matching order-page cart editing/removal.
+- [x] Reused the existing /api/orders payload and submission flow; successful submission clears the cart, errors retain it.
+- [x] Updated owner test scenarios.
+- [ ] TypeScript and Next.js production build.
+- [ ] Owner browser checks for section alignment, CTA active state, hero, responsive RTL/LTR, and cart persistence.
+- [ ] Owner end-to-end order submission, including CAPTCHA and eligibility checks.
+- No backend/API/data-contract/OrchardCore changes were made. Implementation is source-reviewed only; runtime/build success is not claimed.
