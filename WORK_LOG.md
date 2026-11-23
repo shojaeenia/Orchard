@@ -340,3 +340,10 @@ The archive copies preserve the historical Phase 1 entries. The active files at 
 - Source-level audit after the update: 686 items, 686 unique IDs, maximum ID length 26, zero overlength IDs, and zero unresolved Content Picker/ContentItemId references.
 - This is a Recipe-source correction only. The project owner must rerun the Persian test-data Recipe in the Tenant to confirm the SQL 2628 import error is resolved; no live database or Tenant operation was performed by the assistant.
 - CI was triggered by the Recipe and validator commits; final run status will be checked separately.
+
+
+## Orchard Recipe LocalizationSet Length Fix — Started — 2026-11-23
+- User reported SQL Server error 2628 on `LocalizedContentItemIndex.LocalizationSet`, with truncation of `site-resource-namePlacehol` during the test-data Recipe import.
+- Source audit found 489 SiteResource records across 163 distinct `LocalizationSet` values longer than 26 characters (maximum 48); each long set is shared by the three fa-IR/en-US/ar-SA translations of the same resource key. No non-SiteResource editorial LocalizationSet exceeds the observed limit.
+- The current validator explicitly requires the overlength `site-resource-${Key}` pattern, so the Recipe and validator contract both need correction.
+- Planned fix: assign compact deterministic set IDs to all 219 SiteResource translation groups, preserve the same ID across all three cultures, enforce uniqueness/key grouping and the 26-character limit in validation, and leave ContentItemIds/content values unchanged. No database schema modification or data deletion.
