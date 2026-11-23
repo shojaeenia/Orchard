@@ -2,7 +2,8 @@
 
 > **Phase:** 2  
 > **Point-zero baseline:** 2026-11-23  
-> **Status:** Design phase — baseline and user decisions recorded; detailed design work not yet completed.  
+ > **Status:** Phase 2 implementation in progress. Recipe validation, TypeScript validation, and Next static build have passed on CI; .NET build/publish and owner-run runtime tests remain pending.
+> **Current design:** [Phase 2 Design](../docs/phase-2/PHASE-2-DESIGN.md) · [Owner Test Plan](../docs/phase-2/PHASE-2-TEST-PLAN.md)  
 > **Source of truth:** This tracker and the active root `WORK_LOG.md`. Historical Phase 1 records are archived under `docs/archive/phase-1/`.
 
 ## 1. Existing State at Phase 2 Start
@@ -57,19 +58,19 @@
 - [x] UI labels/messages are handled by application localization resources, not duplicated business-data columns.
 
 **Design work still required**
-- [ ] Audit every existing Fa/En/Ar property in frontend types, mapping code, API DTOs, Recipes, and content definitions.
-- [ ] Define the target localized Content Item contract and GraphQL selection/mapping.
-- [ ] Define supported culture identifiers and confirm alignment with OrchardCore Tenant settings.
-- [ ] Define culture selection, URL/redirect behavior, and server-side fallback policy.
-- [ ] Define UI resource localization separately from editorial content localization.
-- [ ] Classify every operational SQL field; document any justified Culture-scoped entity and its key/unique constraints.
+- [x] Audit every existing Fa/En/Ar property in frontend types, mapping code, API DTOs, Recipes, and content definitions; no language-suffixed persisted fields remain in the target contract.
+- [x] Define the target localized Content Item contract and server-resolved API mapping.
+- [x] Define full BCP 47 cultures fa-IR, en-US, and ar-SA in the Tenant settings Recipe.
+- [x] Define culture selection, URL/redirect behavior, and whole-Content-Item default-culture fallback at the server boundary.
+- [x] Define ASP.NET Core resx resources separately from OrchardCore editorial content; remaining custom-editor labels are still being localized.
+- [x] Classify operational SQL fields; Orders.Culture records localized order snapshots, while Surveys use Code+Culture and responses inherit survey culture.
 
 ### P2-DEC-002 — CRUD and test ownership
 - [x] User performs CRUD operations in their environment.
 - [x] User performs manual/runtime/integration tests.
 - [x] Assistant responsibility is design and documentation only, unless explicitly re-authorized.
 - [x] Assistant must not report CRUD or tests as executed.
-- [ ] For each designed feature, provide concise user-run test scenarios and expected results.
+- [x] Owner-run test scenarios and expected results are documented in PHASE-2-TEST-PLAN.md.
 
 ### P2-DEC-003 — No legacy data migration
 - [x] Target server/database contains no existing data requiring transfer.
@@ -77,7 +78,7 @@
 - [x] No historical record matching or conversion work is in scope.
 - [x] Fresh schema setup and Recipe import are distinct from legacy data migration.
 - [x] Existing DDL/schema scripts must not be mislabeled as data migration scripts.
-- [ ] Review whether the existing catalog/schema retirement script is still needed for the intended fresh-install deployment; do not execute it.
+- [x] Review confirms the catalog/schema retirement script is unnecessary for fresh install; do not execute it.
 
 ## 3. Phase 2 Work Items
 
@@ -86,15 +87,15 @@
 | P2-001 | Audit existing localization patterns and all Fa/En/Ar properties | Done | Include Recipe, GraphQL, API DTOs, frontend types and mappers |
 | P2-002 | Define canonical OrchardCore localized content model | In Progress | Use LocalizationPart.Culture and LocalizationSet |
 | P2-003 | Define culture resolution and fallback at server boundary | In Progress | Next.js must receive culture-resolved content |
-| P2-004 | Audit homepage Section Content Types and define authoritative ownership | Todo | Reuse existing types before considering new ones |
-| P2-005 | Design dynamic homepage rendering contract | Todo | Hero, About, services, approach, products, gallery, testimonials, contact, footer |
-| P2-006 | Classify SQL operational fields as language-neutral or culture-specific | In Progress | Do not add Culture to all tables indiscriminately |
-| P2-007 | Define application/UI resource localization strategy | Todo | Separate UI chrome from editorial content |
+| P2-004 | Audit homepage Section Content Types and define authoritative ownership | Done | Existing types reused; four missing structured types added with rationale |
+| P2-005 | Design dynamic homepage rendering contract | Done | HomePage.Sections drives nine ordered sections through server-resolved API |
+| P2-006 | Classify SQL operational fields as language-neutral or culture-specific | Done | Orders.Culture stores localized snapshots; Surveys use Code+Culture; other operational tables remain language-neutral |
+| P2-007 | Define application/UI resource localization strategy | In Progress | Resx and API implemented; remaining dynamic-editor labels and some admin chrome need completion |
 | P2-008 | Review SEO, navigation, routes, and language switching for localization | Todo | Server/OrchardCore owns culture behavior |
-| P2-009 | Remove Fa/En/Ar parallel properties from target API/frontend design | Todo | Design and contract only in this phase |
+| P2-009 | Remove Fa/En/Ar parallel properties from target API/frontend design | Done | Source audit found no language-suffixed data properties in frontend, APIs, SQL models, or Recipes |
 | P2-010 | Produce user-run CRUD and manual test scenarios | Todo | User executes tests |
 | P2-011 | Review fresh-install schema setup and existing DDL script purpose | Done | No legacy-data migration script |
-| P2-012 | Finalize Phase 2 design document and handoff | Todo | No runtime CRUD/test execution by assistant |
+| P2-012 | Finalize Phase 2 design document and handoff | In Progress | Design and owner test plan published; final handoff awaits .NET CI and owner runtime verification |
 
 ## 4. Working Rules for Phase 2
 1. Read this tracker and the active `WORK_LOG.md` before starting work.
@@ -119,7 +120,9 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - 2026-11-23: Added full BCP 47 culture configuration and 4 missing homepage section types; expanded Persian test Recipe to 29 items.
 - 2026-11-23: Added server-resolved homepage, product catalog, and UI-resource APIs; migrated public homepage/catalog away from browser-side GraphQL.
 - 2026-11-23: Canonicalized customer address and survey fields; added culture-scoped survey variants.
-- 2026-11-23: Recipe validator passed on CI run 45115575276; remaining build/publish steps are pending.
+- 2026-11-23: CI run 45116009944 passed Recipe validation, TypeScript validation, and Next static build; .NET restore/build/publish and EF script generation are pending.
+- 2026-11-23: Added Orders.Culture to preserve the culture of localized order snapshots; updated EF model and fresh-install DDL.
+- 2026-11-23: Added PHASE-2-TEST-PLAN.md for owner-run runtime verification; not executed.
 - Active implementation/CI branch: `phase-2/implementation-ci`; draft PR #2.
 - 2026-11-23: P2-001 localization audit completed and detailed findings documented.
 - 2026-11-23: P2-011 fresh-install DDL review completed; finalization script is not required for fresh install and must not be run.
