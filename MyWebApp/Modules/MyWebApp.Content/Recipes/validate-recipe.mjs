@@ -88,6 +88,8 @@ for (const item of items) {
         assert(target, `Broken Content Picker reference ${item.ContentItemId}.${field.Name} -> ${targetId}`);
         if (allowedTypes.length) assert(allowedTypes.includes(target.ContentType),
           `Invalid Content Picker target type ${target.ContentType} for ${item.ContentType}.${field.Name}`);
+        assert.equal(target.LocalizationPart?.Culture, item.LocalizationPart?.Culture,
+          `Cross-culture Content Picker reference ${item.ContentItemId}.${field.Name} -> ${targetId}`);
       }
     }
   }
