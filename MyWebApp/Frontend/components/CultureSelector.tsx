@@ -6,8 +6,8 @@ type CultureOption = {
   culture: string;
   nativeName: string;
   englishName: string;
-  regionCode: string;
-  flagEmoji: string;
+  regionCode: string | null;
+  flagEmoji: string | null;
 };
 
 type CultureSelectorProps = {
