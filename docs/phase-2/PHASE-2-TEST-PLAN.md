@@ -13,7 +13,7 @@
    - HomePage, SiteConfiguration, SiteMenuItem
    - HeroSection, HeroSlide, AboutSection, ServicesSection, ServiceItem, ApproachSection
    - ProductShowcaseSection, GallerySection, TestimonialsSection, ContactSection, CallToActionSection
-   - ProductCategory, Product, ProductSpecification, ProductFaq, Testimonial, ContactMessage
+   - ProductCategory, Product, ProductSpecification, ProductFaq, Testimonial, ContactMessage, SiteResource
 5. Import `MyWebAppTestData.fa.recipe.json`.
 6. Confirm there are 686 seeded Content Items: 29 Persian editorial items plus 657 SiteResource items (219 for each of fa-IR, en-US, and ar-SA); also confirm three published HeroSlide items, six navigation items, and nine ordered HomePage.Sections references.
 7. Confirm ContactMessage has no seeded item and is available for runtime submission.
