@@ -40,6 +40,8 @@ export default function HomePage() {
         const cultureData = await cultureResponse.json();
         const selectedCulture = cultureData.culture;
         if (!selectedCulture) throw new Error("The server did not resolve an active culture.");
+        if (cultureData.direction !== "rtl" && cultureData.direction !== "ltr") throw new Error("The server did not provide a valid text direction.");
+        if (!Array.isArray(cultureData.supportedCultures) || !cultureData.supportedCultures.includes(selectedCulture)) throw new Error("The server did not provide a valid supported-culture list.");
         const [response, uiResponse] = await Promise.all([
           fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" }),
           fetch("/api/site/ui-resources", { credentials: "same-origin", cache: "no-store" })
@@ -55,7 +57,7 @@ export default function HomePage() {
         setPayload(home);
         setUiResources(resources);
         document.documentElement.lang = resolvedCulture;
-        const resolvedDirection = cultureData.direction === "rtl" ? "rtl" : "ltr";
+        const resolvedDirection = cultureData.direction;
         setDirection(resolvedDirection);
         document.documentElement.dir = resolvedDirection;
         document.title = home.page?.seoTitle || [field(home.site?.fields?.BrandName), field(home.site?.fields?.Tagline)].filter(Boolean).join(" | ");
