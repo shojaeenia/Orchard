@@ -179,3 +179,11 @@ The files at the former active paths have been retained as the new Phase 2 activ
 - [x] Updated every ContentItemId reference in the Recipe, including HomeRoute and Content Picker arrays; source audit found zero unresolved references.
 - [x] Added a validator guard for the 26-character maximum.
 - [ ] Owner must rerun `MyWebAppTestDataFa` in the target Tenant and confirm the `ContentItemIndex.ContentItemId` / `LocalizedContentItemIndex.ContentItemId` truncation error is gone. No Tenant/database test has been run by the assistant.
+
+
+### Orchard Recipe LocalizationSet length correction — 2026-11-23
+- [x] Replaced verbose SiteResource LocalizationSet values with compact deterministic five-character identifiers for all 219 translation groups.
+- [x] Preserved identical LocalizationSet values across fa-IR, en-US, and ar-SA variants of each resource key.
+- [x] Added validator checks for the 26-character maximum, translation grouping consistency, and set uniqueness per resource key.
+- [x] Source audit confirms 657 resource records, 219 distinct translation groups, and no overlength LocalizationSet values.
+- [ ] Owner must rerun the Persian test-data Recipe in the target Tenant; successful SQL persistence is not yet verified.
