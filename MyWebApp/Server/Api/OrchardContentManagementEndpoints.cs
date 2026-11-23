@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
@@ -84,7 +86,9 @@ public static class OrchardContentManagementEndpoints
             string contentType,
             [FromBody] ContentItemWriteRequest request,
             [FromServices] IContentDefinitionManager definitions,
-            [FromServices] IContentManager manager) =>
+            [FromServices] IContentManager manager,
+            [FromServices] YesSql.ISession session,
+            HttpContext context) =>
         {
             var definition = await definitions.GetTypeDefinitionAsync(contentType);
             if (definition is null) return Results.NotFound(new { error = "نوع محتوا یافت نشد." });
@@ -94,6 +98,8 @@ public static class OrchardContentManagementEndpoints
             var item = await manager.NewAsync(contentType);
             var node = JsonSerializer.SerializeToNode(item)!.AsObject();
             ApplyPayload(node, request);
+            var resourceError = await ConfigureSiteResourceAsync(node, contentType, item.ContentItemId, null, null, context, session);
+            if (resourceError is not null) return Results.BadRequest(new { error = resourceError });
             item = node.Deserialize<ContentItem>()!;
 
             if (!await manager.CreateAsync(item, VersionOptions.Draft))
@@ -112,7 +118,9 @@ public static class OrchardContentManagementEndpoints
             string id,
             [FromBody] ContentItemWriteRequest request,
             [FromServices] IContentDefinitionManager definitions,
-            [FromServices] IContentManager manager) =>
+            [FromServices] IContentManager manager,
+            [FromServices] YesSql.ISession session,
+            HttpContext context) =>
         {
             var definition = await definitions.GetTypeDefinitionAsync(contentType);
             if (definition is null) return Results.NotFound(new { error = "نوع محتوا یافت نشد." });
@@ -123,7 +131,11 @@ public static class OrchardContentManagementEndpoints
             if (item is null || item.ContentType != contentType) return Results.NotFound();
 
             var node = JsonSerializer.SerializeToNode(item)!.AsObject();
+            var previousResourceKey = ReadText(node["SiteResource"] as JsonObject, "Key");
+            var previousLocalizationSet = node["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
             ApplyPayload(node, request);
+            var resourceError = await ConfigureSiteResourceAsync(node, contentType, id, previousResourceKey, previousLocalizationSet, context, session);
+            if (resourceError is not null) return Results.BadRequest(new { error = resourceError });
             item = node.Deserialize<ContentItem>()!;
             await manager.UpdateAsync(item);
 
@@ -147,6 +159,55 @@ public static class OrchardContentManagementEndpoints
         }).WithTags("Orchard CMS Management");
 
         return endpoints;
+    }
+
+    private static async Task<string?> ConfigureSiteResourceAsync(
+        JsonObject node,
+        string contentType,
+        string contentItemId,
+        string? previousKey,
+        string? previousLocalizationSet,
+        HttpContext context,
+        YesSql.ISession session)
+    {
+        if (!string.Equals(contentType, "SiteResource", StringComparison.Ordinal)) return null;
+
+        var part = node["SiteResource"] as JsonObject;
+        var key = ReadText(part, "Key").Trim();
+        var value = ReadText(part, "Value");
+        if (string.IsNullOrWhiteSpace(key) || string.IsNullOrWhiteSpace(value))
+            return "کلید و مقدار Resource الزامی است.";
+        if (key.Length > 160) return "کلید Resource حداکثر ۱۶۰ نویسه می‌تواند داشته باشد.";
+
+        var localization = node["LocalizationPart"] as JsonObject ?? new JsonObject();
+        var culture = localization["Culture"]?.GetValue<string>();
+        if (string.IsNullOrWhiteSpace(culture))
+            culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
+                ?? CultureInfo.CurrentUICulture.Name;
+
+        var existingItems = await session.Query<ContentItem, ContentItemIndex>(
+            x => x.ContentType == "SiteResource" && x.Latest).ListAsync();
+        string? matchingSet = null;
+        foreach (var existing in existingItems)
+        {
+            if (string.Equals(existing.ContentItemId, contentItemId, StringComparison.OrdinalIgnoreCase)) continue;
+            var existingNode = ToJson(existing);
+            var existingPart = existingNode["SiteResource"] as JsonObject;
+            var existingKey = ReadText(existingPart, "Key");
+            var existingCulture = existingNode["LocalizationPart"]?["Culture"]?.GetValue<string>();
+            if (!string.Equals(existingKey, key, StringComparison.OrdinalIgnoreCase)) continue;
+            if (string.Equals(existingCulture, culture, StringComparison.OrdinalIgnoreCase))
+                return $"برای کلید «{key}» در فرهنگ {culture} یک Resource دیگر وجود دارد.";
+            matchingSet ??= existingNode["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+        }
+
+        var currentSet = string.Equals(previousKey, key, StringComparison.OrdinalIgnoreCase)
+            ? previousLocalizationSet
+            : null;
+        localization["Culture"] = culture;
+        localization["LocalizationSet"] = matchingSet ?? currentSet ?? Guid.NewGuid().ToString("N");
+        node["LocalizationPart"] = localization;
+        return null;
     }
 
     private static async Task<bool> IsKnownTypeAsync(IContentDefinitionManager definitions, string name)
@@ -217,6 +278,9 @@ public static class OrchardContentManagementEndpoints
 
     private static JsonObject ToJson(ContentItem item)
         => JsonSerializer.SerializeToNode(item)!.AsObject();
+
+    private static string ReadText(JsonObject? part, string field)
+        => part?[field]?["Text"]?.GetValue<string>() ?? string.Empty;
 
     public sealed record ContentItemWriteRequest(
         string DisplayText,
