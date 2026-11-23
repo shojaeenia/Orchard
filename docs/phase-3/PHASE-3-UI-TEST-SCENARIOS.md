@@ -79,3 +79,26 @@
 - [ ] Run frontend TypeScript check and Next.js production build.
 
 > P3-004 through P3-007 source implementation has been recorded. All checks above remain pending until executed with evidence; this document does not claim browser, assistive-technology, or build verification.
+
+
+## P3-009 — Homepage navigation and local order cart
+
+### Homepage navigation and hero
+- [ ] Click every header anchor and section-rail dot; the destination section starts flush at the viewport top with no visible strip of the previous section.
+- [ ] Navigate to the CTA section and verify the CTA rail dot, not Contact, is active; repeat by scrolling manually in both directions.
+- [ ] Verify each section's bottom arrow navigates to the next Orchard-provided section in the existing content order; the final section has no next arrow.
+- [ ] On initial load, verify the hero begins at the top edge and fills exactly one viewport, with the top strip and navigation overlaid on it.
+- [ ] Verify header transitions from its initial overlay position to compact top position after scrolling, including mobile menu behavior.
+- [ ] Check RTL/LTR, 360px, 768px, 1024px, desktop, keyboard focus, and reduced-motion behavior.
+
+### Product cart and order submission
+- [ ] Add products from catalog cards and product details; verify quantities persist after navigation, refresh, and reopening /orders/.
+- [ ] Increment, decrement, directly edit, and remove quantities from both catalog cards and the order cart.
+- [ ] Verify the order cart contains only selected products and sends each Orchard Content Item ID with the selected quantity using the existing /api/orders payload.
+- [ ] Verify an empty cart cannot be submitted and links back to the catalog.
+- [ ] Verify failed submission preserves the cart; successful submission clears it and displays the order number.
+- [ ] Verify quantities are constrained to integer values from 1 to 1000 and stale product IDs are discarded when products reload.
+- [ ] Verify existing CAPTCHA, eligibility lockout, customer note, and server-side order validation remain unchanged.
+- [ ] Verify behavior when localStorage is unavailable; catalog and order page remain usable for the current session.
+
+> P3-009 implementation is source-reviewed only. Build/typecheck, browser navigation, persistence, and real order submission checks remain pending until executed by the owner or CI with evidence.
