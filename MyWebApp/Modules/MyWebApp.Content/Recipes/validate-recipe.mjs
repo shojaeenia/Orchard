@@ -143,7 +143,7 @@ function decodeXml(value) {
     .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 }
 function readResxEntries(xml, culture) {
-  const entries = [...xml.matchAll(/<data\\b[^>]*\\bname="([^"]+)"[^>]*>[\\s\\S]*?<value>([\\s\\S]*?)<\\/value>[\\s\\S]*?<\\/data>/g)]
+  const entries = [...xml.matchAll(/<data\b[^>]*\bname="([^"]+)"[^>]*>[\s\S]*?<value>([\s\S]*?)<\/value>[\s\S]*?<\/data>/g)]
     .map(match => [match[1], decodeXml(match[2])]);
   assert(entries.length > 0, `No UI resources found in the ${culture} RESX source`);
   assert.equal(new Set(entries.map(([key]) => key)).size, entries.length, `Duplicate RESX key in ${culture}`);
