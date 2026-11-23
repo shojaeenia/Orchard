@@ -30,6 +30,7 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
         {
             b.HasIndex(x => x.OrderNumber).IsUnique();
             b.Property(x => x.OrderNumber).HasMaxLength(40).IsRequired();
+            b.Property(x => x.Culture).HasMaxLength(35).IsRequired();
             b.Property(x => x.Status).HasConversion<string>().HasMaxLength(32);
             b.HasOne(x => x.Customer).WithMany().HasForeignKey(x => x.CustomerProfileId).OnDelete(DeleteBehavior.Restrict);
         });
