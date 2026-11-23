@@ -92,7 +92,7 @@
 - [ ] Check RTL/LTR, 360px, 768px, 1024px, desktop, keyboard focus, and reduced-motion behavior.
 
 ### Product cart and order submission
-- [ ] Add products from catalog cards and product details; verify quantities persist after navigation, refresh, and reopening /orders/.
+- [ ] Add products from homepage showcase cards, catalog cards, and product details; verify quantities persist after navigation, refresh, and reopening /orders/.
 - [ ] Increment, decrement, directly edit, and remove quantities from both catalog cards and the order cart.
 - [ ] Verify the order cart contains only selected products and sends each Orchard Content Item ID with the selected quantity using the existing /api/orders payload.
 - [ ] Verify an empty cart cannot be submitted and links back to the catalog.
