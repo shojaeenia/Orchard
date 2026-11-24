@@ -244,3 +244,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 - Added the missing `import SiteChrome from "../../components/SiteChrome";` to `app/change-password/page.tsx`. Re-fetched the changed file and confirmed the import is present above the component that renders it. Targeted source audit also confirmed the homepage, profile, login, and registration pages import SiteChrome where used.
 - This resolves the reported `Cannot find name 'SiteChrome'` source error. The full Next.js typecheck/build has not been run in this environment; owner rerun is still required to discover any subsequent compiler errors.
+
+
+### P3-015 — Hero video slide rendering — 2026-11-24 (start)
+- User reports that a Hero slide configured with video media does not render correctly as a CSS background and requests verification plus correction.
+- Source audit found an existing `<video>` element, but detection used a case-sensitive exact comparison against `MediaType === "video"`. Any differently cased value (for example `Video`) fell through to the background-image branch, which is not suitable for video media.
+- Plan: normalize the media type and add a conservative video-file-extension fallback, ensure video backgrounds never enter `backgroundImage`, and preserve the current overlay/slide animation behavior. No API or Orchard content contract changes.
