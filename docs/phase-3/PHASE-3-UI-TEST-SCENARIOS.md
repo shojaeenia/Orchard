@@ -198,3 +198,5 @@
 - [ ] Run frontend TypeScript check and Next.js production build.
 
 > P3-014 is source-reviewed only. Build, browser, route-by-route theme, responsive, accessibility, and contrast-tool checks remain pending.
+
+- [ ] During Next.js route transitions into /products/ and /orders/, verify their loading skeletons retain the same shared public header/footer rather than flashing a separate page shell.
