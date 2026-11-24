@@ -165,3 +165,36 @@
 - [ ] Verify content remains visible if IntersectionObserver is unavailable; no content or section order may depend on animation execution.
 
 > P3-013 source implementation is recorded; TypeScript/build and owner browser verification remain pending.
+
+
+## P3-014 — Unified public shell, sticky header, and dark theme
+
+### Shared public shell and route consistency
+- [ ] Verify /, /ar/, /en/, /products/, /orders/, /profile/, /login/, /register/, and /change-password/ all render exactly one shared header and one shared footer.
+- [ ] Confirm header brand, Orchard-driven navigation, account/orders links, top-strip contacts/social links, theme selector, culture selector/flag, footer links, contact details, and copyright remain correct on each route.
+- [ ] Confirm profile password-change navigation remains available for signed-in customers.
+- [ ] Confirm management remains a separate shell (admin sidebar/topbar and no public footer/header duplication) while the theme selector is available in its topbar.
+- [ ] Verify no route loses its main content, loading state, error state, form actions, or route-specific controls after shell consolidation.
+
+### Sticky navigation and homepage hero
+- [ ] On /orders/ and every public route, scroll until the top strip exits; verify the main menu remains pinned at the viewport top using the same shared behavior.
+- [ ] At 49px/50px scroll, verify compact header styling transitions smoothly without a vertical jump; scrolling back restores the expanded state.
+- [ ] On the homepage initial load, verify the top strip and main menu overlay the hero and do not consume document-flow height.
+- [ ] Verify the homepage hero and its loading placeholder fill the complete viewport height (100svh) at desktop and mobile sizes; the next section must not appear after only a few pixels of scrolling.
+- [ ] Verify the top strip moves out of view while the main menu remains pinned, without the hero height changing or collapsing.
+- [ ] Test mobile menu open/close, anchor navigation, section rail, next-section arrow, and back-to-top with the sticky header present.
+
+### Dark theme and contrast
+- [ ] Select the seventh dark palette from the public top strip; verify it persists after refresh and navigation to every public route and management.
+- [ ] Verify main text, headings, muted text, links, nav items, buttons, form labels, inputs, placeholders, select options, checkboxes, tables, status badges, cards, modal/editor content, footer, and admin surfaces remain readable on dark backgrounds.
+- [ ] Specifically verify primary buttons and accent-colored surfaces use a contrasting foreground (not white on a pale accent and not dark text on dark surfaces).
+- [ ] Verify the dark hero, media overlays, CTA, experience card, footer, and management sidebar retain sufficient contrast.
+- [ ] Switch from dark to each of the six existing light themes and confirm the same surfaces return to their appropriate light palette; verify the default remains teal when storage is empty/unavailable.
+
+### Responsive, culture, and accessibility
+- [ ] Test RTL and LTR at 360px, 480px, 768px, 1024px, and wide desktop; confirm no horizontal overflow and that the header controls remain usable.
+- [ ] Confirm culture selection and flags still come from server-provided culture data and changing culture retains the existing OrchardCore redirect behavior.
+- [ ] Check keyboard focus, mobile navigation accessibility, reduced-motion behavior, and sufficient text/control contrast in both dark and light themes.
+- [ ] Run frontend TypeScript check and Next.js production build.
+
+> P3-014 is source-reviewed only. Build, browser, route-by-route theme, responsive, accessibility, and contrast-tool checks remain pending.
