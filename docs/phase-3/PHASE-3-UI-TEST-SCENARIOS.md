@@ -126,3 +126,11 @@
 - [ ] Verify the mobile top strip prioritizes theme and language controls without horizontal overflow.
 
 > P3-010 implementation is source-reviewed only. Owner must run TypeScript/build, existing Content Item edit/save round-trip, responsive browser checks, and culture/theme persistence tests.
+
+
+### P3-011 — Theme coverage regression checks
+- Switch through teal, blue, orange, red, burgundy, and indigo without refreshing; confirm the hero base color and hero image overlay change with each palette.
+- Confirm the hero title highlight, light eyebrow, selected slide dot, parallax shade/highlight, product-section background, header tint, and top-strip text follow the active palette.
+- Confirm hero text remains readable over both image and no-image states, including RTL and LTR.
+- Confirm the chosen palette remains persisted after refresh and remains consistent on catalog, account, and management routes.
+- Confirm Orchard-provided hero/media images and their content are not replaced or recolored beyond the intentional contrast overlay.
