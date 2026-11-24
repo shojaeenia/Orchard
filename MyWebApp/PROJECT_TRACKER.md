@@ -29,6 +29,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | P3-007 | Accessibility and interaction-state polish | In Progress | Global focus/contrast/motion rules, responsive polish, dialog Escape handling, status announcements, and auth form semantics implemented; verification pending |
 | P3-008 | Frontend visual/build verification and owner handoff | Todo | Record CI and owner-run browser checks separately |
 | P3-009 | Homepage navigation and temporary order cart | In Progress | Section alignment, CTA active state, full-viewport hero, next-section arrows, and localStorage-backed multi-product cart implemented; build/browser/order verification pending |
+| P3-010 | Content Item editor, themes, and header polish | In Progress | Editor response normalization, six persistent palettes, first-section chevron, top-strip culture flag, and synchronized scroll transition implemented; build/browser/CRUD verification pending |
 
 ## 3. Design principles
 - Preserve server-owned culture resolution and existing culture-aware content contracts.
@@ -118,3 +119,16 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Owner browser checks for section alignment, CTA active state, hero, responsive RTL/LTR, and cart persistence.
 - [ ] Owner end-to-end order submission, including CAPTCHA and eligibility checks.
 - No backend/API/data-contract/OrchardCore changes were made. Implementation is source-reviewed only; runtime/build success is not claimed.
+
+
+## P3-010 implementation checkpoint — 2026-11-24
+- [x] Normalize Content Item detail responses from flattened, OrchardCore Content, lower-camel, and item/contentItem wrapper shapes before hydrating the editor.
+- [x] Add six persistent palettes (teal, blue #263f49, orange, red, burgundy, indigo) through a root ThemeProvider and shared CSS variables.
+- [x] Show the chevrons-down control only after the first section.
+- [x] Move culture selection and the active culture flag into the top strip, preserving OrchardCore culture redirect behavior.
+- [x] Derive compact-header transition threshold from the top-strip height rather than a fixed 70px threshold.
+- [x] Add responsive theme/culture control styling and owner test scenarios.
+- [ ] Run TypeScript and Next.js production build.
+- [ ] Owner verifies existing Content Item edit/save/reopen round-trip.
+- [ ] Owner verifies palette consistency/persistence, flag display/culture switching, mobile overflow, and scroll transition in RTL/LTR.
+- No backend/API/schema/localization changes were made. Source review only; runtime success is not claimed.
