@@ -736,7 +736,8 @@ html { scroll-padding-top: 0 !important; }
 .home-next-section .chevrons-down i:first-child { margin-top: 0; }
 @media (max-width: 680px) {
   .strip-inner { gap: 8px; }
-  .strip-controls { gap: 7px; }
+  .strip-inner > span:not(.strip-social) { display: none; }
+  .strip-controls { gap: 7px; margin-inline-start: auto; }
   .theme-selector span { display: none; }
   .theme-selector select,.header-culture-selector .language { max-width: 104px; padding-inline: 5px; }
   .strip-social { display: none; }
