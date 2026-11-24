@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 
-const THEMES = ["teal", "blue", "orange", "red", "burgundy", "indigo"];
+const THEMES = ["teal", "blue", "orange", "red", "burgundy", "indigo", "dark"];
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
