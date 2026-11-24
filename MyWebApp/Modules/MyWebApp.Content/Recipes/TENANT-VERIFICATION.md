@@ -8,15 +8,15 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 - Use a disposable tenant/database.
 
 ## Import order
-1. Import **MyWebAppContentSettings**. It enables required features, configures DefaultCulture=`fa-IR` and SupportedCultures=`fa-IR`, `en-US`, `ar-SA`, and defines 21 Content Types including `SiteResource`.
-2. Import **MyWebAppTestDataFa**. It seeds 686 sample Content Items: 29 Persian editorial items plus 657 localized `SiteResource` items (219 per supported culture).
+1. Import **MyWebAppContentSettings**. It enables required features, configures DefaultCulture=`fa-IR` and SupportedCultures=`fa-IR`, `en-US`, `ar-SA`, and defines 22 Content Types including `SiteResource`, `NewsArticle`, and `Event`.
+2. Import **MyWebAppTestDataFa**. It seeds 690 sample Content Items: 33 Persian editorial items (including two `NewsArticle` and two `Event` items) plus 657 localized `SiteResource` items (219 per supported culture).
 3. Confirm HomeRoute points to the seeded fa-IR HomePage.
 
 ## Content and reference checks
-- Confirm all 21 Content Types exist, including `SiteResource`.
+- Confirm all 22 Content Types exist, including `SiteResource`, `NewsArticle`, and `Event`; new tenant definitions no longer include `ContactMessage`.
 - Confirm the three HeroSlide items and all nine ordered HomePage.Sections references.
 - Confirm every Content Picker reference resolves to an existing Content Item of the intended type.
-- Confirm all 29 Persian editorial items use `LocalizationPart.Culture=fa-IR`; Resource items cover all three supported cultures.
+- Confirm all 33 Persian editorial items use `LocalizationPart.Culture=fa-IR`; verify two published news articles and two published events with localized routes and ISO 8601 date fields; Resource items cover all three supported cultures.
 - Confirm `SiteResource` has 219 unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
 - Confirm ContactMessage has no seeded item; it is created only by runtime submission.
 
@@ -45,7 +45,7 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 - Switch cultures on homepage, login, registration, and products. Verify OrchardCore's `RedirectToLocalizedContent` retains the current route and the server reports the selected culture after redirect.
 
 ## GraphQL and media checks
-- Query HomePage, Product, HeroSlide, and SiteConfiguration in each supported culture.
+- Query HomePage, Product, HeroSlide, SiteConfiguration, NewsArticle, and Event in each supported culture. Verify `GET /api/site/news-events` returns only published items resolved to the active culture (falling back to the tenant default culture).
 - Confirm anonymous permissions expose only intended published public content and never ContactMessage.
 - Confirm selected MediaField paths resolve through the Tenant media URL pipeline.
 
