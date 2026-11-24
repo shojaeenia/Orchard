@@ -361,7 +361,7 @@ public static class SiteContentEndpoints
                     subject = x.Subject,
                     message = x.Message,
                     submittedUtc = x.CreatedUtc,
-                    status = x.Status.ToString(),
+                    status = "Pending",
                     adminStatus = x.Status.ToString(),
                     culture = x.Culture
                 }).ToListAsync();
@@ -383,7 +383,7 @@ public static class SiteContentEndpoints
                     adminStatus = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "AdminStatus") is { Length: > 0 } status ? status : "Unread",
                     culture = ReadCulture(ToNode(item))
                 });
-            return Results.Ok(stored.Cast<object>().Concat(legacyRows));
+            return Results.Ok(stored.Cast<object>().Concat(legacyRows).Take(200));
         });
 
         admin.MapPut("/contact-messages/{id}/status", async (
