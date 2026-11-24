@@ -276,11 +276,11 @@ body { color: var(--ink); background: #fff; }
   letter-spacing: -.035em;
   line-height: 1.25;
 }
-.site .eyebrow { color: #0b8878; font-weight: 750; letter-spacing: .06em; }
+.site .eyebrow { color: var(--primary); font-weight: 750; letter-spacing: .06em; }
 .site .hero {
   min-height: clamp(570px, 76vh, 790px);
   isolation: isolate;
-  background-color: #123d35;
+  background-color: var(--hero-bg);
 }
 .site .hero::after {
   content: "";
@@ -316,10 +316,10 @@ body { color: var(--ink); background: #fff; }
 .site .about-photo { border-radius: 26px; box-shadow: 0 24px 60px rgba(14,66,55,.12); }
 .site .experience-card { background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 18px; }
 .site .feature-list > div { border-bottom: 1px solid #e7efeb; padding-block: 12px; }
-.site .text-link { color: #087f70; font-weight: 750; }
+.site .text-link { color: var(--primary); font-weight: 750; }
 .site .parallax-band { min-height: 390px; display: grid; align-items: center; }
 .site .parallax-content { padding-block: 88px; }
-.site .cta-band { background: linear-gradient(115deg, #075f53, #0c9583 68%, #20b4a1); }
+.site .cta-band { background: linear-gradient(110deg, var(--primary), var(--accent)); }
 .site .cta-inner { gap: 30px; padding-block: clamp(38px, 5vw, 64px); }
 .site .btn-white { border-radius: 999px; padding: 14px 24px; }
 .site .gallery-grid img { border-radius: 18px; transition: transform .3s ease, box-shadow .3s ease; }
@@ -329,7 +329,7 @@ body { color: var(--ink); background: #fff; }
 .site .contact-form { padding: clamp(22px, 3vw, 38px); border: 1px solid #e3eee9; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(14,66,55,.07); }
 .site .contact-form input, .site .contact-form textarea { border-radius: 11px; border-color: #dce9e3; background: #fbfdfc; }
 .site .contact-form input:focus, .site .contact-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(25,169,154,.14); }
-.site .footer { background: #123b34; }
+.site .footer { background: var(--footer-bg, var(--primary-dark)); }
 .site .footer-main { padding-block: 58px 42px; }
 .site .footer a:hover { color: #8de0d2; }
 .site .back-top { background: var(--primary); box-shadow: 0 10px 28px rgba(8,127,112,.25); }
@@ -343,7 +343,7 @@ body { color: var(--ink); background: #fff; }
   display: flex;
   align-items: center;
   padding-block: 80px;
-  background: linear-gradient(120deg, #123d35, #176f61);
+  background: linear-gradient(120deg, var(--primary), var(--accent));
 }
 .home-skeleton-hero .container { display: grid; justify-items: start; gap: 18px; }
 .home-skeleton-hero .skeleton-title { width: min(650px, 82vw); height: clamp(30px, 5vw, 58px); }
@@ -378,7 +378,7 @@ body { color: var(--ink); background: #fff; }
 
 
 /* Phase 3 — P3-004 catalog and product detail presentation */
-.products-page { min-height: 60vh; background: linear-gradient(180deg,#f7fbf9 0,#fff 420px); }
+.products-page { min-height: 60vh; background: linear-gradient(180deg,var(--primary-soft),var(--surface,#fff) 420px); }
 .products-page .products-section { padding-block: clamp(54px,7vw,92px); }
 .products-page .container { max-width: 1240px; }
 .products-page .catalog-title { max-width: 820px; margin: 12px 0; color: #173d36; font-size: clamp(2rem,4.2vw,3.35rem); line-height: 1.25; letter-spacing: -.035em; }
@@ -407,7 +407,7 @@ body { color: var(--ink); background: #fff; }
 .products-page .admin-alert { margin-top: 20px; }
 
 /* P3-005 account, profile, orders, and authentication surfaces */
-.account-page { min-height: 100vh; background: linear-gradient(180deg,#f4faf7 0,#fff 420px); }
+.account-page { min-height: 100vh; background: linear-gradient(180deg,var(--primary-soft),var(--surface,#fff) 420px); }
 .account-page .main-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid #e5eee9; }
 .account-layout { max-width: 1120px; padding-block: clamp(32px,5vw,66px) 90px; }
 .account-heading { max-width: 760px; margin-bottom: 28px; }
@@ -443,12 +443,12 @@ body { color: var(--ink); background: #fff; }
 .auth-card .btn { width: 100%; min-height: 48px; margin-top: 8px; }
 .auth-card .btn:disabled { cursor: wait; opacity: .65; }
 .auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 22px; }
-.auth-links a { color: #087f70; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.auth-links a { color: var(--primary); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .auth-card > small { display: block; margin-top: 20px; color: #89958f; line-height: 1.8; }
 
 /* P3-006 management and Orchard content-manager ergonomics */
 .admin-shell { min-height: 100vh; background: #f3f8f6; color: #203a35; }
-.admin-sidebar { background: linear-gradient(180deg,#123f36,#0d332d); box-shadow: 12px 0 40px rgba(11,49,41,.08); }
+.admin-sidebar { background: linear-gradient(180deg,var(--primary),var(--accent)); box-shadow: 12px 0 40px color-mix(in srgb,var(--primary) 10%,transparent); }
 .admin-sidebar nav { gap: 6px; }
 .admin-sidebar nav button { min-height: 44px; border-radius: 10px; transition: background .18s ease,color .18s ease; }
 .admin-sidebar nav button.current { background: rgba(35,190,164,.18); color: #a8eee0; box-shadow: inset 3px 0 #36c5ad; }
@@ -462,7 +462,7 @@ body { color: var(--ink); background: #fff; }
 .admin-panel { padding: clamp(16px,2.3vw,26px); }
 .stat-grid { gap: 16px; }
 .stat-card { padding: 20px; }
-.stat-card strong { color: #087f70; font-size: clamp(1.7rem,3vw,2.3rem); }
+.stat-card strong { color: var(--primary); font-size: clamp(1.7rem,3vw,2.3rem); }
 .stat-card p { color: #647970; }
 .admin-panel .panel-heading { flex-wrap: wrap; align-items: center; gap: 14px; }
 .admin-panel .panel-heading h3 { color: #1d493f; }
@@ -1004,3 +1004,24 @@ html { scroll-padding-top: 0 !important; }
 .products-page .product-modal .modal-close { border-color: var(--line); background: var(--primary-soft); color: var(--primary); }
 .products-page .empty-state { border-color: color-mix(in srgb, var(--primary) 30%, white); background: var(--surface-alt); color: var(--muted); }
 .account-page .main-header { border-bottom-color: var(--line); }
+
+
+/* P3-012 — palette-driven micro-accents and shadows */
+:root {
+  --shadow: 0 18px 48px color-mix(in srgb, var(--primary) 9%, transparent);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.site .eyebrow:not(.light) { color: var(--primary); }
+.site .btn-primary,
+.site .login-link,
+.site .brand-mark,
+.site .back-top {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.site .contact-form input:focus,
+.site .contact-form textarea:focus,
+.auth-card input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.home-next-section { border-color: color-mix(in srgb, var(--primary) 22%, white); }
