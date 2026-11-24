@@ -294,18 +294,21 @@ export default function DynamicContentManager() {
       const responseItem = await request<ContentItem>(`/api/cms/items/${encodeURIComponent(contentType)}/${encodeURIComponent(id)}`);
       // The CMS endpoint may return either a flattened item or OrchardCore's
       // native ContentItem envelope. Read the parts from both shapes.
-      const item = ((responseItem as any)?.ContentItem || (responseItem as any)?.contentItem || responseItem) as ContentItem;
-      const contentRoot = (item as any)?.Content || (item as any)?.content || item;
+      const envelope = responseItem as any;
+      const item = (envelope?.ContentItem || envelope?.contentItem || envelope?.item || responseItem) as ContentItem;
+      const contentRoot = (item as any)?.Content || (item as any)?.content || envelope?.Content || envelope?.content || item;
       const partNames = new Set((selectedDefinition?.parts || []).map(part => part.name));
       const itemContent = Object.fromEntries(
-        Array.from(partNames)
-          .filter(name => contentRoot?.[name] !== undefined || (item as any)?.[name] !== undefined)
-          .map(name => [name, contentRoot?.[name] ?? (item as any)?.[name]])
+        Array.from(partNames).flatMap(name => {
+          const camelName = name.charAt(0).toLowerCase() + name.slice(1);
+          const value = contentRoot?.[name] ?? contentRoot?.[camelName] ?? (item as any)?.[name] ?? (item as any)?.[camelName];
+          return value === undefined ? [] : [[name, value]];
+        })
       );
       setSelectedId(id);
-      setDisplayText(item.DisplayText || (item as any).displayText || "");
+      setDisplayText(item.DisplayText ?? (item as any).displayText ?? envelope?.DisplayText ?? envelope?.displayText ?? "");
       setContent(itemContent);
-      setPublished(Boolean(item.Published ?? (item as any).published));
+      setPublished(Boolean(item.Published ?? (item as any).published ?? envelope?.Published ?? envelope?.published));
       setEditing(true);
       setNotice("");
     } catch (e) { setError(e instanceof Error ? e.message : "دریافت آیتم ناموفق بود."); }
