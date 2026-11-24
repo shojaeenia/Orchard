@@ -31,6 +31,7 @@ for (const name of expectedTypes) assert(typeNames.has(name), `Missing Content T
 expectedTypes.push("SiteResource");
 assert(typeNames.has("SiteResource"), "SiteResource Content Type is required");
 assert.equal(typeNames.size, expectedTypes.length, "Unexpected Content Type was added");
+assert(!typeNames.has("ContactMessage"), "ContactMessage submissions must be stored in SQL, not an Orchard Content Type");
 
 // Match the SiteResource definition to the Orchard Content Definitions export contract.
 // Export record wrappers are represented in a Recipe by ContentTypes/ContentParts arrays.
@@ -57,6 +58,20 @@ for (const requiredField of ["Key", "Value"]) {
   assert.equal(field.Settings?.TextFieldSettings?.Required, true, `SiteResource.${requiredField} must be required`);
 }
 
+for (const [typeName, partName, fields] of [
+  ["NewsArticle", "NewsArticle", ["Summary", "Body", "Author", "PublishDate", "FeaturedImage", "Tags"]],
+  ["Event", "Event", ["Summary", "Description", "StartDateTime", "EndDateTime", "Location", "RegistrationUrl", "EventMode", "FeaturedImage", "Organizer"]]
+]) {
+  const type = definitions.ContentTypes.find(x => x.Name === typeName);
+  assert(type, `Missing editorial Content Type: ${typeName}`);
+  assert.deepEqual(type.ContentTypePartDefinitionRecords.map(x => x.PartName), [partName, "TitlePart", "AutoroutePart", "LocalizationPart"],
+    `${typeName} must support title, localized routes, and Orchard localization`);
+  const part = definitions.ContentParts.find(x => x.Name === partName);
+  assert(part, `Missing Content Part: ${partName}`);
+  for (const name of fields) assert(part.ContentPartFieldDefinitionRecords.some(x => x.Name === name),
+    `Missing ${typeName} field: ${name}`);
+}
+
 const allFieldDefinitions = (definitions.ContentParts ?? []).flatMap(part =>
   (part.ContentPartFieldDefinitionRecords ?? []).map(field => ({ part: part.Name, ...field }))
 );
@@ -80,6 +95,8 @@ for (const item of items) {
 const ids = new Set(items.map(x => x.ContentItemId));
 assert.equal(ids.size, items.length, "Duplicate ContentItemId");
 assert(!items.some(x => x.ContentType === "ContactMessage"), "ContactMessage must be runtime-created, not seeded");
+assert.equal(items.filter(x => x.ContentType === "NewsArticle").length, 2, "Expected two Persian NewsArticle samples");
+assert.equal(items.filter(x => x.ContentType === "Event").length, 2, "Expected two Persian Event samples");
 for (const item of items) {
   assert(typeNames.has(item.ContentType), `Undefined Content Type: ${item.ContentType}`);
   const itemCulture = item.LocalizationPart?.Culture;
