@@ -765,3 +765,49 @@ html { scroll-padding-top: 0 !important; }
 .admin-sidebar nav button.current { background: color-mix(in srgb,var(--accent) 18%,transparent); color: color-mix(in srgb,var(--accent) 45%,white); box-shadow: inset 3px 0 var(--accent); }
 .stat-card strong { color: var(--primary); }
 .admin-sidebar nav button:hover { background: color-mix(in srgb,var(--accent) 15%,transparent); }
+
+
+/* P3-011 — semantic palette coverage for homepage and shared surfaces */
+:root[data-theme="teal"] {
+  --hero-bg: #123b36; --hero-highlight: #7ee0d0; --hero-text: #e1f3ef;
+  --hero-overlay-start: rgba(9,35,31,.94); --hero-overlay-end: rgba(8,75,63,.76);
+  --surface-alt: #f1f7f4;
+}
+:root[data-theme="blue"] {
+  --hero-bg: #142c35; --hero-highlight: #a8d5e0; --hero-text: #e3eef1;
+  --hero-overlay-start: rgba(14,31,38,.94); --hero-overlay-end: rgba(38,63,73,.76);
+  --surface-alt: #f0f4f5;
+}
+:root[data-theme="orange"] {
+  --hero-bg: #3d251b; --hero-highlight: #ffc18d; --hero-text: #f8e9df;
+  --hero-overlay-start: rgba(48,27,17,.94); --hero-overlay-end: rgba(145,65,25,.76);
+  --surface-alt: #fff5ed;
+}
+:root[data-theme="red"] {
+  --hero-bg: #3b1d27; --hero-highlight: #ff9daa; --hero-text: #f7e6e9;
+  --hero-overlay-start: rgba(48,20,29,.94); --hero-overlay-end: rgba(143,38,56,.76);
+  --surface-alt: #fff4f5;
+}
+:root[data-theme="burgundy"] {
+  --hero-bg: #351b29; --hero-highlight: #e9a6bc; --hero-text: #f2e5eb;
+  --hero-overlay-start: rgba(43,20,32,.94); --hero-overlay-end: rgba(112,43,69,.76);
+  --surface-alt: #faf1f5;
+}
+:root[data-theme="indigo"] {
+  --hero-bg: #27223f; --hero-highlight: #c4b8ff; --hero-text: #ece9fa;
+  --hero-overlay-start: rgba(35,29,61,.94); --hero-overlay-end: rgba(81,69,143,.76);
+  --surface-alt: #f5f3fb;
+}
+.site .hero { background: var(--hero-bg); }
+.site .hero h1 span,
+.site .eyebrow.light,
+.site .parallax-content h2 em { color: var(--hero-highlight); }
+.site .hero-content > p { color: var(--hero-text); }
+.site .slide-dots button.selected { background: var(--hero-highlight); }
+.site .products-section { background: var(--surface-alt); }
+.site .parallax-shade {
+  background: linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end));
+}
+.site .main-header { background: color-mix(in srgb, var(--surface-alt) 28%, rgba(255,255,255,.96)); }
+.site .top-strip { color: var(--muted); }
+.site .theme-selector { color: var(--muted); }
