@@ -181,3 +181,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 - [x] Fixed reported missing SiteChrome import in change-password page and source-verified the import.
 - [ ] Owner reruns `npm run typecheck` and `npm run build`; subsequent compiler errors, if any, remain pending.
+
+
+## P3-015 — Hero video slide rendering
+- [x] Confirmed native video markup existed but the case-sensitive media-type check could route differently cased values into CSS background-image.
+- [x] Normalize MediaType and detect common video file extensions; render video media with the native video element and keep CSS backgrounds for images only.
+- [ ] Owner verifies MP4/WebM playback, poster fallback, autoplay/muted/loop behavior, and image slides in desktop/mobile browsers.
+- [ ] Run frontend typecheck and production build; not executed as part of this source change.
