@@ -108,7 +108,7 @@ export default function SiteChrome({
             </div>
           </div>
         </div>
-        <header className={"main-header" + (compact ? " compact" : "")}>
+        <header className={"main-header"}>
           <div className="container nav-inner">
             <a className="brand" href="/">
               {logo ? <img className="brand-logo" src={logo} alt={read("BrandName")} /> : <span className="brand-mark">N</span>}
