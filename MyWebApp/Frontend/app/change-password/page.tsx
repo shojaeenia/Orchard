@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
+import SiteChrome from "../../components/SiteChrome";
 export default function ChangePasswordPage(){
  const[content,setContent]=useState<SiteContent|null>(null);const[form,setForm]=useState({currentPassword:"",newPassword:"",confirm:""});const[message,setMessage]=useState("");const[error,setError]=useState("");const[busy,setBusy]=useState(false);
  useEffect(()=>{loadSiteContent().then(setContent).catch(e=>setError(e instanceof Error?e.message:"دریافت محتوای صفحه ناموفق بود."));},[]);
