@@ -155,3 +155,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Move the culture selector into the top strip and include a flag indicator using the existing server-provided culture data; do not hardcode a new culture list or change localization behavior.
 - Correct header/top-strip scroll timing so the top strip hides and the menu transitions immediately without a visible delayed jump.
 - Preserve existing routes, API contracts, management CRUD semantics, and RTL/LTR behavior. Update test scenarios and docs; source-only verification unless runtime access is available.
+
+
+### P3-010 implementation checkpoint — 2026-11-24
+- **Content Item editor:** changed DynamicContentManager.editItem to normalize the detail response whether it is a flattened item, an OrchardCore ContentItem envelope, a lower-camel JSON response, or a wrapper containing item/contentItem. It now reads part data from the nested Content object or flattened part properties and hydrates Display Text, Published state, and all known part fields. Existing API endpoint and save payload are unchanged.
+- **Theme selection:** added six persistent palettes: teal-green (default), blue based on #263f49, modern orange, modern red, burgundy/crimson, and indigo as the additional distinct palette. Selection is stored under mywebapp.site-theme; a root ThemeProvider applies it across frontend routes. CSS shared accents now consume the theme variables.
+- **Homepage arrow:** limited the next-section control to the first Orchard-provided section and replaced the single down arrow with a double-chevron-down treatment.
+- **Header:** moved CultureSelector into the top strip, added the active culture flag from the existing /api/site/culture options, and removed it from the main nav actions. The existing OrchardCore localized redirect remains unchanged.
+- **Scroll transition:** the compact-menu threshold now follows the actual top-strip height (38px desktop / 32px mobile), instead of the previous fixed 70px threshold, so the menu moves to the top as the strip scrolls away.
+- Added responsive top-strip styling and P3-010 test scenarios. No server, API, localization resolution, OrchardCore content schema, or persistence contracts were changed.
+- **Verification boundary:** source inspection only. No local TypeScript/build, live Content Item edit/save round-trip, browser responsive check, theme persistence check, or culture-switch runtime test was executed.
