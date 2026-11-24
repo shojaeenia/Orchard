@@ -1025,3 +1025,12 @@ html { scroll-padding-top: 0 !important; }
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 .home-next-section { border-color: color-mix(in srgb, var(--primary) 22%, white); }
+
+
+/* P3-012 — remove fixed teal-tinted shadows from shared controls */
+.btn-primary,
+.login-link,
+.brand-mark,
+.back-top {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 22%, transparent);
+}
