@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Localization;
 using System.Globalization;
@@ -206,53 +208,78 @@ public static class SiteContentEndpoints
 
         endpoints.MapPost("/api/site/contact", async (
             [FromBody] ContactMessageRequest request,
-            [FromServices] IContentManager contentManager) =>
+            HttpContext context,
+            MyWebAppDbContext db,
+            ILocalCaptchaService captcha,
+            IOptions<RequestLocalizationOptions> localizationOptions) =>
         {
+            // Honeypot submissions are accepted without persistence to avoid revealing bot detection.
             if (!string.IsNullOrWhiteSpace(request.Website))
                 return Results.Accepted();
 
             if (string.IsNullOrWhiteSpace(request.Name) ||
                 string.IsNullOrWhiteSpace(request.Email) ||
                 string.IsNullOrWhiteSpace(request.Message))
-            {
                 return Results.BadRequest(new { error = "نام، ایمیل و متن پیام الزامی است." });
-            }
 
-            if (request.Name.Length > 120 || request.Email.Length > 254 ||
-                (request.Phone?.Length ?? 0) > 40 || (request.Subject?.Length ?? 0) > 180 ||
-                request.Message.Length > 5000)
-            {
+            if (request.Name.Trim().Length > 120 || request.Email.Trim().Length > 254 ||
+                (request.Phone?.Trim().Length ?? 0) > 40 || (request.Subject?.Trim().Length ?? 0) > 180 ||
+                request.Message.Trim().Length > 5000)
                 return Results.BadRequest(new { error = "طول یکی از فیلدها بیش از حد مجاز است." });
-            }
 
-            var item = await contentManager.NewAsync("ContactMessage");
-            var itemJson = JsonSerializer.SerializeToNode(item)!.AsObject();
-            itemJson["DisplayText"] = $"پیام وب‌سایت - {request.Name.Trim()}";
-            itemJson["ContactMessage"] = new JsonObject
+            if (!MailAddress.TryCreate(request.Email.Trim(), out _))
+                return Results.BadRequest(new { error = "نشانی ایمیل معتبر نیست." });
+
+            if (!captcha.Validate(request.CaptchaToken, request.CaptchaAnswer))
+                return Results.BadRequest(new { error = "پاسخ کپچا اشتباه است یا اعتبار آن تمام شده است. کپچای تازه دریافت کنید." });
+
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
+                ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var now = DateTime.UtcNow;
+            var message = new ContactMessage
             {
-                ["Name"] = new JsonObject { ["Text"] = request.Name.Trim() },
-                ["Email"] = new JsonObject { ["Text"] = request.Email.Trim() },
-                ["Phone"] = new JsonObject { ["Text"] = request.Phone?.Trim() ?? string.Empty },
-                ["Subject"] = new JsonObject { ["Text"] = request.Subject?.Trim() ?? string.Empty },
-                ["Message"] = new JsonObject { ["Text"] = request.Message.Trim() },
-                ["SubmittedUtc"] = new JsonObject { ["Text"] = DateTime.UtcNow.ToString("O") }
+                Name = request.Name.Trim(),
+                Email = request.Email.Trim(),
+                Phone = string.IsNullOrWhiteSpace(request.Phone) ? null : request.Phone.Trim(),
+                Subject = string.IsNullOrWhiteSpace(request.Subject) ? null : request.Subject.Trim(),
+                Message = request.Message.Trim(),
+                Culture = culture,
+                Status = ContactMessageStatus.Unread,
+                CreatedUtc = now,
+                UpdatedUtc = now
             };
-            item = itemJson.Deserialize<ContentItem>()!;
-
-            // Public messages are saved as drafts so an editor can review them in Orchard.
-            var created = await contentManager.CreateAsync(item, VersionOptions.Draft);
-            return created
-                ? Results.Accepted(value: new { received = true })
-                : Results.Problem("پیام ذخیره نشد. لطفاً دوباره تلاش کنید.");
-        }).AllowAnonymous();
+            db.ContactMessages.Add(message);
+            await db.SaveChangesAsync();
+            return Results.Accepted(value: new { received = true, submittedUtc = message.CreatedUtc });
+        }).AllowAnonymous().RequireRateLimiting("captcha-submit");
 
         var admin = endpoints.MapGroup("/api/admin").RequireAuthorization(policy => policy.RequireRole("Administrator", "SiteManager"));
-        admin.MapGet("/contact-messages", async ([FromServices] YesSql.ISession session) =>
+        admin.MapGet("/contact-messages", async (
+            MyWebAppDbContext db,
+            [FromServices] YesSql.ISession session) =>
         {
-            var messages = await session.Query<ContentItem, ContentItemIndex>(
+            var stored = await db.ContactMessages.AsNoTracking()
+                .OrderByDescending(x => x.CreatedUtc).Take(200)
+                .Select(x => new
+                {
+                    id = x.Id.ToString(),
+                    name = x.Name,
+                    email = x.Email,
+                    phone = x.Phone,
+                    subject = x.Subject,
+                    message = x.Message,
+                    submittedUtc = x.CreatedUtc,
+                    status = x.Status.ToString(),
+                    adminStatus = x.Status.ToString(),
+                    culture = x.Culture
+                }).ToListAsync();
+
+            // Keep already received legacy Orchard messages visible until operators archive them.
+            var legacy = await session.Query<ContentItem, ContentItemIndex>(
                 x => x.ContentType == "ContactMessage" && x.Latest).ListAsync();
-            return Results.Ok(messages.OrderByDescending(x => ReadText(ToNode(x)["ContactMessage"] as JsonObject, "SubmittedUtc"))
-                .Take(200).Select(item => new {
+            var legacyRows = legacy.OrderByDescending(x => ReadText(ToNode(x)["ContactMessage"] as JsonObject, "SubmittedUtc"))
+                .Take(200).Select(item => (object)new
+                {
                     id = item.ContentItemId,
                     name = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Name"),
                     email = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Email"),
@@ -261,14 +288,32 @@ public static class SiteContentEndpoints
                     message = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "Message"),
                     submittedUtc = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "SubmittedUtc"),
                     status = item.Published ? "Published" : "Pending",
-                    adminStatus = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "AdminStatus") is { Length: > 0 } status ? status : "Unread"
-                }));
+                    adminStatus = ReadText(ToNode(item)["ContactMessage"] as JsonObject, "AdminStatus") is { Length: > 0 } status ? status : "Unread",
+                    culture = ReadCulture(ToNode(item))
+                });
+            return Results.Ok(stored.Cast<object>().Concat(legacyRows));
         });
 
-        admin.MapPut("/contact-messages/{id}/status", async (string id, [FromBody] ContactStatusRequest request,
+        admin.MapPut("/contact-messages/{id}/status", async (
+            string id,
+            [FromBody] ContactStatusRequest request,
+            MyWebAppDbContext db,
             [FromServices] IContentManager manager) =>
         {
             if (request.Status is not ("Unread" or "Read" or "Archived")) return Results.BadRequest();
+            if (long.TryParse(id, out var messageId))
+            {
+                var stored = await db.ContactMessages.SingleOrDefaultAsync(x => x.Id == messageId);
+                if (stored is not null)
+                {
+                    stored.Status = Enum.Parse<ContactMessageStatus>(request.Status);
+                    stored.UpdatedUtc = DateTime.UtcNow;
+                    await db.SaveChangesAsync();
+                    return Results.Ok(new { id, status = request.Status });
+                }
+            }
+
+            // Backward compatibility for legacy Orchard Content Items created before the table migration.
             var item = await manager.GetAsync(id, VersionOptions.DraftRequired);
             if (item is null || item.ContentType != "ContactMessage") return Results.NotFound();
             var node = ToNode(item);
@@ -313,7 +358,9 @@ public static class SiteContentEndpoints
         string? Phone,
         string? Subject,
         string Message,
-        string? Website);
+        string? Website,
+        string? CaptchaToken,
+        string? CaptchaAnswer);
 }
 
 /// <summary>Marker type for server-owned UI resource dictionaries.</summary>
