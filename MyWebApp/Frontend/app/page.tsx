@@ -28,12 +28,17 @@ export default function HomePage() {
   const [contactBusy, setContactBusy] = useState(false);
   const [contactMessage, setContactMessage] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState("teal");
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
 
   useEffect(() => {
     setOrderCart(readOrderCart());
+    try {
+      const savedTheme = window.localStorage.getItem("mywebapp.site-theme");
+      if (savedTheme && ["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(savedTheme)) setTheme(savedTheme);
+    } catch { /* Theme selection remains usable when browser storage is unavailable. */ }
   }, []);
 
   useEffect(() => {
@@ -96,6 +101,11 @@ export default function HomePage() {
   }
 
   const site = payload?.site?.fields || {};
+  function changeTheme(nextTheme: string) {
+    if (!["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(nextTheme)) return;
+    setTheme(nextTheme);
+    try { window.localStorage.setItem("mywebapp.site-theme", nextTheme); } catch { /* Keep the selected theme for this page session. */ }
+  }
   const read = (name: string, fallback = "") => {
     const key = name.charAt(0).toLowerCase() + name.slice(1);
     return uiResources[key] || field(site[name]) || fallback;
@@ -116,7 +126,8 @@ export default function HomePage() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 70);
+      const stripHeight = document.querySelector(".top-strip")?.getBoundingClientRect().height || 38;
+      setScrolled(window.scrollY >= stripHeight - 1);
       const ids = (payload?.sections || [])
         .map(section => sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "")
         .filter(Boolean);
@@ -276,12 +287,12 @@ export default function HomePage() {
   const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(x => x[1]);
   const logoUrl = media(site.Logo);
 
-  return <main dir={rtl ? "rtl" : "ltr"} className={(rtl ? "site rtl" : "site ltr") + (!payload ? " home-loading" : "")} aria-busy={!payload}>
-    <div className="top-strip"><div className="container strip-inner">{payload ? <><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/></>}</div></div>
+  return <main dir={rtl ? "rtl" : "ltr"} data-theme={theme} className={(rtl ? "site rtl" : "site ltr") + (!payload ? " home-loading" : "")} aria-busy={!payload}>
+    <div className="top-strip"><div className="container strip-inner">{payload ? <><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span><div className="strip-controls">{payload && <><label className="theme-selector"><span>رنگ</span><select aria-label="انتخاب تم رنگی" value={theme} onChange={event => changeTheme(event.target.value)}><option value="teal">سبز فیروزه‌ای</option><option value="blue">آبی نفتی</option><option value="orange">نارنجی مدرن</option><option value="red">قرمز مدرن</option><option value="burgundy">عنابی و زرشکی</option><option value="indigo">بنفش نیلی</option></select></label><CultureSelector cultureTag={culture} supportedCultures={supportedCultures} label={uiResources.authLanguageLabel || "زبان"} /></>}</div></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/></>}</div></div>
     <header className={scrolled ? "main-header compact" : "main-header"}><div className="container nav-inner">
       <a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{payload ? read("BrandName") : <span className="skeleton skeleton-line skeleton-medium"/>}</span></a>
       <nav className={mobileMenu ? "mobile-open" : ""}>{payload ? navigation.map((item, index) => { const id = item.url.startsWith("#") ? item.url.slice(1) : ""; return <a key={item.url + index} className={activeSection === id ? "nav-active" : ""} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>; }) : <><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/></>}</nav>
-      <div className="nav-actions">{payload ? <CultureSelector cultureTag={culture} supportedCultures={supportedCultures} label={uiResources.authLanguageLabel || ""} /> : <span className="skeleton skeleton-line skeleton-short"/>}
+      <div className="nav-actions">
         {payload ? <><a className="login-link" href={account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/"}>{account === "admin" ? read("AdminLabel") : account === "customer" ? read("AccountLabel") : read("LoginLabel")}</a><a className="orders-link" href="/orders/">{read("OrdersLabel")}</a></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-short"/></>}<button className="menu-toggle" aria-label={read("MenuLabel")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>☰</button>
       </div>
     </div></header>
@@ -291,7 +302,7 @@ export default function HomePage() {
       const nextLabel = next?.displayText || nextId;
       return <div className="home-section-shell" key={section.id}>
         {renderSection(section)}
-        {nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true">↓</span></button>}
+        {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
       </div>;
     }) : <div className="home-skeleton-content" aria-label="Loading homepage content"><section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section></div>}
     <footer className="footer">
