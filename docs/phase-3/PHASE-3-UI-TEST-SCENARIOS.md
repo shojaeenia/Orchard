@@ -134,3 +134,11 @@
 - Confirm hero text remains readable over both image and no-image states, including RTL and LTR.
 - Confirm the chosen palette remains persisted after refresh and remains consistent on catalog, account, and management routes.
 - Confirm Orchard-provided hero/media images and their content are not replaced or recolored beyond the intentional contrast overlay.
+
+
+### P3-012 — Theme inheritance and lighter gradients
+- Select each palette and confirm primary buttons, login links, brand mark, active section rail, text links, stat values, and management accents no longer remain teal unless teal is selected.
+- Confirm hero/video overlays, CTA, experience card, admin sidebar, and parallax gradients move from the primary tone toward the lighter accent; verify text contrast remains readable.
+- Confirm homepage loading skeleton, catalog, account, and auth backgrounds reflect the selected palette rather than fixed teal-tinted colors.
+- Verify saved palette persists across route navigation and refresh. Verify default teal applies if localStorage is unavailable or contains an unsupported value.
+- Test RTL/LTR and narrow screens; check all six themes on desktop and mobile.
