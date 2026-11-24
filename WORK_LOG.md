@@ -165,3 +165,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - **Scroll transition:** the compact-menu threshold now follows the actual top-strip height (38px desktop / 32px mobile), instead of the previous fixed 70px threshold, so the menu moves to the top as the strip scrolls away.
 - Added responsive top-strip styling and P3-010 test scenarios. No server, API, localization resolution, OrchardCore content schema, or persistence contracts were changed.
 - **Verification boundary:** source inspection only. No local TypeScript/build, live Content Item edit/save round-trip, browser responsive check, theme persistence check, or culture-switch runtime test was executed.
+
+
+## P3-011 — Complete theme coverage for homepage and shared surfaces — Started — 2026-11-24
+- Owner reports that changing the selected palette leaves some elements unchanged, explicitly including `.site .hero`.
+- Source inspection confirms legacy fixed colors remain in the homepage stylesheet: hero background (#19172f), hero title highlight (#a79dff), light eyebrow (#aaa2ff), slide indicators, and additional fixed surface/border colors. Existing theme overrides currently cover only selected accents and CTA, not all these elements.
+- Scope: extend the six existing theme definitions with semantic hero/surface/text tokens and migrate theme-sensitive homepage/shared UI colors from fixed literals to those tokens. Preserve content-provided images/overlays, brand/media assets, status semantics, API/data/culture/auth behavior, and the six palette identities.
+- Review all remaining fixed colors in homepage CSS and distinguish intentional neutral/contrast colors from palette-dependent colors. Update owner scenarios and tracker. Source-only verification; no browser/build claims.
