@@ -68,7 +68,7 @@ export default function CultureSelector({
         const option = cultureOptions[culture];
         return (
           <option key={culture} value={culture} title={option?.nativeName || culture}>
-            {option?.flagEmoji || "🌐"}
+            {option?.nativeName || option?.englishName || culture}
           </option>
         );
       })}
