@@ -146,3 +146,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No server/API implementation, API contract, persistence schema, auth behavior, CAPTCHA logic, eligibility behavior, or OrchardCore content model was changed.
 - Updated P3-009 owner test scenarios for viewport alignment, active rail behavior, arrow navigation, localStorage persistence, quantity controls, and order submission.
 - **Verification boundary:** source review only. No local TypeScript check, Next.js build, browser test, localStorage runtime test, or live order submission was executed. These remain pending; no build or runtime success is claimed.
+
+
+## P3-010 — Content-item edit hydration, theme selection, and header/navigation polish — Started — 2026-11-24
+- Owner reported that selecting an existing Content Item in site management does not hydrate its values into the editor; inspect the client-side selection/editor state path and correct presentation-level state binding without changing OrchardCore schema or APIs.
+- Add a user-selectable visual theme palette: teal-green, blue centered on #263f49, modern orange, modern red, burgundy/crimson, and one additional distinct palette selected by the assistant. Keep theme selection client-side and persistent; do not alter server culture or content.
+- Restrict the homepage next-section control to the first rendered section and style it as a downward chevron pair.
+- Move the culture selector into the top strip and include a flag indicator using the existing server-provided culture data; do not hardcode a new culture list or change localization behavior.
+- Correct header/top-strip scroll timing so the top strip hides and the menu transitions immediately without a visible delayed jump.
+- Preserve existing routes, API contracts, management CRUD semantics, and RTL/LTR behavior. Update test scenarios and docs; source-only verification unless runtime access is available.
