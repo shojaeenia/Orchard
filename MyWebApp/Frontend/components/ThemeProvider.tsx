@@ -8,7 +8,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("mywebapp.site-theme");
-      if (saved && THEMES.includes(saved)) document.documentElement.dataset.theme = saved;
+      document.documentElement.dataset.theme = saved && THEMES.includes(saved) ? saved : "teal";
     } catch {
       // The default theme remains active when browser storage is unavailable.
     }
