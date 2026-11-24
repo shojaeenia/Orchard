@@ -113,6 +113,7 @@ export default function SiteChrome({
               {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>)}
             </nav>
             <div className="nav-actions">
+              {account === "customer" && <a className="profile-password-link" href="/change-password/">{content?.profileChangePassword || "تغییر رمز"}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
               <a className="orders-link" href="/orders/">{content?.ordersLabel || "سفارش‌ها"}</a>
               <button type="button" className="menu-toggle" aria-label="باز و بسته کردن منو" aria-expanded={mobileMenu} onClick={() => setMobileMenu(value => !value)}>☰</button>
