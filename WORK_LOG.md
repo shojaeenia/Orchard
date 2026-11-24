@@ -1,3 +1,258 @@
+# Work Log — Phase 3 (UI & CSS)
+
+> **Phase:** 3 — UI / CSS only  
+> **Started:** 2026-11-23  
+> **Base:** Phase 2 merge commit `04f2f9ea605b3914a51156c759cdd714bd6dfbe1`  
+> **Branch:** `phase-3/ui-css`  
+> **Scope:** Frontend presentation, visual design, CSS, responsive layout, and user experience.
+
+## Phase 3 authorization and boundaries
+
+The project owner has declared the server and OrchardCore foundation complete for the current milestone and authorized Phase 3 to work exclusively on UI and CSS.
+
+### In scope
+- Visual redesign and refinement of existing Next.js pages and components.
+- CSS, responsive layouts, spacing, typography, colors, borders, shadows, icons, and visual hierarchy.
+- RTL/LTR presentation for the already-resolved culture; visual alignment and typography for Persian, English, and Arabic.
+- Responsive behavior across mobile, tablet, and desktop.
+- Presentation-only changes to JSX/TSX component markup when needed to support layout, accessibility, and styling.
+- Interaction presentation states: hover, focus, active, disabled, loading, empty, and error states, without changing business behavior.
+- Accessibility improvements that do not alter server or data contracts (semantic markup, focus visibility, reduced-motion support, contrast).
+- UI-level visual validation and frontend build/type checks.
+
+### Explicitly out of scope
+- ASP.NET Core, server-side business logic, controllers, services, middleware, authentication/authorization behavior.
+- GraphQL/REST API endpoints, request/response contracts, data fetching behavior, or persistence.
+- SQL schema, EF models/migrations, operational business rules, and database scripts.
+- OrchardCore Content Types/Parts/Fields, Recipes, Tenant configuration, localization model, and Content Item structure.
+- Culture resolution, localization authority, resource resolution, or server-owned routing behavior.
+- Adding or changing data fields, DTOs, API payloads, or backend validation.
+
+If a visual requirement appears to need a backend/API/data change, stop and describe the dependency; do not implement it without separate explicit approval.
+
+## Phase 3 working rules
+1. Read this Work Log and `MyWebApp/PROJECT_TRACKER.md` before each new workstream.
+2. Record the start of each substantive UI task before editing files.
+3. Keep changes on `phase-3/ui-css` and use focused commits.
+4. Preserve existing API calls, data contracts, routes, server-owned culture behavior, and OrchardCore content ownership.
+5. Do not replace real server-driven content with hard-coded demo content.
+6. Validate RTL/LTR and responsive behavior where relevant; record what was source-reviewed versus actually browser-tested.
+7. The project owner remains responsible for runtime environment tests; never claim browser testing unless performed with evidence.
+8. Update this log, the Phase 3 tracker, and relevant UI test scenarios after each completed workstream.
+
+## Phase 2 handoff
+- PR #2 was merged into `main` with squash merge.
+- Merge commit: `04f2f9ea605b3914a51156c759cdd714bd6dfbe1`.
+- The full application CI pipeline passed on the final Phase 2 application source; later closure commits updated tracking only.
+- Phase 2 tracking files are preserved unchanged as milestone records under `docs/archive/phase-2/`.
+- Owner-run Tenant Recipe import, live CRUD/permissions, SQL application, and browser verification remain deployment checks and are not claimed as completed by the assistant.
+
+## Phase 3 execution log
+
+### P3-000 — Phase initialization — 2026-11-23
+- Created branch `phase-3/ui-css` from the Phase 2 merge commit.
+- Established the UI/CSS-only boundary above.
+- Next workstream: audit the current frontend pages, shared components, and CSS to identify a coherent visual design system and prioritize page-by-page refinements.
+
+
+## P3-001 — Frontend UI source audit — Completed — 2026-11-23
+- Audited global CSS, app layout, homepage, catalog, orders, profile, authentication, management, Orchard Content Manager, SiteChrome, and culture selectors.
+- Findings and prioritized recommendations are documented in `docs/phase-3/PHASE-3-UI-AUDIT.md`.
+- Key findings: one ~40 KB global stylesheet with 171 dense lines, ~514 selector blocks, repeated selectors, two conflicting global color-token declarations (violet and green), 13 media-query blocks across four width breakpoints, and shared generic classes spanning public/account/admin UI.
+- Homepage, catalog/orders, profile, auth, and management use distinct shell/layout patterns; Phase 3 should align their visual language without changing route boundaries or behavior.
+- `app/layout.tsx` currently hard-codes `lang="fa"` and `dir="rtl"`; culture-aware document metadata may require server-resolved values and is recorded as a dependency, not changed in this UI-only phase.
+- No code, CSS, API, server, database, Recipe, OrchardCore, or data-contract changes were made during the audit. This was source review only; browser/device verification remains pending.
+
+
+## P3-002 — Design foundation and shared page-shell corrections — Started — 2026-11-23
+- Owner approved the green/teal visual identity as the canonical Phase 3 direction.
+- Added requirements: use Next.js route loading UI and/or Suspense boundaries for polished skeleton placeholders that preserve page geometry while server/API-dependent sections load; keep loading localized to the data-dependent region rather than blanking the whole page.
+- Added layout requirement: shared public pages must render Header → page content → Footer. Source review found `SiteChrome` currently renders both header and footer together, while catalog/orders mount it before their content; this is the direct cause of the footer appearing between the header and page body. Refactor the presentation component boundary without changing data fetching or API behavior.
+- Scope of this workstream: design tokens and shared shell/loading presentation only; page-specific visual refinement remains in subsequent work items.
+- Browser validation has not yet been performed.
+
+### P3-002 implementation checkpoint — 2026-11-23
+- Established canonical green/teal CSS tokens (primary `#087f70`, accent `#19a99a`), updated key shared accents/surfaces, added visible keyboard focus styling, and added reduced-motion-aware skeleton shimmer.
+- Refactored `SiteChrome` to accept route content between its header and footer. Updated catalog and order pages to use Header → main content → Footer; API calls and server data contracts remain unchanged.
+- Added reusable route-level skeleton UI and Next.js `loading.tsx` boundaries for products and orders. Because these pages currently fetch their data in client-side effects, added local data-region skeletons as well; route-level loading UI alone would not represent those client fetches.
+- Catalog loading now shows six card-shaped placeholders. Order product loading shows placeholder rows, and order submission remains disabled until the initial loading completes.
+- Added `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md` with build, loading, ordering, RTL/LTR, responsive, accessibility, and owner-browser checks.
+- Source review only at this checkpoint. TypeScript/build CI and browser checks have not yet been verified. P3-002 remains In Progress while the broader token cleanup and verification are pending.
+
+
+## P3-003 — Public homepage visual refinement — Started — 2026-11-23
+- Begin homepage refinement after the initial P3-002 design foundation checkpoint. Use the approved green/teal identity and existing shared tokens.
+- Preserve all OrchardCore-driven homepage content, section order, API/data hooks, navigation destinations, and server-owned culture behavior.
+- Scope: homepage presentation markup/CSS only; improve hero hierarchy, section rhythm, cards, calls to action, footer presentation, and responsive behavior. Add localized skeleton presentation only if a homepage data-loading boundary already exists and can be enhanced without changing data-fetch semantics.
+- Continue P3-002 token cleanup only where needed by homepage styles; remaining cross-page legacy color cleanup and CI/build validation remain tracked separately.
+- No browser testing is claimed until performed.
+
+
+### P3-003 implementation checkpoint — 2026-11-23
+- Refined homepage presentation with scoped `.site` styles: improved hero scale/contrast, section rhythm, green/teal accents, card surfaces, CTA treatment, contact form, footer, and responsive spacing.
+- Added homepage-local skeleton presentation for the existing client-side culture/home/UI-resource loading sequence. Placeholders reserve space for top strip, navigation, hero, representative content sections, and footer. Existing fetch endpoints, request options, server-resolved culture, and content rendering order are unchanged.
+- Kept homepage sections data-driven: `payload.sections.map(renderSection)` remains the success path, preserving OrchardCore section order and all existing field mappings.
+- Added homepage loading and visual review scenarios to `docs/phase-3/PHASE-3-UI-TEST-SCENARIOS.md`.
+- No app-level `loading.tsx` was added for the homepage because its content arrives after mount through client effects; a local skeleton is the accurate boundary for this architecture.
+- Follow-up review kept the shared sticky header as a sibling of the top strip (rather than wrapping it in a short-lived parent), so its sticky behavior is not constrained by a wrapper ending at the header. Completed placeholder geometry for header actions and all footer columns.
+- Source review only. Browser checks and frontend typecheck/production build remain pending.
+
+## P3-004 through P3-007 — Combined implementation request — Started — 2026-11-23
+- Owner requested completion of the remaining Phase 3 workstreams through P3-007 in one request.
+- Planned sequence: P3-004 public catalog/product; P3-005 profile/orders/account and authentication pages; P3-006 management and Orchard content-manager presentation; P3-007 cross-cutting accessibility, interaction states, responsive polish, and legacy palette cleanup.
+- Preserve every existing route, API endpoint, request/response mapping, auth behavior, server-resolved culture, OrchardCore schema/content contract, and business rule.
+- Source review and documentation updates will be recorded; no browser testing or build/typecheck success will be claimed unless actually run.
+
+
+### P3-004 to P3-007 implementation checkpoint — 2026-11-23
+- **P3-004 — Catalog/product:** refined catalog heading and search/filter tools, responsive product cards, image presentation, empty state, product details dialog, specification grid, and FAQ details. Added accessible labels, dialog semantics, lazy image loading, and Escape-to-close behavior. Existing product mapping, filtering, category derivation, and /api/products request remain unchanged.
+- **P3-005 — Account/auth/profile/orders:** applied consistent account panels, form controls, order-history cards, survey/feedback surfaces, and auth-card layouts. Added autocomplete hints, accessible input names, and status/error announcements to auth forms. Existing profile/order/survey/auth endpoints and payloads remain unchanged.
+- **P3-006 — Management/admin:** refined sidebar, topbar, dashboard metrics, panels, data tables, schema-driven Orchard editor, media picker, content picker, and mobile table/modal behavior. Added current/expanded navigation semantics and status/error announcements. Orchard CRUD requests and content field serialization remain unchanged.
+- **P3-007 — Accessibility/responsive polish:** consolidated final green/teal tokens at the end of the stylesheet, strengthened visible keyboard focus, disabled states, status badges, reduced-motion behavior, and 1024/760/480px responsive adjustments.
+- Updated the tracker and verification scenarios. No backend, API, data contract, auth/business rule, database, OrchardCore schema, Recipe, or culture-resolution changes were made.
+- **Verification boundary:** this was a GitHub source edit/review. No local package install, TypeScript check, Next.js production build, browser session, keyboard-only run, screen-reader test, or RTL/LTR viewport test was executed. These remain explicit verification tasks, not completed claims.
+
+
+## Build error correction — homepage JSX parse failure — Started — 2026-11-23
+- Owner reported Next.js production compilation failure in `app/page.tsx`, with parser diagnostics pointing at the homepage Footer JSX (around line 255).
+- Scope: inspect and correct only the malformed/ambiguous homepage presentation JSX; preserve all API requests, data mapping, culture resolution, navigation, and footer content.
+- Re-run a frontend parser/build check only if the repository execution environment is available; otherwise record source-level correction and ask the owner to rerun the build.
+
+
+### Build error correction checkpoint — 2026-11-23
+- Reworked the homepage Footer JSX into explicit multiline conditional blocks, and hoisted the resolved logo URL into a local presentation constant. This removes the dense nested inline JSX around the Footer brand and makes tag/conditional boundaries unambiguous to the TSX parser.
+- Preserved Footer logo fallback, brand name/tagline, social links, Orchard-driven footer links, contact details, account links, and copyright content.
+- No API calls, data contracts, culture resolution, routing, or business logic changed.
+- Correction committed as `3096ecd97a531e95771769437d1b342c92d06382`.
+- The source was re-reviewed after the edit. A local Next.js production build could not be run from the GitHub source-edit environment; the owner must rerun `npm run build` to confirm the reported parser failure is resolved. No build success is claimed.
+
+
+## P3-009 — Homepage section navigation and client-side order cart — Started — 2026-11-23
+- Owner reported four refinements: correct active section-rail state for the hero CTA; precise section alignment for header/rail navigation; add next-section affordances; make the hero occupy the initial viewport beneath an overlaid header; and allow product quantities to be added/edited/removed in a persistent pre-submit cart.
+- Plan to keep the first three changes within homepage presentation/scroll behavior.
+- For the cart, inspect the existing product/order UI and current order submission contract first. Use browser localStorage only for temporary product IDs and quantities if the existing order API already supports the required submission shape; do not change API/server/data contracts. If the contract does not support multi-product submission, stop and report the dependency rather than inventing a payload.
+- Preserve OrchardCore-driven product and homepage content, existing routes, server-owned culture, and order validation/submission behavior.
+- Verification is source-level unless a runnable frontend environment is available; owner browser/API tests remain explicit.
+
+
+### P3-009 implementation checkpoint — 2026-11-23
+- Follow-up source review extended the same cart controls to homepage ProductShowcaseSection cards, so a product can be added from either the homepage or full catalog. Catalog card keys and cart keys use the Orchard Content Item ID when supplied by the API, with the existing item ID as fallback. Product-list load failures no longer clear the saved cart.
+- Homepage section tracking now derives its monitored IDs from the Orchard-provided section sequence, including CallToActionSection. This fixes the missing CTA ID that allowed the Contact dot to remain active while viewing the CTA.
+- Header and section-rail navigation use exact top alignment; homepage sections no longer retain the previous global scroll offset. Added a next-section arrow after each section that has a following Orchard-provided section.
+- The homepage top strip and fixed navigation now overlay the hero; the hero is sized to the full small/large viewport height, rather than starting below the header in document flow.
+- Added a shared local cart helper at MyWebApp/Frontend/lib/order-cart.ts. It stores only Orchard Content Item IDs and validated quantities in localStorage, with safe handling when storage is unavailable.
+- Catalog cards and product details can add items; quantities can be incremented/decremented or removed. The /orders/ page reads the same cart, shows selected products only, allows quantity changes/removal, and uses the existing POST /api/orders payload shape (items: orchardContentItemId + quantity, customerNote, CAPTCHA fields).
+- The cart is cleared only after a successful order response. Failed submissions retain cart contents. Product IDs not present in the current product response are discarded when the order page loads.
+- No server/API implementation, API contract, persistence schema, auth behavior, CAPTCHA logic, eligibility behavior, or OrchardCore content model was changed.
+- Updated P3-009 owner test scenarios for viewport alignment, active rail behavior, arrow navigation, localStorage persistence, quantity controls, and order submission.
+- **Verification boundary:** source review only. No local TypeScript check, Next.js build, browser test, localStorage runtime test, or live order submission was executed. These remain pending; no build or runtime success is claimed.
+
+
+## P3-010 — Content-item edit hydration, theme selection, and header/navigation polish — Started — 2026-11-24
+- Owner reported that selecting an existing Content Item in site management does not hydrate its values into the editor; inspect the client-side selection/editor state path and correct presentation-level state binding without changing OrchardCore schema or APIs.
+- Add a user-selectable visual theme palette: teal-green, blue centered on #263f49, modern orange, modern red, burgundy/crimson, and one additional distinct palette selected by the assistant. Keep theme selection client-side and persistent; do not alter server culture or content.
+- Restrict the homepage next-section control to the first rendered section and style it as a downward chevron pair.
+- Move the culture selector into the top strip and include a flag indicator using the existing server-provided culture data; do not hardcode a new culture list or change localization behavior.
+- Correct header/top-strip scroll timing so the top strip hides and the menu transitions immediately without a visible delayed jump.
+- Preserve existing routes, API contracts, management CRUD semantics, and RTL/LTR behavior. Update test scenarios and docs; source-only verification unless runtime access is available.
+
+
+### P3-010 implementation checkpoint — 2026-11-24
+- **Content Item editor:** changed DynamicContentManager.editItem to normalize the detail response whether it is a flattened item, an OrchardCore ContentItem envelope, a lower-camel JSON response, or a wrapper containing item/contentItem. It now reads part data from the nested Content object or flattened part properties and hydrates Display Text, Published state, and all known part fields. Existing API endpoint and save payload are unchanged.
+- **Theme selection:** added six persistent palettes: teal-green (default), blue based on #263f49, modern orange, modern red, burgundy/crimson, and indigo as the additional distinct palette. Selection is stored under mywebapp.site-theme; a root ThemeProvider applies it across frontend routes. CSS shared accents now consume the theme variables.
+- **Homepage arrow:** limited the next-section control to the first Orchard-provided section and replaced the single down arrow with a double-chevron-down treatment.
+- **Header:** moved CultureSelector into the top strip, added the active culture flag from the existing /api/site/culture options, and removed it from the main nav actions. The existing OrchardCore localized redirect remains unchanged.
+- **Scroll transition:** the compact-menu threshold now follows the actual top-strip height (38px desktop / 32px mobile), instead of the previous fixed 70px threshold, so the menu moves to the top as the strip scrolls away.
+- Added responsive top-strip styling and P3-010 test scenarios. No server, API, localization resolution, OrchardCore content schema, or persistence contracts were changed.
+- **Verification boundary:** source inspection only. No local TypeScript/build, live Content Item edit/save round-trip, browser responsive check, theme persistence check, or culture-switch runtime test was executed.
+
+
+## P3-011 — Complete theme coverage for homepage and shared surfaces — Started — 2026-11-24
+- Owner reports that changing the selected palette leaves some elements unchanged, explicitly including `.site .hero`.
+- Source inspection confirms legacy fixed colors remain in the homepage stylesheet: hero background (#19172f), hero title highlight (#a79dff), light eyebrow (#aaa2ff), slide indicators, and additional fixed surface/border colors. Existing theme overrides currently cover only selected accents and CTA, not all these elements.
+- Scope: extend the six existing theme definitions with semantic hero/surface/text tokens and migrate theme-sensitive homepage/shared UI colors from fixed literals to those tokens. Preserve content-provided images/overlays, brand/media assets, status semantics, API/data/culture/auth behavior, and the six palette identities.
+- Review all remaining fixed colors in homepage CSS and distinguish intentional neutral/contrast colors from palette-dependent colors. Update owner scenarios and tracker. Source-only verification; no browser/build claims.
+
+
+### P3-011 implementation checkpoint — 2026-11-24
+- Extended all six theme palettes with semantic hero background/highlight/text, image overlay, alternate section surface, and footer background/text tokens.
+- The homepage hero now uses the selected palette even when a hero image is present: the fixed dark-green image overlay was replaced with the active theme's overlay variables. Hero title highlight, light eyebrow, slide indicator, parallax shade/highlight, products-section surface, header tint, top-strip text, product-card borders, contact focus states, footer surface/text, and section-rail active state now follow the active palette.
+- Kept Orchard-provided media unchanged; only the existing contrast overlay is tinted by the selected palette. White text and neutral card surfaces remain intentional for readability.
+- Updated P3-011 owner regression scenarios and tracker. No API, data contract, OrchardCore, server culture, authentication, or business behavior changed.
+- Source review only. No local TypeScript check, Next.js build, browser/theme-switch test, or cross-route runtime test was executed. Owner verification remains pending.
+
+
+## P3-012 — Remove hard-coded teal leakage and brighten theme gradients — Started — 2026-11-24
+- Owner reports that `var(--primary)`-based surfaces still appear teal in places and that palette gradients become darker rather than moving toward a lighter tone.
+- Source review confirms several theme-sensitive declarations still contain fixed teal values or teal-tinted RGBA values, including homepage text links, account/auth fields and backgrounds, admin shell/stat accents, focus/tap/scroll controls, and the legacy root defaults. It also confirms CTA/admin/parallax gradients begin with dark tokens or near-opaque dark overlays.
+- Inspect theme application across routes and the remaining hard-coded color declarations. Convert palette-dependent fixed teal values to semantic theme variables/color-mix, retain teal only as the intentional default palette, and reorder/rebalance gradients toward lighter accent-to-primary transitions while preserving text contrast.
+- No API, data contract, server, OrchardCore, culture, authentication, or business behavior changes. Update owner regression scenarios and tracker. Source-only verification; no browser/build claims.
+
+
+### P3-012 implementation checkpoint — 2026-11-24
+- Removed the component-local teal override of `--primary` that was preventing selected themes from reaching controls and related components.
+- Replaced additional fixed teal declarations across homepage, account/auth, catalog, and management surfaces with theme variables. Updated CTA/admin/parallax/hero-video/loading gradients to use the active palette and move toward its lighter accent.
+- ThemeProvider now initializes the default palette even when localStorage is unavailable, then applies a valid persisted palette.
+- Updated the tracker and owner regression scenarios. Source inspection only; no TypeScript check, Next.js build, browser theme-switch test, or route-by-route visual verification was executed.
+
+
+## P3-013 — 50px sticky-header transition, complete theme tokens, and Squadfree-style scroll reveals — Started — 2026-11-24
+- Owner requests the top strip to hide and the main navigation to pin to the viewport top with a smooth transition at exactly 50px scroll; also reports remaining fixed colors including `--home-ink`, and wants section-entry motion comparable to Squadfree (alternating image/text reveals, staggered cards, and count-up statistics).
+- Before edits, reviewed the current Phase 3 Work Log, tracker, homepage, global stylesheet, theme provider, and owner test scenarios. The current header uses a top-strip-height threshold (~38px) and compact class, so it does not meet the requested 50px trigger. The stylesheet still contains legacy hard-coded homepage neutrals/accent colors and needs a full token audit; the named `--home-ink` requires explicit definition and use rather than an isolated fixed value.
+- Implementation scope: frontend-only header scroll state/transition, CSS semantic theme tokens across all six palettes, IntersectionObserver-driven section reveal/stagger/count-up presentation, and reduced-motion/RTL/LTR handling. Preserve Orchard-driven section order/content, existing API calls, routes, data contracts, server-owned culture, and business logic.
+- No backend, API, OrchardCore schema, content model, localization resolution, authentication, or persistence changes are authorized or planned. Source review only unless a runnable browser/build environment is available.
+
+
+### P3-013 implementation checkpoint — 2026-11-24
+- Homepage scroll state now switches to compact mode at exactly 50px. The main header remains sticky at the viewport top; its height, backdrop, border, and shadow animate smoothly between expanded and compact states. The top strip leaves the viewport through normal document scrolling without collapsing its layout and causing a jump.
+- Added semantic `--home-ink`, `--home-muted`, `--home-surface`, `--home-border`, and shadow tokens, with explicit values for all six palettes. Connected remaining homepage typography, section/card surfaces, borders, form controls, footer, and interactive accents to the active theme instead of fixed palette colors.
+- Added an IntersectionObserver reveal layer for Orchard-provided section shells. About image and text enter from opposite directions (reversed for RTL); service/product/testimonial/gallery items rise/fade with a stagger; numeric About Experience Years counts up once when visible. Existing Orchard content, order, and field mappings are preserved.
+- Reduced-motion preference disables reveal transitions and resolves numeric counters immediately. Reveal classes are only enabled when the observer is available, so static content remains visible without the animation capability.
+- Updated tracker and owner browser scenarios. No API, server, data contract, OrchardCore content model, localization, authentication, or business logic changes.
+- **Verification boundary:** source inspection only. No TypeScript check, Next.js production build, or browser/device test was executed. Owner must verify the exact 50px transition, six palettes, RTL/LTR motion, reduced motion, and numeric counter behavior.
+
+
+## P3-014 — Unified public site shell, homepage hero/sticky navigation, and dark theme — Started — 2026-11-24
+- Owner approved the cross-route public UI consolidation and requested an additional dark theme, with explicit requirement that text and all foreground content remain light/readable on dark surfaces.
+- Source review found the homepage owns a custom header/footer, catalog and orders use `SiteChrome`, profile duplicates a reduced header, and login/register/change-password use isolated auth shells. The management route has its own sidebar/topbar and must remain a distinct admin shell.
+- The orders shell currently places a normal-flow top strip before a sticky main header. Reuse the same visual/scroll model across public routes; on the homepage use a sticky header stack with a negative bottom overlap so the header overlays the first hero without consuming hero height. The strip must scroll out naturally while the main menu remains pinned at the viewport top.
+- Consolidate public header/footer rendering and theme/culture controls without changing API calls, content mappings, navigation destinations, auth/order behavior, or server-owned culture resolution. Keep the admin shell separate while ensuring the selected theme tokens can style its surfaces and text.
+- Add a seventh persistent dark palette and define readable foreground, muted text, links, placeholders, borders, controls, cards, footer, and form tokens; do not allow dark text to remain on dark surfaces.
+- Update owner test scenarios and tracker. Source/build/browser verification boundaries must be explicit; no runtime success is claimed unless executed.
+
+
+### P3-014 implementation checkpoint — 2026-11-24
+- Added a shared public shell in components/SiteChrome.tsx and applied it to the homepage, catalog, orders, profile, login, registration, and change-password pages. The homepage supplies its already-fetched Orchard payload to the shared shell, avoiding a second homepage-content request; its active-section state is passed to the shared navigation. Public routes now share the same CMS-driven header/footer, account links, theme selector, and culture selector. Removed duplicate profile/auth headers and the auth-card-only culture selector.
+- The management page remains outside SiteChrome with its own admin sidebar/topbar. Added the same theme selector to the admin topbar so a user can change the persistent palette from either public pages or management.
+- Reworked the shared header into a sticky stack: the top strip scrolls naturally out of view and the main menu remains pinned at the viewport top. The stack follows the same behavior on orders and all other public pages; compact header styling begins at 50px. On the homepage only, a negative stack overlap places the header over the hero without reserving vertical space. The hero and its loading placeholder are now sized to the full small viewport (100svh), with a mobile-specific stack height.
+- Added the seventh persistent dark palette and included it in ThemeProvider and the shared selector. Defined dark foreground/background/surface/muted/border/hero/footer/focus tokens; applied readable light text to public and admin content, labels, tables, fields, placeholders, selects, status states, and modal/editor surfaces. Adjusted primary-button and accent-surface foregrounds where the new light accent colors would otherwise reduce contrast.
+- Kept the six existing light palettes and the existing localStorage key mywebapp.site-theme. Culture selector still receives the server-resolved culture and supported-culture list; API endpoints, payloads, Orchard content mapping, authentication, orders, and business behavior were not changed.
+- Source review confirms the intended public routes use the shared shell and the management page does not. No local TypeScript check, Next.js production build, browser/device test, contrast-tool audit, or live navigation/theme test was executed. Those checks remain pending and are listed in the UI test scenarios.
+
+- Follow-up source refinement keeps the sticky header stack's flow height fixed while the menu changes its compact visual treatment, avoiding a reserved-space collapse/gap below the menu. Homepage shell labels are supplied from the already-resolved UI resources so moving the header/footer does not replace culture-specific account, order, contact, or footer labels with hard-coded Persian fallbacks.
+- Added final dark-theme contrast refinements for the admin content manager's schema cards, nested editors, media picker, tables, empty states, and management topbar controls. The public CTA button foreground is also darkened against its light accent surface.
+
+- Also wrapped the catalog and order route-level loading fallbacks in SiteChrome, so the shared public header/footer remain visible during route transitions instead of briefly switching to a shell-less skeleton.
+
+- Final source audit also confirmed the homepage no longer renders its own duplicate header/footer, all intended public pages and catalog/order loading fallbacks use SiteChrome, and management remains outside it. The homepage passes its resolved UI resource labels into the shell, including localized account/order/footer labels and navigation accessibility names.
+- Static CSS structure check: opening/closing brace depth is balanced (0). This is not a substitute for TypeScript/Next compilation or browser layout/contrast validation.
+
+
+### P3-014 build-fix follow-up — 2026-11-24
+- Owner reported Next.js TypeScript failure: `Cannot find name 'SiteChrome'` in `app/change-password/page.tsx` (line 8). Source inspection confirms the page renders the shared shell but is missing its component import; login, register, and profile already import it.
+- Fix scope: add the missing relative import only, then audit every SiteChrome JSX usage for a corresponding import. No runtime/API/auth behavior changes.
+
+- Added the missing `import SiteChrome from "../../components/SiteChrome";` to `app/change-password/page.tsx`. Re-fetched the changed file and confirmed the import is present above the component that renders it. Targeted source audit also confirmed the homepage, profile, login, and registration pages import SiteChrome where used.
+- This resolves the reported `Cannot find name 'SiteChrome'` source error. The full Next.js typecheck/build has not been run in this environment; owner rerun is still required to discover any subsequent compiler errors.
+
+
+### P3-015 — Hero video slide rendering — 2026-11-24 (start)
+- User reports that a Hero slide configured with video media does not render correctly as a CSS background and requests verification plus correction.
+- Source audit found an existing `<video>` element, but detection used a case-sensitive exact comparison against `MediaType === "video"`. Any differently cased value (for example `Video`) fell through to the background-image branch, which is not suitable for video media.
+- Plan: normalize the media type and add a conservative video-file-extension fallback, ensure video backgrounds never enter `backgroundImage`, and preserve the current overlay/slide animation behavior. No API or Orchard content contract changes.
+
+- Updated the hero slide renderer to normalize `MediaType` case/whitespace and recognize common video extensions (`.mp4`, `.webm`, `.ogg`, `.mov`, `.m4v`) as a fallback. Video slides now always render through the native `<video>` element and never assign a CSS `backgroundImage`; image slides retain the existing gradient/image background. Added metadata preload and hidden decorative-media accessibility attributes. Existing `.hero-video` CSS already provides full-slide sizing with `object-fit: cover`, so no duplicate style rule was needed.
+- Source verification confirms the normalized detector and native video element are present, and the video branch is excluded from the background-image style. No TypeScript/build/browser playback test was run; browser autoplay policy and actual media URL/codec still require owner verification.
 
 
 ## Phase 4 — Server-side contact storage, editorial content, and test data
