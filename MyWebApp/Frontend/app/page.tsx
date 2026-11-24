@@ -184,7 +184,7 @@ export default function HomePage() {
           const x = item.fields || {};
           const image = media(x.Media);
           return <div key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "none")}
-            style={field(x.MediaType) !== "video" && image ? { backgroundImage: 'linear-gradient(90deg, rgba(20,30,28,.82), rgba(30,50,45,.46)), url("' + image + '")' } : {}}>
+            style={field(x.MediaType) !== "video" && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}}>
             {field(x.MediaType) === "video" && image && <video className="hero-video" autoPlay muted loop playsInline poster={media(x.Poster)}><source src={image}/></video>}
           </div>;
         })}
