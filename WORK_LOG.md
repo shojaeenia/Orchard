@@ -210,3 +210,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Reduced-motion preference disables reveal transitions and resolves numeric counters immediately. Reveal classes are only enabled when the observer is available, so static content remains visible without the animation capability.
 - Updated tracker and owner browser scenarios. No API, server, data contract, OrchardCore content model, localization, authentication, or business logic changes.
 - **Verification boundary:** source inspection only. No TypeScript check, Next.js production build, or browser/device test was executed. Owner must verify the exact 50px transition, six palettes, RTL/LTR motion, reduced motion, and numeric counter behavior.
+
+
+## P3-014 — Unified public site shell, homepage hero/sticky navigation, and dark theme — Started — 2026-11-24
+- Owner approved the cross-route public UI consolidation and requested an additional dark theme, with explicit requirement that text and all foreground content remain light/readable on dark surfaces.
+- Source review found the homepage owns a custom header/footer, catalog and orders use `SiteChrome`, profile duplicates a reduced header, and login/register/change-password use isolated auth shells. The management route has its own sidebar/topbar and must remain a distinct admin shell.
+- The orders shell currently places a normal-flow top strip before a sticky main header. Reuse the same visual/scroll model across public routes; on the homepage use a sticky header stack with a negative bottom overlap so the header overlays the first hero without consuming hero height. The strip must scroll out naturally while the main menu remains pinned at the viewport top.
+- Consolidate public header/footer rendering and theme/culture controls without changing API calls, content mappings, navigation destinations, auth/order behavior, or server-owned culture resolution. Keep the admin shell separate while ensuring the selected theme tokens can style its surfaces and text.
+- Add a seventh persistent dark palette and define readable foreground, muted text, links, placeholders, borders, controls, cards, footer, and form tokens; do not allow dark text to remain on dark surfaces.
+- Update owner test scenarios and tracker. Source/build/browser verification boundaries must be explicit; no runtime success is claimed unless executed.
