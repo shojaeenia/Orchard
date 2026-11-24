@@ -187,3 +187,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source review confirms several theme-sensitive declarations still contain fixed teal values or teal-tinted RGBA values, including homepage text links, account/auth fields and backgrounds, admin shell/stat accents, focus/tap/scroll controls, and the legacy root defaults. It also confirms CTA/admin/parallax gradients begin with dark tokens or near-opaque dark overlays.
 - Inspect theme application across routes and the remaining hard-coded color declarations. Convert palette-dependent fixed teal values to semantic theme variables/color-mix, retain teal only as the intentional default palette, and reorder/rebalance gradients toward lighter accent-to-primary transitions while preserving text contrast.
 - No API, data contract, server, OrchardCore, culture, authentication, or business behavior changes. Update owner regression scenarios and tracker. Source-only verification; no browser/build claims.
+
+
+### P3-012 implementation checkpoint — 2026-11-24
+- Removed the component-local teal override of `--primary` that was preventing selected themes from reaching controls and related components.
+- Replaced additional fixed teal declarations across homepage, account/auth, catalog, and management surfaces with theme variables. Updated CTA/admin/parallax/hero-video/loading gradients to use the active palette and move toward its lighter accent.
+- ThemeProvider now initializes the default palette even when localStorage is unavailable, then applies a valid persisted palette.
+- Updated the tracker and owner regression scenarios. Source inspection only; no TypeScript check, Next.js build, browser theme-switch test, or route-by-route visual verification was executed.
