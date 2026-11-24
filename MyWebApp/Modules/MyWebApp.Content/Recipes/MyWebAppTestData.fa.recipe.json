@@ -4,7 +4,7 @@
   "description": "آیتم‌های محتوایی نمونه با Culture=fa-IR به‌همراه تمام منابع رابط کاربری برای fa-IR، en-US و ar-SA. ابتدا MyWebAppContentSettings را اجرا کنید.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -23524,6 +23524,212 @@
             "Description": {
               "Text": "UI resource: catalogLoadError"
             }
+          }
+        },
+        {
+          "ContentItemId": "newsfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "NewsArticle",
+          "DisplayText": "معرفی نسل جدید خدمات دیجیتال",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-24T00:00:00Z",
+          "ModifiedUtc": "2026-11-24T00:00:00Z",
+          "PublishedUtc": "2026-11-24T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "معرفی نسل جدید خدمات دیجیتال"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "news-main-01",
+            "Culture": "fa-IR"
+          },
+          "NewsArticle": {
+            "Summary": {
+              "Text": "نسل تازه خدمات دیجیتال با تمرکز بر سرعت، امنیت و تجربه بهتر مشتریان معرفی شد."
+            },
+            "Body": {
+              "Text": "در این خبر، مجموعه‌ای از قابلیت‌های تازه برای ساده‌سازی فرایندهای کسب‌وکار معرفی می‌شود. این راهکارها با هدف افزایش بهره‌وری، بهبود امنیت و ارائه تجربه‌ای یکپارچه طراحی شده‌اند."
+            },
+            "Author": {
+              "Text": "واحد روابط عمومی"
+            },
+            "PublishDate": {
+              "Text": "2026-11-18T09:00:00Z"
+            },
+            "FeaturedImage": {
+              "Paths": []
+            },
+            "Tags": {
+              "Text": "فناوری، خدمات دیجیتال، محصول"
+            }
+          },
+          "AutoroutePart": {
+            "Path": "fa/news/new-digital-services",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          }
+        },
+        {
+          "ContentItemId": "newsfa000000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "NewsArticle",
+          "DisplayText": "گزارش حضور در نمایشگاه فناوری",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-24T00:00:00Z",
+          "ModifiedUtc": "2026-11-24T00:00:00Z",
+          "PublishedUtc": "2026-11-24T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "گزارش حضور در نمایشگاه فناوری"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "news-main-02",
+            "Culture": "fa-IR"
+          },
+          "NewsArticle": {
+            "Summary": {
+              "Text": "گزارش کوتاهی از حضور تیم در نمایشگاه تخصصی فناوری و دیدار با فعالان این حوزه."
+            },
+            "Body": {
+              "Text": "در این رویداد تخصصی، تازه‌ترین دستاوردها و مسیر توسعه محصولات ارائه شد و نشست‌هایی با مشتریان و شرکای تجاری برگزار گردید."
+            },
+            "Author": {
+              "Text": "تیم بازاریابی"
+            },
+            "PublishDate": {
+              "Text": "2026-11-12T10:30:00Z"
+            },
+            "FeaturedImage": {
+              "Paths": []
+            },
+            "Tags": {
+              "Text": "نمایشگاه، گزارش، فناوری"
+            }
+          },
+          "AutoroutePart": {
+            "Path": "fa/news/technology-exhibition-report",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          }
+        },
+        {
+          "ContentItemId": "eventfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Event",
+          "DisplayText": "نشست معرفی راهکارهای هوشمند کسب‌وکار",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-24T00:00:00Z",
+          "ModifiedUtc": "2026-11-24T00:00:00Z",
+          "PublishedUtc": "2026-11-24T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "نشست معرفی راهکارهای هوشمند کسب‌وکار"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "event-main-01",
+            "Culture": "fa-IR"
+          },
+          "Event": {
+            "Summary": {
+              "Text": "نشستی برای آشنایی با راهکارهای هوشمند و پاسخ به پرسش‌های مدیران کسب‌وکار."
+            },
+            "Description": {
+              "Text": "در این نشست، قابلیت‌ها و تجربه‌های اجرایی معرفی می‌شود و فرصتی برای گفت‌وگو با کارشناسان فراهم خواهد بود."
+            },
+            "StartDateTime": {
+              "Text": "2026-12-10T09:00:00+03:30"
+            },
+            "EndDateTime": {
+              "Text": "2026-12-10T12:00:00+03:30"
+            },
+            "Location": {
+              "Text": "تهران، سالن همایش نمونه"
+            },
+            "RegistrationUrl": {
+              "Text": "https://example.com/events/smart-business"
+            },
+            "EventMode": {
+              "Text": "حضوری"
+            },
+            "FeaturedImage": {
+              "Paths": []
+            },
+            "Organizer": {
+              "Text": "واحد توسعه کسب‌وکار"
+            }
+          },
+          "AutoroutePart": {
+            "Path": "fa/events/smart-business-session",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          }
+        },
+        {
+          "ContentItemId": "eventfa000000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Event",
+          "DisplayText": "وبینار تجربه مشتری در فضای دیجیتال",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-24T00:00:00Z",
+          "ModifiedUtc": "2026-11-24T00:00:00Z",
+          "PublishedUtc": "2026-11-24T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "وبینار تجربه مشتری در فضای دیجیتال"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "event-main-02",
+            "Culture": "fa-IR"
+          },
+          "Event": {
+            "Summary": {
+              "Text": "وبینار آموزشی درباره طراحی تجربه مشتری و بهبود تعامل در کانال‌های دیجیتال."
+            },
+            "Description": {
+              "Text": "در این وبینار شاخص‌های کلیدی تجربه مشتری، روش‌های جمع‌آوری بازخورد و راهکارهای بهبود تعامل بررسی می‌شود."
+            },
+            "StartDateTime": {
+              "Text": "2026-12-18T16:00:00+03:30"
+            },
+            "EndDateTime": {
+              "Text": "2026-12-18T17:30:00+03:30"
+            },
+            "Location": {
+              "Text": "آنلاین"
+            },
+            "RegistrationUrl": {
+              "Text": "https://example.com/events/customer-experience"
+            },
+            "EventMode": {
+              "Text": "آنلاین"
+            },
+            "FeaturedImage": {
+              "Paths": []
+            },
+            "Organizer": {
+              "Text": "آکادمی آموزش"
+            }
+          },
+          "AutoroutePart": {
+            "Path": "fa/events/digital-customer-experience-webinar",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
           }
         }
       ]
