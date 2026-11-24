@@ -162,3 +162,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Owner verifies section reveal directions/staggering and counter behavior with populated Orchard content, including scrolling back and forth.
 - [ ] Run TypeScript and Next.js production build; no build/browser verification is claimed.
 - Implementation is frontend-only; APIs, OrchardCore content structure, data contracts, culture resolution, and business logic remain unchanged.
+
+
+## P3-014 — Unified public shell, homepage hero/sticky header, and dark theme — In Progress
+- [x] Consolidate homepage, catalog, orders, profile, login, registration, and change-password into the shared CMS-driven public header/footer shell.
+- [x] Keep management structurally separate; expose the persistent theme selector in its own topbar.
+- [x] Use one sticky header-stack behavior across public pages: top strip scrolls out naturally; main navigation pins to the viewport top; compact presentation begins at 50px.
+- [x] Overlay the homepage header stack on the hero without consuming hero flow height; set the hero and loading placeholder to full small-viewport height.
+- [x] Add persistent seventh dark theme with light/readable foregrounds, muted text, form controls, placeholders, tables, cards, footer, modals, and admin editor surfaces.
+- [x] Preserve Orchard-driven navigation/footer/content, server-owned culture selection, routes, APIs, auth, and order contracts.
+- [ ] Run frontend TypeScript check and Next.js production build.
+- [ ] Owner verifies shared header/footer on every public route, admin shell separation, full-screen hero, sticky behavior, dark/light contrast, theme persistence, and RTL/LTR/mobile layouts.
+- Implementation is source-reviewed only; no build/browser/contrast audit is claimed.
