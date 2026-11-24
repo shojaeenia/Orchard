@@ -231,3 +231,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 - Follow-up source refinement keeps the sticky header stack's flow height fixed while the menu changes its compact visual treatment, avoiding a reserved-space collapse/gap below the menu. Homepage shell labels are supplied from the already-resolved UI resources so moving the header/footer does not replace culture-specific account, order, contact, or footer labels with hard-coded Persian fallbacks.
 - Added final dark-theme contrast refinements for the admin content manager's schema cards, nested editors, media picker, tables, empty states, and management topbar controls. The public CTA button foreground is also darkened against its light accent surface.
+
+- Also wrapped the catalog and order route-level loading fallbacks in SiteChrome, so the shared public header/footer remain visible during route transitions instead of briefly switching to a shell-less skeleton.
