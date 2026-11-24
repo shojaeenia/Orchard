@@ -148,7 +148,7 @@ export default function SiteChrome({
           <div>
             <h4>{read("CustomerAccessLabel", "دسترسی مشتریان")}</h4>
             <a href="/login/">{read("LoginLabel", content?.loginLabel || "ورود")}</a>
-            <a href="/orders/">{content?.ordersLabel || "سفارش‌ها"}</a>
+            <a href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
             <a href="/profile/">{read("OrderHistoryLabel", content?.profileTitle || "پروفایل")}</a>
             <a href="/management/">{read("FooterManagementLabel", "مدیریت")}</a>
           </div>
