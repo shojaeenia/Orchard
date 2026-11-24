@@ -102,3 +102,27 @@
 - [ ] Verify localStorage access failures do not crash either page or erase previously stored data; cross-route cart persistence requires browser storage to be available.
 
 > P3-009 implementation is source-reviewed only. Build/typecheck, browser navigation, persistence, and real order submission checks remain pending until executed by the owner or CI with evidence.
+
+
+## P3-010 — Content Item editor, theme palettes, and header polish
+
+### Orchard Content Item editing
+- [ ] In management → Content Items, choose several existing Content Types and click Edit on an existing record.
+- [ ] Verify Display Text, Published state, and every supported field value populate from the selected record (including fields nested in OrchardCore Content / ContentItem response envelopes).
+- [ ] Verify MediaField paths/texts, ContentPickerField IDs, LinkField URL/text, booleans, numbers, dates, HTML, and Markdown retain their saved values.
+- [ ] Change one field, save, reopen the same record, and confirm the updated value is shown; do not test against production data without a backup/approval.
+
+### Site color themes
+- [ ] Select each of the six palettes: teal-green, blue (#263f49 family), modern orange, modern red, burgundy/crimson, and indigo.
+- [ ] Verify primary buttons, navigation active state, links, cards, CTA, forms, and management accents use the selected palette with readable contrast.
+- [ ] Refresh and navigate between homepage, catalog, account, and management routes; verify the chosen theme persists.
+- [ ] Verify the default teal palette remains active when no valid saved theme exists or localStorage is unavailable.
+
+### Homepage arrows and top strip
+- [ ] Verify the chevrons-down control appears only beneath the first Orchard-provided section and navigates to the second section.
+- [ ] Verify the top strip contains the culture selector and current culture flag; changing culture still uses OrchardCore RedirectToLocalizedContent.
+- [ ] Scroll through the height of the top strip and verify the strip disappears while the menu transitions to the top without an extra scroll interval/delay.
+- [ ] Verify theme and culture controls remain usable at 360px, 768px, 1024px, and desktop widths, in RTL and LTR.
+- [ ] Verify the mobile top strip prioritizes theme and language controls without horizontal overflow.
+
+> P3-010 implementation is source-reviewed only. Owner must run TypeScript/build, existing Content Item edit/save round-trip, responsive browser checks, and culture/theme persistence tests.
