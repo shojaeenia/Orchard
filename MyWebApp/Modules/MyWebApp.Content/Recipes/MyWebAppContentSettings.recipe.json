@@ -4,7 +4,7 @@
   "description": "تعریف Featureها، فرهنگ پیش‌فرض، نقش عمومی و تمام Content Typeها و Fieldهای موردنیاز سایت؛ بدون داده نمونه.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -745,39 +745,6 @@
           ]
         },
         {
-          "Name": "ContactMessage",
-          "DisplayName": "پیام دریافتی فرم تماس",
-          "Settings": {
-            "ContentTypeSettings": {
-              "Creatable": true,
-              "Listable": true,
-              "Draftable": true,
-              "Versionable": true,
-              "Securable": true
-            }
-          },
-          "ContentTypePartDefinitionRecords": [
-            {
-              "Name": "ContactMessage",
-              "PartName": "ContactMessage",
-              "Settings": {
-                "ContentTypePartSettings": {
-                  "Position": "0"
-                }
-              }
-            },
-            {
-              "Name": "TitlePart",
-              "PartName": "TitlePart",
-              "Settings": {
-                "ContentTypePartSettings": {
-                  "Position": "1"
-                }
-              }
-            }
-          ]
-        },
-        {
           "Name": "ServicesSection",
           "DisplayName": "بخش خدمات",
           "Settings": {
@@ -982,6 +949,118 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "NewsArticle",
+          "DisplayName": "خبر",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "NewsArticle",
+              "PartName": "NewsArticle",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Event",
+          "DisplayName": "رویداد",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Event",
+              "PartName": "Event",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "AutoroutePart",
+              "PartName": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
@@ -2426,89 +2505,6 @@
           ]
         },
         {
-          "Name": "ContactMessage",
-          "Settings": {},
-          "ContentPartFieldDefinitionRecords": [
-            {
-              "Name": "Name",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "نام",
-                  "Position": "0"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Email",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ایمیل",
-                  "Position": "1"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Phone",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تلفن",
-                  "Position": "2"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Subject",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "موضوع",
-                  "Position": "3"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Message",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "متن پیام",
-                  "Position": "4"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "SubmittedUtc",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "زمان ثبت",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "AdminStatus",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "وضعیت بررسی",
-                  "Position": "6"
-                },
-                "TextFieldSettings": {}
-              }
-            }
-          ]
-        },
-        {
           "Name": "ServicesSection",
           "Settings": {},
           "ContentPartFieldDefinitionRecords": [
@@ -2767,6 +2763,197 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "توضیحات",
                   "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "NewsArticle",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Summary",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "خلاصه خبر",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Body",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کامل خبر",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Author",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نویسنده",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "PublishDate",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تاریخ انتشار (ISO 8601)",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FeaturedImage",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر شاخص",
+                  "Position": "4"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Tags",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "برچسب‌ها",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Event",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Summary",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "خلاصه رویداد",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شرح رویداد",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "StartDateTime",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "زمان شروع (ISO 8601)",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "EndDateTime",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "زمان پایان (ISO 8601)",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Location",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "محل برگزاری",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "RegistrationUrl",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پیوند ثبت‌نام",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "EventMode",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع برگزاری: حضوری/آنلاین",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FeaturedImage",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر رویداد",
+                  "Position": "7"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Organizer",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "برگزارکننده",
+                  "Position": "8"
                 },
                 "TextFieldSettings": {}
               }
