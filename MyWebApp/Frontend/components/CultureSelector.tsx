@@ -84,5 +84,11 @@ export default function CultureSelector({
     );
   }
 
-  return selector;
+  const selectedOption = cultureOptions[cultureTag];
+  return (
+    <div className="header-culture-selector">
+      <span className="culture-flag" aria-hidden="true">{selectedOption?.flagEmoji || "🌐"}</span>
+      {selector}
+    </div>
+  );
 }
