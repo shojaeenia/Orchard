@@ -18,7 +18,7 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 - Confirm every Content Picker reference resolves to an existing Content Item of the intended type.
 - Confirm all 33 Persian editorial items use `LocalizationPart.Culture=fa-IR`; verify two published news articles and two published events with localized routes and ISO 8601 date fields; Resource items cover all three supported cultures.
 - Confirm `SiteResource` has 219 unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
-- Confirm ContactMessage has no seeded item; it is created only by runtime submission.
+- Contact submissions are stored in SQL Server table `dbo.ContactMessages`, not Orchard Content Items. Apply the operational EF migration before testing `POST /api/site/contact`. The endpoint requires `CaptchaToken` and `CaptchaAnswer` from `GET /api/captcha`; new messages are visible through the admin contact-message API. Legacy Orchard `ContactMessage` items remain hidden from public GraphQL and are retained in the admin API for backward visibility.
 
 ## Recipe format and SiteResource definition contract
 - The JSON supplied from Orchard's Content Definitions export uses the wrapper names `ContentTypeDefinitionRecords` and `ContentPartDefinitionRecords`. Inside an Orchard Recipe, the same records are represented by the supported `ContentDefinition` step arrays `ContentTypes` and `ContentParts`; do not paste the export wrapper object as a Recipe step.
