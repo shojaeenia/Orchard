@@ -194,3 +194,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Replaced additional fixed teal declarations across homepage, account/auth, catalog, and management surfaces with theme variables. Updated CTA/admin/parallax/hero-video/loading gradients to use the active palette and move toward its lighter accent.
 - ThemeProvider now initializes the default palette even when localStorage is unavailable, then applies a valid persisted palette.
 - Updated the tracker and owner regression scenarios. Source inspection only; no TypeScript check, Next.js build, browser theme-switch test, or route-by-route visual verification was executed.
+
+
+## P3-013 — 50px sticky-header transition, complete theme tokens, and Squadfree-style scroll reveals — Started — 2026-11-24
+- Owner requests the top strip to hide and the main navigation to pin to the viewport top with a smooth transition at exactly 50px scroll; also reports remaining fixed colors including `--home-ink`, and wants section-entry motion comparable to Squadfree (alternating image/text reveals, staggered cards, and count-up statistics).
+- Before edits, reviewed the current Phase 3 Work Log, tracker, homepage, global stylesheet, theme provider, and owner test scenarios. The current header uses a top-strip-height threshold (~38px) and compact class, so it does not meet the requested 50px trigger. The stylesheet still contains legacy hard-coded homepage neutrals/accent colors and needs a full token audit; the named `--home-ink` requires explicit definition and use rather than an isolated fixed value.
+- Implementation scope: frontend-only header scroll state/transition, CSS semantic theme tokens across all six palettes, IntersectionObserver-driven section reveal/stagger/count-up presentation, and reduced-motion/RTL/LTR handling. Preserve Orchard-driven section order/content, existing API calls, routes, data contracts, server-owned culture, and business logic.
+- No backend, API, OrchardCore schema, content model, localization resolution, authentication, or persistence changes are authorized or planned. Source review only unless a runnable browser/build environment is available.
