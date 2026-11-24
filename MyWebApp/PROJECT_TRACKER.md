@@ -174,3 +174,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Run frontend TypeScript check and Next.js production build.
 - [ ] Owner verifies shared header/footer on every public route, admin shell separation, full-screen hero, sticky behavior, dark/light contrast, theme persistence, and RTL/LTR/mobile layouts.
 - Implementation is source-reviewed only; no build/browser/contrast audit is claimed.
+
+- [x] Source audit: public routes and catalog/order loading fallbacks use the shared shell; management remains structurally separate.
+- [x] Source audit: homepage passes server-resolved culture data and culture-specific UI labels to the shared shell; no new culture list or mapping was introduced.
+- [ ] Build and browser verification remain pending.
