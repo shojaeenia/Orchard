@@ -128,7 +128,7 @@ export default function HomePage() {
   useEffect(() => {
     const onScroll = () => {
       const stripHeight = document.querySelector(".top-strip")?.getBoundingClientRect().height || 38;
-      setScrolled(window.scrollY >= stripHeight - 1);
+      setScrolled(window.scrollY >= 50);
       const ids = (payload?.sections || [])
         .map(section => sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "")
         .filter(Boolean);
@@ -146,6 +146,41 @@ export default function HomePage() {
       window.removeEventListener("resize", onScroll);
     };
   }, [payload?.sections]);
+
+  useEffect(() => {
+    if (!payload || typeof IntersectionObserver === "undefined") return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const counters = new WeakSet<Element>();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const shell = entry.target as HTMLElement;
+        shell.classList.add("is-visible");
+        shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
+          if (counters.has(element)) return;
+          counters.add(element);
+          const target = Number(element.dataset.counter);
+          if (!Number.isFinite(target)) return;
+          if (reducedMotion) { element.textContent = Math.round(target).toLocaleString(); return; }
+          const duration = 1400;
+          const started = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min(1, (now - started) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            element.textContent = Math.round(target * eased).toLocaleString();
+            if (progress < 1) window.requestAnimationFrame(tick);
+          };
+          window.requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+    const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-section-shell"));
+    shells.forEach((shell, index) => {
+      if (index === 0) shell.classList.add("is-visible");
+      else observer.observe(shell);
+    });
+    return () => observer.disconnect();
+  }, [payload]);
 
   useEffect(() => {
     if (slides.length < 2) return;
@@ -224,7 +259,7 @@ export default function HomePage() {
     }
     if (section.contentType === "AboutSection") {
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
-        <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong>{field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
+        <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong data-counter={field(f.ExperienceYears)}>{Number(field(f.ExperienceYears)) ? "0" : field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
         <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><p>{field(f.Body)}</p>
           <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>
           <a className="text-link" href="#contact">{read("More")} <span>←</span></a></div>
@@ -288,7 +323,7 @@ export default function HomePage() {
   const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(x => x[1]);
   const logoUrl = media(site.Logo);
 
-  return <main dir={rtl ? "rtl" : "ltr"} data-theme={theme} className={(rtl ? "site rtl" : "site ltr") + (!payload ? " home-loading" : "")} aria-busy={!payload}>
+  return <main dir={rtl ? "rtl" : "ltr"} data-theme={theme} className={(rtl ? "site rtl" : "site ltr") + (!payload ? " home-loading" : "") + (scrolled ? " is-scrolled" : "")} aria-busy={!payload}>
     <div className="top-strip"><div className="container strip-inner">{payload ? <><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span><div className="strip-controls">{payload && <><label className="theme-selector"><span>رنگ</span><select aria-label="انتخاب تم رنگی" value={theme} onChange={event => changeTheme(event.target.value)}><option value="teal">سبز فیروزه‌ای</option><option value="blue">آبی نفتی</option><option value="orange">نارنجی مدرن</option><option value="red">قرمز مدرن</option><option value="burgundy">عنابی و زرشکی</option><option value="indigo">بنفش نیلی</option></select></label><CultureSelector cultureTag={culture} supportedCultures={supportedCultures} label={uiResources.authLanguageLabel || "زبان"} /></>}</div></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/></>}</div></div>
     <header className={scrolled ? "main-header compact" : "main-header"}><div className="container nav-inner">
       <a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{payload ? read("BrandName") : <span className="skeleton skeleton-line skeleton-medium"/>}</span></a>
