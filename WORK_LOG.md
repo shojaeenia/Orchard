@@ -233,3 +233,6 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added final dark-theme contrast refinements for the admin content manager's schema cards, nested editors, media picker, tables, empty states, and management topbar controls. The public CTA button foreground is also darkened against its light accent surface.
 
 - Also wrapped the catalog and order route-level loading fallbacks in SiteChrome, so the shared public header/footer remain visible during route transitions instead of briefly switching to a shell-less skeleton.
+
+- Final source audit also confirmed the homepage no longer renders its own duplicate header/footer, all intended public pages and catalog/order loading fallbacks use SiteChrome, and management remains outside it. The homepage passes its resolved UI resource labels into the shell, including localized account/order/footer labels and navigation accessibility names.
+- Static CSS structure check: opening/closing brace depth is balanced (0). This is not a substitute for TypeScript/Next compilation or browser layout/contrast validation.
