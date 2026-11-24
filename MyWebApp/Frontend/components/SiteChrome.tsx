@@ -18,6 +18,7 @@ type Props = {
   homeOverlay?: boolean;
   topControls?: ReactNode;
   direction?: string;
+  uiLabels?: Record<string, string>;
   className?: string;
 };
 
@@ -29,6 +30,7 @@ export default function SiteChrome({
   homeOverlay = false,
   topControls,
   direction,
+  uiLabels,
   className = ""
 }: Props) {
   const [home, setHome] = useState<HomePayload | null>(homePayload ?? null);
@@ -69,7 +71,10 @@ export default function SiteChrome({
   }, []);
 
   const site = home?.site?.fields || {};
-  const read = (name: string, fallback = "") => value(site[name]) || fallback;
+  const read = (name: string, fallback = "") => {
+    const key = name.charAt(0).toLowerCase() + name.slice(1);
+    return uiLabels?.[key] || value(site[name]) || fallback;
+  };
   const navigation = (home?.site?.headerMenu || []).map((item, index) => ({
     id: item.id || String(index),
     label: value(item.fields?.Label),
@@ -84,7 +89,7 @@ export default function SiteChrome({
   const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(item => item[1]);
   const logo = media(site.Logo);
   const accountUrl = account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/";
-  const accountLabel = account === "admin" ? "مدیریت" : account === "customer" ? (content?.profileTitle || "حساب کاربری") : (content?.loginLabel || "ورود");
+  const accountLabel = account === "admin" ? read("AdminLabel", "مدیریت") : account === "customer" ? read("AccountLabel", content?.profileTitle || "حساب کاربری") : read("LoginLabel", content?.loginLabel || "ورود");
   const navClass = (url: string) => activeSection && url.startsWith("#") && url.slice(1) === activeSection ? "nav-active" : "";
 
   return (
@@ -113,9 +118,9 @@ export default function SiteChrome({
               {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>)}
             </nav>
             <div className="nav-actions">
-              {account === "customer" && <a className="profile-password-link" href="/change-password/">{content?.profileChangePassword || "تغییر رمز"}</a>}
+              {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
-              <a className="orders-link" href="/orders/">{content?.ordersLabel || "سفارش‌ها"}</a>
+              <a className="orders-link" href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
               <button type="button" className="menu-toggle" aria-label="باز و بسته کردن منو" aria-expanded={mobileMenu} onClick={() => setMobileMenu(value => !value)}>☰</button>
             </div>
           </div>
@@ -142,9 +147,9 @@ export default function SiteChrome({
           </div>
           <div>
             <h4>{read("CustomerAccessLabel", "دسترسی مشتریان")}</h4>
-            <a href="/login/">{content?.loginLabel || "ورود"}</a>
+            <a href="/login/">{read("LoginLabel", content?.loginLabel || "ورود")}</a>
             <a href="/orders/">{content?.ordersLabel || "سفارش‌ها"}</a>
-            <a href="/profile/">{content?.profileTitle || "پروفایل"}</a>
+            <a href="/profile/">{read("OrderHistoryLabel", content?.profileTitle || "پروفایل")}</a>
             <a href="/management/">{read("FooterManagementLabel", "مدیریت")}</a>
           </div>
         </div>
