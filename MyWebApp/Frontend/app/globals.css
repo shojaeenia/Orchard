@@ -1702,3 +1702,14 @@ body { transition:background-color .25s ease,color .25s ease; }
   background:transparent;
   border-color:var(--line);
 }
+
+/* Keep the sticky stack's flow height fixed while the visible menu compacts. */
+.site-header-stack {
+  height:calc(var(--top-strip-height) + var(--main-header-height));
+}
+.site-header-stack > .main-header {
+  position:absolute;
+  top:var(--top-strip-height);
+  inset-inline:0;
+  width:100%;
+}
