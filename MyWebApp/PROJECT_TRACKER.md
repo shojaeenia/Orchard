@@ -178,3 +178,6 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Source audit: public routes and catalog/order loading fallbacks use the shared shell; management remains structurally separate.
 - [x] Source audit: homepage passes server-resolved culture data and culture-specific UI labels to the shared shell; no new culture list or mapping was introduced.
 - [ ] Build and browser verification remain pending.
+
+- [x] Fixed reported missing SiteChrome import in change-password page and source-verified the import.
+- [ ] Owner reruns `npm run typecheck` and `npm run build`; subsequent compiler errors, if any, remain pending.
