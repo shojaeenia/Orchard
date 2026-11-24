@@ -13,7 +13,7 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 3. Confirm HomeRoute points to the seeded fa-IR HomePage.
 
 ## Content and reference checks
-- Confirm all 22 Content Types exist, including `SiteResource`, `NewsArticle`, and `Event`; new tenant definitions no longer include `ContactMessage`.
+- Confirm all 22 Content Types exist, including `SiteResource`, `NewsArticle`, and `Event`. A fresh tenant no longer defines `ContactMessage`; an upgraded tenant may retain its old definition, but new submissions must not create items of that type.
 - Confirm the three HeroSlide items and all nine ordered HomePage.Sections references.
 - Confirm every Content Picker reference resolves to an existing Content Item of the intended type.
 - Confirm all 33 Persian editorial items use `LocalizationPart.Culture=fa-IR`; verify two published news articles and two published events with localized routes and ISO 8601 date fields; Resource items cover all three supported cultures.
