@@ -947,3 +947,60 @@ html { scroll-padding-top: 0 !important; }
 :where(button,a) { -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 14%, transparent); }
 .home-next-section { border-color: color-mix(in srgb, var(--primary) 22%, white); }
 .home-next-section:focus-visible { outline-color: var(--accent); }
+
+
+/* P3-012 — align hero/media overlays, loading, catalog, and account gradients */
+:root {
+  --surface-alt: #f1f7f4;
+  --hero-bg: #123b36;
+  --hero-highlight: #7ee0d0;
+  --hero-text: #e1f3ef;
+  --hero-overlay-start: rgba(9,35,31,.76);
+  --hero-overlay-end: rgba(8,75,63,.48);
+  --footer-bg: #12332f;
+  --footer-muted: #b7d0c9;
+}
+.site .hero { background-color: var(--hero-bg); }
+.site .hero::after,
+.site .hero-slide:has(.hero-video)::after {
+  background: linear-gradient(115deg, var(--hero-overlay-start), var(--hero-overlay-end));
+}
+.home-loading .home-skeleton-hero {
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+}
+.products-page,
+.account-page {
+  background: linear-gradient(180deg, var(--primary-soft), var(--surface, #fff) 420px);
+}
+.products-page .catalog-title,
+.products-page .product-card h3,
+.products-page .product-modal h2,
+.products-page .product-modal h3,
+.products-page .product-modal summary,
+.account-heading h1,
+.account-panel > h2,
+.account-panel .panel-heading h2 {
+  color: var(--ink);
+}
+.products-page .catalog-intro,
+.products-page .product-card p,
+.products-page .product-modal > p,
+.products-page .product-modal details p,
+.account-heading p {
+  color: var(--muted);
+}
+.products-page .catalog-tools,
+.products-page .product-card,
+.products-page .product-modal,
+.account-panel,
+.auth-card { border-color: var(--line); }
+.products-page .product-card,
+.products-page .product-modal,
+.account-panel,
+.auth-card { background-color: var(--surface, #fff); }
+.products-page .product-card .catalog-image { background: var(--primary-soft); }
+.products-page .product-modal details,
+.products-page .spec-list > div { border-color: var(--line); background: var(--surface-alt); }
+.products-page .product-modal .modal-close { border-color: var(--line); background: var(--primary-soft); color: var(--primary); }
+.products-page .empty-state { border-color: color-mix(in srgb, var(--primary) 30%, white); background: var(--surface-alt); color: var(--muted); }
+.account-page .main-header { border-bottom-color: var(--line); }
