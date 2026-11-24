@@ -206,6 +206,95 @@ public static class SiteContentEndpoints
             });
         }).AllowAnonymous();
 
+        endpoints.MapGet("/api/site/news-events", async (
+            HttpContext context,
+            [FromServices] YesSql.ISession session,
+            IOptions<RequestLocalizationOptions> localizationOptions) =>
+        {
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
+                ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
+            var editorial = published.Where(x => x.ContentType is "NewsArticle" or "Event");
+            var localized = editorial
+                .GroupBy(item =>
+                {
+                    var set = nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+                    return string.IsNullOrWhiteSpace(set) ? item.ContentItemId : set;
+                }, StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.FirstOrDefault(item =>
+                        string.Equals(ReadCulture(nodes[item.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(item =>
+                        string.Equals(ReadCulture(nodes[item.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(item => item is not null).Cast<ContentItem>().ToArray();
+
+            JsonObject? Part(ContentItem item) => nodes[item.ContentItemId][item.ContentType] as JsonObject;
+            string Text(JsonObject? part, string name) => ReadText(part, name);
+            string? Image(JsonObject? part)
+            {
+                var path = (part?["FeaturedImage"]?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+                if (string.IsNullOrWhiteSpace(path)) return null;
+                return path.StartsWith("/", StringComparison.Ordinal) ? path : "/media/" + path.TrimStart('/');
+            }
+            DateTimeOffset SortDate(ContentItem item, string field)
+            {
+                var raw = Text(Part(item), field);
+                return DateTimeOffset.TryParse(raw, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var parsed)
+                    ? parsed : DateTimeOffset.MinValue;
+            }
+            object News(ContentItem item)
+            {
+                var part = Part(item);
+                var node = nodes[item.ContentItemId];
+                return new
+                {
+                    id = item.ContentItemId,
+                    title = item.DisplayText,
+                    slug = node["AutoroutePart"]?["Path"]?.GetValue<string>(),
+                    culture = ReadCulture(node),
+                    summary = Text(part, "Summary"),
+                    body = Text(part, "Body"),
+                    author = Text(part, "Author"),
+                    publishDate = Text(part, "PublishDate"),
+                    tags = Text(part, "Tags"),
+                    featuredImageUrl = Image(part)
+                };
+            }
+            object EventItem(ContentItem item)
+            {
+                var part = Part(item);
+                var node = nodes[item.ContentItemId];
+                return new
+                {
+                    id = item.ContentItemId,
+                    title = item.DisplayText,
+                    slug = node["AutoroutePart"]?["Path"]?.GetValue<string>(),
+                    culture = ReadCulture(node),
+                    summary = Text(part, "Summary"),
+                    description = Text(part, "Description"),
+                    startDateTime = Text(part, "StartDateTime"),
+                    endDateTime = Text(part, "EndDateTime"),
+                    location = Text(part, "Location"),
+                    registrationUrl = Text(part, "RegistrationUrl"),
+                    eventMode = Text(part, "EventMode"),
+                    organizer = Text(part, "Organizer"),
+                    featuredImageUrl = Image(part)
+                };
+            }
+
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new
+            {
+                culture,
+                defaultCulture,
+                news = localized.Where(x => x.ContentType == "NewsArticle")
+                    .OrderByDescending(x => SortDate(x, "PublishDate")).Select(News).ToArray(),
+                events = localized.Where(x => x.ContentType == "Event")
+                    .OrderBy(x => SortDate(x, "StartDateTime")).Select(EventItem).ToArray()
+            });
+        }).AllowAnonymous();
+
         endpoints.MapPost("/api/site/contact", async (
             [FromBody] ContactMessageRequest request,
             HttpContext context,
