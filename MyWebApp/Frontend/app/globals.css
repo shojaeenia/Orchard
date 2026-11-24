@@ -199,11 +199,7 @@ body { color: var(--ink); background: #fff; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.btn-primary, .login-link, .brand-mark, .experience-card,
-.back-top, .section-rail button.active {
-  --primary: #087f70;
-  --primary-dark: #066657;
-}
+/* Theme colors are inherited from :root[data-theme]; do not shadow them on controls. */
 .eyebrow, .text-link, .strip-social, .language { color: var(--primary); }
 .btn-primary { background: var(--primary); box-shadow: 0 10px 25px rgba(8,127,112,.2); }
 .btn-primary:hover { background: var(--primary-dark); }
@@ -848,3 +844,106 @@ html { scroll-padding-top: 0 !important; }
 .site .footer-bottom a { color: var(--hero-highlight); }
 .site .section-rail button { border-color: color-mix(in srgb, var(--muted) 55%, white); }
 .site .section-rail button.active { background: var(--primary); border-color: var(--primary); }
+
+
+/* P3-012 — ensure every theme-aware surface inherits the selected palette */
+.site .text-link,
+.auth-links a,
+.stat-card strong { color: var(--primary); }
+.site .cta-band,
+.cta-band { background: linear-gradient(110deg, var(--primary), var(--accent)); }
+.site .experience-card { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+.admin-sidebar {
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--accent) 42%, var(--primary)));
+}
+.site .parallax-shade {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--hero-bg) 76%, transparent),
+    color-mix(in srgb, var(--primary) 48%, transparent));
+}
+.site .footer { background: var(--footer-bg); }
+.site .footer a:hover { color: var(--hero-highlight); }
+.site .about-icon,
+.site .feature-list span,
+.site .product-icon,
+.site .contact-detail > span,
+.stat-top span,
+.quick-links button span {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.site .about-icon { border-color: color-mix(in srgb, var(--primary) 18%, white); }
+.site .feature-list > div { border-color: var(--line); }
+.site .text-link { color: var(--primary); }
+.site .contact-form { border-color: var(--line); }
+.site .contact-form input,
+.site .contact-form textarea,
+.account-panel .admin-field input,
+.account-panel .admin-field select,
+.account-panel .admin-field textarea,
+.account-panel .feedback-form input,
+.account-panel .feedback-form select,
+.account-panel .feedback-form textarea,
+.auth-card input:not([type=checkbox]) {
+  border-color: var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.account-heading h1,
+.account-panel > h2,
+.account-panel .panel-heading h2,
+.order-history-card > div:first-child,
+.auth-card h1,
+.auth-card form > label:not(.check-field),
+.admin-panel .panel-heading h3,
+.admin-breadcrumb b {
+  color: var(--ink);
+}
+.account-heading p,
+.account-panel .panel-heading p,
+.order-history-card p,
+.feedback-item p,
+.order-history-card small,
+.auth-card > p,
+.auth-card .check-field,
+.admin-breadcrumb,
+.stat-card p,
+.admin-panel .panel-heading p {
+  color: var(--muted);
+}
+.account-panel,
+.order-history-card,
+.feedback-item,
+.customer-survey-card,
+.auth-card,
+.admin-panel,
+.stat-card {
+  border-color: var(--line);
+}
+.account-panel,
+.order-history-card,
+.feedback-item,
+.customer-survey-card,
+.admin-panel,
+.stat-card,
+.auth-card { background-color: var(--surface, #fff); }
+.auth-page {
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 38%),
+    radial-gradient(ellipse at 88% 90%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 34%),
+    var(--surface-alt);
+}
+.admin-shell { background: var(--surface-alt); color: var(--ink); }
+.admin-sidebar nav button.current {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: #fff;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.admin-sidebar nav button:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+:where(button,a) { -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 14%, transparent); }
+.home-next-section { border-color: color-mix(in srgb, var(--primary) 22%, white); }
+.home-next-section:focus-visible { outline-color: var(--accent); }
