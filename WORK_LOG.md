@@ -236,3 +236,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 - Final source audit also confirmed the homepage no longer renders its own duplicate header/footer, all intended public pages and catalog/order loading fallbacks use SiteChrome, and management remains outside it. The homepage passes its resolved UI resource labels into the shell, including localized account/order/footer labels and navigation accessibility names.
 - Static CSS structure check: opening/closing brace depth is balanced (0). This is not a substitute for TypeScript/Next compilation or browser layout/contrast validation.
+
+
+### P3-014 build-fix follow-up — 2026-11-24
+- Owner reported Next.js TypeScript failure: `Cannot find name 'SiteChrome'` in `app/change-password/page.tsx` (line 8). Source inspection confirms the page renders the shared shell but is missing its component import; login, register, and profile already import it.
+- Fix scope: add the missing relative import only, then audit every SiteChrome JSX usage for a corresponding import. No runtime/API/auth behavior changes.
