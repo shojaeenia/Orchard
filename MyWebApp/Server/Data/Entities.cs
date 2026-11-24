@@ -71,6 +71,22 @@ public sealed class CustomerFeedback
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
 }
 
+public enum ContactMessageStatus { Unread = 0, Read = 1, Archived = 2 }
+
+public sealed class ContactMessage
+{
+    public long Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string? Phone { get; set; }
+    public string? Subject { get; set; }
+    public string Message { get; set; } = "";
+    public string Culture { get; set; } = "fa-IR";
+    public ContactMessageStatus Status { get; set; } = ContactMessageStatus.Unread;
+    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+}
+
 public sealed class CustomerSurvey
 {
     public long Id { get; set; }
