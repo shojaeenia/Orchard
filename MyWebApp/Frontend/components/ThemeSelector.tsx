@@ -16,7 +16,13 @@ export default function ThemeSelector() {
   const [theme, setTheme] = useState("teal");
 
   useEffect(() => {
-    const current = document.documentElement.dataset.theme || "teal";
+    let current = document.documentElement.dataset.theme || "teal";
+    try {
+      const saved = window.localStorage.getItem("mywebapp.site-theme");
+      if (saved && themes.some(([key]) => key === saved)) current = saved;
+    } catch {
+      // ThemeProvider's default remains available when storage is disabled.
+    }
     setTheme(themes.some(([key]) => key === current) ? current : "teal");
   }, []);
 
