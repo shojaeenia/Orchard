@@ -1,6 +1,8 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import CultureSelector from "../components/CultureSelector";
+import SiteChrome from "../components/SiteChrome";
+import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 
 type CmsItem = { id: string; contentType?: string; displayText?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
@@ -22,23 +24,16 @@ export default function HomePage() {
   const [culture, setCulture] = useState("");
   const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
   const [supportedCultures, setSupportedCultures] = useState<string[]>([]);
-  const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
-  const [mobileMenu, setMobileMenu] = useState(false);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [contactBusy, setContactBusy] = useState(false);
   const [contactMessage, setContactMessage] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState("teal");
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
 
   useEffect(() => {
     setOrderCart(readOrderCart());
-    try {
-      const savedTheme = window.localStorage.getItem("mywebapp.site-theme");
-      if (savedTheme && ["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(savedTheme)) { setTheme(savedTheme); document.documentElement.dataset.theme = savedTheme; }
-    } catch { /* Theme selection remains usable when browser storage is unavailable. */ }
   }, []);
 
   useEffect(() => {
@@ -84,9 +79,6 @@ export default function HomePage() {
         console.error("Failed to load culture-resolved homepage content.", error);
       }
     })();
-    fetch("/api/auth/me", { credentials: "include" }).then(r => r.ok ? r.json() : null).then(user => {
-      if (active && user) setAccount((user.roles || []).some((x: string) => ["Administrator", "SiteManager"].includes(x)) ? "admin" : "customer");
-    }).catch(() => {});
     return () => { active = false; };
   }, []);
 
@@ -101,24 +93,11 @@ export default function HomePage() {
   }
 
   const site = payload?.site?.fields || {};
-  function changeTheme(nextTheme: string) {
-    if (!["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(nextTheme)) return;
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    try { window.localStorage.setItem("mywebapp.site-theme", nextTheme); } catch { /* Keep the selected theme for this page session. */ }
-  }
   const read = (name: string, fallback = "") => {
     const key = name.charAt(0).toLowerCase() + name.slice(1);
     return uiResources[key] || field(site[name]) || fallback;
   };
   const rtl = direction === "rtl";
-  const navigation = (payload?.site?.headerMenu || []).map(item => ({
-    label: field(item.fields?.Label), url: field(item.fields?.Url), target: field(item.fields?.Target)
-  })).filter(item => item.label && item.url);
-  const footerItems = (payload?.site?.footerMenu || []).map(item => ({
-    id: item.id, label: field(item.fields?.Label), url: field(item.fields?.Url)
-  })).filter(item => item.label && item.url);
-  const footerLinks = footerItems.length ? footerItems : navigation.map((item, index) => ({ id: String(index), label: item.label, url: item.url }));
   const slides = payload?.sections.find(x => x.contentType === "HeroSection")?.items || [];
   const go = (id: string) => {
     setActiveSection(id);
@@ -127,7 +106,6 @@ export default function HomePage() {
 
   useEffect(() => {
     const onScroll = () => {
-      const stripHeight = document.querySelector(".top-strip")?.getBoundingClientRect().height || 38;
       setScrolled(window.scrollY >= 50);
       const ids = (payload?.sections || [])
         .map(section => sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "")
@@ -321,99 +299,40 @@ export default function HomePage() {
     return <section id={id} className="section" key={section.id}><div className="container"><h2>{field(f.Title) || section.displayText}</h2><p>{field(f.Description) || field(f.Body)}</p></div></section>;
   }
 
-  const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(x => x[1]);
-  const logoUrl = media(site.Logo);
+  const topControls = <>
+    <ThemeSelector />
+    {payload && <CultureSelector cultureTag={culture} supportedCultures={supportedCultures} label={uiResources.authLanguageLabel || "زبان"} />}
+  </>;
 
-  return <main dir={rtl ? "rtl" : "ltr"} data-theme={theme} className={(rtl ? "site rtl" : "site ltr") + (!payload ? " home-loading" : "") + (scrolled ? " is-scrolled" : "")} aria-busy={!payload}>
-    <div className="top-strip"><div className="container strip-inner">{payload ? <><span>✉ {read("Email")}</span><span>☎ {read("Phone")}</span><span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span><div className="strip-controls">{payload && <><label className="theme-selector"><span>رنگ</span><select aria-label="انتخاب تم رنگی" value={theme} onChange={event => changeTheme(event.target.value)}><option value="teal">سبز فیروزه‌ای</option><option value="blue">آبی نفتی</option><option value="orange">نارنجی مدرن</option><option value="red">قرمز مدرن</option><option value="burgundy">عنابی و زرشکی</option><option value="indigo">بنفش نیلی</option></select></label><CultureSelector cultureTag={culture} supportedCultures={supportedCultures} label={uiResources.authLanguageLabel || "زبان"} /></>}</div></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/></>}</div></div>
-    <header className={scrolled ? "main-header compact" : "main-header"}><div className="container nav-inner">
-      <a className="brand" href="#home">{media(site.Logo) ? <img className="brand-logo" src={media(site.Logo)} alt={read("BrandName")}/> : <span className="brand-mark">N</span>}<span>{payload ? read("BrandName") : <span className="skeleton skeleton-line skeleton-medium"/>}</span></a>
-      <nav className={mobileMenu ? "mobile-open" : ""}>{payload ? navigation.map((item, index) => { const id = item.url.startsWith("#") ? item.url.slice(1) : ""; return <a key={item.url + index} className={activeSection === id ? "nav-active" : ""} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>; }) : <><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/><span className="skeleton skeleton-line"/></>}</nav>
-      <div className="nav-actions">
-        {payload ? <><a className="login-link" href={account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/"}>{account === "admin" ? read("AdminLabel") : account === "customer" ? read("AccountLabel") : read("LoginLabel")}</a><a className="orders-link" href="/orders/">{read("OrdersLabel")}</a></> : <><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-line skeleton-short"/></>}<button className="menu-toggle" aria-label={read("MenuLabel")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>☰</button>
-      </div>
-    </div></header>
-    {payload ? payload.sections.map((section, index) => {
-      const next = payload.sections[index + 1];
-      const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
-      const nextLabel = next?.displayText || nextId;
-      return <div className="home-section-shell" key={section.id}>
-        {renderSection(section)}
-        {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
-      </div>;
-    }) : <div className="home-skeleton-content" aria-label="Loading homepage content"><section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section><section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section></div>}
-    <footer className="footer">
-      <div className="container footer-main">
-        <div className="footer-brand">
-          <a className="brand" href="#home">
-            {logoUrl ? (
-              <img className="brand-logo" src={logoUrl} alt={read("BrandName")} />
-            ) : (
-              <span className="brand-mark">N</span>
-            )}
-            <span>
-              {payload ? read("BrandName") : <span className="skeleton skeleton-line skeleton-medium" />}
-            </span>
-          </a>
-          <p>{payload ? read("Tagline") : <span className="skeleton skeleton-line" />}</p>
-          <div className="social-links">
-            {social.map(([label, url]) => (
-              <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>
-            ))}
+  return (
+    <SiteChrome
+      content={null}
+      homePayload={payload}
+      activeSection={activeSection}
+      homeOverlay
+      topControls={topControls}
+      direction={direction}
+      className={(rtl ? "rtl" : "ltr") + (!payload ? " home-loading" : "") + (scrolled ? " is-scrolled" : "")}
+    >
+      <main className="home-content" aria-busy={!payload}>
+        {payload ? payload.sections.map((section, index) => {
+          const next = payload.sections[index + 1];
+          const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
+          const nextLabel = next?.displayText || nextId;
+          return <div className="home-section-shell" key={section.id}>
+            {renderSection(section)}
+            {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
+          </div>;
+        }) : (
+          <div className="home-skeleton-content" aria-label="Loading homepage content">
+            <section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section>
+            <section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section>
+            <section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section>
           </div>
-        </div>
-        <div>
-          <h4>{payload ? read("QuickLinksLabel") : <span className="skeleton skeleton-line skeleton-medium" />}</h4>
-          {payload ? footerLinks.map(item => (
-            <a key={item.id} href={item.url}>{item.label}</a>
-          )) : (
-            <>
-              <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line" />
-            </>
-          )}
-        </div>
-        <div>
-          <h4>{payload ? read("Contact") : <span className="skeleton skeleton-line skeleton-medium" />}</h4>
-          {payload ? (
-            <>
-              <p>{read("Address")}</p>
-              <p>{read("Phone")}</p>
-              <p>{read("Email")}</p>
-            </>
-          ) : (
-            <>
-              <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line skeleton-short" />
-            </>
-          )}
-        </div>
-        <div>
-          <h4>{payload ? read("CustomerAccessLabel") : <span className="skeleton skeleton-line skeleton-medium" />}</h4>
-          {payload ? (
-            <>
-              <a href="/login/">{read("LoginLabel")}</a>
-              <a href="/orders/">{read("OrdersLabel")}</a>
-              <a href="/profile/">{read("OrderHistoryLabel")}</a>
-              <a href="/management/">{read("FooterManagementLabel")}</a>
-            </>
-          ) : (
-            <>
-              <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line" />
-            </>
-          )}
-        </div>
-      </div>
-      <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {read("BrandName")}. {read("FooterText")}</span>
-        <a href="/management/">{read("FooterManagementLabel")}</a>
-      </div>
-    </footer>
-    <aside className="section-rail">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
-    <button className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => go("home")}>↑</button>
-  </main>;
+        )}
+        <aside className="section-rail">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
+        <button className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => go("home")}>↑</button>
+      </main>
+    </SiteChrome>
+  );
 }
