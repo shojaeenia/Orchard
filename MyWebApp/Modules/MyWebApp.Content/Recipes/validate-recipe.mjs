@@ -23,7 +23,7 @@ assert(definitions, "ContentDefinition step is missing");
 const expectedTypes = [
   "HomePage", "SiteConfiguration", "SiteMenuItem", "HeroSection", "HeroSlide", "AboutSection",
   "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection",
-  "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "ContactMessage",
+  "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "NewsArticle", "Event",
   "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection"
 ];
 const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
