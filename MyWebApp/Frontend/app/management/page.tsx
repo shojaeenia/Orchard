@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DynamicContentManager from "./DynamicContentManager";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
+import ThemeSelector from "../../components/ThemeSelector";
 
 type Section = "overview" | "content" | "orders" | "customers" | "feedback" | "surveys" | "messages";
 const sectionDefinitions:{id:Section;resource:keyof SiteContent;fallback:string;icon:string}[]=[
@@ -77,7 +78,7 @@ export default function AdminPage(){
    <a className="sidebar-back" href="/">↩ {!collapsed&&"بازگشت به وب‌سایت"}</a>
   </aside>
   <section className="admin-main">
-   <header className="admin-topbar"><button type="button" className="icon-button" aria-label={collapsed?"گسترش منو":"جمع‌کردن منو"} aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>☰</button><div className="admin-breadcrumb">NewCms / <b>{title}</b></div><div className="admin-top-actions"><button className="subtle-button" onClick={()=>refresh()}>↻ بروزرسانی</button><button className="icon-button" onClick={logout} title="خروج">⇥</button><div className="avatar small">N</div></div></header>
+   <header className="admin-topbar"><button type="button" className="icon-button" aria-label={collapsed?"گسترش منو":"جمع‌کردن منو"} aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>☰</button><div className="admin-breadcrumb">NewCms / <b>{title}</b></div><div className="admin-top-actions"><ThemeSelector/><button className="subtle-button" onClick={()=>refresh()}>↻ بروزرسانی</button><button className="icon-button" onClick={logout} title="خروج">⇥</button><div className="avatar small">N</div></div></header>
    <div className="admin-content">
     {notice&&<div className="admin-alert success" role="status">{notice}</div>}{error&&<div className="admin-alert error" role="alert">{error}</div>}
     {active==="content"&&<DynamicContentManager/>}
