@@ -200,3 +200,10 @@
 > P3-014 is source-reviewed only. Build, browser, route-by-route theme, responsive, accessibility, and contrast-tool checks remain pending.
 
 - [ ] During Next.js route transitions into /products/ and /orders/, verify their loading skeletons retain the same shared public header/footer rather than flashing a separate page shell.
+
+
+### P3-015 — Hero media
+- [ ] Configure a hero slide with MediaType `Video` (capitalized) and an MP4 URL; verify it renders as a full-cover video, not a CSS background.
+- [ ] Verify a video URL with a recognized extension and blank MediaType still uses the video element.
+- [ ] Verify poster appears before playback where supported, video is muted/inline/looping, and image slides continue to use background-image.
+- [ ] Repeat on mobile and desktop; confirm slide overlay/text remain legible and video does not intercept pointer or keyboard interaction.
