@@ -9,6 +9,7 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<OrderStatusHistory> OrderStatusHistory => Set<OrderStatusHistory>();
     public DbSet<CustomerFeedback> CustomerFeedback => Set<CustomerFeedback>();
+    public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
     public DbSet<CustomerSurvey> Surveys => Set<CustomerSurvey>();
     public DbSet<SurveyQuestion> SurveyQuestions => Set<SurveyQuestion>();
     public DbSet<SurveyResponse> SurveyResponses => Set<SurveyResponse>();
@@ -58,6 +59,17 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.HasIndex(x => x.CustomerOrderId);
             b.HasOne(x => x.Customer).WithMany().HasForeignKey(x => x.CustomerProfileId).OnDelete(DeleteBehavior.Restrict);
             b.HasOne(x => x.Order).WithMany().HasForeignKey(x => x.CustomerOrderId).OnDelete(DeleteBehavior.SetNull);
+        });
+        modelBuilder.Entity<ContactMessage>(b =>
+        {
+            b.Property(x => x.Name).HasMaxLength(120).IsRequired();
+            b.Property(x => x.Email).HasMaxLength(254).IsRequired();
+            b.Property(x => x.Phone).HasMaxLength(40);
+            b.Property(x => x.Subject).HasMaxLength(180);
+            b.Property(x => x.Message).HasMaxLength(5000).IsRequired();
+            b.Property(x => x.Culture).HasMaxLength(35).IsRequired();
+            b.Property(x => x.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
+            b.HasIndex(x => new { x.Status, x.CreatedUtc });
         });
         modelBuilder.Entity<CustomerSurvey>(b =>
         {
