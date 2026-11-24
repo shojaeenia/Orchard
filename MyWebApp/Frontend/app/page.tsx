@@ -197,9 +197,11 @@ export default function HomePage() {
         {items.map((item, index) => {
           const x = item.fields || {};
           const image = media(x.Media);
+          const mediaType = field(x.MediaType).trim().toLowerCase();
+          const isVideo = mediaType === "video" || /\\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
           return <div key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "none")}
-            style={field(x.MediaType) !== "video" && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}}>
-            {field(x.MediaType) === "video" && image && <video className="hero-video" autoPlay muted loop playsInline poster={media(x.Poster)}><source src={image}/></video>}
+            style={!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}}>
+            {isVideo && image && <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={media(x.Poster)} aria-hidden="true" tabIndex={-1}><source src={image}/></video>}
           </div>;
         })}
         <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
