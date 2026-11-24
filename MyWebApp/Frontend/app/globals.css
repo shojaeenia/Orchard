@@ -1599,3 +1599,24 @@ body { transition:background-color .25s ease,color .25s ease; }
   border-color:var(--line);
 }
 :root[data-theme="dark"] .admin-content .dynamic-media-choice:hover { background:var(--primary-soft); }
+
+.public-site .profile-password-link {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.public-site .profile-password-link:hover { color:var(--primary); }
+.public-site.home-site .home-skeleton-hero {
+  height:100vh;
+  height:100svh;
+  min-height:100svh !important;
+  display:flex;
+  align-items:center;
+  padding-top:calc(var(--top-strip-height,38px) + var(--main-header-height,82px));
+}
+.public-site.home-site .home-skeleton-hero .container { width:min(1160px,calc(100% - 48px)); }
+@media (max-width:680px) {
+  .public-site .profile-password-link { display:none; }
+  .public-site.home-site .home-skeleton-hero { padding-top:100px; }
+}
