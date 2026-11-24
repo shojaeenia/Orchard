@@ -150,6 +150,7 @@ export default function HomePage() {
   useEffect(() => {
     if (!payload || typeof IntersectionObserver === "undefined") return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add("home-reveal-ready");
     const counters = new WeakSet<Element>();
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -179,7 +180,7 @@ export default function HomePage() {
       if (index === 0) shell.classList.add("is-visible");
       else observer.observe(shell);
     });
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); document.documentElement.classList.remove("home-reveal-ready"); };
   }, [payload]);
 
   useEffect(() => {
