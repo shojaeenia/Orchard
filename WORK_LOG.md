@@ -241,3 +241,6 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P3-014 build-fix follow-up — 2026-11-24
 - Owner reported Next.js TypeScript failure: `Cannot find name 'SiteChrome'` in `app/change-password/page.tsx` (line 8). Source inspection confirms the page renders the shared shell but is missing its component import; login, register, and profile already import it.
 - Fix scope: add the missing relative import only, then audit every SiteChrome JSX usage for a corresponding import. No runtime/API/auth behavior changes.
+
+- Added the missing `import SiteChrome from "../../components/SiteChrome";` to `app/change-password/page.tsx`. Re-fetched the changed file and confirmed the import is present above the component that renders it. Targeted source audit also confirmed the homepage, profile, login, and registration pages import SiteChrome where used.
+- This resolves the reported `Cannot find name 'SiteChrome'` source error. The full Next.js typecheck/build has not been run in this environment; owner rerun is still required to discover any subsequent compiler errors.
