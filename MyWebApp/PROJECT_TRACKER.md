@@ -141,3 +141,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Kept high-contrast white/neutral text and media assets intentional where they serve readability or are content-driven.
 - [ ] Owner verifies all six palettes on homepage (hero with/without image, parallax, product section, top strip) and across catalog/account/management routes.
 - [ ] Run TypeScript and Next.js production build; no runtime/build verification is claimed by this source-only change.
+
+
+## P3-012 implementation checkpoint — 2026-11-24
+- [x] Removed the legacy component-scoped `--primary: #087f70` / `--primary-dark` override that forced buttons, login links, brand marks, experience cards, back-to-top, and active rail controls to teal regardless of the selected root theme.
+- [x] Replaced remaining fixed teal accents in homepage text links, auth links, stat values, contact/account field styling, and management surfaces with semantic theme variables.
+- [x] Rebalanced CTA and management gradients to progress from the selected primary color toward its lighter accent; softened the parallax/hero image overlays and connected them to theme overlay tokens.
+- [x] Applied the active palette to the hero/video overlay, homepage loading hero, catalog/account page backgrounds, and product/account surface accents.
+- [x] ThemeProvider now always initializes a valid default theme before reading localStorage, and applies a saved theme only when it matches the supported palette list. This also preserves a usable default when browser storage is unavailable.
+- [ ] Owner verifies each of the six themes on homepage, catalog, account/auth, and management routes; check gradient direction/brightness and text contrast.
+- [ ] Run frontend TypeScript and Next.js production build; no build or browser success is claimed.
