@@ -114,14 +114,14 @@ export default function SiteChrome({
               {logo ? <img className="brand-logo" src={logo} alt={read("BrandName")} /> : <span className="brand-mark">N</span>}
               <span>{read("BrandName", content?.brandName || "NewCms")}</span>
             </a>
-            <nav className={mobileMenu ? "mobile-open" : ""} aria-label="Main navigation">
+            <nav className={mobileMenu ? "mobile-open" : ""} aria-label={read("MainNavigationLabel", "Main navigation")}>
               {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>)}
             </nav>
             <div className="nav-actions">
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
               <a className="orders-link" href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <button type="button" className="menu-toggle" aria-label="باز و بسته کردن منو" aria-expanded={mobileMenu} onClick={() => setMobileMenu(value => !value)}>☰</button>
+              <button type="button" className="menu-toggle" aria-label={read("MenuLabel", "Open menu")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(value => !value)}>☰</button>
             </div>
           </div>
         </header>
