@@ -1620,3 +1620,85 @@ body { transition:background-color .25s ease,color .25s ease; }
   .public-site .profile-password-link { display:none; }
   .public-site.home-site .home-skeleton-hero { padding-top:100px; }
 }
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .admin-content .btn-primary,
+:root[data-theme="dark"] .table-action,
+:root[data-theme="dark"] .subtle-button { color:#10211d; }
+:root[data-theme="dark"] .admin-sidebar {
+  background:linear-gradient(180deg,#10231e,#0b1512);
+  color:#dcebe6;
+}
+:root[data-theme="dark"] .admin-sidebar nav button.current {
+  background:#28564c;
+  color:#f1f7f5;
+}
+:root[data-theme="dark"] .admin-sidebar nav button:hover { background:#1c3931; color:#f1f7f5; }
+:root[data-theme="dark"] .admin-sidebar .admin-logo,
+:root[data-theme="dark"] .admin-sidebar .admin-profile b { color:#f1f7f5; }
+:root[data-theme="dark"] .admin-sidebar .admin-logo b span { color:var(--accent); }
+:root[data-theme="dark"] .admin-sidebar .avatar { background:#28564c; color:#f1f7f5; }
+:root[data-theme="dark"] .admin-topbar .icon-button,
+:root[data-theme="dark"] .admin-topbar .subtle-button {
+  background:var(--surface-alt);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+:root[data-theme="dark"] .admin-content .table-wrap,
+:root[data-theme="dark"] .admin-content .nested-editor,
+:root[data-theme="dark"] .admin-content .nested-faq,
+:root[data-theme="dark"] .admin-content .dynamic-schema-part,
+:root[data-theme="dark"] .admin-content .dynamic-media-item,
+:root[data-theme="dark"] .admin-content .table-wrap table,
+:root[data-theme="dark"] .admin-content .dynamic-cms {
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .admin-content .dynamic-schema-part > small,
+:root[data-theme="dark"] .admin-content .cell-sub,
+:root[data-theme="dark"] .admin-content .muted { color:var(--muted); }
+:root[data-theme="dark"] .admin-content .dynamic-field-note {
+  background:#302b1c;
+  border-color:#66542b;
+  color:#f4d99b;
+}
+:root[data-theme="dark"] .admin-content .table-select,
+:root[data-theme="dark"] .admin-content .table-input,
+:root[data-theme="dark"] .admin-content .nested-row input,
+:root[data-theme="dark"] .admin-content .nested-faq input,
+:root[data-theme="dark"] .admin-content .nested-faq textarea {
+  background:var(--surface-alt);
+  color:var(--ink);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .admin-content .btn-quiet {
+  background:#263b35;
+  color:#e2efeb;
+}
+:root[data-theme="dark"] .admin-content .table-action {
+  background:#29443c;
+  color:#c5f0e5;
+}
+:root[data-theme="dark"] .admin-content .table-action.danger {
+  background:#47262d;
+  color:#ffc1c9;
+}
+:root[data-theme="dark"] .public-site .captcha-row {
+  background:var(--surface-alt);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+:root[data-theme="dark"] .public-site .captcha-row small,
+:root[data-theme="dark"] .public-site .order-product-row label,
+:root[data-theme="dark"] .public-site .order-history-card > div span,
+:root[data-theme="dark"] .public-site .order-history-card > small { color:var(--muted); }
+:root[data-theme="dark"] .public-site .modal-close {
+  background:var(--surface-alt);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+:root[data-theme="dark"] .public-site .product-modal details {
+  background:transparent;
+  border-color:var(--line);
+}
