@@ -132,3 +132,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Owner verifies existing Content Item edit/save/reopen round-trip.
 - [ ] Owner verifies palette consistency/persistence, flag display/culture switching, mobile overflow, and scroll transition in RTL/LTR.
 - No backend/API/schema/localization changes were made. Source review only; runtime success is not claimed.
+
+
+## P3-011 implementation checkpoint — 2026-11-24
+- [x] Extended each of the six existing palettes with semantic hero background, highlight, readable hero text, image-overlay, and alternate-surface tokens.
+- [x] Connected the homepage hero base, title highlight, light eyebrow, selected slide indicator, parallax shade/highlight, product-section surface, header tint, and top-strip text to the selected palette.
+- [x] Replaced the homepage hero image's fixed dark-green overlay with the active palette's overlay tokens; Orchard-provided media URLs and slide behavior remain unchanged.
+- [x] Kept high-contrast white/neutral text and media assets intentional where they serve readability or are content-driven.
+- [ ] Owner verifies all six palettes on homepage (hero with/without image, parallax, product section, top strip) and across catalog/account/management routes.
+- [ ] Run TypeScript and Next.js production build; no runtime/build verification is claimed by this source-only change.
