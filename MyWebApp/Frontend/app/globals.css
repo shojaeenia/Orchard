@@ -811,3 +811,40 @@ html { scroll-padding-top: 0 !important; }
 .site .main-header { background: color-mix(in srgb, var(--surface-alt) 28%, rgba(255,255,255,.96)); }
 .site .top-strip { color: var(--muted); }
 .site .theme-selector { color: var(--muted); }
+
+
+/* P3-011 — finish palette-driven accents across homepage components */
+:root[data-theme="teal"] { --footer-bg: #12332f; --footer-muted: #b7d0c9; }
+:root[data-theme="blue"] { --footer-bg: #142c35; --footer-muted: #bfd0d5; }
+:root[data-theme="orange"] { --footer-bg: #39251c; --footer-muted: #e2c8b7; }
+:root[data-theme="red"] { --footer-bg: #381e27; --footer-muted: #e2c2c8; }
+:root[data-theme="burgundy"] { --footer-bg: #321b27; --footer-muted: #ddc0cc; }
+:root[data-theme="indigo"] { --footer-bg: #28223f; --footer-muted: #cec8e5; }
+.site .main-header { border-bottom-color: color-mix(in srgb, var(--line) 75%, transparent); }
+.site .main-header .brand { color: var(--ink); }
+.site .nav-inner nav a { color: var(--muted); }
+.site .nav-inner nav a:hover,
+.site .nav-inner nav a.nav-active { color: var(--primary); }
+.site .hero-orb { border-color: color-mix(in srgb, var(--hero-highlight) 24%, transparent); }
+.site .orb-two { border-color: color-mix(in srgb, var(--hero-highlight) 16%, transparent); }
+.site .slide-count { color: var(--hero-text); }
+.site .slide-count span { background: color-mix(in srgb, var(--hero-text) 48%, transparent); }
+.site .slide-dots button { background: color-mix(in srgb, var(--hero-text) 45%, transparent); }
+.site .slide-dots button.selected { background: var(--hero-highlight); }
+.site .visual-outline { border-color: color-mix(in srgb, var(--accent) 48%, white); }
+.site .product-card { border-color: var(--line); }
+.site .product-card:hover { border-color: color-mix(in srgb, var(--primary) 38%, white); }
+.site .card-index { color: color-mix(in srgb, var(--muted) 45%, white); }
+.site .contact-detail > span { background: var(--primary-soft); color: var(--primary); }
+.site .contact-form input,
+.site .contact-form textarea { border-color: var(--line); }
+.site .contact-form input:focus,
+.site .contact-form textarea:focus { border-color: var(--accent); }
+.site .footer { background: var(--footer-bg); }
+.site .footer-brand p,
+.site .footer-main p,
+.site .footer-main > div:not(:first-child) > a { color: var(--footer-muted); }
+.site .footer-bottom { color: color-mix(in srgb, var(--footer-muted) 78%, transparent); }
+.site .footer-bottom a { color: var(--hero-highlight); }
+.site .section-rail button { border-color: color-mix(in srgb, var(--muted) 55%, white); }
+.site .section-rail button.active { background: var(--primary); border-color: var(--primary); }
