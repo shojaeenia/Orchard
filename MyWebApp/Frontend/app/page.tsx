@@ -312,6 +312,7 @@ export default function HomePage() {
       homeOverlay
       topControls={topControls}
       direction={direction}
+      uiLabels={uiResources}
       className={(rtl ? "rtl" : "ltr") + (!payload ? " home-loading" : "") + (scrolled ? " is-scrolled" : "")}
     >
       <main className="home-content" aria-busy={!payload}>
