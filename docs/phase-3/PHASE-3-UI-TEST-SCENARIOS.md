@@ -142,3 +142,26 @@
 - Confirm homepage loading skeleton, catalog, account, and auth backgrounds reflect the selected palette rather than fixed teal-tinted colors.
 - Verify saved palette persists across route navigation and refresh. Verify default teal applies if localStorage is unavailable or contains an unsupported value.
 - Test RTL/LTR and narrow screens; check all six themes on desktop and mobile.
+
+
+## P3-013 — 50px sticky header, complete homepage theme tokens, and scroll motion
+
+### Header transition
+- [ ] Scroll from 49px to 50px: verify the top strip has moved out of view and the main navigation is in its compact, sticky-at-zero state.
+- [ ] Verify header height, background blur, border, and shadow transition smoothly without a visible vertical jump; scroll back above 50px and verify the expanded state returns.
+- [ ] Repeat with RTL and LTR, desktop and mobile widths; verify the mobile menu opens below the compact header and remains usable.
+
+### Theme token coverage
+- [ ] Select each of the six palettes and verify homepage headings/body copy, `--home-ink`, muted copy, cards, services, testimonials, gallery, forms, section backgrounds, footer, controls, and shadows change consistently.
+- [ ] Confirm intentional neutral/contrast colors (e.g. white hero/footer text and semantic warning/error states) remain readable and do not become palette-colored incorrectly.
+- [ ] Refresh and confirm the selected palette remains consistent with the existing theme persistence behavior.
+
+### Scroll reveals and counters
+- [ ] Scroll to About: verify the image enters from the left and copy from the right in LTR, with directions reversed appropriately in RTL.
+- [ ] Scroll to services, products, testimonials, and gallery: verify items fade/rise in a short stagger rather than appearing all at once.
+- [ ] If Experience Years contains a numeric value, verify it counts from zero to the configured number once when About enters the viewport; non-numeric values remain unchanged.
+- [ ] Scroll away and back: verify content remains visible and counters do not restart unexpectedly.
+- [ ] Enable operating-system reduced motion: verify reveal transitions are disabled and counters resolve immediately to their final values.
+- [ ] Verify content remains visible if IntersectionObserver is unavailable; no content or section order may depend on animation execution.
+
+> P3-013 source implementation is recorded; TypeScript/build and owner browser verification remain pending.
