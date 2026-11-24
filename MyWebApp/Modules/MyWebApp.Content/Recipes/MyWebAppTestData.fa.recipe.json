@@ -1,7 +1,7 @@
 {
   "name": "MyWebAppTestDataFa",
   "displayName": "داده‌های آزمایشی فارسی و منابع چندفرهنگی MyWebApp",
-  "description": "آیتم‌های محتوایی نمونه با Culture=fa-IR به‌همراه تمام منابع رابط کاربری برای fa-IR، en-US و ar-SA. ابتدا MyWebAppContentSettings را اجرا کنید.",
+  "description": "آیتم‌های محتوایی نمونه با Culture=fa-IR به‌همراه دو خبر، دو رویداد و تمام منابع رابط کاربری برای fa-IR، en-US و ar-SA. ابتدا MyWebAppContentSettings را اجرا کنید.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
   "version": "1.6.0",
@@ -11,7 +11,9 @@
     "TestData",
     "fa-IR",
     "UiResources",
-    "Localization"
+    "Localization",
+    "News",
+    "Events"
   ],
   "steps": [
     {
