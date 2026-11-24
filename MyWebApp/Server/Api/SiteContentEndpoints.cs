@@ -224,7 +224,7 @@ public static class SiteContentEndpoints
                 .GroupBy(item =>
                 {
                     var set = nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
-                    return string.IsNullOrWhiteSpace(set) ? item.ContentItemId : set;
+                    return item.ContentType + ":" + (string.IsNullOrWhiteSpace(set) ? item.ContentItemId : set);
                 }, StringComparer.OrdinalIgnoreCase)
                 .Select(group => group.FirstOrDefault(item =>
                         string.Equals(ReadCulture(nodes[item.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
@@ -294,7 +294,8 @@ public static class SiteContentEndpoints
                 news = localized.Where(x => x.ContentType == "NewsArticle")
                     .OrderByDescending(x => SortDate(x, "PublishDate")).Select(News).ToArray(),
                 events = localized.Where(x => x.ContentType == "Event")
-                    .OrderBy(x => SortDate(x, "StartDateTime")).Select(EventItem).ToArray()
+                    .OrderBy(x => SortDate(x, "StartDateTime") == DateTimeOffset.MinValue ? DateTimeOffset.MaxValue : SortDate(x, "StartDateTime"))
+                    .Select(EventItem).ToArray()
             });
         }).AllowAnonymous();
 
