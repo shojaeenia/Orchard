@@ -1034,3 +1034,175 @@ html { scroll-padding-top: 0 !important; }
 .back-top {
   box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 22%, transparent);
 }
+
+
+/* P3-013 — theme-complete homepage tokens and Squadfree-inspired scroll motion */
+:root {
+  --home-ink: var(--ink);
+  --home-muted: var(--muted);
+  --home-surface: var(--surface, #fff);
+  --home-surface-alt: var(--surface-alt);
+  --home-border: var(--line);
+  --home-shadow: 0 18px 48px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+:root[data-theme="teal"] { --home-ink:#183d36; --home-muted:#687d76; }
+:root[data-theme="blue"] { --home-ink:#20343b; --home-muted:#687b81; }
+:root[data-theme="orange"] { --home-ink:#3e3029; --home-muted:#806f64; }
+:root[data-theme="red"] { --home-ink:#3d292e; --home-muted:#806b70; }
+:root[data-theme="burgundy"] { --home-ink:#382832; --home-muted:#786974; }
+:root[data-theme="indigo"] { --home-ink:#302d43; --home-muted:#706b85; }
+
+.site { color:var(--home-ink); }
+.site .top-strip {
+  color:var(--home-muted);
+  background:color-mix(in srgb,var(--home-surface-alt) 76%,white);
+  transition:opacity .32s ease, transform .32s ease;
+}
+.site .main-header {
+  position:sticky; top:0; z-index:50;
+  transition:height .38s cubic-bezier(.2,.75,.25,1), background .32s ease, box-shadow .32s ease, border-color .32s ease;
+}
+.site .main-header .nav-inner { transition:height .38s cubic-bezier(.2,.75,.25,1); }
+.site .main-header.compact {
+  height:66px;
+  background:color-mix(in srgb,var(--home-surface) 86%,transparent);
+  border-bottom-color:color-mix(in srgb,var(--home-border) 75%,transparent);
+  box-shadow:0 10px 32px color-mix(in srgb,var(--primary) 13%,transparent);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+}
+.site .main-header.compact .brand,
+.site .main-header.compact .nav-inner nav a { color:var(--home-ink); }
+.site .main-header.compact .nav-inner nav a:hover,
+.site .main-header.compact .nav-inner nav a.nav-active { color:var(--primary); }
+.site .main-header.compact .nav-inner nav a::after { background:var(--primary); }
+.site .main-header.compact .login-link { background:var(--primary); }
+.site .hero { background:var(--hero-bg); }
+.site .hero-content > p,
+.site .parallax-content p { color:var(--hero-text); }
+.site .hero h1 span,
+.site .eyebrow.light,
+.site .parallax-content h2 em,
+.site .footer-bottom a { color:var(--hero-highlight); }
+.site .section-heading h2,
+.site .about-copy h2,
+.site .contact-grid h2,
+.site .service-card h3,
+.site .testimonial-card b,
+.site .product-card h3 { color:var(--home-ink); }
+.site .about-copy > p,
+.site .contact-grid > div > p,
+.site .feature-list small,
+.site .product-card p,
+.site .testimonial-card blockquote,
+.site .testimonial-card small,
+.site .squad-stat span { color:var(--home-muted); }
+.site .services-section,
+.site .gallery-section,
+.site .about-section,
+.site .contact-section { background:var(--home-surface); }
+.site .products-section,
+.site .testimonials-section,
+.site .squad-stat { background:var(--home-surface-alt); }
+.site .service-card,
+.site .product-card,
+.site .testimonial-card,
+.site .contact-form {
+  color:var(--home-ink);
+  background:var(--home-surface);
+  border-color:var(--home-border);
+  box-shadow:var(--home-shadow);
+}
+.site .product-card:hover,
+.site .service-card:hover { border-color:color-mix(in srgb,var(--primary) 42%,var(--home-border)); }
+.site .feature-list > div { border-color:var(--home-border); }
+.site .visual-outline { border-color:color-mix(in srgb,var(--accent) 48%,var(--home-surface)); }
+.site .contact-form input,
+.site .contact-form textarea {
+  color:var(--home-ink);
+  background:color-mix(in srgb,var(--home-surface-alt) 65%,white);
+  border-color:var(--home-border);
+}
+.site .contact-form input::placeholder,
+.site .contact-form textarea::placeholder { color:var(--home-muted); }
+.site .testimonial-stars { color:color-mix(in srgb,#d49a27 82%,var(--accent)); }
+.site .footer { background:var(--footer-bg); }
+.site .footer-brand p,
+.site .footer-main p,
+.site .footer-main > div:not(:first-child) > a { color:var(--footer-muted); }
+.site .footer a:hover { color:var(--hero-highlight); }
+.site .back-top { background:var(--primary); }
+.site .home-next-section {
+  color:var(--primary);
+  border-color:color-mix(in srgb,var(--primary) 24%,white);
+  box-shadow:0 8px 24px color-mix(in srgb,var(--primary) 14%,transparent);
+}
+.site .home-next-section:focus-visible { outline-color:var(--accent); }
+.site .card-index { color:color-mix(in srgb,var(--home-muted) 45%,white); }
+.site .product-icon,
+.site .service-icon,
+.site .feature-list span,
+.site .contact-detail > span { background:var(--primary-soft); color:var(--primary); }
+.site .cta-band { background:linear-gradient(110deg,var(--primary),var(--accent)); }
+
+/* Section reveals: images and copy enter from opposite sides; cards stagger upward. */
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .about-visual,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .gallery-grid img,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .product-card,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .service-card,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .testimonial-card,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .contact-form,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .parallax-content,
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .cta-inner {
+  opacity:0;
+  transform:translateY(28px);
+}
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .about-visual { transform:translateX(-44px); }
+html.home-reveal-ready .site .home-section-shell:not(.is-visible) .about-copy { opacity:0; transform:translateX(44px); }
+html[dir="rtl"].home-reveal-ready .site .home-section-shell:not(.is-visible) .about-visual { transform:translateX(44px); }
+html[dir="rtl"].home-reveal-ready .site .home-section-shell:not(.is-visible) .about-copy { transform:translateX(-44px); }
+.site .about-visual,
+.site .about-copy,
+.site .gallery-grid img,
+.site .product-card,
+.site .service-card,
+.site .testimonial-card,
+.site .contact-form,
+.site .parallax-content,
+.site .cta-inner {
+  transition:opacity .72s ease,transform .72s cubic-bezier(.2,.72,.25,1),box-shadow .3s ease,border-color .3s ease;
+}
+.site .home-section-shell.is-visible .about-visual,
+.site .home-section-shell.is-visible .about-copy,
+.site .home-section-shell.is-visible .gallery-grid img,
+.site .home-section-shell.is-visible .product-card,
+.site .home-section-shell.is-visible .service-card,
+.site .home-section-shell.is-visible .testimonial-card,
+.site .home-section-shell.is-visible .contact-form,
+.site .home-section-shell.is-visible .parallax-content,
+.site .home-section-shell.is-visible .cta-inner { opacity:1; transform:translate(0,0); }
+.site .home-section-shell.is-visible .product-card:nth-child(2),
+.site .home-section-shell.is-visible .service-card:nth-child(2),
+.site .home-section-shell.is-visible .testimonial-card:nth-child(2),
+.site .home-section-shell.is-visible .gallery-grid img:nth-child(2) { transition-delay:.10s; }
+.site .home-section-shell.is-visible .product-card:nth-child(3),
+.site .home-section-shell.is-visible .service-card:nth-child(3),
+.site .home-section-shell.is-visible .testimonial-card:nth-child(3),
+.site .home-section-shell.is-visible .gallery-grid img:nth-child(3) { transition-delay:.20s; }
+.site .home-section-shell.is-visible .product-card:nth-child(4),
+.site .home-section-shell.is-visible .service-card:nth-child(4),
+.site .home-section-shell.is-visible .testimonial-card:nth-child(4),
+.site .home-section-shell.is-visible .gallery-grid img:nth-child(4) { transition-delay:.30s; }
+@media (prefers-reduced-motion:reduce) {
+  .site .top-strip,.site .main-header,.site .main-header .nav-inner,
+  .site .about-visual,.site .about-copy,.site .gallery-grid img,
+  .site .product-card,.site .service-card,.site .testimonial-card,
+  .site .contact-form,.site .parallax-content,.site .cta-inner {
+    transition:none !important; animation:none !important; transform:none !important;
+  }
+  html.home-reveal-ready .site .home-section-shell:not(.is-visible) * { opacity:1 !important; transform:none !important; }
+}
+@media (max-width:680px) {
+  .site .main-header.compact { height:62px; }
+  .site .main-header.compact .nav-inner { min-height:62px; }
+}
