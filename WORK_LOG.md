@@ -172,3 +172,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source inspection confirms legacy fixed colors remain in the homepage stylesheet: hero background (#19172f), hero title highlight (#a79dff), light eyebrow (#aaa2ff), slide indicators, and additional fixed surface/border colors. Existing theme overrides currently cover only selected accents and CTA, not all these elements.
 - Scope: extend the six existing theme definitions with semantic hero/surface/text tokens and migrate theme-sensitive homepage/shared UI colors from fixed literals to those tokens. Preserve content-provided images/overlays, brand/media assets, status semantics, API/data/culture/auth behavior, and the six palette identities.
 - Review all remaining fixed colors in homepage CSS and distinguish intentional neutral/contrast colors from palette-dependent colors. Update owner scenarios and tracker. Source-only verification; no browser/build claims.
+
+
+### P3-011 implementation checkpoint — 2026-11-24
+- Extended all six theme palettes with semantic hero background/highlight/text, image overlay, alternate section surface, and footer background/text tokens.
+- The homepage hero now uses the selected palette even when a hero image is present: the fixed dark-green image overlay was replaced with the active theme's overlay variables. Hero title highlight, light eyebrow, slide indicator, parallax shade/highlight, products-section surface, header tint, top-strip text, product-card borders, contact focus states, footer surface/text, and section-rail active state now follow the active palette.
+- Kept Orchard-provided media unchanged; only the existing contrast overlay is tinted by the selected palette. White text and neutral card surfaces remain intentional for readability.
+- Updated P3-011 owner regression scenarios and tracker. No API, data contract, OrchardCore, server culture, authentication, or business behavior changed.
+- Source review only. No local TypeScript check, Next.js build, browser/theme-switch test, or cross-route runtime test was executed. Owner verification remains pending.
