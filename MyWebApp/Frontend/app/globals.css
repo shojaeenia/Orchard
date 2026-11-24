@@ -1728,3 +1728,10 @@ body { transition:background-color .25s ease,color .25s ease; }
   background:var(--surface);
   color:var(--ink);
 }
+
+/* Keep the shell geometry constant as the sticky header changes its surface treatment. */
+.public-site .main-header.compact { height:var(--main-header-height); }
+@media (max-width:680px) {
+  .public-site .main-header.compact { height:var(--main-header-height); }
+  .public-site .main-header.compact .nav-inner { min-height:var(--main-header-height); }
+}
