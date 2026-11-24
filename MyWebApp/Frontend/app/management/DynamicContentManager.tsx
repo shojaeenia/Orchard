@@ -291,11 +291,23 @@ export default function DynamicContentManager() {
   async function editItem(id: string) {
     setBusy(true); setError("");
     try {
-      const item = await request<ContentItem>(`/api/cms/items/${encodeURIComponent(contentType)}/${encodeURIComponent(id)}`);
-      const partNames = new Set((selectedDefinition?.parts || []).map(x => x.name));
-      const itemContent = Object.fromEntries(Object.entries(item).filter(([key]) => partNames.has(key)));
-      setSelectedId(id); setDisplayText(item.DisplayText || ""); setContent(itemContent);
-      setPublished(Boolean(item.Published)); setEditing(true); setNotice("");
+      const responseItem = await request<ContentItem>(`/api/cms/items/${encodeURIComponent(contentType)}/${encodeURIComponent(id)}`);
+      // The CMS endpoint may return either a flattened item or OrchardCore's
+      // native ContentItem envelope. Read the parts from both shapes.
+      const item = ((responseItem as any)?.ContentItem || (responseItem as any)?.contentItem || responseItem) as ContentItem;
+      const contentRoot = (item as any)?.Content || (item as any)?.content || item;
+      const partNames = new Set((selectedDefinition?.parts || []).map(part => part.name));
+      const itemContent = Object.fromEntries(
+        Array.from(partNames)
+          .filter(name => contentRoot?.[name] !== undefined || (item as any)?.[name] !== undefined)
+          .map(name => [name, contentRoot?.[name] ?? (item as any)?.[name]])
+      );
+      setSelectedId(id);
+      setDisplayText(item.DisplayText || (item as any).displayText || "");
+      setContent(itemContent);
+      setPublished(Boolean(item.Published ?? (item as any).published));
+      setEditing(true);
+      setNotice("");
     } catch (e) { setError(e instanceof Error ? e.message : "دریافت آیتم ناموفق بود."); }
     finally { setBusy(false); }
   }
