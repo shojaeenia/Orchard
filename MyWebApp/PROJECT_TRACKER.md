@@ -151,3 +151,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] ThemeProvider now always initializes a valid default theme before reading localStorage, and applies a saved theme only when it matches the supported palette list. This also preserves a usable default when browser storage is unavailable.
 - [ ] Owner verifies each of the six themes on homepage, catalog, account/auth, and management routes; check gradient direction/brightness and text contrast.
 - [ ] Run frontend TypeScript and Next.js production build; no build or browser success is claimed.
+
+
+## P3-013 — 50px header transition, theme token coverage, and scroll reveals — In Progress
+- [x] Change the homepage compact-header trigger to exactly 50px; preserve sticky positioning and animate header height, surface, blur, and shadow.
+- [x] Define `--home-ink` and companion semantic homepage tokens for all six palettes; connect remaining homepage text, surfaces, borders, forms, cards, and controls to theme tokens.
+- [x] Add IntersectionObserver-based one-time section reveals, opposite-direction About image/text motion (RTL-aware), staggered card/gallery entrances, and count-up for numeric Experience Years content.
+- [x] Respect `prefers-reduced-motion`; reveal content remains visible when motion is reduced.
+- [ ] Owner verifies the 50px transition, top-strip exit, sticky navigation, and mobile menu in RTL/LTR.
+- [ ] Owner verifies section reveal directions/staggering and counter behavior with populated Orchard content, including scrolling back and forth.
+- [ ] Run TypeScript and Next.js production build; no build/browser verification is claimed.
+- Implementation is frontend-only; APIs, OrchardCore content structure, data contracts, culture resolution, and business logic remain unchanged.
