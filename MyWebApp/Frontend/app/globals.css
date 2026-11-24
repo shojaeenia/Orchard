@@ -1545,3 +1545,57 @@ body { transition:background-color .25s ease,color .25s ease; }
 @media (prefers-reduced-motion:reduce) {
   .site-header-stack,.public-site .main-header,.public-site .main-header.compact { scroll-behavior:auto; transition:none !important; }
 }
+
+:root[data-theme="dark"] .public-site .btn-primary,
+:root[data-theme="dark"] .public-site .login-link,
+:root[data-theme="dark"] .public-site .back-top,
+:root[data-theme="dark"] .public-site .brand-mark { color:#10211d; }
+:root[data-theme="dark"] .public-site .cta-band {
+  background:linear-gradient(110deg,#1b4038,#28564c);
+  color:#f1f7f5;
+}
+:root[data-theme="dark"] .public-site .cta-band p { color:#d4e5df; }
+:root[data-theme="dark"] .public-site .experience-card {
+  background:linear-gradient(135deg,#1b4038,#28564c);
+  color:#f1f7f5;
+}
+:root[data-theme="dark"] .public-site .hero-buttons .btn-primary { color:#10211d; }
+:root[data-theme="dark"] .admin-content,
+:root[data-theme="dark"] .admin-content h1,
+:root[data-theme="dark"] .admin-content h2,
+:root[data-theme="dark"] .admin-content h3,
+:root[data-theme="dark"] .admin-content h4,
+:root[data-theme="dark"] .admin-content label,
+:root[data-theme="dark"] .admin-content p,
+:root[data-theme="dark"] .admin-content small,
+:root[data-theme="dark"] .admin-content b,
+:root[data-theme="dark"] .admin-content strong,
+:root[data-theme="dark"] .admin-content td,
+:root[data-theme="dark"] .admin-content .admin-field { color:var(--ink); }
+:root[data-theme="dark"] .admin-content .admin-title-row p,
+:root[data-theme="dark"] .admin-content .panel-heading p,
+:root[data-theme="dark"] .admin-content .stat-card p,
+:root[data-theme="dark"] .admin-content .muted { color:var(--muted); }
+:root[data-theme="dark"] .admin-content .dynamic-editor-modal,
+:root[data-theme="dark"] .admin-content .dynamic-picker,
+:root[data-theme="dark"] .admin-content .dynamic-picker-modal,
+:root[data-theme="dark"] .admin-content .dynamic-picker-list,
+:root[data-theme="dark"] .admin-content .dynamic-media-choice,
+:root[data-theme="dark"] .admin-content .dynamic-json-field,
+:root[data-theme="dark"] .admin-content .admin-panel,
+:root[data-theme="dark"] .admin-content .stat-card {
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .admin-content .dynamic-editor-modal input,
+:root[data-theme="dark"] .admin-content .dynamic-editor-modal textarea,
+:root[data-theme="dark"] .admin-content .dynamic-editor-modal select,
+:root[data-theme="dark"] .admin-content .dynamic-picker input,
+:root[data-theme="dark"] .admin-content .dynamic-picker select,
+:root[data-theme="dark"] .admin-content .dynamic-picker textarea {
+  background:var(--surface-alt);
+  color:var(--ink);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .admin-content .dynamic-media-choice:hover { background:var(--primary-soft); }
