@@ -10,6 +10,9 @@ using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using YesSql;
+using MyWebApp.Data;
+using MyWebApp.Security;
+using System.Net.Mail;
 
 namespace MyWebApp.Api;
 
