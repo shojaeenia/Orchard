@@ -741,3 +741,26 @@ html { scroll-padding-top: 0 !important; }
   .theme-selector select,.header-culture-selector .language { max-width: 104px; padding-inline: 5px; }
   .strip-social { display: none; }
 }
+
+
+/* P3-010 — apply selected palette to shared public and management accents */
+.main-header .brand { color: var(--ink); }
+.main-header .nav-inner nav button:after { background: var(--primary); }
+.main-header .nav-inner nav button.nav-active,.main-header .nav-inner nav button:hover { color: var(--primary); }
+.main-header .login-link,.btn-primary,.back-top { background: var(--primary); }
+.main-header .login-link:hover,.btn-primary:hover,.back-top:hover { background: var(--primary-dark); }
+.main-header .language { color: var(--primary); border-color: var(--line); }
+.section-rail button.active { background: var(--primary); border-color: var(--primary); }
+.text-link,.auth-links a { color: var(--primary); }
+.accent-line,.product-icon,.service-icon { background-color: var(--primary-soft); color: var(--primary); }
+.product-card:hover,.service-card:hover { border-color: color-mix(in srgb, var(--primary) 32%, white); }
+.product-card .text-link,.product-card>a { color: var(--primary); }
+.contact-detail>span,.feature-list span { color: var(--primary); background: var(--primary-soft); }
+.contact-form input:focus,.contact-form textarea:focus,.auth-card input:focus { border-color: var(--accent); }
+.cta-band { background: linear-gradient(110deg,var(--primary-dark),var(--accent)); }
+.btn-white { color: var(--primary); }
+.footer .newsletter button { background: var(--primary); }
+.admin-sidebar { background: linear-gradient(180deg,var(--primary-dark),var(--ink)); }
+.admin-sidebar nav button.current { background: color-mix(in srgb,var(--accent) 18%,transparent); color: color-mix(in srgb,var(--accent) 45%,white); box-shadow: inset 3px 0 var(--accent); }
+.stat-card strong { color: var(--primary); }
+.admin-sidebar nav button:hover { background: color-mix(in srgb,var(--accent) 15%,transparent); }
