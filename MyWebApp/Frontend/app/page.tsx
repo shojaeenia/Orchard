@@ -37,7 +37,7 @@ export default function HomePage() {
     setOrderCart(readOrderCart());
     try {
       const savedTheme = window.localStorage.getItem("mywebapp.site-theme");
-      if (savedTheme && ["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(savedTheme)) setTheme(savedTheme);
+      if (savedTheme && ["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(savedTheme)) { setTheme(savedTheme); document.documentElement.dataset.theme = savedTheme; }
     } catch { /* Theme selection remains usable when browser storage is unavailable. */ }
   }, []);
 
@@ -104,6 +104,7 @@ export default function HomePage() {
   function changeTheme(nextTheme: string) {
     if (!["teal", "blue", "orange", "red", "burgundy", "indigo"].includes(nextTheme)) return;
     setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
     try { window.localStorage.setItem("mywebapp.site-theme", nextTheme); } catch { /* Keep the selected theme for this page session. */ }
   }
   const read = (name: string, fallback = "") => {
