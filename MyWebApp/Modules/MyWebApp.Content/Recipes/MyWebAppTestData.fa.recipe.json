@@ -1,10 +1,10 @@
 {
   "name": "MyWebAppTestDataFa",
   "displayName": "داده‌های آزمایشی فارسی و منابع چندفرهنگی MyWebApp",
-  "description": "آیتم‌های محتوایی نمونه با Culture=fa-IR به‌همراه دو خبر، دو رویداد و تمام منابع رابط کاربری برای fa-IR، en-US و ar-SA. ابتدا MyWebAppContentSettings را اجرا کنید.",
+  "description": "داده‌های آزمایشی فارسی شامل سه اسلاید، دو خبر، دو رویداد، بخش‌های پویا درباره ما، پرسش‌های پرتکرار و منابع رابط کاربری.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -58,7 +58,9 @@
                 "sitemenufa03000000000000",
                 "sitemenufa04000000000000",
                 "sitemenufa05000000000000",
-                "sitemenufa06000000000000"
+                "sitemenufa06000000000000",
+                "sitemenufa07000000000000",
+                "sitemenufa08000000000000"
               ]
             },
             "Phone": {
@@ -250,6 +252,15 @@
             },
             "ExperienceYears": {
               "Text": "10+"
+            },
+            "SummaryHtml": {
+              "Html": "<p>ما با تکیه بر تجربه، کیفیت و نوآوری، در کنار کسب‌وکار شما هستیم و راهکارهایی متناسب با نیازتان ارائه می‌کنیم.</p>"
+            },
+            "ContentBlocks": {
+              "ContentItemIds": [
+                "aboutblkfa000000000001",
+                "aboutblkfa000000000002"
+              ]
             }
           }
         },
@@ -444,11 +455,14 @@
               "ContentItemIds": [
                 "herofa0000000000000001",
                 "aboutfa000000000000001",
+                "newssecfa000000000001",
+                "eventsecfa000000000001",
                 "servicesfa00000000000001",
                 "approachfa00000000000001",
                 "prodsecfa00000000000001",
                 "galleryfa00000000000001",
                 "testimfa000000000000001",
+                "faqsecfa000000000001",
                 "contactfa00000000000001",
                 "ctafa0000000000000001"
               ]
@@ -23732,6 +23746,448 @@
             "Disabled": false,
             "RouteContainedItems": false,
             "Absolute": false
+          }
+        },
+        {
+          "ContentItemId": "abfeatfa0000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutFeature",
+          "DisplayText": "تضمین کیفیت",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "تضمین کیفیت"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-feat-01",
+            "Culture": "fa-IR"
+          },
+          "AboutFeature": {
+            "Title": {
+              "Text": "تضمین کیفیت"
+            },
+            "Description": {
+              "Text": "پایبندی به استانداردهای حرفه‌ای در تمام مراحل"
+            },
+            "Icon": {
+              "Text": "✓"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "abfeatfa0000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutFeature",
+          "DisplayText": "پشتیبانی همراه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "پشتیبانی همراه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-feat-02",
+            "Culture": "fa-IR"
+          },
+          "AboutFeature": {
+            "Title": {
+              "Text": "پشتیبانی همراه"
+            },
+            "Description": {
+              "Text": "همراهی و پاسخ‌گویی در تمام مراحل همکاری"
+            },
+            "Icon": {
+              "Text": "♡"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "abfeatfa0000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutFeature",
+          "DisplayText": "نوآوری مستمر",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "نوآوری مستمر"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-feat-03",
+            "Culture": "fa-IR"
+          },
+          "AboutFeature": {
+            "Title": {
+              "Text": "نوآوری مستمر"
+            },
+            "Description": {
+              "Text": "بهبود پیوسته راهکارها متناسب با نیاز مشتری"
+            },
+            "Icon": {
+              "Text": "✦"
+            },
+            "DisplayOrder": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "aboutblkfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutContentBlock",
+          "DisplayText": "تجربه و تخصص",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "تجربه و تخصص"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-block-01",
+            "Culture": "fa-IR"
+          },
+          "AboutContentBlock": {
+            "Title": {
+              "Text": "تجربه و تخصص"
+            },
+            "Body": {
+              "Html": "<p>با تکیه بر تجربه تخصصی و شناخت نیازهای واقعی کسب‌وکارها، راهکارهایی قابل اتکا و توسعه‌پذیر ارائه می‌کنیم.</p>"
+            },
+            "Media": {
+              "Paths": []
+            },
+            "MediaType": {
+              "Text": "image"
+            },
+            "Features": {
+              "ContentItemIds": [
+                "abfeatfa0000000000001",
+                "abfeatfa0000000000003"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "aboutblkfa000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "AboutContentBlock",
+          "DisplayText": "همراهی با مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "همراهی با مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "about-block-02",
+            "Culture": "fa-IR"
+          },
+          "AboutContentBlock": {
+            "Title": {
+              "Text": "همراهی با مشتریان"
+            },
+            "Body": {
+              "Html": "<p>از نخستین گفت‌وگو تا پشتیبانی پس از اجرا، در کنار مشتریان می‌مانیم تا بهترین نتیجه حاصل شود.</p>"
+            },
+            "Media": {
+              "Paths": []
+            },
+            "MediaType": {
+              "Text": "video"
+            },
+            "Features": {
+              "ContentItemIds": [
+                "abfeatfa0000000000002"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "faqitemfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "FAQItem",
+          "DisplayText": "چگونه می‌توانم سفارش ثبت کنم؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "چگونه می‌توانم سفارش ثبت کنم؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "faq-main-01",
+            "Culture": "fa-IR"
+          },
+          "FAQItem": {
+            "Question": {
+              "Text": "چگونه می‌توانم سفارش ثبت کنم؟"
+            },
+            "Answer": {
+              "Html": "<p>محصولات موردنظر را انتخاب کنید، تعداد را مشخص کرده و از صفحه سفارش، درخواست خود را ثبت کنید.</p>"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "faqitemfa000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "FAQItem",
+          "DisplayText": "چطور با پشتیبانی ارتباط بگیرم؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "چطور با پشتیبانی ارتباط بگیرم؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "faq-main-02",
+            "Culture": "fa-IR"
+          },
+          "FAQItem": {
+            "Question": {
+              "Text": "چطور با پشتیبانی ارتباط بگیرم؟"
+            },
+            "Answer": {
+              "Html": "<p>از فرم ارتباط با ما استفاده کنید یا با شماره‌های درج‌شده در وب‌سایت تماس بگیرید.</p>"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "faqitemfa000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "FAQItem",
+          "DisplayText": "آیا امکان دریافت مشاوره وجود دارد؟",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "آیا امکان دریافت مشاوره وجود دارد؟"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "faq-main-03",
+            "Culture": "fa-IR"
+          },
+          "FAQItem": {
+            "Question": {
+              "Text": "آیا امکان دریافت مشاوره وجود دارد؟"
+            },
+            "Answer": {
+              "Html": "<p>بله، درخواست خود را از طریق فرم تماس ارسال کنید تا کارشناسان با شما هماهنگ کنند.</p>"
+            },
+            "DisplayOrder": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "faqsecfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "FAQSection",
+          "DisplayText": "پرسش‌های پرتکرار",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "پرسش‌های پرتکرار"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "faq-section-main",
+            "Culture": "fa-IR"
+          },
+          "FAQSection": {
+            "Eyebrow": {
+              "Text": "پاسخ پرسش‌های شما"
+            },
+            "Title": {
+              "Text": "پرسش‌های پرتکرار"
+            },
+            "Description": {
+              "Text": "پاسخ کوتاه به پرسش‌هایی که بیشتر مطرح می‌شوند."
+            },
+            "FAQs": {
+              "ContentItemIds": [
+                "faqitemfa000000000001",
+                "faqitemfa000000000002",
+                "faqitemfa000000000003"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "newssecfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "NewsSection",
+          "DisplayText": "آخرین اخبار",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "آخرین اخبار"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "news-section-main",
+            "Culture": "fa-IR"
+          },
+          "NewsSection": {
+            "Eyebrow": {
+              "Text": "تازه‌های مجموعه"
+            },
+            "Title": {
+              "Text": "آخرین اخبار"
+            },
+            "Description": {
+              "Text": "خبرها و اطلاعیه‌های تازه مجموعه."
+            },
+            "DisplayCount": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "eventsecfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "EventsSection",
+          "DisplayText": "رویدادهای پیش‌رو",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "رویدادهای پیش‌رو"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "events-section-main",
+            "Culture": "fa-IR"
+          },
+          "EventsSection": {
+            "Eyebrow": {
+              "Text": "همراه ما باشید"
+            },
+            "Title": {
+              "Text": "رویدادهای پیش‌رو"
+            },
+            "Description": {
+              "Text": "برنامه‌ها و رویدادهای آموزشی و تخصصی."
+            },
+            "DisplayCount": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa07000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "اخبار",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "اخبار"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "menu-news-fa",
+            "Culture": "fa-IR"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "اخبار"
+            },
+            "Url": {
+              "Text": "/news/"
+            },
+            "Target": {
+              "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "sitemenufa08000000000000",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "SiteMenuItem",
+          "DisplayText": "رویدادها",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "رویدادها"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "menu-events-fa",
+            "Culture": "fa-IR"
+          },
+          "SiteMenuItem": {
+            "Label": {
+              "Text": "رویدادها"
+            },
+            "Url": {
+              "Text": "/events/"
+            },
+            "Target": {
+              "Text": "_self"
+            }
           }
         }
       ]
