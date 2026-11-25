@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import * as LucideIcons from "lucide-react";
 import SiteChrome from "../../components/SiteChrome";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 
@@ -40,6 +41,9 @@ export default function AboutPage() {
           </div>
           {media(f.Image) && <img src={media(f.Image)} alt={field(f.Title) || about.displayText}/>}
         </div></section>
+        {(about.features || []).length > 0 && <section className="about-page-features"><div className="container"><div className="feature-value-grid">
+          {(about.features || []).map((feature: any) => { const ff=feature.fields||{},raw=field(ff.Icon).trim(),key=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map((x:string)=>x.charAt(0).toUpperCase()+x.slice(1)).join(""),Icon=(LucideIcons as unknown as Record<string,any>)[key]||LucideIcons.Sparkles,value=field(ff.Value),display=field(ff.DisplayType).toLowerCase(),type=field(ff.ValueType).toLowerCase();return <article className="feature-value-card" key={feature.id}><span className="feature-value-icon"><Icon size={22}/></span><div className="feature-value-copy"><b>{field(ff.Title)||feature.displayText}</b><small>{field(ff.Description)}</small>{value&&<div className="feature-value-display">{type==="boolean"?(value==="true"?"✓":"×"):display==="stars"?"★".repeat(Math.max(0,Math.min(5,Number(value)||0))):<><strong>{value}</strong>{field(ff.Unit)&&<small>{field(ff.Unit)}</small>}</>}</div>}{(display==="progress"||display==="percentage")&&<div className="feature-progress"><span style={{width:Math.max(0,Math.min(100,Number(value)||0))+"%"}}/></div>}</div></article>;})}
+        </div></div></section>}
         <section className="about-blocks-section"><div className="container">
           {(about.items || []).map((block: any, index: number) => {
             const bf = block.fields || {};
@@ -48,9 +52,7 @@ export default function AboutPage() {
             return <article className={"about-content-block " + (index % 2 ? "reverse" : "")} key={block.id}>
               <div className="about-content-copy"><span className="eyebrow">0{index + 1}</span><h2>{field(bf.Title) || block.displayText}</h2>
                 <div className="rich-copy" dangerouslySetInnerHTML={{__html:field(bf.Body)}}/>
-                {(block.items || []).length > 0 && <div className="about-dynamic-features">{block.items.map((feature: any)=><div className="about-dynamic-feature" key={feature.id}>
-                  <span>{field(feature.fields?.Icon) || "✓"}</span><div><b>{field(feature.fields?.Title) || feature.displayText}</b><p>{field(feature.fields?.Description)}</p></div>
-                </div>)}</div>}
+                {(block.items || []).length > 0 && <div className="feature-value-grid">{block.items.map((feature: any)=>{const ff=feature.fields||{},raw=field(ff.Icon).trim(),key=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map((x:string)=>x.charAt(0).toUpperCase()+x.slice(1)).join(""),Icon=(LucideIcons as unknown as Record<string,any>)[key]||LucideIcons.Sparkles;return <article className="feature-value-card" key={feature.id}><span className="feature-value-icon"><Icon size={20}/></span><div className="feature-value-copy"><b>{field(ff.Title)||feature.displayText}</b><small>{field(ff.Description)}</small>{field(ff.Value)&&<strong>{field(ff.Value)} {field(ff.Unit)}</strong>}</div></article>;})}</div>}
               </div>
               {source && <div className="about-content-media">{video ? <video controls playsInline preload="metadata" src={source}/> : <img src={source} alt={field(bf.Title)}/>}</div>}
             </article>;
