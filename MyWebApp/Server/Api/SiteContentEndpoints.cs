@@ -253,7 +253,7 @@ public static class SiteContentEndpoints
                     displayText = sectionItem.DisplayText,
                     contentCulture = ReadCulture(sectionNode),
                     fields = part?.DeepClone(),
-                    features = sectionItem.ContentType == "AboutSection" ? ResolvePicker(part, "Features") : [],
+                    features = sectionItem.ContentType == "AboutSection" ? ResolvePicker(part, "Features") : Array.Empty<object>(),
                     items = sectionItems
                 });
             }
