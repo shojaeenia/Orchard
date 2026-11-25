@@ -361,7 +361,7 @@ public static class SiteContentEndpoints
             HttpContext context,
             string type,
             string slug,
-            [FromServices] YesSQL.ISession session,
+            [FromServices] YesSql.ISession session,
             IOptions<RequestLocalizationOptions> localizationOptions) =>
         {
             var contentType = type.Equals("news", StringComparison.OrdinalIgnoreCase) ? "NewsArticle"
