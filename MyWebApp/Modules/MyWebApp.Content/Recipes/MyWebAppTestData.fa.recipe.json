@@ -1,10 +1,10 @@
 {
   "name": "MyWebAppTestDataFa",
   "displayName": "داده‌های آزمایشی فارسی و منابع چندفرهنگی MyWebApp",
-  "description": "داده‌های آزمایشی فارسی شامل سه اسلاید، دو خبر، دو رویداد، بخش‌های پویا درباره ما، پرسش‌های پرتکرار و منابع رابط کاربری.",
+  "description": "داده‌های آزمایشی فارسی شامل سه اسلاید، ویژگی‌های مشترک محصول و درباره‌ما، آمار، نمایندگی‌ها، اخبار، رویدادها و منابع رابط کاربری.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -235,18 +235,6 @@
             "Eyebrow": {
               "Text": "درباره ما"
             },
-            "Feature1Title": {
-              "Text": "کیفیت و اعتماد"
-            },
-            "Feature1Text": {
-              "Text": "تعهد به استانداردهای حرفه‌ای"
-            },
-            "Feature2Title": {
-              "Text": "پشتیبانی همراه"
-            },
-            "Feature2Text": {
-              "Text": "در تمام مراحل کنار شما هستیم"
-            },
             "ExperienceLabel": {
               "Text": "سال تجربه و اعتماد"
             },
@@ -260,6 +248,13 @@
               "ContentItemIds": [
                 "aboutblkfa000000000001",
                 "aboutblkfa000000000002"
+              ]
+            },
+            "Features": {
+              "ContentItemIds": [
+                "abfeatfa0000000000001",
+                "abfeatfa0000000000002",
+                "abfeatfa0000000000003"
               ]
             }
           }
@@ -353,6 +348,11 @@
             "Category": {
               "ContentItemIds": [
                 "prodcatfa000000000000001"
+              ]
+            },
+            "Features": {
+              "ContentItemIds": [
+                "prodfeatfa000000000001"
               ]
             }
           }
@@ -463,6 +463,8 @@
                 "galleryfa00000000000001",
                 "testimfa000000000000001",
                 "faqsecfa000000000001",
+                "statsecfa00000000001",
+                "branchsecfa000000001",
                 "contactfa00000000000001",
                 "ctafa0000000000000001"
               ]
@@ -23751,7 +23753,7 @@
         {
           "ContentItemId": "abfeatfa0000000000001",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "AboutFeature",
+          "ContentType": "Feature",
           "DisplayText": "تضمین کیفیت",
           "Latest": true,
           "Published": true,
@@ -23767,7 +23769,7 @@
             "LocalizationSet": "about-feat-01",
             "Culture": "fa-IR"
           },
-          "AboutFeature": {
+          "Feature": {
             "Title": {
               "Text": "تضمین کیفیت"
             },
@@ -23775,7 +23777,19 @@
               "Text": "پایبندی به استانداردهای حرفه‌ای در تمام مراحل"
             },
             "Icon": {
-              "Text": "✓"
+              "Text": "shield-check"
+            },
+            "Value": {
+              "Text": "100"
+            },
+            "ValueType": {
+              "Text": "number"
+            },
+            "DisplayType": {
+              "Text": "percentage"
+            },
+            "Unit": {
+              "Text": "%"
             },
             "DisplayOrder": {
               "Text": "1"
@@ -23785,7 +23799,7 @@
         {
           "ContentItemId": "abfeatfa0000000000002",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "AboutFeature",
+          "ContentType": "Feature",
           "DisplayText": "پشتیبانی همراه",
           "Latest": true,
           "Published": true,
@@ -23801,7 +23815,7 @@
             "LocalizationSet": "about-feat-02",
             "Culture": "fa-IR"
           },
-          "AboutFeature": {
+          "Feature": {
             "Title": {
               "Text": "پشتیبانی همراه"
             },
@@ -23809,7 +23823,19 @@
               "Text": "همراهی و پاسخ‌گویی در تمام مراحل همکاری"
             },
             "Icon": {
-              "Text": "♡"
+              "Text": "headset"
+            },
+            "Value": {
+              "Text": "24/7"
+            },
+            "ValueType": {
+              "Text": "string"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Unit": {
+              "Text": ""
             },
             "DisplayOrder": {
               "Text": "2"
@@ -23819,7 +23845,7 @@
         {
           "ContentItemId": "abfeatfa0000000000003",
           "ContentItemVersionId": "[js:uuid()]",
-          "ContentType": "AboutFeature",
+          "ContentType": "Feature",
           "DisplayText": "نوآوری مستمر",
           "Latest": true,
           "Published": true,
@@ -23835,7 +23861,7 @@
             "LocalizationSet": "about-feat-03",
             "Culture": "fa-IR"
           },
-          "AboutFeature": {
+          "Feature": {
             "Title": {
               "Text": "نوآوری مستمر"
             },
@@ -23843,7 +23869,19 @@
               "Text": "بهبود پیوسته راهکارها متناسب با نیاز مشتری"
             },
             "Icon": {
-              "Text": "✦"
+              "Text": "lightbulb"
+            },
+            "Value": {
+              "Text": "3"
+            },
+            "ValueType": {
+              "Text": "string"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Unit": {
+              "Text": ""
             },
             "DisplayOrder": {
               "Text": "3"
@@ -24187,6 +24225,392 @@
             },
             "Target": {
               "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "prodfeatfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Feature",
+          "DisplayText": "پایداری و کیفیت",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "پایداری و کیفیت"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "product-feature-main",
+            "Culture": "fa-IR"
+          },
+          "Feature": {
+            "Title": {
+              "Text": "پایداری و کیفیت"
+            },
+            "Description": {
+              "Text": "طراحی شده برای عملکرد قابل اتکا در استفاده روزمره"
+            },
+            "Icon": {
+              "Text": "badge-check"
+            },
+            "Value": {
+              "Text": "99.8"
+            },
+            "ValueType": {
+              "Text": "number"
+            },
+            "DisplayType": {
+              "Text": "percentage"
+            },
+            "Unit": {
+              "Text": "%"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "مشتریان همراه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "مشتریان همراه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-customers",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "12500"
+            },
+            "ValueType": {
+              "Text": "number"
+            },
+            "Unit": {
+              "Text": "+"
+            },
+            "Icon": {
+              "Text": "users"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Description": {
+              "Text": "اعتماد مشتریان در مسیر همکاری"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "سال تجربه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "سال تجربه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-years",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "18"
+            },
+            "ValueType": {
+              "Text": "number"
+            },
+            "Unit": {
+              "Text": "سال"
+            },
+            "Icon": {
+              "Text": "calendar-check"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Description": {
+              "Text": "تجربه و تخصص در ارائه راهکار"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "رضایت مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "رضایت مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-satisfaction",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "96"
+            },
+            "ValueType": {
+              "Text": "number"
+            },
+            "Unit": {
+              "Text": "%"
+            },
+            "Icon": {
+              "Text": "smile"
+            },
+            "DisplayType": {
+              "Text": "percentage"
+            },
+            "Description": {
+              "Text": "بر اساس بازخوردهای ثبت‌شده"
+            },
+            "DisplayOrder": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000004",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "پروژه‌های موفق",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "پروژه‌های موفق"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-projects",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "840"
+            },
+            "ValueType": {
+              "Text": "number"
+            },
+            "Unit": {
+              "Text": "+"
+            },
+            "Icon": {
+              "Text": "briefcase-business"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Description": {
+              "Text": "پروژه‌های اجراشده با موفقیت"
+            },
+            "DisplayOrder": {
+              "Text": "4"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statsecfa00000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "StatisticsSection",
+          "DisplayText": "آمار و دستاوردها",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "آمار و دستاوردها"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "statistics-section-main",
+            "Culture": "fa-IR"
+          },
+          "StatisticsSection": {
+            "Eyebrow": {
+              "Text": "اعداد، روایت اعتماد"
+            },
+            "Title": {
+              "Text": "دستاوردهای ما"
+            },
+            "Description": {
+              "Text": "نگاهی کوتاه به مسیر و تجربه مجموعه"
+            },
+            "Statistics": {
+              "ContentItemIds": [
+                "statfa00000000000001",
+                "statfa00000000000002",
+                "statfa00000000000003",
+                "statfa00000000000004"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "branchfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Branch",
+          "DisplayText": "نمایندگی تهران",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "نمایندگی تهران"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "branch-tehran",
+            "Culture": "fa-IR"
+          },
+          "Branch": {
+            "EntityType": {
+              "Text": "legal"
+            },
+            "FirstName": {
+              "Text": ""
+            },
+            "LastName": {
+              "Text": ""
+            },
+            "OrganizationName": {
+              "Text": "شرکت راهکارهای نوین تهران"
+            },
+            "Landline": {
+              "Text": "021-88776655"
+            },
+            "Mobile": {
+              "Text": "09121234567"
+            },
+            "Address": {
+              "Text": "تهران، خیابان ولیعصر، بالاتر از میدان ونک"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "branchfa000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Branch",
+          "DisplayText": "نمایندگی اصفهان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "نمایندگی اصفهان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "branch-isfahan",
+            "Culture": "fa-IR"
+          },
+          "Branch": {
+            "EntityType": {
+              "Text": "individual"
+            },
+            "FirstName": {
+              "Text": "علی"
+            },
+            "LastName": {
+              "Text": "رضایی"
+            },
+            "OrganizationName": {
+              "Text": ""
+            },
+            "Landline": {
+              "Text": "031-32223344"
+            },
+            "Mobile": {
+              "Text": "09131112233"
+            },
+            "Address": {
+              "Text": "اصفهان، خیابان چهارباغ، مجتمع نمونه"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "branchsecfa000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "BranchesSection",
+          "DisplayText": "شبکه نمایندگی‌ها",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "شبکه نمایندگی‌ها"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "branches-section-main",
+            "Culture": "fa-IR"
+          },
+          "BranchesSection": {
+            "Eyebrow": {
+              "Text": "همیشه نزدیک شما"
+            },
+            "Title": {
+              "Text": "نمایندگی‌های ما"
+            },
+            "Description": {
+              "Text": "برای دریافت مشاوره و خدمات، با نزدیک‌ترین نمایندگی در ارتباط باشید."
+            },
+            "Branches": {
+              "ContentItemIds": [
+                "branchfa000000000001",
+                "branchfa000000000002"
+              ]
             }
           }
         }
