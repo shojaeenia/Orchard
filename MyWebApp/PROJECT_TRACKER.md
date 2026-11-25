@@ -241,3 +241,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Change Gallery to a responsive four-column desktop grid with gentle hover zoom and keyboard-accessible full-screen lightbox (Escape and arrow navigation).
 - [ ] Update owner test scenarios; run source audits and record build/runtime verification honestly.
 - Work start recorded in WORK_LOG.md before source edits. Frontend-only scope; no API, server, Recipe, database, or Orchard schema changes planned.
+
+### P5-002 implementation checkpoint — 2026-11-25
+- [x] Added a shared breadcrumb trail to secondary public routes, with localized route labels, clickable ancestors, current-page semantics, and culture-prefix preservation.
+- [x] Header and footer CMS fragment links now resolve to the homepage anchor from secondary routes; in-home anchors remain unchanged.
+- [x] Added `lucide-react` and dynamic icon-name resolution for service Content Items (for example `clipboard-list` → `ClipboardList`), with a safe `Sparkles` fallback for unsupported names.
+- [x] Added scroll-linked low-amplitude parallax to the Approach background and disabled it for reduced-motion preferences.
+- [x] Reduced Hero image/video overlay opacity across the seven themes and improved video brightness so the media remains visible while retaining a subtle text-protection layer.
+- [x] Reworked Gallery tiles into a four-column desktop grid, three-column tablet layout, and two-column mobile layout, with smooth hover/focus zoom and a full-screen lightbox supporting previous/next, arrow keys, Escape, backdrop close, and body-scroll locking.
+- [x] Added owner verification scenarios for all six requested refinements and RTL/LTR/theme/responsive coverage.
+- [ ] Owner runs `npm install`, `npm run typecheck`, and `npm run build`; browser interaction and visual verification remain owner-run.
+- Source checks confirm all intended hooks/markup/styles are present and CSS brace depth is balanced. No local package installation, TypeScript check, Next.js build, or browser test was executed.
