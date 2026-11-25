@@ -244,7 +244,7 @@ export default function HomePage() {
       const dynamicFeatures = items.flatMap(block => block.items || []);
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
         <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong data-counter={field(f.ExperienceYears)}>{Number(field(f.ExperienceYears)) ? "0" : field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
-        <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><div className="rich-copy" dangerouslySetInnerHTML={{ __html: summaryHtml }}/ >
+        <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><div className="rich-copy" dangerouslySetInnerHTML={{ __html: summaryHtml }} />
           {dynamicFeatures.length > 0 ? <div className="feature-list">{dynamicFeatures.map(feature => <div key={feature.id}><span>{field(feature.fields?.Icon) || "✓"}</span><b>{field(feature.fields?.Title) || feature.displayText}</b><small>{field(feature.fields?.Description)}</small></div>)}</div> : <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>}
           <a className="text-link" href="/about/">{read("More")} <span>←</span></a></div>
       </div></section>;
