@@ -4,7 +4,7 @@
   "description": "تعریف ساختار محتوای وب‌سایت شامل ویژگی مشترک محصول و درباره‌ما، آمار، نمایندگی‌ها، اخبار، رویدادها و سایر بخش‌ها.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -1068,11 +1068,11 @@
         },
         {
           "Name": "AboutFeature",
-          "DisplayName": "ویژگی درباره ما",
+          "DisplayName": "ویژگی قدیمی درباره‌ما (سازگاری)",
           "Settings": {
             "ContentTypeSettings": {
-              "Creatable": true,
-              "Listable": true,
+              "Creatable": false,
+              "Listable": false,
               "Draftable": true,
               "Versionable": true,
               "Securable": true
