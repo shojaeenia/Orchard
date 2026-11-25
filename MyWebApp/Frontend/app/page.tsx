@@ -27,6 +27,8 @@ export default function HomePage() {
   const [supportedCultures, setSupportedCultures] = useState<string[]>([]);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [contactBusy, setContactBusy] = useState(false);
+  const [contactCaptcha, setContactCaptcha] = useState({ token: "", question: "" });
+  const [contactCaptchaAnswer, setContactCaptchaAnswer] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -35,6 +37,8 @@ export default function HomePage() {
 
   useEffect(() => {
     setOrderCart(readOrderCart());
+    fetch("/api/captcha").then(response => response.ok ? response.json() : null)
+      .then(value => { if (value) setContactCaptcha(value); }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -168,20 +172,28 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
+  async function refreshContactCaptcha() {
+    try { const response = await fetch("/api/captcha", { cache: "no-store" }); if (response.ok) { setContactCaptcha(await response.json()); setContactCaptchaAnswer(""); } } catch { /* keep the current challenge visible */ }
+  }
+
   async function sendContact(event: FormEvent) {
     event.preventDefault();
+    if (!contactCaptcha.token || !contactCaptchaAnswer.trim()) { setContactMessage(read("ordersCaptchaHint", "لطفاً پاسخ کپچا را وارد کنید.")); return; }
     setContactBusy(true);
     setContactMessage("");
     try {
       const response = await fetch("/api/site/contact", {
         method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contact, website: "" })
+        body: JSON.stringify({ ...contact, website: "", captchaToken: contactCaptcha.token, captchaAnswer: contactCaptchaAnswer })
       });
-      if (!response.ok) throw new Error("Contact request failed.");
+      const result = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(result?.error || "ارسال پیام انجام نشد.");
       setContact({ name: "", email: "", phone: "", subject: "", message: "" });
       setContactMessage(read("MessageSent", "پیام شما با موفقیت ارسال شد."));
-    } catch {
-      setContactMessage(read("MessageError", "ارسال پیام انجام نشد."));
+      await refreshContactCaptcha();
+    } catch (error) {
+      setContactMessage(error instanceof Error ? error.message : read("MessageError", "ارسال پیام انجام نشد."));
+      await refreshContactCaptcha();
     } finally {
       setContactBusy(false);
     }
@@ -316,7 +328,11 @@ export default function HomePage() {
         </div><input placeholder={read("PhonePlaceholder")} value={contact.phone} onChange={e => setContact({ ...contact, phone: e.target.value })}/>
           <input placeholder={read("SubjectPlaceholder")} value={contact.subject} onChange={e => setContact({ ...contact, subject: e.target.value })}/>
           <textarea required rows={5} placeholder={read("MessagePlaceholder")} value={contact.message} onChange={e => setContact({ ...contact, message: e.target.value })}/>
-          <button className="btn btn-primary" type="submit" disabled={contactBusy}>{contactBusy ? "..." : read("Send")} <span>←</span></button>
+          <div className="captcha-row contact-captcha"><div><b>{contactCaptcha.question || read("ordersCaptchaHint", "برای ارسال پیام، پاسخ کپچا را وارد کنید.")}</b><small>{read("ordersCaptchaHint", "پاسخ پرسش امنیتی را وارد کنید.")}</small></div>
+            <input inputMode="numeric" aria-label={read("ordersCaptchaAnswerPlaceholder", "پاسخ کپچا")} placeholder={read("ordersCaptchaAnswerPlaceholder", "پاسخ")} value={contactCaptchaAnswer} onChange={e => setContactCaptchaAnswer(e.target.value)}/>
+            <button type="button" className="btn-quiet" onClick={refreshContactCaptcha}>{read("ordersCaptchaRefresh", "کپچای تازه")}</button>
+          </div>
+          <button className="btn btn-primary" type="submit" disabled={contactBusy || !contactCaptcha.token}>{contactBusy ? "..." : read("Send")} <span>←</span></button>
           {contactMessage && <small className="form-hint">{contactMessage}</small>}
         </form>
       </div></section>;
