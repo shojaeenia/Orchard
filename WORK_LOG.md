@@ -273,3 +273,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Ran a source-level Recipe structure audit through GitHub file contents: 22 Content Types/Parts, 145 field definitions with matching settings, 690 unique IDs within 26 characters, no ContactMessage Content Items/type, all types seeded, all Content Picker references valid and same-culture, 2 news + 2 events, and 219 SiteResource items per culture. This is a custom structural audit, not execution of `validate-recipe.mjs`.
 - Compared the Phase 4 branch against its Phase 3 base; changed files are limited to server, Recipe, documentation, and project tracking. No frontend files were changed.
 - Not run: Node Recipe validator, .NET build, EF SQL execution, live CAPTCHA/contact API tests, Orchard Recipe import, Content Type CRUD/publish, or news/events API tests. These remain owner-run verification tasks in `docs/phase-4/PHASE-4-SERVER-TEST-SCENARIOS.md`.
+
+
+## Phase 5 — About, FAQ, News and Events experience
+### P5-001 — Work start — 2026-11-25
+- Owner confirmed successful import and verification of the Phase 4 content definitions and test Content Items, and authorized the next workstream covering public UI and the content-model additions required by that UI.
+- Scope: replace the static About presentation with Orchard-managed summary and repeatable content blocks; introduce dynamic About feature items; add a dedicated FAQ content type and homepage section; add homepage News and Events sections, navigation links, listing pages, and individual detail pages.
+- Architecture: OrchardCore remains the source of truth for localized/draft/published content and media. Next.js remains presentation-only and consumes culture-resolved server APIs. No client-authored content or hard-coded sample records.
+- Proposed model: AboutSection keeps its summary and featured image; repeatable AboutContentBlock items carry HTML body, media (image/video), and Content Picker references to reusable AboutFeature items. FAQSection references FAQItem records. NewsArticle/Event remain the existing editorial types and gain detail retrieval by content type + slug/ID.
+- Existing AboutSection fields and Phase 4 contracts must be treated compatibly. Content settings and test Recipes must be updated. No SQL migration is expected unless source inspection proves otherwise.
+- Work is isolated on phase-5/editorial-ui, based on phase-4/server-content. Inspect homepage, navigation, content Recipe, API projection, detail routing, and test scenarios before implementation.
+- GitHub source editing does not establish local build, Recipe import, API runtime, or browser success.
