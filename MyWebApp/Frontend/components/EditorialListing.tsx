@@ -45,15 +45,21 @@ export default function EditorialListing({ kind }: { kind: "news" | "events" }) 
     return () => { active = false; };
   }, [kind]);
 
-  const title = kind === "news" ? "اخبار" : "رویدادها";
+  const locale = content?.cultureTag || "fa-IR";
+  const isFa = locale.toLowerCase().startsWith("fa");
+  const isAr = locale.toLowerCase().startsWith("ar");
+  const labels = kind === "news"
+    ? { title: isFa ? "اخبار" : isAr ? "الأخبار" : "News", eyebrow: isFa ? "تازه‌های مجموعه" : isAr ? "آخر الأخبار" : "Latest updates", description: isFa ? "آخرین خبرها و اطلاعیه‌های مجموعه را دنبال کنید." : isAr ? "تابع أحدث الأخبار والإعلانات." : "Follow the latest news and announcements.", read: isFa ? "مشاهده جزئیات" : isAr ? "عرض التفاصيل" : "Read details", empty: isFa ? "در حال حاضر خبری برای نمایش وجود ندارد." : isAr ? "لا توجد أخبار متاحة حاليًا." : "There is no news to display yet." }
+    : { title: isFa ? "رویدادها" : isAr ? "الفعاليات" : "Events", eyebrow: isFa ? "برنامه‌های پیش‌رو" : isAr ? "الفعاليات القادمة" : "Upcoming events", description: isFa ? "در رویدادها و برنامه‌های تخصصی ما همراه باشید." : isAr ? "شاركنا الفعاليات والبرامج المتخصصة." : "Join our events and specialist programs.", read: isFa ? "مشاهده جزئیات" : isAr ? "عرض التفاصيل" : "Read details", empty: isFa ? "در حال حاضر رویدادی برای نمایش وجود ندارد." : isAr ? "لا توجد فعاليات متاحة حاليًا." : "There are no events to display yet." };
+  const title = labels.title;
   const detailPath = kind === "news" ? "/news/detail/?slug=" : "/events/detail/?slug=";
 
   return <SiteChrome content={content}>
     <main className="editorial-page" dir={content?.direction}>
       <section className="editorial-page-hero"><div className="container">
-        <span className="eyebrow">{kind === "news" ? "تازه‌های مجموعه" : "برنامه‌های پیش‌رو"}</span>
+        <span className="eyebrow">{labels.eyebrow}</span>
         <h1>{title}</h1>
-        <p>{kind === "news" ? "آخرین خبرها و اطلاعیه‌های مجموعه را دنبال کنید." : "در رویدادها و برنامه‌های تخصصی ما همراه باشید."}</p>
+        <p>{labels.description}</p>
       </div></section>
       <section className="section editorial-list-section"><div className="container">
         {loading ? <div className="editorial-grid">{Array.from({length:3},(_,i)=><div className="editorial-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><div className="editorial-card-body"><span className="skeleton skeleton-line"/><span className="skeleton skeleton-title"/></div></div>)}</div>
@@ -64,9 +70,9 @@ export default function EditorialListing({ kind }: { kind: "news" | "events" }) 
             <small>{item.publishDate || item.startDateTime || ""}</small>
             <h2>{item.title}</h2><p>{item.summary}</p>
             {kind === "events" && <div className="editorial-meta">{item.eventMode} {item.location ? " · " + item.location : ""}</div>}
-            <a className="text-link" href={detailPath + encodeURIComponent(item.slug || item.id)}>مشاهده جزئیات <span>←</span></a>
+            <a className="text-link" href={detailPath + encodeURIComponent(item.slug || item.id)}>{labels.read} <span>←</span></a>
           </div>
-        </article>)}</div> : <p className="empty-state">در حال حاضر موردی برای نمایش وجود ندارد.</p>}
+        </article>)}</div> : <p className="empty-state">{labels.empty}</p>}
       </div></section>
     </main>
   </SiteChrome>;
