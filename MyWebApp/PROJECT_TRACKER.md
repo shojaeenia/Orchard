@@ -209,3 +209,11 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Execute EF migration against disposable SQL Server and verify contact submit/admin status APIs.
 - [ ] Import both Recipes into disposable Orchard tenant and verify NewsArticle/Event CRUD, publication, localization, and `GET /api/site/news-events`.
 - [ ] Run Recipe validator and .NET build; not yet executed in this source-edit environment.
+
+
+## Phase 5 — Editorial and About experience (2026-11-25)
+- **Branch:** phase-5/editorial-ui (based on phase-4/server-content).
+- **Scope:** Orchard-managed About summary and repeatable blocks/features; FAQ content and homepage section; News/Events homepage sections, navigation, listing and detail routes; responsive RTL/LTR presentation.
+- **Data ownership:** OrchardCore owns content definitions, localization, publication and media. Server API resolves culture and projects only published localized content. Next.js renders the returned data.
+- **P5-001:** Work-start logged. Implementation and owner verification pending.
+- **Verification boundary:** no build, Recipe import, live API, or browser verification is claimed until separately run.
