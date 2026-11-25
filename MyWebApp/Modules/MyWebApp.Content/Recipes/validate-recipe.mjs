@@ -218,8 +218,8 @@ assert(home, "fa-IR HomePage is missing");
 assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa-IR HomePage");
 
 const expectedSections = [
-  "HeroSection", "AboutSection", "ServicesSection", "ApproachSection", "ProductShowcaseSection",
-  "GallerySection", "TestimonialsSection", "NewsSection", "EventsSection", "FAQSection", "ContactSection", "CallToActionSection"
+  "HeroSection", "AboutSection", "NewsSection", "EventsSection", "ServicesSection", "ApproachSection",
+  "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "FAQSection", "ContactSection", "CallToActionSection"
 ];
 const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
 const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
