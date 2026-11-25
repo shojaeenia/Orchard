@@ -6,7 +6,7 @@ import SiteChrome from "../components/SiteChrome";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 
-type CmsItem = { id: string; contentType?: string; displayText?: string; title?: string; slug?: string; summary?: string; body?: string; featuredImageUrl?: string; publishDate?: string; startDateTime?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
+type CmsItem = { id: string; contentType?: string; displayText?: string; title?: string; slug?: string; summary?: string; body?: string; featuredImageUrl?: string; publishDate?: string; startDateTime?: string; fields?: Record<string, any>; items?: CmsItem[]; features?: CmsItem[]; contentCulture?: string };
 type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
 const field = (value: any): string => typeof value === "string" ? value : typeof value?.Html === "string" ? value.Html : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
 const media = (value: any): string => {
@@ -36,6 +36,7 @@ export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
@@ -240,28 +241,31 @@ export default function HomePage() {
     const items = section.items || [];
     const id = sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "section";
     if (section.contentType === "HeroSection") {
-      const slide = items[activeSlide] || items[0];
-      const sf = slide?.fields || {};
-      return <section id="home" className="hero" key={section.id}>
+      return <section id="home" className="hero" key={section.id} dir={direction}>
         {items.map((item, index) => {
           const x = item.fields || {};
-          const image = media(x.Media);
+          const source = media(x.Media);
           const mediaType = field(x.MediaType).trim().toLowerCase();
-          const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
-          return <div key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "none")}
-            style={!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}}>
-            {isVideo && image && <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={media(x.Poster)} aria-hidden="true" tabIndex={-1}><source src={image}/></video>}
-          </div>;
+          const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(source);
+          return <article key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "fade")} aria-hidden={index !== activeSlide}>
+            <div className="hero-text-pane">
+              <span className="eyebrow light">{field(x.Eyebrow)}</span>
+              <h1>{field(x.Title)}{field(x.Subtitle) && <><br/><span>{field(x.Subtitle)}</span></>}</h1>
+              <p>{field(x.Description)}</p>
+              <div className="hero-buttons">
+                <a className="btn btn-primary" href={field(x.PrimaryButtonUrl) || "/products/"}>{field(x.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
+                {field(x.SecondaryButtonLabel) ? <a className="play-link" href={field(x.SecondaryButtonUrl) || "#about"}>{field(x.SecondaryButtonLabel)} <span className="play-icon">↗</span></a> : <button className="play-link" onClick={() => go("about")}><span className="play-icon">↓</span>{read("More")}</button>}
+              </div>
+            </div>
+            <div className="hero-media-pane">
+              {isVideo && source ? <video autoPlay muted loop playsInline preload="metadata" poster={media(x.Poster)} aria-hidden="true" tabIndex={-1}><source src={source}/></video>
+                : source ? <img src={source} alt={field(x.Title)} /> : <div className="hero-media-placeholder"/>}
+              <div className="hero-media-shade" style={{opacity: Math.max(0,Math.min(0.55,(Number(field(x.OverlayOpacity))||18)/100))}}/>
+            </div>
+          </article>;
         })}
-        <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
-        {slide && <div className={"container hero-content pos-" + (field(sf.TextPosition) || "right")} key={slide.id}>
-          <span className="eyebrow light">{field(sf.Eyebrow)}</span><h1>{field(sf.Title)}<br/><span>{field(sf.Subtitle)}</span></h1><p>{field(sf.Description)}</p>
-          <div className="hero-buttons">
-            <a className="btn btn-primary" href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
-            {field(sf.SecondaryButtonLabel) ? <a className="play-link" href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className="play-link" onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
-          </div>
-        </div>}
-        <div className="container hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
+        <div className="hero-bottom container">
+          <div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
           <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => setActiveSlide(index)}/>)}</div>
         </div>
       </section>;
@@ -289,11 +293,26 @@ export default function HomePage() {
     }
     if (section.contentType === "AboutSection") {
       const summaryHtml = field(f.SummaryHtml) || field(f.Body);
-      const dynamicFeatures = items.flatMap(block => block.items || []);
+      const dynamicFeatures = [...(section.features || []), ...items.flatMap(block => block.items || [])];
+      const renderFeature = (feature: CmsItem) => {
+        const ff = feature.fields || {};
+        const rawIcon = field(ff.Icon).trim();
+        const iconKey = rawIcon.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+        const FeatureIcon = (LucideIcons as unknown as Record<string, any>)[iconKey] || LucideIcons.Sparkles;
+        const value = field(ff.Value), type = field(ff.ValueType).toLowerCase(), display = field(ff.DisplayType).toLowerCase();
+        const numeric = Number(value);
+        return <article className="feature-value-card" key={feature.id}>
+          <span className="feature-value-icon"><FeatureIcon size={21} aria-hidden="true"/></span>
+          <div className="feature-value-copy"><b>{field(ff.Title) || feature.displayText}</b><small>{field(ff.Description)}</small>
+            {value && <div className="feature-value-display">{type === "boolean" ? (/^(true|1|yes)$/i.test(value) ? "✓" : "×") : display === "stars" ? "★".repeat(Math.max(0,Math.min(5,Number(value)||0))) : <><strong>{value}</strong>{field(ff.Unit) && <small>{field(ff.Unit)}</small>}</>}</div>}
+            {(display === "progress" || display === "percentage") && Number.isFinite(numeric) && <div className="feature-progress"><span style={{width:Math.max(0,Math.min(100,numeric))+"%"}}/></div>}
+          </div>
+        </article>;
+      };
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
         <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong data-counter={field(f.ExperienceYears)}>{Number(field(f.ExperienceYears)) ? "0" : field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
         <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><div className="rich-copy" dangerouslySetInnerHTML={{ __html: summaryHtml }} />
-          {dynamicFeatures.length > 0 ? <div className="feature-list">{dynamicFeatures.map(feature => <div key={feature.id}><span>{field(feature.fields?.Icon) || "✓"}</span><b>{field(feature.fields?.Title) || feature.displayText}</b><small>{field(feature.fields?.Description)}</small></div>)}</div> : <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>}
+          {dynamicFeatures.length > 0 && <div className="feature-value-grid">{dynamicFeatures.map(renderFeature)}</div>}
           <a className="text-link" href="/about/">{read("More")} <span>←</span></a></div>
       </div></section>;
     }
@@ -337,9 +356,37 @@ export default function HomePage() {
     }
     if (section.contentType === "GallerySection") {
       const images = (f.Images?.Paths || []).map((path: string) => path.startsWith("/") ? path : "/media/" + path);
+      const activeImage = images[galleryActiveIndex] || images[0];
+      const moveGallery = (step: number) => setGalleryActiveIndex(index => (index + step + images.length) % images.length);
       return <section id="gallery" className="section gallery-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        <div className="gallery-grid">{images.map((src: string, index: number) => <button type="button" className="gallery-tile" key={src + index} onClick={() => setLightboxIndex(index)} aria-label={(rtl ? "نمایش تصویر " : "View image ") + (index + 1)}><img src={src} alt={field(f.Title) + " " + (index + 1)} loading="lazy"/></button>)}</div>
+        {images.length > 0 && <div className="gallery-showcase">
+          <div className="gallery-featured">
+            <button type="button" className="gallery-main-image" onClick={() => setLightboxIndex(galleryActiveIndex)} aria-label={rtl ? "نمایش تمام‌صفحه تصویر" : "Open image fullscreen"}>
+              <img src={activeImage} alt={field(f.Title) + " " + (galleryActiveIndex + 1)}/>
+            </button>
+            {images.length > 1 && <><button type="button" className="gallery-nav gallery-nav-prev" onClick={() => moveGallery(-1)} aria-label="Previous image">‹</button><button type="button" className="gallery-nav gallery-nav-next" onClick={() => moveGallery(1)} aria-label="Next image">›</button></>}
+            <span className="gallery-image-count">{String(galleryActiveIndex+1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</span>
+          </div>
+          {images.length > 1 && <div className="gallery-thumbnails" role="list" aria-label={read("Gallery","Gallery")}>{images.map((src: string,index: number)=><button type="button" role="listitem" key={src+index} className={"gallery-thumbnail "+(index===galleryActiveIndex?"active":"")} onClick={()=>setGalleryActiveIndex(index)} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)} aria-pressed={index===galleryActiveIndex}><img src={src} alt="" loading="lazy"/></button>)}</div>}
+        </div>}
+      </div></section>;
+    }
+    if (section.contentType === "StatisticsSection") {
+      return <section id="statistics" className="section statistics-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="statistics-grid">{items.map(item => {
+          const sf=item.fields||{}, rawIcon=field(sf.Icon).trim(), iconKey=rawIcon.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("");
+          const Icon=(LucideIcons as unknown as Record<string,any>)[iconKey]||LucideIcons.Activity;
+          const value=field(sf.Value), type=field(sf.ValueType).toLowerCase();
+          return <article className="statistic-card" key={item.id}><span className="statistic-icon"><Icon size={24}/></span><strong>{type==="boolean"?(value==="true"?"✓":"×"):/^number|currency$/.test(type)&&value?Number(value).toLocaleString(culture||undefined):value}{field(sf.Unit)&&<small>{field(sf.Unit)}</small>}</strong><h3>{item.displayText||field(sf.Title)}</h3><p>{field(sf.Description)}</p></article>;
+        })}</div>
+      </div></section>;
+    }
+    if (section.contentType === "BranchesSection") {
+      return <section id="branches" className="section branches-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="branches-grid">{items.map(item=>{const bf=item.fields||{},legal=field(bf.EntityType).toLowerCase()==="legal",name=legal?field(bf.OrganizationName):[field(bf.FirstName),field(bf.LastName)].filter(Boolean).join(" ");return <article className="branch-card" key={item.id}><span className="branch-type">{legal?(rtl?"شخصیت حقوقی":"Legal entity"):(rtl?"شخصیت حقیقی":"Individual")}</span><h3>{name||item.displayText}</h3><p><span>☎</span><a href={"tel:"+field(bf.Landline)}>{field(bf.Landline)}</a></p><p><span>▣</span><a href={"tel:"+field(bf.Mobile)}>{field(bf.Mobile)}</a></p><address>{field(bf.Address)}</address></article>;})}</div>
       </div></section>;
     }
     if (section.contentType === "TestimonialsSection") {
