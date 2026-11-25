@@ -340,10 +340,10 @@ export default function HomePage() {
       return <section id="products" className="section products-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
         <div className="product-grid">{items.map((item, index) => <article className="product-card" key={item.id}>
-          {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
-          <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
+          <div className="product-card-media">{media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-image-placeholder">◈</div>}<span className="product-card-badge">{field(item.fields?.Badge) || field(item.fields?.SKU)}</span></div>
+          <div className="product-card-content"><span className="card-index">0{index + 1}</span><small className="eyebrow">{field(item.fields?.SKU)}</small><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
           {(item.features || []).length > 0 && <div className="product-feature-chips">{(item.features || []).slice(0,2).map(feature=><span key={feature.id}>{field(feature.fields?.Title)||feature.displayText}: <b>{field(feature.fields?.Value)} {field(feature.fields?.Unit)}</b></span>)}</div>}
-          <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a>
+          <a className="text-link" href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>{read("More")} ↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
             {(orderCart[item.id] || 0) > 0 ? <>
               <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(item.id, (orderCart[item.id] || 0) - 1)}>−</button>
@@ -351,7 +351,7 @@ export default function HomePage() {
               <button type="button" aria-label="Increase quantity" onClick={() => updateOrderCart(item.id, (orderCart[item.id] || 0) + 1)}>+</button>
               <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateOrderCart(item.id, 0)}>×</button>
             </> : <button type="button" className="cart-add" onClick={() => updateOrderCart(item.id, 1)}>{read("catalogOrderButton", "افزودن به سفارش")}</button>}
-          </div></article>)}</div>
+          </div></div></article>)}</div>
         {items.length === 0 && <p className="empty-state">{read("ProductsEmpty")}</p>}
       </div></section>;
     }
@@ -387,7 +387,7 @@ export default function HomePage() {
     if (section.contentType === "BranchesSection") {
       return <section id="branches" className="section branches-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        <div className="branches-grid">{items.map(item=>{const bf=item.fields||{},legal=field(bf.EntityType).toLowerCase()==="legal",name=legal?field(bf.OrganizationName):[field(bf.FirstName),field(bf.LastName)].filter(Boolean).join(" ");return <article className="branch-card" key={item.id}><span className="branch-type">{legal?(rtl?"شخصیت حقوقی":"Legal entity"):(rtl?"شخصیت حقیقی":"Individual")}</span><h3>{name||item.displayText}</h3><p><span>☎</span><a href={"tel:"+field(bf.Landline)}>{field(bf.Landline)}</a></p><p><span>▣</span><a href={"tel:"+field(bf.Mobile)}>{field(bf.Mobile)}</a></p><address>{field(bf.Address)}</address></article>;})}</div>
+        <div className="branches-grid">{items.map(item=>{const bf=item.fields||{},legal=field(bf.EntityType).toLowerCase()==="legal",name=legal?field(bf.OrganizationName):[field(bf.FirstName),field(bf.LastName)].filter(Boolean).join(" ");return <article className="branch-card" key={item.id}><span className="branch-type">{legal?(rtl?"شخصیت حقوقی":"Legal entity"):(rtl?"شخصیت حقیقی":"Individual")}</span><h3>{name||item.displayText}</h3>{field(bf.Landline)&&<p><span>☎</span><a href={"tel:"+field(bf.Landline)}>{field(bf.Landline)}</a></p>}{field(bf.Mobile)&&<p><span>▣</span><a href={"tel:"+field(bf.Mobile)}>{field(bf.Mobile)}</a></p>}<address>{field(bf.Address)}</address></article>;})}</div>
       </div></section>;
     }
     if (section.contentType === "TestimonialsSection") {
