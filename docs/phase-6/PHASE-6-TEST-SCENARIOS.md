@@ -1,6 +1,6 @@
 # Phase 6 — Shared features, statistics, branches and public UX verification
 
-> Use a disposable Orchard Core tenant and back up any tenant with existing content before importing updated Recipes. The Content Settings Recipe is additive for new definitions; existing AboutFeature records are not automatically converted or deleted.
+> Use a disposable Orchard Core tenant and back up any tenant with existing content before importing updated Recipes. The Content Settings Recipe is additive for new definitions; existing AboutFeature records are not automatically converted or deleted. On an upgraded tenant, create equivalent Feature items, copy each old record's title/description/icon, set the value/type/display/unit fields, repoint AboutSection/AboutContentBlock pickers to the new Feature IDs, verify the public pages, and only then decide whether legacy records can be archived.
 
 ## 1. Recipe and content definitions
 1. Run `node MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs`.
@@ -15,7 +15,7 @@
 3. Confirm AboutSection.Features and AboutContentBlock.Features both allow Feature items.
 4. Confirm Product.Features allows Feature items.
 5. Confirm AboutSection no longer exposes Feature1Title, Feature1Text, Feature2Title or Feature2Text.
-6. Confirm the old AboutFeature Content Type is marked non-creatable/non-listable and existing old records are not used by new pickers.
+6. Confirm the legacy AboutFeature Content Type is non-creatable but remains listable for safe manual migration; new pickers must only allow Feature.
 7. Verify homepage About and /about/ render icon, title, description, value, unit, stars, percentage and progress presentations.
 8. Verify /api/products returns the new features array, sorted by DisplayOrder, without breaking the legacy specifications/FAQ fields.
 
