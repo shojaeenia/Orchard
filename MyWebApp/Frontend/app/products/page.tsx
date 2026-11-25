@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import * as LucideIcons from "lucide-react";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 import SiteChrome from "../../components/SiteChrome";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../../lib/order-cart";
@@ -112,6 +113,12 @@ export default function ProductsPage() {
     });
   }
 
+  function renderFeatureIcon(name: string, size = 16) {
+    const key = name.trim().replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+    const Icon = (LucideIcons as unknown as Record<string, any>)[key] || LucideIcons.Sparkles;
+    return <Icon size={size} aria-hidden="true"/>;
+  }
+
   const shown = useMemo(() => products.filter(product =>
     (category === "all" || product.categoryId === category) &&
     [product.name, product.code, product.summary, product.description, product.categoryName]
@@ -155,7 +162,7 @@ export default function ProductsPage() {
                   <small className="eyebrow">{product.code}</small>
                   <h3>{product.name}</h3>
                   <p>{product.summary || product.description}</p>
-                  {product.features.length > 0 && <div className="product-feature-chips">{product.features.slice(0,2).map(feature=><span key={feature.id}>{feature.title}: <b>{feature.value}{feature.unit ? " "+feature.unit : ""}</b></span>)}</div>}
+                  {product.features.length > 0 && <div className="product-feature-chips">{product.features.slice(0,2).map(feature=><span key={feature.id}>{renderFeatureIcon(feature.icon,13)} {feature.title}: <b>{feature.value}{feature.unit ? " "+feature.unit : ""}</b></span>)}</div>}
                   <button type="button" className="text-link" aria-haspopup="dialog" onClick={() => setSelected(product)}>
                     {content?.catalogDetails || ""} ↗
                   </button>
@@ -191,7 +198,7 @@ export default function ProductsPage() {
             <span className="eyebrow">{selected.categoryName}</span>
             <h2 id="product-modal-title">{selected.name}</h2>
             <p>{selected.description}</p>
-            {selected.features.length > 0 && <><h3>{content?.catalogSpecifications || "ویژگی‌های محصول"}</h3><div className="product-detail-features">{selected.features.map(feature=><div className="product-detail-feature" key={feature.id}><b>{feature.title}</b><span>{feature.valueType==="boolean"?(feature.value==="true"?"✓":"×"):feature.displayType==="stars"?"★".repeat(Math.max(0,Math.min(5,Number(feature.value)||0))):feature.value} {feature.unit}</span>{feature.description&&<small>{feature.description}</small>}{(feature.displayType==="progress"||feature.displayType==="percentage")&&<div className="feature-progress"><span style={{width:Math.max(0,Math.min(100,Number(feature.value)||0))+"%"}}/></div>}</div>)}</div></>}
+            {selected.features.length > 0 && <><h3>{content?.catalogSpecifications || "ویژگی‌های محصول"}</h3><div className="product-detail-features">{selected.features.map(feature=><div className="product-detail-feature" key={feature.id}><span className="product-detail-feature-icon">{renderFeatureIcon(feature.icon,18)}</span><b>{feature.title}</b><span>{feature.valueType==="boolean"?(feature.value==="true"?"✓":"×"):feature.displayType==="stars"?"★".repeat(Math.max(0,Math.min(5,Number(feature.value)||0))):feature.value} {feature.unit}</span>{feature.description&&<small>{feature.description}</small>}{(feature.displayType==="progress"||feature.displayType==="percentage")&&<div className="feature-progress"><span style={{width:Math.max(0,Math.min(100,Number(feature.value)||0))+"%"}}/></div>}</div>)}</div></>}
             {selected.specifications.length > 0 && (
               <>
                 <h3>{content?.catalogSpecifications || ""}</h3>
