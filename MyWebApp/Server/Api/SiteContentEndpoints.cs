@@ -21,7 +21,8 @@ public static class SiteContentEndpoints
     private static readonly string[] HomepageSectionTypes =
     [
         "HeroSection", "AboutSection", "ServicesSection", "ApproachSection",
-        "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection"
+        "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection",
+        "NewsSection", "EventsSection", "FAQSection"
     ];
 
     public static IEndpointRouteBuilder MapSiteContentEndpoints(this IEndpointRouteBuilder endpoints)
@@ -169,6 +170,62 @@ public static class SiteContentEndpoints
                     sectionItems = ResolvePicker(part, "Testimonials");
                     testimonials.AddRange(sectionItems);
                 }
+                else if (sectionItem.ContentType == "FAQSection")
+                    sectionItems = ResolvePicker(part, "FAQs");
+                else if (sectionItem.ContentType == "AboutSection")
+                {
+                    sectionItems = (PickerIds(part, "ContentBlocks")?.Select(x => x?.GetValue<string>())
+                        .Where(x => !string.IsNullOrWhiteSpace(x)).Select(Find).Where(x => x is not null)
+                        .Cast<ContentItem>().Select(block =>
+                        {
+                            var blockNode = Node(block)!;
+                            var blockPart = blockNode["AboutContentBlock"] as JsonObject;
+                            return (object)new
+                            {
+                                id = block.ContentItemId,
+                                contentType = block.ContentType,
+                                displayText = block.DisplayText,
+                                contentCulture = ReadCulture(blockNode),
+                                fields = blockPart?.DeepClone(),
+                                items = ResolvePicker(blockPart, "Features")
+                            };
+                        }).ToArray()) ?? [];
+                }
+                else if (sectionItem.ContentType is "NewsSection" or "EventsSection")
+                {
+                    var type = sectionItem.ContentType == "NewsSection" ? "NewsArticle" : "Event";
+                    sectionItems = published.Where(x => x.ContentType == type)
+                        .GroupBy(x =>
+                        {
+                            var set = nodes[x.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+                            return string.IsNullOrWhiteSpace(set) ? x.ContentItemId : set;
+                        }, StringComparer.OrdinalIgnoreCase)
+                        .Select(group => group.FirstOrDefault(x => string.Equals(ReadCulture(nodes[x.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
+                            ?? group.FirstOrDefault(x => string.Equals(ReadCulture(nodes[x.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                        .Where(x => x is not null).Cast<ContentItem>()
+                        .Select(item =>
+                        {
+                            var node = nodes[item.ContentItemId];
+                            var itemPart = node[item.ContentType] as JsonObject;
+                            string? image = (itemPart?["FeaturedImage"]?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+                            if (!string.IsNullOrWhiteSpace(image)) image = image.StartsWith("/", StringComparison.Ordinal) ? image : "/media/" + image.TrimStart('/');
+                            return (object)new
+                            {
+                                id = item.ContentItemId,
+                                contentType = item.ContentType,
+                                title = item.DisplayText,
+                                slug = node["AutoroutePart"]?["Path"]?.GetValue<string>(),
+                                culture = ReadCulture(node),
+                                summary = ReadText(itemPart, "Summary"),
+                                body = ReadText(itemPart, item.ContentType == "NewsArticle" ? "Body" : "Description"),
+                                publishDate = ReadText(itemPart, item.ContentType == "NewsArticle" ? "PublishDate" : "StartDateTime"),
+                                author = ReadText(itemPart, "Author"),
+                                location = ReadText(itemPart, "Location"),
+                                eventMode = ReadText(itemPart, "EventMode"),
+                                featuredImageUrl = image
+                            };
+                        }).ToArray();
+                }
 
                 sections.Add(new
                 {
@@ -296,6 +353,65 @@ public static class SiteContentEndpoints
                 events = localized.Where(x => x.ContentType == "Event")
                     .OrderBy(x => SortDate(x, "StartDateTime") == DateTimeOffset.MinValue ? DateTimeOffset.MaxValue : SortDate(x, "StartDateTime"))
                     .Select(EventItem).ToArray()
+            });
+        }).AllowAnonymous();
+
+
+        endpoints.MapGet("/api/site/news-events/detail", async (
+            HttpContext context,
+            string type,
+            string slug,
+            [FromServices] YesSQL.ISession session,
+            IOptions<RequestLocalizationOptions> localizationOptions) =>
+        {
+            var contentType = type.Equals("news", StringComparison.OrdinalIgnoreCase) ? "NewsArticle"
+                : type.Equals("event", StringComparison.OrdinalIgnoreCase) ? "Event" : null;
+            if (contentType is null || string.IsNullOrWhiteSpace(slug)) return Results.BadRequest();
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
+                ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
+            var localized = published.Where(x => x.ContentType == contentType)
+                .GroupBy(item =>
+                {
+                    var set = nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+                    return string.IsNullOrWhiteSpace(set) ? item.ContentItemId : set;
+                }, StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.FirstOrDefault(item => string.Equals(ReadCulture(nodes[item.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(item => string.Equals(ReadCulture(nodes[item.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(item => item is not null).Cast<ContentItem>();
+            var item = localized.FirstOrDefault(candidate =>
+            {
+                var path = nodes[candidate.ContentItemId]["AutoroutePart"]?["Path"]?.GetValue<string>() ?? "";
+                return string.Equals(candidate.ContentItemId, slug, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(path, slug, StringComparison.OrdinalIgnoreCase)
+                    || path.EndsWith("/" + slug, StringComparison.OrdinalIgnoreCase);
+            });
+            if (item is null) return Results.NotFound();
+            var node = nodes[item.ContentItemId];
+            var part = node[item.ContentType] as JsonObject;
+            string? image = (part?["FeaturedImage"]?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+            if (!string.IsNullOrWhiteSpace(image)) image = image.StartsWith("/", StringComparison.Ordinal) ? image : "/media/" + image.TrimStart('/');
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new
+            {
+                id = item.ContentItemId,
+                contentType = item.ContentType,
+                title = item.DisplayText,
+                slug = node["AutoroutePart"]?["Path"]?.GetValue<string>(),
+                culture = ReadCulture(node),
+                summary = ReadText(part, "Summary"),
+                body = ReadText(part, item.ContentType == "NewsArticle" ? "Body" : "Description"),
+                author = ReadText(part, "Author"),
+                publishDate = ReadText(part, item.ContentType == "NewsArticle" ? "PublishDate" : "StartDateTime"),
+                endDateTime = ReadText(part, "EndDateTime"),
+                location = ReadText(part, "Location"),
+                registrationUrl = ReadText(part, "RegistrationUrl"),
+                eventMode = ReadText(part, "EventMode"),
+                organizer = ReadText(part, "Organizer"),
+                tags = ReadText(part, "Tags"),
+                featuredImageUrl = image
             });
         }).AllowAnonymous();
 
