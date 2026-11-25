@@ -25,7 +25,7 @@ const expectedTypes = [
   "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection",
   "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "NewsArticle", "Event",
   "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection",
-  "AboutFeature", "AboutContentBlock", "FAQSection", "FAQItem", "NewsSection", "EventsSection"
+  "AboutFeature", "AboutContentBlock", "Feature", "Statistic", "StatisticsSection", "Branch", "BranchesSection", "FAQSection", "FAQItem", "NewsSection", "EventsSection"
 ];
 const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
 for (const name of expectedTypes) assert(typeNames.has(name), `Missing Content Type: ${name}`);
@@ -98,11 +98,19 @@ assert.equal(ids.size, items.length, "Duplicate ContentItemId");
 assert(!items.some(x => x.ContentType === "ContactMessage"), "ContactMessage must be runtime-created, not seeded");
 assert.equal(items.filter(x => x.ContentType === "NewsArticle").length, 2, "Expected two Persian NewsArticle samples");
 assert.equal(items.filter(x => x.ContentType === "Event").length, 2, "Expected two Persian Event samples");
-assert.equal(items.filter(x => x.ContentType === "AboutFeature").length, 3, "Expected three dynamic About features");
+assert.equal(items.filter(x => x.ContentType === "Feature").length, 4, "Expected three About features and one Product feature");
 assert.equal(items.filter(x => x.ContentType === "AboutContentBlock").length, 2, "Expected two About content blocks");
 assert.equal(items.filter(x => x.ContentType === "FAQItem").length, 3, "Expected three FAQ items");
 const aboutSeed = items.find(x => x.ContentType === "AboutSection");
 assert(aboutSeed?.AboutSection?.SummaryHtml?.Html, "AboutSection must seed its HTML summary");
+assert.equal(aboutSeed.AboutSection.Features.ContentItemIds.length, 3, "AboutSection must reference three shared Feature items");
+assert(!["Feature1Title", "Feature1Text", "Feature2Title", "Feature2Text"].some(key => key in aboutSeed.AboutSection), "Legacy fixed About feature fields must be removed");
+const productSeed = items.find(x => x.ContentType === "Product");
+assert.equal(productSeed?.Product?.Features?.ContentItemIds?.length, 1, "Product must reference the shared Feature type");
+assert.equal(items.filter(x => x.ContentType === "Statistic").length, 4, "Expected four KPI statistics");
+assert.equal(items.filter(x => x.ContentType === "Branch").length, 2, "Expected two branch samples");
+assert(items.some(x => x.ContentType === "StatisticsSection"), "StatisticsSection seed is missing");
+assert(items.some(x => x.ContentType === "BranchesSection"), "BranchesSection seed is missing");
 assert.equal(aboutSeed.AboutSection.ContentBlocks.ContentItemIds.length, 2, "AboutSection must reference two dynamic content blocks");
 const faqSeed = items.find(x => x.ContentType === "FAQSection");
 assert.equal(faqSeed?.FAQSection?.FAQs?.ContentItemIds?.length, 3, "FAQSection must reference three FAQ items");
@@ -224,7 +232,7 @@ assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentI
 
 const expectedSections = [
   "HeroSection", "AboutSection", "NewsSection", "EventsSection", "ServicesSection", "ApproachSection",
-  "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "FAQSection", "ContactSection", "CallToActionSection"
+  "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "FAQSection", "StatisticsSection", "BranchesSection", "ContactSection", "CallToActionSection"
 ];
 const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
 const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
