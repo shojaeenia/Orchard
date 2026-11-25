@@ -315,3 +315,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Updated `docs/phase-5/PHASE-5-EDITORIAL-UI-TEST-SCENARIOS.md` and `MyWebApp/PROJECT_TRACKER.md` with owner verification scenarios and implementation status.
 - Source audit: expected breadcrumb/fragment/icon/parallax/gallery markers are present; CSS braces are balanced. `package.json` includes `lucide-react`.
 - Not run: `npm install`, TypeScript typecheck, Next.js production build, browser/device tests, or actual CMS icon/content checks. Owner should run `npm install`, `npm run typecheck`, and `npm run build`, then verify the interactions in RTL/LTR and across theme palettes. No runtime success is claimed.
+
+## P5-003 — Fix duplicate gallery state declaration — Started — 2026-11-25
+- Owner reported Next.js compilation failure: `Identifier 'lightboxIndex' has already been declared` in `MyWebApp/Frontend/app/page.tsx` at line 52.
+- Inspected current Work Log, Project Tracker, and source. Confirmed two consecutive identical `useState` declarations for `lightboxIndex`.
+- Scope: remove only the duplicate declaration, audit the file for other duplicate top-level state declarations, and update tracking. Build remains owner-run unless a build environment is available.
