@@ -8,15 +8,15 @@ Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run 
 - Use a disposable tenant/database.
 
 ## Import order
-1. Import **MyWebAppContentSettings**. It enables required features, configures DefaultCulture=`fa-IR` and SupportedCultures=`fa-IR`, `en-US`, `ar-SA`, and defines 28 Content Types including `SiteResource`, `NewsArticle`, `Event`, dynamic About blocks/features, FAQ, and homepage News/Events sections.
-2. Import **MyWebAppTestDataFa**. It seeds 703 sample Content Items: 46 Persian editorial items (including dynamic About blocks/features, three FAQ items, two `NewsArticle`, and two `Event` items) plus 657 localized `SiteResource` items (219 per supported culture).
+1. Import **MyWebAppContentSettings**. It enables required features, configures DefaultCulture=`fa-IR` and SupportedCultures=`fa-IR`, `en-US`, `ar-SA`, and defines 33 Content Types including `SiteResource`, `NewsArticle`, `Event`, the shared `Feature`, statistics/KPI, branch records, dynamic About blocks, FAQ, and homepage News/Events sections.
+2. Import **MyWebAppTestDataFa**. It seeds 712 sample Content Items: 55 Persian content items (including shared About/Product features, four KPI statistics, two branches, three FAQ items, two `NewsArticle`, and two `Event` items) plus 657 localized `SiteResource` items (219 per supported culture).
 3. Confirm HomeRoute points to the seeded fa-IR HomePage.
 
 ## Content and reference checks
-- Confirm all 28 Content Types exist, including `SiteResource`, `NewsArticle`, `Event`, `AboutFeature`, `AboutContentBlock`, `FAQSection`, `FAQItem`, `NewsSection`, and `EventsSection`. A fresh tenant no longer defines `ContactMessage`; an upgraded tenant may retain its old definition, but new submissions must not create items of that type.
-- Confirm the three HeroSlide items and all twelve ordered HomePage.Sections references.
+- Confirm all 33 Content Types exist, including `SiteResource`, `NewsArticle`, `Event`, `Feature`, `StatisticsSection`, `Statistic`, `Branch`, `BranchesSection`, `AboutContentBlock`, `FAQSection`, `FAQItem`, `NewsSection`, and `EventsSection`. The legacy `AboutFeature` type is retained but disabled for new content; new About and Product entries use `Feature`. A fresh tenant no longer defines `ContactMessage`; an upgraded tenant may retain its old definition, but new submissions must not create items of that type.
+- Confirm the three HeroSlide items and all fourteen ordered HomePage.Sections references, including StatisticsSection and BranchesSection.
 - Confirm every Content Picker reference resolves to an existing Content Item of the intended type.
-- Confirm all 46 Persian editorial items use `LocalizationPart.Culture=fa-IR`; verify two published news articles and two published events with localized routes and ISO 8601 date fields; verify the AboutSection HTML summary, two AboutContentBlock references, dynamic AboutFeature pickers, and FAQSection with three FAQItem references; Resource items cover all three supported cultures.
+- Confirm all 46 Persian editorial items use `LocalizationPart.Culture=fa-IR`; verify two published news articles and two published events with localized routes and ISO 8601 date fields; verify the AboutSection HTML summary, three shared Feature references, two AboutContentBlock references whose Features pickers also target Feature, one Product Features picker, four Statistic items, two Branch records (individual and legal), and FAQSection with three FAQItem references; Resource items cover all three supported cultures.
 - Confirm `SiteResource` has 219 unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
 - Contact submissions are stored in SQL Server table `dbo.ContactMessages`, not Orchard Content Items. Apply the operational EF migration before testing `POST /api/site/contact`. The endpoint requires `CaptchaToken` and `CaptchaAnswer` from `GET /api/captcha`; new messages are visible through the admin contact-message API. Legacy Orchard `ContactMessage` items remain hidden from public GraphQL and are retained in the admin API for backward visibility.
 
