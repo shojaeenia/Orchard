@@ -645,7 +645,7 @@
               "PartName": "TitlePart",
               "Settings": {
                 "ContentTypePartSettings": {
-                  "Position": "1"
+                  "Position": "2"
                 }
               }
             },
@@ -654,7 +654,7 @@
               "PartName": "LocalizationPart",
               "Settings": {
                 "ContentTypePartSettings": {
-                  "Position": "2"
+                  "Position": "3"
                 }
               }
             },
@@ -1102,7 +1102,7 @@
               "PartName": "TitlePart",
               "Settings": {
                 "ContentTypePartSettings": {
-                  "Position": "1"
+                  "Position": "2"
                 }
               }
             },
@@ -1111,7 +1111,7 @@
               "PartName": "LocalizationPart",
               "Settings": {
                 "ContentTypePartSettings": {
-                  "Position": "2"
+                  "Position": "3"
                 }
               }
             },
