@@ -1343,7 +1343,10 @@
                     "GallerySection",
                     "TestimonialsSection",
                     "ContactSection",
-                    "CallToActionSection"
+                    "CallToActionSection",
+                    "NewsSection",
+                    "EventsSection",
+                    "FAQSection"
                   ]
                 }
               }
