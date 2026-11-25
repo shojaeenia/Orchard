@@ -101,6 +101,11 @@ assert.equal(items.filter(x => x.ContentType === "Event").length, 2, "Expected t
 assert.equal(items.filter(x => x.ContentType === "AboutFeature").length, 3, "Expected three dynamic About features");
 assert.equal(items.filter(x => x.ContentType === "AboutContentBlock").length, 2, "Expected two About content blocks");
 assert.equal(items.filter(x => x.ContentType === "FAQItem").length, 3, "Expected three FAQ items");
+const aboutSeed = items.find(x => x.ContentType === "AboutSection");
+assert(aboutSeed?.AboutSection?.SummaryHtml?.Html, "AboutSection must seed its HTML summary");
+assert.equal(aboutSeed.AboutSection.ContentBlocks.ContentItemIds.length, 2, "AboutSection must reference two dynamic content blocks");
+const faqSeed = items.find(x => x.ContentType === "FAQSection");
+assert.equal(faqSeed?.FAQSection?.FAQs?.ContentItemIds?.length, 3, "FAQSection must reference three FAQ items");
 for (const item of items) {
   assert(typeNames.has(item.ContentType), `Undefined Content Type: ${item.ContentType}`);
   const itemCulture = item.LocalizationPart?.Culture;
