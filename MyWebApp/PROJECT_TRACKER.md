@@ -230,3 +230,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Run the actual Recipe validator, frontend typecheck/build, and .NET build.
 - [ ] Owner imports updated Recipes and verifies Orchard editing/publishing, live API/detail lookups, CAPTCHA/contact submission, and browser/device RTL/LTR behavior.
 - Source-level implementation only; runtime success is not claimed. See `docs/phase-5/PHASE-5-EDITORIAL-UI-TEST-SCENARIOS.md`.
+
+
+## P5-002 — Final public-site refinements — In Progress
+- [ ] Add a breadcrumb/site-map trail to all secondary public pages, with accessible current-page semantics and localized labels.
+- [ ] Resolve CMS fragment links from secondary routes against the homepage while preserving in-home anchors and external URLs.
+- [ ] Render service icon field values as Lucide icons dynamically, with safe fallback for unknown names.
+- [ ] Add restrained, reduced-motion-aware scroll parallax to the Approach section image.
+- [ ] Reduce the Hero media overlay so image/video media remains clearly visible while preserving text contrast.
+- [ ] Change Gallery to a responsive four-column desktop grid with gentle hover zoom and keyboard-accessible full-screen lightbox (Escape and arrow navigation).
+- [ ] Update owner test scenarios; run source audits and record build/runtime verification honestly.
+- Work start recorded in WORK_LOG.md before source edits. Frontend-only scope; no API, server, Recipe, database, or Orchard schema changes planned.
