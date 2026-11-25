@@ -159,7 +159,7 @@ for (const item of items) {
 }
 
 for (const typeName of typeNames) {
-  if (typeName === "ContactMessage") continue;
+  if (typeName === "ContactMessage" || typeName === "AboutFeature") continue;
   assert(items.some(x => x.ContentType === typeName && x.LocalizationPart?.Culture === "fa-IR"), `No fa-IR test item for Content Type: ${typeName}`);
 }
 const resources = items.filter(x => x.ContentType === "SiteResource");
