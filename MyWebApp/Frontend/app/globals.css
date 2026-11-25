@@ -1968,3 +1968,8 @@ body { transition:background-color .25s ease,color .25s ease; }
 .hero-slide{pointer-events:none}.hero-slide.visible{pointer-events:auto}
 .product-card-content .card-index{position:static;align-self:flex-end;margin:0 0 -4px;color:#a3bcb5}
 .home-content .product-card-content{padding:23px 24px 20px}
+
+.product-feature-chips span{display:inline-flex;align-items:center;gap:5px}
+.product-detail-feature-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e7f5f1;color:var(--primary)}
+.product-detail-feature{grid-template-columns:30px 1fr;align-items:center}
+.product-detail-feature>small,.product-detail-feature>.feature-progress{grid-column:1/-1}
