@@ -6,7 +6,7 @@ import SiteChrome from "./SiteChrome";
 
 type Detail = {
   id: string; title: string; summary: string; body: string; slug: string;
-  author?: string; publishDate?: string; endDateTime?: string; location?: string;
+  author?: string; publishDate?: string; startDateTime?: string; endDateTime?: string; location?: string;
   registrationUrl?: string; eventMode?: string; organizer?: string; tags?: string;
   featuredImageUrl?: string;
 };
@@ -44,24 +44,24 @@ export default function EditorialDetail({ kind }: { kind: "news" | "event" }) {
   const locale = content?.cultureTag || "fa-IR";
   const isFa = locale.toLowerCase().startsWith("fa");
   const isAr = locale.toLowerCase().startsWith("ar");
-  const labels = { news: isFa ? "اخبار" : isAr ? "الأخبار" : "News", event: isFa ? "رویدادها" : isAr ? "الفعاليات" : "Events", detailNews: isFa ? "خبر" : isAr ? "خبر" : "News article", detailEvent: isFa ? "رویداد" : isAr ? "فعالية" : "Event", back: isFa ? "بازگشت به فهرست" : isAr ? "العودة إلى القائمة" : "Back to list", register: isFa ? "ثبت‌نام در رویداد" : isAr ? "التسجيل في الفعالية" : "Register for event" };
+  const labels = { news: isFa ? "اخبار" : isAr ? "الأخبار" : "News", event: isFa ? "رویدادها" : isAr ? "الفعاليات" : "Events", detailNews: isFa ? "خبر" : isAr ? "خبر" : "News article", detailEvent: isFa ? "رویداد" : isAr ? "فعالية" : "Event", back: isFa ? "بازگشت به فهرست" : isAr ? "العودة إلى القائمة" : "Back to list", register: isFa ? "ثبت‌نام در رویداد" : isAr ? "التسجيل في الفعالية" : "Register for event", author: isFa ? "نویسنده" : isAr ? "الكاتب" : "Author", tags: isFa ? "برچسب‌ها" : isAr ? "الوسوم" : "Tags", end: isFa ? "پایان" : isAr ? "النهاية" : "Ends", location: isFa ? "محل برگزاری" : isAr ? "الموقع" : "Location", mode: isFa ? "شیوه برگزاری" : isAr ? "طريقة الانعقاد" : "Format", organizer: isFa ? "برگزارکننده" : isAr ? "المنظم" : "Organizer", missing: isFa ? "محتوای موردنظر پیدا نشد." : isAr ? "لم يتم العثور على المحتوى المطلوب." : "The requested content was not found.", invalid: isFa ? "نشانی این محتوا معتبر نیست." : isAr ? "رابط المحتوى غير صالح." : "This content URL is invalid." };
   const date = item?.publishDate || item?.startDateTime || "";
   return <SiteChrome content={content}>
     <main className="editorial-detail-page" dir={content?.direction}>
       {loading ? <div className="container editorial-detail-loading"><span className="skeleton skeleton-title"/><span className="skeleton skeleton-media"/></div>
-      : error || !item ? <div className="container"><p className="admin-alert error">{error || "محتوا پیدا نشد."}</p><a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>بازگشت به فهرست</a></div>
+      : error || !item ? <div className="container"><p className="admin-alert error">{error || "محتوا پیدا نشد."}</p><a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>{labels.back}</a></div>
       : <article className="container editorial-detail">
-        <a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>← بازگشت به {kind === "news" ? labels.news : labels.event}</a>
+        <a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>← {labels.back} · {kind === "news" ? labels.news : labels.event}</a>
         <header><span className="eyebrow">{kind === "news" ? labels.detailNews : labels.detailEvent}</span><h1>{item.title}</h1>
           {date && <time>{date}</time>}{item.summary && <p className="editorial-detail-summary">{item.summary}</p>}</header>
         {item.featuredImageUrl && <img className="editorial-detail-image" src={item.featuredImageUrl} alt={item.title}/>}
         <div className="editorial-detail-body">{item.body}</div>
-        {kind === "news" ? <div className="editorial-detail-meta">{item.author && <span>نویسنده: {item.author}</span>}{item.tags && <span>برچسب‌ها: {item.tags}</span>}</div>
+        {kind === "news" ? <div className="editorial-detail-meta">{item.author && <span>{labels.author}: {item.author}</span>}{item.tags && <span>{labels.tags}: {item.tags}</span>}</div>
         : <div className="editorial-detail-meta">
-          {item.endDateTime && <span>پایان: {item.endDateTime}</span>}
-          {item.location && <span>محل برگزاری: {item.location}</span>}
-          {item.eventMode && <span>شیوه برگزاری: {item.eventMode}</span>}
-          {item.organizer && <span>برگزارکننده: {item.organizer}</span>}
+          {item.endDateTime && <span>{labels.end}: {item.endDateTime}</span>}
+          {item.location && <span>{labels.location}: {item.location}</span>}
+          {item.eventMode && <span>{labels.mode}: {item.eventMode}</span>}
+          {item.organizer && <span>{labels.organizer}: {item.organizer}</span>}
           {item.registrationUrl && <a className="btn btn-primary" href={item.registrationUrl} target="_blank" rel="noreferrer">{labels.register}</a>}
         </div>}
       </article>}
