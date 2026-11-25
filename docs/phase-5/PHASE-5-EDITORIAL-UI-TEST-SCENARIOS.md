@@ -43,3 +43,15 @@
 - Test homepage, About, News, Events, and both detail routes at mobile/tablet/desktop widths.
 - Verify fa-IR RTL, en-US LTR, and ar-SA RTL direction; verify navigation, card links, media, FAQ keyboard interaction, reduced-motion behavior, and theme palette compatibility.
 - Owner browser/API/Recipe tests are pending until run against the target tenant; source review alone is not runtime verification.
+
+## P5-002 — Final navigation and visual interactions
+1. Open About, News, Events, editorial detail, Products, Orders, Profile, Login and Register routes. Confirm the breadcrumb appears on secondary public routes, starts at Home, links parent levels, and marks the current page with `aria-current="page"`.
+2. From a secondary page, activate each CMS-driven header and footer menu item whose URL begins with `#`. Confirm navigation returns to the homepage (preserving `/fa`, `/en`, or `/ar` prefix when present) and scrolls to the intended section. On the homepage, fragment links must remain in-page anchors.
+3. In Orchard, set a service item's Icon field to `clipboard-list`, `calendar-days`, `chart-no-axes-combined`, and an unknown value. Confirm known names render their Lucide icon and unknown names render the safe Sparkles fallback.
+4. Scroll slowly through Approach. Confirm its background image moves at a restrained rate, does not jitter, and remains static when `prefers-reduced-motion: reduce` is enabled.
+5. Check every Hero slide theme with both image and video media. Confirm the underlying media is clearly visible while headings and CTA text remain legible.
+6. Check Gallery at desktop (four columns), tablet (three columns), and mobile (two columns). Hover/focus a tile and confirm gentle zoom. Click a tile to open the full-screen viewer; test previous/next buttons, ArrowLeft/ArrowRight, Escape, backdrop click, and body-scroll restoration.
+7. Run `npm install`, `npm run typecheck`, and `npm run build` from `MyWebApp/Frontend` after adding `lucide-react`.
+8. Repeat breadcrumb, fragment navigation, gallery, and motion checks in fa-IR RTL, en-US LTR, and ar-SA RTL, plus the seven theme palettes.
+
+Verification note: these are owner-run browser/build checks. Source-level changes alone do not establish successful runtime behavior.
