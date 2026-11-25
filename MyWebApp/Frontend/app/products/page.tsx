@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import * as LucideIcons from "lucide-react";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 import SiteChrome from "../../components/SiteChrome";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../../lib/order-cart";
 
-type Specification = { id: string; label: string; value: string; unit: string };
+type Specification = { id: string; label: string; description?: string; icon?: string; value: string; valueType?: string; displayType?: string; unit: string };
 type Faq = { id: string; question: string; answer: string };
 type Product = {
   id: string;
@@ -22,6 +23,23 @@ type Product = {
   faqs: Faq[];
 };
 type Category = { id: string; name: string };
+
+
+function FeatureValue({ feature }: { feature: Specification }) {
+  const numeric = Number(feature.value);
+  const validNumber = Number.isFinite(numeric);
+  const display = (feature.displayType || "normal").toLowerCase();
+  const raw = (feature.icon || "").trim();
+  const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  const Icon = (LucideIcons as unknown as Record<string, any>)[iconName] || LucideIcons.Sparkles;
+  const booleanValue = ["true","1","yes","بله"].includes(String(feature.value).toLowerCase());
+  if (display === "stars") return <div className="feature-stars" aria-label={feature.value + " / 5"}>{"★".repeat(Math.max(0,Math.min(5,validNumber?Math.round(numeric):0))) + "☆".repeat(Math.max(0,5-Math.min(5,validNumber?Math.round(numeric):0)))}</div>;
+  if (display === "percentage" || display === "progress") {
+    const amount = Math.max(0,Math.min(100,validNumber?numeric:0));
+    return <div className="feature-progress"><div className="feature-progress-label"><b>{feature.value}{display==="percentage"?"%":""}</b><span>{feature.unit}</span></div><span className="feature-progress-track"><i style={{width:amount+"%"}}/></span></div>;
+  }
+  return <div className="feature-normal"><Icon size={18}/><span>{feature.valueType==="boolean"?(booleanValue?"✓":"—"):feature.value} {feature.unit}</span></div>;
+}
 
 export default function ProductsPage() {
   const [content, setContent] = useState<SiteContent | null>(null);
@@ -146,8 +164,9 @@ export default function ProductsPage() {
           ) : (
             <div className="product-grid">
               {shown.map((product, index) => (
-                <article className="product-card" id={"product-" + product.id} key={product.id}>
-                  {product.imageUrl && <img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" />}
+                <article className="product-card product-card-modern catalog-product-card" id={"product-" + product.id} key={product.id}>
+                  {product.imageUrl && <div className="catalog-product-media"><img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" />{product.code && <span className="catalog-product-code">{product.code}</span>}</div>}
+                  {product.specifications.length > 0 && <div className="catalog-feature-preview">{product.specifications.slice(0,2).map(feature => <div key={feature.id}><b>{feature.label}</b><span>{feature.value} {feature.unit}</span></div>)}</div>}
                   <span className="card-index">0{index + 1}</span>
                   <small className="eyebrow">{product.categoryName}</small>
                   <h3>{product.name}</h3>
@@ -189,12 +208,13 @@ export default function ProductsPage() {
             {selected.specifications.length > 0 && (
               <>
                 <h3>{content?.catalogSpecifications || ""}</h3>
-                <div className="spec-list">
+                <div className="product-feature-detail-grid">
                   {selected.specifications.map(specification => (
-                    <div key={specification.id}>
+                    <article className="product-feature-detail" key={specification.id}>
                       <b>{specification.label}</b>
-                      <span>{specification.value} {specification.unit}</span>
-                    </div>
+                      {specification.description && <p>{specification.description}</p>}
+                      <FeatureValue feature={specification}/>
+                    </article>
                   ))}
                 </div>
               </>
