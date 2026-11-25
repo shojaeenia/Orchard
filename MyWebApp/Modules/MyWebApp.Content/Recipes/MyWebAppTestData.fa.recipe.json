@@ -23921,10 +23921,7 @@
               "Text": "image"
             },
             "Features": {
-              "ContentItemIds": [
-                "abfeatfa0000000000001",
-                "abfeatfa0000000000003"
-              ]
+              "ContentItemIds": []
             }
           }
         },
@@ -23961,9 +23958,7 @@
               "Text": "video"
             },
             "Features": {
-              "ContentItemIds": [
-                "abfeatfa0000000000002"
-              ]
+              "ContentItemIds": []
             }
           }
         },
