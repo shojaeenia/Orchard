@@ -293,7 +293,7 @@ export default function HomePage() {
     }
     if (section.contentType === "AboutSection") {
       const summaryHtml = field(f.SummaryHtml) || field(f.Body);
-      const dynamicFeatures = Array.from(new Map([...(section.features || []), ...items.flatMap(block => block.items || [])].map(feature => [feature.id, feature])).values());
+      const dynamicFeatures = Array.from(new Map<string, CmsItem>([...(section.features || []), ...items.flatMap(block => block.items || [])].map(feature => [feature.id, feature] as const)).values());
       const renderFeature = (feature: CmsItem) => {
         const ff = feature.fields || {};
         const rawIcon = field(ff.Icon).trim();
