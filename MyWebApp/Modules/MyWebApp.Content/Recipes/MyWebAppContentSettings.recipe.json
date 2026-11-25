@@ -1,10 +1,10 @@
 {
   "name": "MyWebAppContentSettings",
   "displayName": "تنظیمات و تعریف ساختار محتوای MyWebApp",
-  "description": "تعریف Featureها، فرهنگ پیش‌فرض، نقش عمومی و تمام Content Typeها و Fieldهای موردنیاز سایت؛ بدون داده نمونه.",
+  "description": "تعریف انواع محتوای وب‌سایت شامل درباره ما، ویژگی‌های پویا، پرسش‌های پرتکرار، اخبار و رویدادها.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -1065,6 +1065,258 @@
               }
             }
           ]
+        },
+        {
+          "Name": "AboutFeature",
+          "DisplayName": "ویژگی درباره ما",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "AboutFeature",
+              "PartName": "AboutFeature",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutContentBlock",
+          "DisplayName": "بخش محتوایی درباره ما",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "AboutContentBlock",
+              "PartName": "AboutContentBlock",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FAQSection",
+          "DisplayName": "بخش پرسش‌های پرتکرار",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "FAQSection",
+              "PartName": "FAQSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FAQItem",
+          "DisplayName": "پرسش پرتکرار",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "FAQItem",
+              "PartName": "FAQItem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "NewsSection",
+          "DisplayName": "بخش اخبار",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "NewsSection",
+              "PartName": "NewsSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "EventsSection",
+          "DisplayName": "بخش رویدادها",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "EventsSection",
+              "PartName": "EventsSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
         }
       ],
       "ContentParts": [
@@ -1869,6 +2121,33 @@
                   "Position": "10"
                 },
                 "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "SummaryHtml",
+              "FieldName": "HtmlField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "خلاصه درباره ما (ویرایشگر HTML)",
+                  "Position": "11"
+                },
+                "HtmlFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ContentBlocks",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "بخش‌های محتوایی پویا",
+                  "Position": "12"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "AboutContentBlock"
+                  ]
+                }
               }
             }
           ]
@@ -2954,6 +3233,324 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "برگزارکننده",
                   "Position": "8"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutFeature",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان ویژگی",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح ویژگی",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Icon",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آیکون",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutContentBlock",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان بخش",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Body",
+              "FieldName": "HtmlField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن HTML",
+                  "Position": "1"
+                },
+                "HtmlFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Media",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر یا ویدئو",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image",
+                    "Video"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "MediaType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع رسانه",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Features",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ویژگی‌ها",
+                  "Position": "4"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "AboutFeature"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FAQSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FAQs",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پرسش‌ها",
+                  "Position": "3"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "FAQItem"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FAQItem",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Question",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پرسش",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Answer",
+              "FieldName": "HtmlField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "پاسخ",
+                  "Position": "1"
+                },
+                "HtmlFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "NewsSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayCount",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تعداد نمایش",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "EventsSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayCount",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تعداد نمایش",
+                  "Position": "3"
                 },
                 "TextFieldSettings": {}
               }
