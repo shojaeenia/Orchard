@@ -75,6 +75,20 @@ public static class OperationalEndpoints
                         .Select(x => new { id = x.ContentItemId, label = Text(Part(x), "Label"), value = Text(Part(x), "Value"),
                             unit = Text(Part(x), "Unit"), displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
                         .OrderBy(x => x.displayOrder).ToArray();
+                    var features = References(part, "Features").Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                        .Select(x => new
+                        {
+                            id = x.ContentItemId,
+                            title = x.DisplayText ?? Text(Part(x), "Title"),
+                            description = Text(Part(x), "Description"),
+                            icon = Text(Part(x), "Icon"),
+                            value = Text(Part(x), "Value"),
+                            valueType = Text(Part(x), "ValueType"),
+                            displayType = Text(Part(x), "DisplayType"),
+                            unit = Text(Part(x), "Unit"),
+                            displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue
+                        })
+                        .OrderBy(x => x.displayOrder).ToArray();
                     var faqs = References(part, "Faqs").Select(Find).Where(x => x is not null).Cast<ContentItem>()
                         .Select(x => new { id = x.ContentItemId, question = Text(Part(x), "Question"), answer = Text(Part(x), "Answer"),
                             displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
@@ -93,6 +107,7 @@ public static class OperationalEndpoints
                         categoryId = category?.ContentItemId ?? string.Empty,
                         categoryName = category?.DisplayText ?? Text(categoryPart, "Description"),
                         imageUrl = MediaUrl(primaryImage),
+                        features,
                         specifications,
                         faqs
                     };
