@@ -258,3 +258,40 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Audited all 15 top-level `useState` declarations in the file; no duplicate state identifiers remain.
 - [ ] Owner reruns `npm run build` (and preferably `npm run typecheck`) to confirm compilation in the local environment.
 - Build was not executed in this environment; only source-level duplicate-declaration validation was performed.
+
+
+# Phase 6 — Shared content models, statistics, branches and public UX
+
+> **Status:** In Progress  
+> **Base:** Phase 5 head 6d078a86b334241725180f56899b65c4e6dc9ef0  
+> **Branch:** phase-6/content-models-and-experience
+
+## Scope
+- Unify About and Product features into one reusable Feature Content Type with title, description, icon, value, value type, display style, unit and display order.
+- Remove the two fixed legacy About feature fields from the AboutSection model and frontend fallback.
+- Redesign Hero slides as 30% text / 70% media on desktop and a deliberate mobile-first composition.
+- Change Gallery into a featured-image slideshow with selectable thumbnails.
+- Add configurable StatisticsSection/Statistic Content Types and attractive KPI presentation.
+- Add Branch content records with person/legal classification, names, landline, mobile and address, plus localized public display.
+- Improve homepage product showcase and product catalog/detail presentation while preserving ordering/cart semantics.
+
+## Work items
+| ID | Work item | Status |
+|---|---|---|
+| P6-001 | Audit and phase initialization | In Progress |
+| P6-002 | Shared Feature model and About cleanup | Todo |
+| P6-003 | Hero responsive split layout | Todo |
+| P6-004 | Gallery slideshow and thumbnails | Todo |
+| P6-005 | Statistics/KPI content and display | Todo |
+| P6-006 | Branch content model and public listing | Todo |
+| P6-007 | Product homepage/catalog/detail visual refinement | Todo |
+| P6-008 | Recipes, Persian test data, validation scenarios and source audit | Todo |
+| P6-009 | Frontend/.NET build and owner runtime handoff | Todo |
+
+## Guardrails
+- OrchardCore remains the owner of content, localization, publication and media.
+- Server resolves culture; Next.js consumes localized published projections only.
+- Existing order cart and API semantics remain intact unless the new data model requires an explicitly documented additive projection.
+- No migration/deletion of existing content items without a safe, tested migration path. Old records may remain orphaned for backward compatibility after picker/schema changes.
+- Do not claim build, recipe import, API runtime, or browser verification unless actually executed.
+- Read Work Log and this tracker, and log each substantive workstream before editing.
