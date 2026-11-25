@@ -72,8 +72,22 @@ public static class OperationalEndpoints
                     var category = Find(References(part, "Category").FirstOrDefault());
                     var categoryPart = Part(category);
                     var specifications = References(part, "Specifications").Select(Find).Where(x => x is not null).Cast<ContentItem>()
-                        .Select(x => new { id = x.ContentItemId, label = Text(Part(x), "Label"), value = Text(Part(x), "Value"),
-                            unit = Text(Part(x), "Unit"), displayOrder = int.TryParse(Text(Part(x), "DisplayOrder"), out var order) ? order : int.MaxValue })
+                        .Select(x =>
+                        {
+                            var feature = Part(x)?["Feature"] as JsonObject ?? Part(x);
+                            return new
+                            {
+                                id = x.ContentItemId,
+                                label = Text(feature, "Title") is { Length: > 0 } title ? title : Text(feature, "Label"),
+                                description = Text(feature, "Description"),
+                                icon = Text(feature, "Icon"),
+                                value = Text(feature, "Value") is { Length: > 0 } value ? value : Text(feature, "Value"),
+                                valueType = Text(feature, "ValueType"),
+                                displayType = Text(feature, "DisplayType"),
+                                unit = Text(feature, "Unit"),
+                                displayOrder = int.TryParse(Text(feature, "DisplayOrder"), out var order) ? order : int.MaxValue
+                            };
+                        })
                         .OrderBy(x => x.displayOrder).ToArray();
                     var faqs = References(part, "Faqs").Select(Find).Where(x => x is not null).Cast<ContentItem>()
                         .Select(x => new { id = x.ContentItemId, question = Text(Part(x), "Question"), answer = Text(Part(x), "Answer"),
