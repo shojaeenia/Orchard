@@ -36,7 +36,6 @@ export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
