@@ -258,3 +258,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Audited all 15 top-level `useState` declarations in the file; no duplicate state identifiers remain.
 - [ ] Owner reruns `npm run build` (and preferably `npm run typecheck`) to confirm compilation in the local environment.
 - Build was not executed in this environment; only source-level duplicate-declaration validation was performed.
+
+
+## Phase 6 — Site experience and reusable content models (2026-11-25)
+- **Branch:** `phase-6/site-experience`, based on `phase-5/editorial-ui`.
+- **Status:** In Progress.
+- **Scope:** Shared feature data model for About/Product; remove fixed About feature fields; responsive Hero slide layout; selected-image gallery slideshow; configurable KPI/statistics and branch/representative Content Types; richer homepage/catalog product cards and details; localized server projections; Persian test data and verification docs.
+- **Data ownership:** OrchardCore owns definitions, localized content, publication and media. Server projects published content for the resolved culture; Next.js only renders it.
+- **Phase 6-001:** Work start recorded in Work Log before source edits. Source review complete; implementation pending.
+- **Verification:** Recipe validation/import, frontend typecheck/build, .NET build, live APIs, and browser tests remain pending until executed.
