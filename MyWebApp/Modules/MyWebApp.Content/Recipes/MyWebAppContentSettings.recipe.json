@@ -1,10 +1,10 @@
 {
   "name": "MyWebAppContentSettings",
   "displayName": "تنظیمات و تعریف ساختار محتوای MyWebApp",
-  "description": "تعریف انواع محتوای وب‌سایت شامل درباره ما، ویژگی‌های پویا، پرسش‌های پرتکرار، اخبار و رویدادها.",
+  "description": "تعریف ساختار محتوای وب‌سایت شامل ویژگی مشترک محصول و درباره‌ما، آمار، نمایندگی‌ها، اخبار، رویدادها و سایر بخش‌ها.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -1317,6 +1317,216 @@
               }
             }
           ]
+        },
+        {
+          "Name": "Feature",
+          "DisplayName": "ویژگی مشترک",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Feature",
+              "PartName": "Feature",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Statistic",
+          "DisplayName": "شاخص آماری",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Statistic",
+              "PartName": "Statistic",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "StatisticsSection",
+          "DisplayName": "بخش آمار و ارقام",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "StatisticsSection",
+              "PartName": "StatisticsSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Branch",
+          "DisplayName": "نمایندگی",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "Branch",
+              "PartName": "Branch",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "BranchesSection",
+          "DisplayName": "بخش نمایندگی‌ها",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "Name": "BranchesSection",
+              "PartName": "BranchesSection",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "Name": "TitlePart",
+              "PartName": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "Name": "LocalizationPart",
+              "PartName": "LocalizationPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
         }
       ],
       "ContentParts": [
@@ -1346,7 +1556,9 @@
                     "CallToActionSection",
                     "NewsSection",
                     "EventsSection",
-                    "FAQSection"
+                    "FAQSection",
+                    "StatisticsSection",
+                    "BranchesSection"
                   ]
                 }
               }
@@ -2061,50 +2273,6 @@
               }
             },
             {
-              "Name": "Feature1Title",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان ویژگی اول",
-                  "Position": "3"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Feature1Text",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "توضیح ویژگی اول",
-                  "Position": "4"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Feature2Title",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عنوان ویژگی دوم",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "Feature2Text",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "توضیح ویژگی دوم",
-                  "Position": "6"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
               "Name": "ExperienceLabel",
               "FieldName": "TextField",
               "Settings": {
@@ -2149,6 +2317,22 @@
                   "Multiple": true,
                   "DisplayedContentTypes": [
                     "AboutContentBlock"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Features",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ویژگی‌ها",
+                  "Position": "9"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Feature"
                   ]
                 }
               }
@@ -2612,6 +2796,22 @@
                   "Multiple": true,
                   "DisplayedContentTypes": [
                     "ProductFaq"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "Features",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ویژگی‌های محصول",
+                  "Position": "12"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Feature"
                   ]
                 }
               }
@@ -3359,7 +3559,7 @@
                 "ContentPickerFieldSettings": {
                   "Multiple": true,
                   "DisplayedContentTypes": [
-                    "AboutFeature"
+                    "Feature"
                   ]
                 }
               }
@@ -3556,6 +3756,387 @@
                   "Position": "3"
                 },
                 "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Feature",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان ویژگی",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح ویژگی",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Icon",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آیکون Lucide",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Value",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مقدار",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ValueType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع مقدار: number/string/boolean/currency",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع نمایش: stars/percentage/progress/normal",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Unit",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "واحد",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Statistic",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Value",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "مقدار شاخص",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "ValueType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع مقدار: number/string/currency",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Unit",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "واحد",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Icon",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آیکون Lucide",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع نمایش: normal/percentage/progress",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیح",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "StatisticsSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان بخش",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Statistics",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شاخص‌های آماری",
+                  "Position": "3"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Statistic"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Branch",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "EntityType",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نوع نمایندگی: individual/legal",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "FirstName",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "LastName",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام خانوادگی",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "OrganizationName",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نام شرکت / شخصیت حقوقی",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Landline",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شماره تماس ثابت",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Mobile",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شماره تماس همراه",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Address",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "آدرس",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "DisplayOrder",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "ترتیب نمایش",
+                  "Position": "7"
+                },
+                "TextFieldSettings": {}
+              }
+            }
+          ]
+        },
+        {
+          "Name": "BranchesSection",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "Eyebrow",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "متن کوچک",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Title",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "عنوان بخش",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Description",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "توضیحات",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "Branches",
+              "FieldName": "ContentPickerField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "نمایندگی‌ها",
+                  "Position": "3"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Branch"
+                  ]
+                }
               }
             }
           ]
