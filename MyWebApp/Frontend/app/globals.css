@@ -1964,3 +1964,7 @@ body { transition:background-color .25s ease,color .25s ease; }
  .product-modal{padding-inline:18px}
  .product-modal-image{margin-inline:-18px}
 }
+
+.hero-slide{pointer-events:none}.hero-slide.visible{pointer-events:auto}
+.product-card-content .card-index{position:static;align-self:flex-end;margin:0 0 -4px;color:#a3bcb5}
+.home-content .product-card-content{padding:23px 24px 20px}
