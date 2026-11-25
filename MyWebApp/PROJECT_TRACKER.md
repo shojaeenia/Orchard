@@ -252,3 +252,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Added owner verification scenarios for all six requested refinements and RTL/LTR/theme/responsive coverage.
 - [ ] Owner runs `npm install`, `npm run typecheck`, and `npm run build`; browser interaction and visual verification remain owner-run.
 - Source checks confirm all intended hooks/markup/styles are present and CSS brace depth is balanced. No local package installation, TypeScript check, Next.js build, or browser test was executed.
+
+### P5-003 — Duplicate lightbox state compile fix — Fixed
+- [x] Removed the second consecutive `lightboxIndex` state declaration from `MyWebApp/Frontend/app/page.tsx`.
+- [x] Audited all 15 top-level `useState` declarations in the file; no duplicate state identifiers remain.
+- [ ] Owner reruns `npm run build` (and preferably `npm run typecheck`) to confirm compilation in the local environment.
+- Build was not executed in this environment; only source-level duplicate-declaration validation was performed.
