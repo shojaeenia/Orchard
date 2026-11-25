@@ -24,7 +24,8 @@ const expectedTypes = [
   "HomePage", "SiteConfiguration", "SiteMenuItem", "HeroSection", "HeroSlide", "AboutSection",
   "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection",
   "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "NewsArticle", "Event",
-  "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection"
+  "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection",
+  "AboutFeature", "AboutContentBlock", "FAQSection", "FAQItem", "NewsSection", "EventsSection"
 ];
 const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
 for (const name of expectedTypes) assert(typeNames.has(name), `Missing Content Type: ${name}`);
