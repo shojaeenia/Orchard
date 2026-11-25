@@ -7,7 +7,7 @@ import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart
 
 type CmsItem = { id: string; contentType?: string; displayText?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
 type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
-const field = (value: any): string => typeof value === "string" ? value : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
+const field = (value: any): string => typeof value === "string" ? value : typeof value?.Html === "string" ? value.Html : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
 const media = (value: any): string => {
   const path = value?.Paths?.[0] || "";
   return path ? (String(path).startsWith("/") ? String(path) : "/media/" + String(path)) : "";
@@ -15,7 +15,8 @@ const media = (value: any): string => {
 const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
   GallerySection: "gallery", TestimonialsSection: "testimonials", ContactSection: "contact",
-  ServicesSection: "services", ApproachSection: "approach", CallToActionSection: "call-to-action"
+  ServicesSection: "services", ApproachSection: "approach", CallToActionSection: "call-to-action",
+  NewsSection: "news", EventsSection: "events", FAQSection: "faq"
 };
 
 export default function HomePage() {
@@ -239,11 +240,33 @@ export default function HomePage() {
       </div></section>;
     }
     if (section.contentType === "AboutSection") {
+      const summaryHtml = field(f.SummaryHtml) || field(f.Body);
+      const dynamicFeatures = items.flatMap(block => block.items || []);
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
         <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong data-counter={field(f.ExperienceYears)}>{Number(field(f.ExperienceYears)) ? "0" : field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
-        <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><p>{field(f.Body)}</p>
-          <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>
-          <a className="text-link" href="#contact">{read("More")} <span>←</span></a></div>
+        <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><div className="rich-copy" dangerouslySetInnerHTML={{ __html: summaryHtml }}/ >
+          {dynamicFeatures.length > 0 ? <div className="feature-list">{dynamicFeatures.map(feature => <div key={feature.id}><span>{field(feature.fields?.Icon) || "✓"}</span><b>{field(feature.fields?.Title) || feature.displayText}</b><small>{field(feature.fields?.Description)}</small></div>)}</div> : <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>}
+          <a className="text-link" href="/about/">{read("More")} <span>←</span></a></div>
+      </div></section>;
+    }
+    if (section.contentType === "NewsSection" || section.contentType === "EventsSection") {
+      const isNews = section.contentType === "NewsSection";
+      const href = isNews ? "/news/detail/?slug=" : "/events/detail/?slug=";
+      return <section id={id} className={"section editorial-section " + (isNews ? "news-section" : "events-section")} key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
+          <a className="text-link" href={isNews ? "/news/" : "/events/"}>{read("More")} <span>←</span></a></div>
+        <div className="editorial-grid">{items.slice(0, Math.max(1, Number(field(f.DisplayCount)) || 3)).map(item => <article className="editorial-card" key={item.id}>
+          {item.featuredImageUrl && <img src={item.featuredImageUrl} alt={item.title || item.displayText || ""} loading="lazy"/>}
+          <div className="editorial-card-body"><small>{item.publishDate || item.startDateTime || ""}</small><h3>{item.title || item.displayText}</h3><p>{item.summary || ""}</p>
+            <a className="text-link" href={href + encodeURIComponent(item.slug || item.id)}>{read("More")} <span>←</span></a></div>
+        </article>)}</div>
+        {items.length === 0 && <p className="empty-state">{read("EditorialEmpty", "موردی برای نمایش وجود ندارد.")}</p>}
+      </div></section>;
+    }
+    if (section.contentType === "FAQSection") {
+      return <section id="faq" className="section faq-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="faq-list">{items.map(item => <details className="faq-item" key={item.id}><summary>{field(item.fields?.Question) || item.displayText}</summary><div className="rich-copy" dangerouslySetInnerHTML={{ __html: field(item.fields?.Answer) }}/></details>)}</div>
       </div></section>;
     }
     if (section.contentType === "ProductShowcaseSection") {
