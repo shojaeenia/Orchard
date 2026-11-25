@@ -37,6 +37,7 @@ export default function SiteChrome({
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
   const [compact, setCompact] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [pathname, setPathname] = useState("/");
 
   useEffect(() => {
     if (homePayload !== undefined) {
@@ -61,6 +62,10 @@ export default function SiteChrome({
       })
       .catch(() => {});
     return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    setPathname(window.location.pathname.replace(/\/$/, "") || "/");
   }, []);
 
   useEffect(() => {
@@ -90,7 +95,20 @@ export default function SiteChrome({
   const logo = media(site.Logo);
   const accountUrl = account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/";
   const accountLabel = account === "admin" ? read("AdminLabel", "مدیریت") : account === "customer" ? read("AccountLabel", content?.profileTitle || "حساب کاربری") : read("LoginLabel", content?.loginLabel || "ورود");
+  const isHomePath = pathname === "/" || /^\/(fa|en|ar)(\/|$)/i.test(pathname);
+  const resolveNavUrl = (url: string) => url.startsWith("#") && !isHomePath ? "/" + url : url;
   const navClass = (url: string) => activeSection && url.startsWith("#") && url.slice(1) === activeSection ? "nav-active" : "";
+  const routeLabels: Record<string, string> = {
+    about: read("navAbout", "درباره ما"), news: read("navNews", "اخبار"), events: read("navEvents", "رویدادها"),
+    products: read("navProducts", "محصولات"), orders: read("OrdersLabel", "سفارش‌ها"),
+    profile: read("AccountLabel", "حساب کاربری"), login: read("LoginLabel", "ورود"),
+    register: read("RegisterLabel", "ثبت‌نام"), "change-password": read("ProfileChangePassword", "تغییر رمز")
+  };
+  const crumbSegments = pathname.split("/").filter(Boolean).filter(segment => !["fa", "en", "ar"].includes(segment.toLowerCase()));
+  const breadcrumbs = crumbSegments.map((segment, index) => ({
+    href: "/" + crumbSegments.slice(0, index + 1).join("/") + "/",
+    label: routeLabels[segment.toLowerCase()] || decodeURIComponent(segment).replace(/[-_]/g, " ")
+  }));
 
   return (
     <div className={["site", "public-site", className, homeOverlay ? "home-site" : ""].filter(Boolean).join(" ")} dir={direction || content?.direction || "rtl"}>
@@ -115,7 +133,7 @@ export default function SiteChrome({
               <span>{read("BrandName", content?.brandName || "NewCms")}</span>
             </a>
             <nav className={mobileMenu ? "mobile-open" : ""} aria-label={read("MainNavigationLabel", "Main navigation")}>
-              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={item.url} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>)}
+              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={resolveNavUrl(item.url)} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>)}
             </nav>
             <div className="nav-actions">
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
@@ -126,6 +144,14 @@ export default function SiteChrome({
           </div>
         </header>
       </div>
+      {!isHomePath && <nav className="site-breadcrumb" aria-label={read("BreadcrumbLabel", "مسیر صفحه")}>
+        <div className="container"><a href="/">{read("navHome", "خانه")}</a>
+          {breadcrumbs.map((crumb, index) => <span className="breadcrumb-item" key={crumb.href}>
+            <span className="breadcrumb-separator" aria-hidden="true">/</span>
+            {index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.label}</span> : <a href={crumb.href}>{crumb.label}</a>}
+          </span>)}
+        </div>
+      </nav>}
       {children}
       <footer className="footer">
         <div className="container footer-main">
