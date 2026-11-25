@@ -327,3 +327,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Audited all 15 top-level `useState` declarations in `app/page.tsx`; no duplicate state identifiers remain.
 - Updated Project Tracker. Source fix committed as `843a8079951483f124c01501cbae026494d449a6`.
 - Not run: local Next.js build/typecheck. Owner confirmation remains required.
+
+
+## Phase 6 — Shared features, site metrics, branches, and public experience — Started — 2026-11-25
+- Owner requested a unified feature model for About and Product; removal of the two legacy fixed About feature pairs; a responsive 30/70 desktop Hero composition with a modern mobile layout; a selected-image gallery slideshow with thumbnail navigation; configurable KPI/statistics content; configurable branch/representative content; and improved product presentation on the homepage and catalog/detail experience.
+- Created branch `phase-6/site-experience` from `phase-5/editorial-ui` to isolate this data-model and public-experience milestone.
+- Scope includes OrchardCore Content Parts/Types and Recipes, published culture-aware server projections, Next.js rendering, Persian test data, validators, documentation, and owner verification scenarios. OrchardCore remains the source of truth; Next.js remains a presentation client.
+- Before implementation, reviewed this Work Log, Project Tracker, current Content Settings Recipe, SiteContentEndpoints, homepage renderer, product listing page, and Phase 5 test scenarios.
+- Implementation sequence: (1) shared feature part/type and About cleanup; (2) statistics and branch content definitions/projections; (3) Hero and Gallery UI; (4) KPI/branches and product UI; (5) test Recipe/validator/docs and source audits.
+- Verification boundary: no Recipe import, SQL/runtime/API/browser test, npm install, frontend build/typecheck, or .NET build is claimed unless actually run.
