@@ -1,5 +1,6 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
+import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
 import ThemeSelector from "../components/ThemeSelector";
@@ -34,6 +35,7 @@ export default function HomePage() {
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
@@ -234,7 +236,7 @@ export default function HomePage() {
       return <section id="services" className="section services-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2></div></div>
         <div className="services-grid">{items.map(item => <article className="service-card" key={item.id}>
-          <div className="service-icon">{field(item.fields?.Icon) || "◈"}</div><h3>{field(item.fields?.Title)}</h3><p>{field(item.fields?.Description)}</p>
+          <div className="service-icon">{(() => { const raw = field(item.fields?.Icon).trim(); const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(""); const Icon = (LucideIcons as Record<string, any>)[iconName] || LucideIcons.Sparkles; return <Icon size={26} strokeWidth={1.8} aria-hidden="true"/>; })()}</div><h3>{field(item.fields?.Title)}</h3><p>{field(item.fields?.Description)}</p>
         </article>)}</div>
       </div></section>;
     }
@@ -303,7 +305,7 @@ export default function HomePage() {
       const images = (f.Images?.Paths || []).map((path: string) => path.startsWith("/") ? path : "/media/" + path);
       return <section id="gallery" className="section gallery-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        <div className="gallery-grid">{images.map((src: string, index: number) => <img key={src + index} src={src} alt={field(f.Title)}/>)}</div>
+        <div className="gallery-grid">{images.map((src: string, index: number) => <button type="button" className="gallery-tile" key={src + index} onClick={() => setLightboxIndex(index)} aria-label={(rtl ? "نمایش تصویر " : "View image ") + (index + 1)}><img src={src} alt={field(f.Title) + " " + (index + 1)} loading="lazy"/></button>)}</div>
       </div></section>;
     }
     if (section.contentType === "TestimonialsSection") {
