@@ -5,7 +5,7 @@ import SiteChrome from "../components/SiteChrome";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 
-type CmsItem = { id: string; contentType?: string; displayText?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
+type CmsItem = { id: string; contentType?: string; displayText?: string; title?: string; slug?: string; summary?: string; body?: string; featuredImageUrl?: string; publishDate?: string; startDateTime?: string; fields?: Record<string, any>; items?: CmsItem[]; contentCulture?: string };
 type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
 const field = (value: any): string => typeof value === "string" ? value : typeof value?.Html === "string" ? value.Html : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
 const media = (value: any): string => {
