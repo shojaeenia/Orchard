@@ -97,6 +97,9 @@ assert.equal(ids.size, items.length, "Duplicate ContentItemId");
 assert(!items.some(x => x.ContentType === "ContactMessage"), "ContactMessage must be runtime-created, not seeded");
 assert.equal(items.filter(x => x.ContentType === "NewsArticle").length, 2, "Expected two Persian NewsArticle samples");
 assert.equal(items.filter(x => x.ContentType === "Event").length, 2, "Expected two Persian Event samples");
+assert.equal(items.filter(x => x.ContentType === "AboutFeature").length, 3, "Expected three dynamic About features");
+assert.equal(items.filter(x => x.ContentType === "AboutContentBlock").length, 2, "Expected two About content blocks");
+assert.equal(items.filter(x => x.ContentType === "FAQItem").length, 3, "Expected three FAQ items");
 for (const item of items) {
   assert(typeNames.has(item.ContentType), `Undefined Content Type: ${item.ContentType}`);
   const itemCulture = item.LocalizationPart?.Culture;
@@ -215,7 +218,7 @@ assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentI
 
 const expectedSections = [
   "HeroSection", "AboutSection", "ServicesSection", "ApproachSection", "ProductShowcaseSection",
-  "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection"
+  "GallerySection", "TestimonialsSection", "NewsSection", "EventsSection", "FAQSection", "ContactSection", "CallToActionSection"
 ];
 const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
 const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
@@ -243,7 +246,7 @@ for (const slide of heroSlides) {
   }
 }
 const menuIds = configs[0].SiteConfiguration?.HeaderMenu?.ContentItemIds ?? [];
-assert.equal(menuIds.length, 6, "Expected six fa-IR navigation items");
+assert.equal(menuIds.length, 8, "Expected eight fa-IR navigation items");
 for (const id of menuIds) assert.equal(items.find(x => x.ContentItemId === id)?.ContentType, "SiteMenuItem");
 
 console.log(`Recipes OK: ${typeNames.size} content types; ${items.length} test items (including ${resources.length} localized SiteResource items); DefaultCulture=fa-IR; ${actualSections.length} ordered homepage sections.`);
