@@ -41,14 +41,18 @@ export default function EditorialDetail({ kind }: { kind: "news" | "event" }) {
     return () => { active = false; };
   }, [kind]);
 
+  const locale = content?.cultureTag || "fa-IR";
+  const isFa = locale.toLowerCase().startsWith("fa");
+  const isAr = locale.toLowerCase().startsWith("ar");
+  const labels = { news: isFa ? "اخبار" : isAr ? "الأخبار" : "News", event: isFa ? "رویدادها" : isAr ? "الفعاليات" : "Events", detailNews: isFa ? "خبر" : isAr ? "خبر" : "News article", detailEvent: isFa ? "رویداد" : isAr ? "فعالية" : "Event", back: isFa ? "بازگشت به فهرست" : isAr ? "العودة إلى القائمة" : "Back to list", register: isFa ? "ثبت‌نام در رویداد" : isAr ? "التسجيل في الفعالية" : "Register for event" };
   const date = item?.publishDate || item?.startDateTime || "";
   return <SiteChrome content={content}>
     <main className="editorial-detail-page" dir={content?.direction}>
       {loading ? <div className="container editorial-detail-loading"><span className="skeleton skeleton-title"/><span className="skeleton skeleton-media"/></div>
       : error || !item ? <div className="container"><p className="admin-alert error">{error || "محتوا پیدا نشد."}</p><a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>بازگشت به فهرست</a></div>
       : <article className="container editorial-detail">
-        <a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>← بازگشت به {kind === "news" ? "اخبار" : "رویدادها"}</a>
-        <header><span className="eyebrow">{kind === "news" ? "خبر" : "رویداد"}</span><h1>{item.title}</h1>
+        <a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>← بازگشت به {kind === "news" ? labels.news : labels.event}</a>
+        <header><span className="eyebrow">{kind === "news" ? labels.detailNews : labels.detailEvent}</span><h1>{item.title}</h1>
           {date && <time>{date}</time>}{item.summary && <p className="editorial-detail-summary">{item.summary}</p>}</header>
         {item.featuredImageUrl && <img className="editorial-detail-image" src={item.featuredImageUrl} alt={item.title}/>}
         <div className="editorial-detail-body">{item.body}</div>
@@ -58,7 +62,7 @@ export default function EditorialDetail({ kind }: { kind: "news" | "event" }) {
           {item.location && <span>محل برگزاری: {item.location}</span>}
           {item.eventMode && <span>شیوه برگزاری: {item.eventMode}</span>}
           {item.organizer && <span>برگزارکننده: {item.organizer}</span>}
-          {item.registrationUrl && <a className="btn btn-primary" href={item.registrationUrl} target="_blank" rel="noreferrer">ثبت‌نام در رویداد</a>}
+          {item.registrationUrl && <a className="btn btn-primary" href={item.registrationUrl} target="_blank" rel="noreferrer">{labels.register}</a>}
         </div>}
       </article>}
     </main>
