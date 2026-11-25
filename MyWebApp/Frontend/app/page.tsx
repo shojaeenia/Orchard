@@ -17,7 +17,7 @@ const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
   GallerySection: "gallery", TestimonialsSection: "testimonials", ContactSection: "contact",
   ServicesSection: "services", ApproachSection: "approach", CallToActionSection: "call-to-action",
-  NewsSection: "news", EventsSection: "events", FAQSection: "faq"
+  NewsSection: "news", EventsSection: "events", FAQSection: "faq", StatisticsSection: "statistics", BranchesSection: "branches"
 };
 
 export default function HomePage() {
@@ -36,6 +36,7 @@ export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
@@ -254,14 +255,14 @@ export default function HomePage() {
           </div>;
         })}
         <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
-        {slide && <div className={"container hero-content pos-" + (field(sf.TextPosition) || "right")} key={slide.id}>
+        {slide && <div className={"hero-content pos-" + (field(sf.TextPosition) || "right")} key={slide.id}>
           <span className="eyebrow light">{field(sf.Eyebrow)}</span><h1>{field(sf.Title)}<br/><span>{field(sf.Subtitle)}</span></h1><p>{field(sf.Description)}</p>
           <div className="hero-buttons">
             <a className="btn btn-primary" href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
             {field(sf.SecondaryButtonLabel) ? <a className="play-link" href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className="play-link" onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
           </div>
         </div>}
-        <div className="container hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
+        <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
           <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => setActiveSlide(index)}/>)}</div>
         </div>
       </section>;
@@ -293,7 +294,13 @@ export default function HomePage() {
       return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
         <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong data-counter={field(f.ExperienceYears)}>{Number(field(f.ExperienceYears)) ? "0" : field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
         <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><div className="rich-copy" dangerouslySetInnerHTML={{ __html: summaryHtml }} />
-          {dynamicFeatures.length > 0 ? <div className="feature-list">{dynamicFeatures.map(feature => <div key={feature.id}><span>{field(feature.fields?.Icon) || "✓"}</span><b>{field(feature.fields?.Title) || feature.displayText}</b><small>{field(feature.fields?.Description)}</small></div>)}</div> : <div className="feature-list"><div><span>✓</span><b>{field(f.Feature1Title)}</b><small>{field(f.Feature1Text)}</small></div><div><span>✓</span><b>{field(f.Feature2Title)}</b><small>{field(f.Feature2Text)}</small></div></div>}
+          {dynamicFeatures.length > 0 && <div className="feature-list">{dynamicFeatures.map(feature => {
+            const ff = feature.fields || {};
+            const raw = field(ff.Icon).trim();
+            const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+            const Icon = (LucideIcons as unknown as Record<string, any>)[iconName] || LucideIcons.Sparkles;
+            return <div className="about-feature-card" key={feature.id}><span className="about-feature-icon"><Icon size={20}/></span><b>{field(ff.Title) || feature.displayText}</b><small>{field(ff.Description)}</small>{field(ff.Value) && <strong>{field(ff.Value)} {field(ff.Unit)}</strong>}</div>;
+          })}</div>}
           <a className="text-link" href="/about/">{read("More")} <span>←</span></a></div>
       </div></section>;
     }
@@ -311,6 +318,27 @@ export default function HomePage() {
         {items.length === 0 && <p className="empty-state">{read("EditorialEmpty", "موردی برای نمایش وجود ندارد.")}</p>}
       </div></section>;
     }
+    if (section.contentType === "StatisticsSection") {
+      return <section id="statistics" className="section statistics-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="kpi-grid">{items.map(item => {
+          const sf=item.fields||{}, raw=field(sf.Icon).trim();
+          const iconName=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join("");
+          const Icon=(LucideIcons as unknown as Record<string,any>)[iconName]||LucideIcons.ChartNoAxesCombined;
+          return <article className="kpi-card" key={item.id}><span className="kpi-icon"><Icon size={25}/></span><strong>{field(sf.Value)}<small>{field(sf.Unit)}</small></strong><h3>{item.displayText}</h3><p>{field(sf.Description)}</p></article>;
+        })}</div>
+      </div></section>;
+    }
+    if (section.contentType === "BranchesSection") {
+      return <section id="branches" className="section branches-section" key={section.id}><div className="container">
+        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+        <div className="branches-grid">{items.map(item => {const bf=item.fields||{}, legal=field(bf.EntityType).toLowerCase()==="legal";return <article className="branch-card" key={item.id}>
+          <span className="branch-kind">{legal?(rtl?"حقوقی":"Organization"):(rtl?"حقیقی":"Individual")}</span><h3>{legal?(field(bf.OrganizationName)||item.displayText):[field(bf.FirstName),field(bf.LastName)].filter(Boolean).join(" ")}</h3>
+          <div className="branch-contact">{field(bf.Landline)&&<a href={"tel:"+field(bf.Landline)}>☎ {field(bf.Landline)}</a>}{field(bf.Mobile)&&<a href={"tel:"+field(bf.Mobile)}>◉ {field(bf.Mobile)}</a>}</div>
+          {field(bf.Address)&&<p className="branch-address">⌖ {field(bf.Address)}</p>}
+        </article>;})}</div>
+      </div></section>;
+    }
     if (section.contentType === "FAQSection") {
       return <section id="faq" className="section faq-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
@@ -320,8 +348,9 @@ export default function HomePage() {
     if (section.contentType === "ProductShowcaseSection") {
       return <section id="products" className="section products-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
-        <div className="product-grid">{items.map((item, index) => <article className="product-card" key={item.id}>
+        <div className="product-grid">{items.map((item, index) => <article className="product-card product-card-modern" key={item.id}>
           {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
+          {field(item.fields?.Badge) && <span className="product-badge">{field(item.fields?.Badge)}</span>}
           <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
           <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
@@ -337,9 +366,20 @@ export default function HomePage() {
     }
     if (section.contentType === "GallerySection") {
       const images = (f.Images?.Paths || []).map((path: string) => path.startsWith("/") ? path : "/media/" + path);
+      const activeImage = images[galleryActiveIndex] || images[0];
       return <section id="gallery" className="section gallery-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        <div className="gallery-grid">{images.map((src: string, index: number) => <button type="button" className="gallery-tile" key={src + index} onClick={() => setLightboxIndex(index)} aria-label={(rtl ? "نمایش تصویر " : "View image ") + (index + 1)}><img src={src} alt={field(f.Title) + " " + (index + 1)} loading="lazy"/></button>)}</div>
+        {images.length > 0 && <div className="gallery-showcase">
+          <button type="button" className="gallery-featured" onClick={() => setLightboxIndex(galleryActiveIndex)} aria-label={rtl ? "نمایش تمام‌صفحه تصویر منتخب" : "Open selected image fullscreen"}>
+            <img src={activeImage} alt={field(f.Title) + " " + (galleryActiveIndex + 1)} />
+            <span className="gallery-counter">{String(galleryActiveIndex + 1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</span>
+          </button>
+          <div className="gallery-thumbnails" role="list" aria-label={rtl ? "تصاویر گالری" : "Gallery thumbnails"}>
+            {images.map((src:string,index:number) => <button type="button" role="listitem" key={src + index} className={"gallery-thumbnail " + (index===galleryActiveIndex?"active":"")} onClick={() => setGalleryActiveIndex(index)} aria-pressed={index===galleryActiveIndex} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)}>
+              <img src={src} alt="" loading="lazy"/>
+            </button>)}
+          </div>
+        </div>}
       </div></section>;
     }
     if (section.contentType === "TestimonialsSection") {
