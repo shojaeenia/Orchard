@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { loadSiteContent, type SiteContent } from "../lib/site-content";
+import SiteChrome from "./SiteChrome";
+
+type Detail = {
+  id: string; title: string; summary: string; body: string; slug: string;
+  author?: string; publishDate?: string; endDateTime?: string; location?: string;
+  registrationUrl?: string; eventMode?: string; organizer?: string; tags?: string;
+  featuredImageUrl?: string;
+};
+
+export default function EditorialDetail({ kind }: { kind: "news" | "event" }) {
+  const [content, setContent] = useState<SiteContent | null>(null);
+  const [item, setItem] = useState<Detail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const cms = await loadSiteContent();
+        const slug = new URLSearchParams(window.location.search).get("slug") || "";
+        if (!slug) throw new Error("نشانی این محتوا معتبر نیست.");
+        const response = await fetch("/api/site/news-events/detail?type=" + kind + "&slug=" + encodeURIComponent(slug), {
+          credentials: "same-origin", cache: "no-store"
+        });
+        if (!response.ok) throw new Error(response.status === 404 ? "محتوای موردنظر پیدا نشد." : "دریافت محتوا با خطا روبه‌رو شد.");
+        const data = await response.json();
+        if (!active) return;
+        setContent(cms);
+        setItem(data);
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : "خطا در دریافت محتوا");
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [kind]);
+
+  const date = item?.publishDate || item?.startDateTime || "";
+  return <SiteChrome content={content}>
+    <main className="editorial-detail-page" dir={content?.direction}>
+      {loading ? <div className="container editorial-detail-loading"><span className="skeleton skeleton-title"/><span className="skeleton skeleton-media"/></div>
+      : error || !item ? <div className="container"><p className="admin-alert error">{error || "محتوا پیدا نشد."}</p><a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>بازگشت به فهرست</a></div>
+      : <article className="container editorial-detail">
+        <a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>← بازگشت به {kind === "news" ? "اخبار" : "رویدادها"}</a>
+        <header><span className="eyebrow">{kind === "news" ? "خبر" : "رویداد"}</span><h1>{item.title}</h1>
+          {date && <time>{date}</time>}{item.summary && <p className="editorial-detail-summary">{item.summary}</p>}</header>
+        {item.featuredImageUrl && <img className="editorial-detail-image" src={item.featuredImageUrl} alt={item.title}/>}
+        <div className="editorial-detail-body">{item.body}</div>
+        {kind === "news" ? <div className="editorial-detail-meta">{item.author && <span>نویسنده: {item.author}</span>}{item.tags && <span>برچسب‌ها: {item.tags}</span>}</div>
+        : <div className="editorial-detail-meta">
+          {item.endDateTime && <span>پایان: {item.endDateTime}</span>}
+          {item.location && <span>محل برگزاری: {item.location}</span>}
+          {item.eventMode && <span>شیوه برگزاری: {item.eventMode}</span>}
+          {item.organizer && <span>برگزارکننده: {item.organizer}</span>}
+          {item.registrationUrl && <a className="btn btn-primary" href={item.registrationUrl} target="_blank" rel="noreferrer">ثبت‌نام در رویداد</a>}
+        </div>}
+      </article>}
+    </main>
+  </SiteChrome>;
+}
