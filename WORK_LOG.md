@@ -303,3 +303,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Scope: add breadcrumbs/site map to internal public pages; make CMS fragment navigation resolve correctly from secondary routes; render CMS-provided Lucide icon names dynamically; add gentle scroll-linked parallax to the Approach section; improve Hero media visibility by reducing excessive overlay opacity; redesign Gallery as a responsive four-column desktop grid with hover zoom and accessible full-screen lightbox.
 - Preserve OrchardCore content ownership, existing APIs/contracts, culture resolution, route semantics, and the shared public shell. Do not change server, database, Recipe, or content schemas unless source review proves a dependency and owner approval is obtained.
 - Before implementation, inspect the Phase 5 Work Log, Project Tracker, shared shell, homepage section rendering, gallery markup, and current styles. Record source/build/browser verification separately; no runtime claims without execution.
+
+
+### P5-002 — Implementation checkpoint — 2026-11-25
+- Added a shared breadcrumb trail to secondary public pages. It uses server-provided UI resources where available, links parent routes, marks the current page accessibly, and preserves `/fa`, `/en`, or `/ar` route prefixes.
+- Corrected header and footer navigation so CMS URLs beginning with `#` resolve against the homepage from secondary pages; homepage fragment navigation remains in-page.
+- Added `lucide-react` as a frontend dependency and dynamically maps service Content Item icon names to Lucide exports, with `Sparkles` as a fallback for unknown names.
+- Added restrained scroll-linked movement to the Approach background using requestAnimationFrame and a small parallax factor; respects `prefers-reduced-motion`.
+- Lowered Hero image overlay tokens for all themes and added a very light overlay/brightness adjustment for video slides to improve media visibility without removing text contrast protection.
+- Rebuilt Gallery presentation as responsive tiles (4 desktop / 3 tablet / 2 mobile), smooth hover/focus zoom, and a full-screen lightbox with previous/next buttons, keyboard arrows, Escape, backdrop close, and body scroll locking.
+- Updated `docs/phase-5/PHASE-5-EDITORIAL-UI-TEST-SCENARIOS.md` and `MyWebApp/PROJECT_TRACKER.md` with owner verification scenarios and implementation status.
+- Source audit: expected breadcrumb/fragment/icon/parallax/gallery markers are present; CSS braces are balanced. `package.json` includes `lucide-react`.
+- Not run: `npm install`, TypeScript typecheck, Next.js production build, browser/device tests, or actual CMS icon/content checks. Owner should run `npm install`, `npm run typecheck`, and `npm run build`, then verify the interactions in RTL/LTR and across theme palettes. No runtime success is claimed.
