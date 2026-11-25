@@ -36,6 +36,7 @@ export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
@@ -200,6 +201,40 @@ export default function HomePage() {
       setContactBusy(false);
     }
   }
+
+  const gallerySection = payload?.sections.find(section => section.contentType === "GallerySection");
+  const galleryImages: string[] = (gallerySection?.fields?.Images?.Paths || []).map((path: string) => path.startsWith("/") ? path : "/media/" + path);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxIndex(null);
+      if (event.key === "ArrowRight") setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length);
+      if (event.key === "ArrowLeft") setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKeyDown); };
+  }, [lightboxIndex]);
+
+  useEffect(() => {
+    const section = document.getElementById("approach");
+    const background = section?.querySelector<HTMLElement>(".parallax-bg");
+    if (!section || !background || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.16;
+        background.style.setProperty("--parallax-offset", offset.toFixed(1) + "px");
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, [payload]);
 
   function renderSection(section: CmsItem) {
     const f = section.fields || {};
@@ -377,6 +412,12 @@ export default function HomePage() {
         <aside className="section-rail">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
         <button className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => go("home")}>↑</button>
       </main>
+      {lightboxIndex !== null && galleryImages.length > 0 && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={read("Gallery", "Gallery")} onClick={() => setLightboxIndex(null)}>
+        <button type="button" className="gallery-lightbox-close" onClick={() => setLightboxIndex(null)} aria-label={read("Close", "Close")}>×</button>
+        <button type="button" className="gallery-lightbox-prev" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length); }} aria-label="Previous image">‹</button>
+        <img src={galleryImages[lightboxIndex]} alt={field(gallerySection?.fields?.Title) + " " + (lightboxIndex + 1)} onClick={event => event.stopPropagation()}/>
+        <button type="button" className="gallery-lightbox-next" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length); }} aria-label="Next image">›</button>
+      </div>}
     </SiteChrome>
   );
 }
