@@ -166,7 +166,7 @@ export default function SiteChrome({
           </div>
           <div>
             <h4>{read("QuickLinksLabel", "دسترسی سریع")}</h4>
-            {(footerLinks.length ? footerLinks : navigation).map(item => <a key={item.id} href={item.url}>{item.label}</a>)}
+            {(footerLinks.length ? footerLinks : navigation).map(item => <a key={item.id} href={resolveNavUrl(item.url)}>{item.label}</a>)}
           </div>
           <div>
             <h4>{read("Contact", "ارتباط با ما")}</h4>
