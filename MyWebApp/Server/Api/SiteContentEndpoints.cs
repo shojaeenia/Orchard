@@ -22,7 +22,7 @@ public static class SiteContentEndpoints
     [
         "HeroSection", "AboutSection", "ServicesSection", "ApproachSection",
         "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection", "CallToActionSection",
-        "NewsSection", "EventsSection", "FAQSection"
+        "NewsSection", "EventsSection", "FAQSection", "StatisticsSection", "BranchesSection"
     ];
 
     public static IEndpointRouteBuilder MapSiteContentEndpoints(this IEndpointRouteBuilder endpoints)
@@ -172,6 +172,10 @@ public static class SiteContentEndpoints
                 }
                 else if (sectionItem.ContentType == "FAQSection")
                     sectionItems = ResolvePicker(part, "FAQs");
+                else if (sectionItem.ContentType == "StatisticsSection")
+                    sectionItems = ResolvePicker(part, "Statistics");
+                else if (sectionItem.ContentType == "BranchesSection")
+                    sectionItems = ResolvePicker(part, "Branches");
                 else if (sectionItem.ContentType == "AboutSection")
                 {
                     sectionItems = (PickerIds(part, "ContentBlocks")?.Select(x => x?.GetValue<string>())
@@ -555,7 +559,7 @@ public static class SiteContentEndpoints
             contentType = item.ContentType,
             displayText = item.DisplayText,
             contentCulture = ReadCulture(node),
-            fields = node[item.ContentType]?.DeepClone()
+            fields = (node["Feature"] ?? node[item.ContentType])?.DeepClone()
         };
     }
 
