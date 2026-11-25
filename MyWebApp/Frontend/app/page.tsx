@@ -271,7 +271,7 @@ export default function HomePage() {
       return <section id="services" className="section services-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2></div></div>
         <div className="services-grid">{items.map(item => <article className="service-card" key={item.id}>
-          <div className="service-icon">{(() => { const raw = field(item.fields?.Icon).trim(); const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(""); const Icon = (LucideIcons as Record<string, any>)[iconName] || LucideIcons.Sparkles; return <Icon size={26} strokeWidth={1.8} aria-hidden="true"/>; })()}</div><h3>{field(item.fields?.Title)}</h3><p>{field(item.fields?.Description)}</p>
+          <div className="service-icon">{(() => { const raw = field(item.fields?.Icon).trim(); const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(""); const Icon = (LucideIcons as unknown as Record<string, any>)[iconName] || LucideIcons.Sparkles; return <Icon size={26} strokeWidth={1.8} aria-hidden="true"/>; })()}</div><h3>{field(item.fields?.Title)}</h3><p>{field(item.fields?.Description)}</p>
         </article>)}</div>
       </div></section>;
     }
