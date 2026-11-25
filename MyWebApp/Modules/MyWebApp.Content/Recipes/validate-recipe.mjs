@@ -25,7 +25,7 @@ const expectedTypes = [
   "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection",
   "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "NewsArticle", "Event",
   "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection",
-  "AboutFeature", "AboutContentBlock", "FAQSection", "FAQItem", "NewsSection", "EventsSection"
+  "AboutFeature", "AboutContentBlock", "FAQSection", "FAQItem", "NewsSection", "EventsSection", "StatisticsSection", "BranchesSection", "Statistic", "Branch"
 ];
 const typeNames = new Set((definitions.ContentTypes ?? []).map(x => x.Name));
 for (const name of expectedTypes) assert(typeNames.has(name), `Missing Content Type: ${name}`);
@@ -101,6 +101,19 @@ assert.equal(items.filter(x => x.ContentType === "Event").length, 2, "Expected t
 assert.equal(items.filter(x => x.ContentType === "AboutFeature").length, 3, "Expected three dynamic About features");
 assert.equal(items.filter(x => x.ContentType === "AboutContentBlock").length, 2, "Expected two About content blocks");
 assert.equal(items.filter(x => x.ContentType === "FAQItem").length, 3, "Expected three FAQ items");
+assert.equal(items.filter(x => x.ContentType === "Statistic").length, 3, "Expected three KPI samples");
+assert.equal(items.filter(x => x.ContentType === "Branch").length, 2, "Expected two branch samples");
+assert.equal(items.filter(x => x.ContentType === "StatisticsSection").length, 1, "Expected one KPI section");
+assert.equal(items.filter(x => x.ContentType === "BranchesSection").length, 1, "Expected one branch section");
+const sharedFeaturePart = definitions.ContentParts.find(x => x.Name === "Feature");
+assert(sharedFeaturePart, "Shared Feature Content Part is missing");
+assert.deepEqual(sharedFeaturePart.ContentPartFieldDefinitionRecords.map(x => x.Name), ["Title", "Description", "Icon", "Value", "ValueType", "DisplayType", "Unit"]);
+for (const typeName of ["AboutFeature", "ProductSpecification"]) {
+  const type = definitions.ContentTypes.find(x => x.Name === typeName);
+  assert(type.ContentTypePartDefinitionRecords.some(x => x.PartName === "Feature"), `${typeName} must attach the shared Feature part`);
+}
+assert(!["Feature1Title","Feature1Text","Feature2Title","Feature2Text"].some(name => aboutSeed?.AboutSection?.[name]),
+  "AboutSection must not retain the two fixed feature pairs");
 const aboutSeed = items.find(x => x.ContentType === "AboutSection");
 assert(aboutSeed?.AboutSection?.SummaryHtml?.Html, "AboutSection must seed its HTML summary");
 assert.equal(aboutSeed.AboutSection.ContentBlocks.ContentItemIds.length, 2, "AboutSection must reference two dynamic content blocks");
