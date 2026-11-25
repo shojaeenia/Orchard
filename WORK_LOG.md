@@ -320,3 +320,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner reported Next.js compilation failure: `Identifier 'lightboxIndex' has already been declared` in `MyWebApp/Frontend/app/page.tsx` at line 52.
 - Inspected current Work Log, Project Tracker, and source. Confirmed two consecutive identical `useState` declarations for `lightboxIndex`.
 - Scope: remove only the duplicate declaration, audit the file for other duplicate top-level state declarations, and update tracking. Build remains owner-run unless a build environment is available.
+
+
+### P5-003 — Completed — 2026-11-25
+- Removed the duplicate consecutive `const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);` declaration reported by the Next.js compiler.
+- Audited all 15 top-level `useState` declarations in `app/page.tsx`; no duplicate state identifiers remain.
+- Updated Project Tracker. Source fix committed as `843a8079951483f124c01501cbae026494d449a6`.
+- Not run: local Next.js build/typecheck. Owner confirmation remains required.
