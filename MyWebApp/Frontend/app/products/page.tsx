@@ -6,6 +6,7 @@ import SiteChrome from "../../components/SiteChrome";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../../lib/order-cart";
 
 type Specification = { id: string; label: string; value: string; unit: string };
+type Feature = { id: string; title: string; description: string; icon: string; value: string; valueType: string; displayType: string; unit: string; displayOrder: number };
 type Faq = { id: string; question: string; answer: string };
 type Product = {
   id: string;
@@ -18,6 +19,7 @@ type Product = {
   categoryId: string;
   categoryName: string;
   imageUrl: string;
+  features: Feature[];
   specifications: Specification[];
   faqs: Faq[];
 };
@@ -66,6 +68,7 @@ export default function ProductsPage() {
           categoryId: item.categoryId || "",
           categoryName: item.categoryName || "",
           imageUrl: item.imageUrl || "",
+          features: Array.isArray(item.features) ? item.features : [],
           specifications: Array.isArray(item.specifications) ? item.specifications : [],
           faqs: Array.isArray(item.faqs) ? item.faqs : []
         })).sort((a: Product, b: Product) => a.displayOrder - b.displayOrder);
@@ -147,11 +150,12 @@ export default function ProductsPage() {
             <div className="product-grid">
               {shown.map((product, index) => (
                 <article className="product-card" id={"product-" + product.id} key={product.id}>
-                  {product.imageUrl && <img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" />}
-                  <span className="card-index">0{index + 1}</span>
-                  <small className="eyebrow">{product.categoryName}</small>
+                  <div className="product-card-media">{product.imageUrl ? <img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" /> : <div className="product-image-placeholder">◈</div>}<span className="product-card-badge">{product.categoryName || product.code}</span></div>
+                  <div className="product-card-content"><span className="card-index">0{index + 1}</span>
+                  <small className="eyebrow">{product.code}</small>
                   <h3>{product.name}</h3>
                   <p>{product.summary || product.description}</p>
+                  {product.features.length > 0 && <div className="product-feature-chips">{product.features.slice(0,2).map(feature=><span key={feature.id}>{feature.title}: <b>{feature.value}{feature.unit ? " "+feature.unit : ""}</b></span>)}</div>}
                   <button type="button" className="text-link" aria-haspopup="dialog" onClick={() => setSelected(product)}>
                     {content?.catalogDetails || ""} ↗
                   </button>
@@ -166,7 +170,7 @@ export default function ProductsPage() {
                     ) : (
                       <button type="button" className="cart-add" onClick={() => updateCart(product.orchardContentItemId, 1)}>{content?.catalogOrderButton || "Add to order"}</button>
                     )}
-                  </div>
+                  </div></div>
                 </article>
               ))}
             </div>
@@ -183,9 +187,11 @@ export default function ProductsPage() {
         <div className="product-modal-backdrop" onClick={() => setSelected(null)}>
           <section className="product-modal" onClick={event => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setSelected(null)}>×</button>
+            {selected.imageUrl && <div className="product-modal-image"><img src={selected.imageUrl} alt={selected.name}/></div>}
             <span className="eyebrow">{selected.categoryName}</span>
             <h2 id="product-modal-title">{selected.name}</h2>
             <p>{selected.description}</p>
+            {selected.features.length > 0 && <><h3>{content?.catalogSpecifications || "ویژگی‌های محصول"}</h3><div className="product-detail-features">{selected.features.map(feature=><div className="product-detail-feature" key={feature.id}><b>{feature.title}</b><span>{feature.valueType==="boolean"?(feature.value==="true"?"✓":"×"):feature.displayType==="stars"?"★".repeat(Math.max(0,Math.min(5,Number(feature.value)||0))):feature.value} {feature.unit}</span>{feature.description&&<small>{feature.description}</small>}{(feature.displayType==="progress"||feature.displayType==="percentage")&&<div className="feature-progress"><span style={{width:Math.max(0,Math.min(100,Number(feature.value)||0))+"%"}}/></div>}</div>)}</div></>}
             {selected.specifications.length > 0 && (
               <>
                 <h3>{content?.catalogSpecifications || ""}</h3>
