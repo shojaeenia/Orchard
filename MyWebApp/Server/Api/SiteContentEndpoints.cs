@@ -162,7 +162,22 @@ public static class SiteContentEndpoints
                     sectionItems = ResolvePicker(part, "Services");
                 else if (sectionItem.ContentType == "ProductShowcaseSection")
                 {
-                    sectionItems = ResolvePicker(part, "Products");
+                    sectionItems = (PickerIds(part, "Products")?.Select(x => x?.GetValue<string>())
+                        .Where(x => !string.IsNullOrWhiteSpace(x)).Select(Find).Where(x => x is not null)
+                        .Cast<ContentItem>().Select(product =>
+                        {
+                            var productNode = Node(product)!;
+                            var productPart = productNode["Product"] as JsonObject;
+                            return (object)new
+                            {
+                                id = product.ContentItemId,
+                                contentType = product.ContentType,
+                                displayText = product.DisplayText,
+                                contentCulture = ReadCulture(productNode),
+                                fields = productPart?.DeepClone(),
+                                features = ResolvePicker(productPart, "Features")
+                            };
+                        }).ToArray()) ?? [];
                     products.AddRange(sectionItems);
                 }
                 else if (sectionItem.ContentType == "TestimonialsSection")
