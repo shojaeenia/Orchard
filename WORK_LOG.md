@@ -327,3 +327,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Audited all 15 top-level `useState` declarations in `app/page.tsx`; no duplicate state identifiers remain.
 - Updated Project Tracker. Source fix committed as `843a8079951483f124c01501cbae026494d449a6`.
 - Not run: local Next.js build/typecheck. Owner confirmation remains required.
+
+
+## P6-001 — Shared features, statistics, branches and public presentation — Started — 2026-11-25
+- Owner authorized a new workstream after Phase 5 to unify About/Product feature data, remove legacy fixed About feature fields, redesign the Hero slide composition for desktop/mobile, turn Gallery into a featured-image + thumbnail slideshow, add Orchard-managed KPI/statistics content, add Orchard-managed branch/dealer content, and improve product cards/details on homepage and catalog.
+- This phase includes OrchardCore Content Definitions/Recipes, server-side localized published-content projections, frontend presentation, and Persian test data because the requested capabilities require new CMS structures and server projections. Preserve server-owned culture resolution and existing product/order behavior.
+- Shared feature model: title, description, Lucide icon name, value, value type (number/string/boolean/currency), display style (stars/percentage/progress/normal), unit, and display order. Reuse one Feature content type for About and Product pickers; retain old AboutFeature/ProductSpecification records only as compatibility data unless safe migration is explicitly implemented.
+- Statistics: a reusable StatisticsSection with ordered references to Statistic items; branches: a Branch content type with person/legal type, first/last name or organization name as appropriate, landline, mobile, and address. Public endpoints must expose only published culture-resolved items.
+- Before source edits, inspect Phase 5 logs/tracker, current Recipes/test data, /api/site/home, /api/products, homepage hero/gallery/product renderers, catalog UI, and product detail interaction. Update verification scenarios and keep source validation distinct from runtime claims.
