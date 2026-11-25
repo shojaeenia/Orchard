@@ -217,3 +217,16 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - **Data ownership:** OrchardCore owns content definitions, localization, publication and media. Server API resolves culture and projects only published localized content. Next.js renders the returned data.
 - **P5-001:** Work-start logged. Implementation and owner verification pending.
 - **Verification boundary:** no build, Recipe import, live API, or browser verification is claimed until separately run.
+
+
+## Phase 5 implementation checkpoint — 2026-11-25
+- [x] Add dynamic About feature records and repeatable About content blocks with HTML, image/video media, and feature pickers.
+- [x] Add HTML summary to AboutSection and render the About landing page with intro summary/image before dynamic blocks.
+- [x] Add FAQSection/FAQItem and render a dedicated homepage FAQ accordion.
+- [x] Add NewsSection/EventsSection, homepage cards, News/Events menu entries, listing pages, and individual detail routes.
+- [x] Extend server projections for localized published About/FAQ/News/Events content and add the editorial detail endpoint.
+- [x] Integrate the server CAPTCHA into the public contact form (token/answer, refresh, and validation feedback).
+- [x] Update Persian test Recipe, structural validator assertions, tenant verification, and owner test scenarios.
+- [ ] Run the actual Recipe validator, frontend typecheck/build, and .NET build.
+- [ ] Owner imports updated Recipes and verifies Orchard editing/publishing, live API/detail lookups, CAPTCHA/contact submission, and browser/device RTL/LTR behavior.
+- Source-level implementation only; runtime success is not claimed. See `docs/phase-5/PHASE-5-EDITORIAL-UI-TEST-SCENARIOS.md`.
