@@ -324,7 +324,7 @@ export default function HomePage() {
         <div className="kpi-grid">{items.map(item => {
           const sf=item.fields||{}, raw=field(sf.Icon).trim();
           const iconName=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join("");
-          const Icon=(LucideIcons as unknown as Record<string,any>)[iconName]||LucideIcons.ChartNoAxesCombined;
+          const Icon=(LucideIcons as unknown as Record<string,any>)[iconName]||LucideIcons.BarChart3;
           return <article className="kpi-card" key={item.id}><span className="kpi-icon"><Icon size={25}/></span><strong>{field(sf.Value)}<small>{field(sf.Unit)}</small></strong><h3>{item.displayText}</h3><p>{field(sf.Description)}</p></article>;
         })}</div>
       </div></section>;
@@ -352,6 +352,7 @@ export default function HomePage() {
           {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
           {field(item.fields?.Badge) && <span className="product-badge">{field(item.fields?.Badge)}</span>}
           <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
+          {Array.isArray(item.specifications) && item.specifications.length > 0 && <div className="product-feature-chips">{item.specifications.slice(0,3).map((feature:any)=><span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
           <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
             {(orderCart[item.id] || 0) > 0 ? <>
