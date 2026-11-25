@@ -95,8 +95,9 @@ export default function SiteChrome({
   const logo = media(site.Logo);
   const accountUrl = account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/";
   const accountLabel = account === "admin" ? read("AdminLabel", "مدیریت") : account === "customer" ? read("AccountLabel", content?.profileTitle || "حساب کاربری") : read("LoginLabel", content?.loginLabel || "ورود");
-  const isHomePath = pathname === "/" || /^\/(fa|en|ar)(\/|$)/i.test(pathname);
-  const resolveNavUrl = (url: string) => url.startsWith("#") && !isHomePath ? "/" + url : url;
+  const culturePrefix = pathname.match(/^\/(fa|en|ar)(?=\/|$)/i)?.[0] || "";
+  const isHomePath = pathname === "/" || pathname.toLowerCase() === culturePrefix.toLowerCase();
+  const resolveNavUrl = (url: string) => url.startsWith("#") && !isHomePath ? culturePrefix + "/" + url : url;
   const navClass = (url: string) => activeSection && url.startsWith("#") && url.slice(1) === activeSection ? "nav-active" : "";
   const routeLabels: Record<string, string> = {
     about: read("navAbout", "درباره ما"), news: read("navNews", "اخبار"), events: read("navEvents", "رویدادها"),
@@ -106,7 +107,7 @@ export default function SiteChrome({
   };
   const crumbSegments = pathname.split("/").filter(Boolean).filter(segment => !["fa", "en", "ar"].includes(segment.toLowerCase()));
   const breadcrumbs = crumbSegments.map((segment, index) => ({
-    href: "/" + crumbSegments.slice(0, index + 1).join("/") + "/",
+    href: culturePrefix + "/" + crumbSegments.slice(0, index + 1).join("/") + "/",
     label: routeLabels[segment.toLowerCase()] || decodeURIComponent(segment).replace(/[-_]/g, " ")
   }));
 
@@ -145,7 +146,7 @@ export default function SiteChrome({
         </header>
       </div>
       {!isHomePath && <nav className="site-breadcrumb" aria-label={read("BreadcrumbLabel", "مسیر صفحه")}>
-        <div className="container"><a href="/">{read("navHome", "خانه")}</a>
+        <div className="container"><a href={culturePrefix ? culturePrefix + "/" : "/"}>{read("navHome", "خانه")}</a>
           {breadcrumbs.map((crumb, index) => <span className="breadcrumb-item" key={crumb.href}>
             <span className="breadcrumb-separator" aria-hidden="true">/</span>
             {index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.label}</span> : <a href={crumb.href}>{crumb.label}</a>}
