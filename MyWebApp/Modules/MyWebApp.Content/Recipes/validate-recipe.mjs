@@ -112,7 +112,7 @@ for (const typeName of ["AboutFeature", "ProductSpecification"]) {
   const type = definitions.ContentTypes.find(x => x.Name === typeName);
   assert(type.ContentTypePartDefinitionRecords.some(x => x.PartName === "Feature"), `${typeName} must attach the shared Feature part`);
 }
-assert(!["Feature1Title","Feature1Text","Feature2Title","Feature2Text"].some(name => aboutSeed?.AboutSection?.[name]),
+assert(!["Feature1Title","Feature1Text","Feature2Title","Feature2Text"].some(name => items.find(x => x.ContentType === "AboutSection")?.AboutSection?.[name]),
   "AboutSection must not retain the two fixed feature pairs");
 const aboutSeed = items.find(x => x.ContentType === "AboutSection");
 assert(aboutSeed?.AboutSection?.SummaryHtml?.Html, "AboutSection must seed its HTML summary");
