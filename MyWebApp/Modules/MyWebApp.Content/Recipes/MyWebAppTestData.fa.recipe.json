@@ -4,7 +4,7 @@
   "description": "داده‌های آزمایشی فارسی شامل سه اسلاید، دو خبر، دو رویداد، بخش‌های پویا درباره ما، پرسش‌های پرتکرار و منابع رابط کاربری.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -235,18 +235,6 @@
             "Eyebrow": {
               "Text": "درباره ما"
             },
-            "Feature1Title": {
-              "Text": "کیفیت و اعتماد"
-            },
-            "Feature1Text": {
-              "Text": "تعهد به استانداردهای حرفه‌ای"
-            },
-            "Feature2Title": {
-              "Text": "پشتیبانی همراه"
-            },
-            "Feature2Text": {
-              "Text": "در تمام مراحل کنار شما هستیم"
-            },
             "ExperienceLabel": {
               "Text": "سال تجربه و اعتماد"
             },
@@ -295,6 +283,29 @@
             },
             "DisplayOrder": {
               "Text": "1"
+            }
+          },
+          "Feature": {
+            "Title": {
+              "Text": "ویژگی"
+            },
+            "Description": {
+              "Text": ""
+            },
+            "Icon": {
+              "Text": "badge-check"
+            },
+            "Value": {
+              "Text": "کیفیت ممتاز"
+            },
+            "ValueType": {
+              "Text": "string"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Unit": {
+              "Text": ""
             }
           }
         },
@@ -457,6 +468,7 @@
                 "aboutfa000000000000001",
                 "newssecfa000000000001",
                 "eventsecfa000000000001",
+                "branchsecfa000000000001",
                 "servicesfa00000000000001",
                 "approachfa00000000000001",
                 "prodsecfa00000000000001",
@@ -464,7 +476,8 @@
                 "testimfa000000000000001",
                 "faqsecfa000000000001",
                 "contactfa00000000000001",
-                "ctafa0000000000000001"
+                "ctafa0000000000000001",
+                "statssecfa000000000001"
               ]
             },
             "SeoTitle": {
@@ -23780,6 +23793,29 @@
             "DisplayOrder": {
               "Text": "1"
             }
+          },
+          "Feature": {
+            "Title": {
+              "Text": "تضمین کیفیت"
+            },
+            "Description": {
+              "Text": "پایبندی به استانداردهای حرفه‌ای در تمام مراحل"
+            },
+            "Icon": {
+              "Text": "✓"
+            },
+            "Value": {
+              "Text": ""
+            },
+            "ValueType": {
+              "Text": "string"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Unit": {
+              "Text": ""
+            }
           }
         },
         {
@@ -23814,6 +23850,29 @@
             "DisplayOrder": {
               "Text": "2"
             }
+          },
+          "Feature": {
+            "Title": {
+              "Text": "پشتیبانی همراه"
+            },
+            "Description": {
+              "Text": "همراهی و پاسخ‌گویی در تمام مراحل همکاری"
+            },
+            "Icon": {
+              "Text": "♡"
+            },
+            "Value": {
+              "Text": ""
+            },
+            "ValueType": {
+              "Text": "string"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Unit": {
+              "Text": ""
+            }
           }
         },
         {
@@ -23847,6 +23906,29 @@
             },
             "DisplayOrder": {
               "Text": "3"
+            }
+          },
+          "Feature": {
+            "Title": {
+              "Text": "نوآوری مستمر"
+            },
+            "Description": {
+              "Text": "بهبود پیوسته راهکارها متناسب با نیاز مشتری"
+            },
+            "Icon": {
+              "Text": "✦"
+            },
+            "Value": {
+              "Text": ""
+            },
+            "ValueType": {
+              "Text": "string"
+            },
+            "DisplayType": {
+              "Text": "normal"
+            },
+            "Unit": {
+              "Text": ""
             }
           }
         },
@@ -24187,6 +24269,284 @@
             },
             "Target": {
               "Text": "_self"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statssecfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "StatisticsSection",
+          "DisplayText": "آمار و دستاوردها",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "آمار و دستاوردها"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stats-section-main",
+            "Culture": "fa-IR"
+          },
+          "StatisticsSection": {
+            "Eyebrow": {
+              "Text": "نگاهی به عملکرد ما"
+            },
+            "Title": {
+              "Text": "اعداد، روایتگر اعتماد شما"
+            },
+            "Description": {
+              "Text": "بخشی از مسیر رشد و همکاری‌های مجموعه"
+            },
+            "Statistics": {
+              "ContentItemIds": [
+                "statfa00000000000001",
+                "statfa00000000000002",
+                "statfa00000000000003"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "پروژه موفق",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "پروژه موفق"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-item-1",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "۱۲۵۰"
+            },
+            "Unit": {
+              "Text": ""
+            },
+            "Icon": {
+              "Text": "briefcase-business"
+            },
+            "Description": {
+              "Text": "تجربه همکاری در صنایع مختلف"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "رضایت مشتریان",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "رضایت مشتریان"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-item-2",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "۹۸٪"
+            },
+            "Unit": {
+              "Text": ""
+            },
+            "Icon": {
+              "Text": "heart-handshake"
+            },
+            "Description": {
+              "Text": "اعتماد و همراهی مشتریان"
+            },
+            "DisplayOrder": {
+              "Text": "2"
+            }
+          }
+        },
+        {
+          "ContentItemId": "statfa00000000000003",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Statistic",
+          "DisplayText": "سال تجربه",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "سال تجربه"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "stat-item-3",
+            "Culture": "fa-IR"
+          },
+          "Statistic": {
+            "Value": {
+              "Text": "۱۵"
+            },
+            "Unit": {
+              "Text": ""
+            },
+            "Icon": {
+              "Text": "calendar-check"
+            },
+            "Description": {
+              "Text": "فعالیت مستمر و تخصصی"
+            },
+            "DisplayOrder": {
+              "Text": "3"
+            }
+          }
+        },
+        {
+          "ContentItemId": "branchsecfa000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "BranchesSection",
+          "DisplayText": "نمایندگی‌های ما",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "نمایندگی‌های ما"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "branches-section-main",
+            "Culture": "fa-IR"
+          },
+          "BranchesSection": {
+            "Eyebrow": {
+              "Text": "در کنار شما"
+            },
+            "Title": {
+              "Text": "شبکه نمایندگی‌ها"
+            },
+            "Description": {
+              "Text": "برای دریافت خدمات و مشاوره با نزدیک‌ترین نمایندگی تماس بگیرید."
+            },
+            "Branches": {
+              "ContentItemIds": [
+                "branchfa00000000000001",
+                "branchfa00000000000002"
+              ]
+            }
+          }
+        },
+        {
+          "ContentItemId": "branchfa00000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Branch",
+          "DisplayText": "علی رضایی",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "علی رضایی"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "branch-item-1",
+            "Culture": "fa-IR"
+          },
+          "Branch": {
+            "EntityType": {
+              "Text": "individual"
+            },
+            "FirstName": {
+              "Text": "علی"
+            },
+            "LastName": {
+              "Text": "رضایی"
+            },
+            "OrganizationName": {
+              "Text": ""
+            },
+            "Landline": {
+              "Text": "۰۲۱-۱۲۳۴۵۶۷۸"
+            },
+            "Mobile": {
+              "Text": "۰۹۱۲۱۲۳۴۵۶۷"
+            },
+            "Address": {
+              "Text": "تهران، خیابان ولیعصر، پلاک ۱۰"
+            },
+            "DisplayOrder": {
+              "Text": "1"
+            }
+          }
+        },
+        {
+          "ContentItemId": "branchfa00000000000002",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "Branch",
+          "DisplayText": "شرکت نمونه شرق",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-11-25T00:00:00Z",
+          "ModifiedUtc": "2026-11-25T00:00:00Z",
+          "PublishedUtc": "2026-11-25T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "شرکت نمونه شرق"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "branch-item-2",
+            "Culture": "fa-IR"
+          },
+          "Branch": {
+            "EntityType": {
+              "Text": "legal"
+            },
+            "FirstName": {
+              "Text": ""
+            },
+            "LastName": {
+              "Text": ""
+            },
+            "OrganizationName": {
+              "Text": "شرکت نمونه شرق"
+            },
+            "Landline": {
+              "Text": "۰۵۱-۳۲۲۲۱۱۰۰"
+            },
+            "Mobile": {
+              "Text": "۰۹۱۵۱۲۳۴۵۶۷"
+            },
+            "Address": {
+              "Text": "مشهد، بلوار وکیل‌آباد، پلاک ۲۰"
+            },
+            "DisplayOrder": {
+              "Text": "2"
             }
           }
         }
