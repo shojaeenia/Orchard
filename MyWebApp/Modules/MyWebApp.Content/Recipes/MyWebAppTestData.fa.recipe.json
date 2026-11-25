@@ -561,7 +561,7 @@
               "Text": "درباره ما"
             },
             "Url": {
-              "Text": "#about"
+              "Text": "/about/"
             },
             "Target": {
               "Text": "_self"
