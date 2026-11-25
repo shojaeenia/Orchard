@@ -1072,7 +1072,7 @@
           "Settings": {
             "ContentTypeSettings": {
               "Creatable": false,
-              "Listable": false,
+              "Listable": true,
               "Draftable": true,
               "Versionable": true,
               "Securable": true
