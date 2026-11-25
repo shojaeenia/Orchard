@@ -17,7 +17,7 @@ const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
   GallerySection: "gallery", TestimonialsSection: "testimonials", ContactSection: "contact",
   ServicesSection: "services", ApproachSection: "approach", CallToActionSection: "call-to-action",
-  NewsSection: "news", EventsSection: "events", FAQSection: "faq"
+  NewsSection: "news", EventsSection: "events", FAQSection: "faq", StatisticsSection: "statistics", BranchesSection: "branches"
 };
 
 export default function HomePage() {
@@ -209,8 +209,8 @@ export default function HomePage() {
     if (lightboxIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setLightboxIndex(null);
-      if (event.key === "ArrowRight") setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length);
-      if (event.key === "ArrowLeft") setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length);
+      if (event.key === "ArrowRight") { setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length); setGalleryActiveIndex(index => (index + 1) % galleryImages.length); }
+      if (event.key === "ArrowLeft") { setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length); setGalleryActiveIndex(index => (index - 1 + galleryImages.length) % galleryImages.length); }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
@@ -342,6 +342,7 @@ export default function HomePage() {
         <div className="product-grid">{items.map((item, index) => <article className="product-card" key={item.id}>
           {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
           <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
+          {(item.features || []).length > 0 && <div className="product-feature-chips">{(item.features || []).slice(0,2).map(feature=><span key={feature.id}>{field(feature.fields?.Title)||feature.displayText}: <b>{field(feature.fields?.Value)} {field(feature.fields?.Unit)}</b></span>)}</div>}
           <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
             {(orderCart[item.id] || 0) > 0 ? <>
@@ -460,9 +461,9 @@ export default function HomePage() {
       </main>
       {lightboxIndex !== null && galleryImages.length > 0 && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={read("Gallery", "Gallery")} onClick={() => setLightboxIndex(null)}>
         <button type="button" className="gallery-lightbox-close" onClick={() => setLightboxIndex(null)} aria-label={read("Close", "Close")}>×</button>
-        <button type="button" className="gallery-lightbox-prev" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length); }} aria-label="Previous image">‹</button>
+        <button type="button" className="gallery-lightbox-prev" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length); setGalleryActiveIndex(index => (index - 1 + galleryImages.length) % galleryImages.length); }} aria-label="Previous image">‹</button>
         <img src={galleryImages[lightboxIndex]} alt={field(gallerySection?.fields?.Title) + " " + (lightboxIndex + 1)} onClick={event => event.stopPropagation()}/>
-        <button type="button" className="gallery-lightbox-next" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length); }} aria-label="Next image">›</button>
+        <button type="button" className="gallery-lightbox-next" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length); setGalleryActiveIndex(index => (index + 1) % galleryImages.length); }} aria-label="Next image">›</button>
       </div>}
     </SiteChrome>
   );
