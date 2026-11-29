@@ -344,3 +344,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Initial audit found Phase 6 documentation drift: tenant guide and Phase 5 scenarios still describe pre-Phase-6 counts and section ordering; validator needs to be checked against actual definitions and data.
 - Scope: update Phase 6-specific documentation and owner-run test scenarios; strengthen and run the static Recipe validator; inspect whether a disposable OrchardCore tenant/import runtime and a safe automation workflow are available. Never import into a production or non-disposable tenant.
 - Verification boundary: GitHub repository access alone does not establish a running OrchardCore host or disposable database. Report static validation and actual recipe import as separate outcomes; do not claim import unless it is executed against a live disposable tenant.
+
+
+### P6-002 — Completed documentation and static Recipe audit — 2026-11-29
+- Updated Phase 6 verification documentation and replaced stale Phase 5 inventory/count references in the disposable-tenant guide.
+- Corrected the test homepage section order: Hero, About, Statistics, News, Events, Branches, Services, Approach, Products, Gallery, Testimonials, FAQ, Contact, CTA.
+- Expanded the Recipe validator with checks for the exact shared Feature field contract, AboutFeature/ProductSpecification attachment, legacy fixed About-field removal, KPI/branch picker targets and entity types, and Phase 6 counts/order.
+- Updated Recipe descriptions/tags and configured the existing MyWebApp CI workflow to run on pushes to `phase-6/site-experience`.
+- Passed an in-memory structural audit of current repository files: 32 Content Types, 33 Content Parts, 710 unique Content Items (657 localized SiteResource + 53 fa-IR content/editorial items), 14 homepage sections, 47 allowed same-culture Content Picker references, and exact 219-key/219-value RESX parity for fa-IR, en-US, and ar-SA.
+- Verification boundary: the Node CLI validator has not been run in a local Node checkout; CI is expected to run it after the tracking commit. No live disposable OrchardCore tenant/database/Admin connection is available, so Recipe import was not executed. Frontend/.NET builds, live API checks, and browser tests remain unverified.
