@@ -265,5 +265,21 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - **Status:** In Progress.
 - **Scope:** Shared feature data model for About/Product; remove fixed About feature fields; responsive Hero slide layout; selected-image gallery slideshow; configurable KPI/statistics and branch/representative Content Types; richer homepage/catalog product cards and details; localized server projections; Persian test data and verification docs.
 - **Data ownership:** OrchardCore owns definitions, localized content, publication and media. Server projects published content for the resolved culture; Next.js only renders it.
-- **Phase 6-001:** Work start recorded in Work Log before source edits. Source review complete; implementation pending.
-- **Verification:** Recipe validation/import, frontend typecheck/build, .NET build, live APIs, and browser tests remain pending until executed.
+- **Phase 6-001:** Feature models, KPI/branch content types, server projections, Persian seed data, Hero/Gallery, and product UI implementation are present on this branch.
+- **Phase 6-002:** Phase 6 test scenarios and disposable-tenant verification guide updated; Recipe validator strengthened for the shared Feature contract, legacy About fields, KPI/branch references, exact counts, and the 14-section homepage order.
+- **Recipe data audit:** 32 Content Types, 33 Content Parts, 710 items (657 SiteResource + 53 fa-IR content items), 14 ordered homepage sections, 47 allowed same-culture Content Picker references. All three 219-key SiteResource dictionaries match their RESX sources in the in-memory structural audit.
+- **CI:** MyWebApp CI now also triggers on pushes to `phase-6/site-experience`; the documentation/tracker commit is expected to trigger the validator, frontend checks, and .NET build. Record actual run result before marking CI verification complete.
+- **Not yet verified:** No live disposable OrchardCore tenant/database or Admin session is connected in this environment, so Recipe import was not executed. Local `node validate-recipe.mjs`, frontend build/typecheck, .NET build, live APIs, and browser checks are not claimed as completed.
+
+
+### Phase 6-002 — Documentation and Recipe validation — 2026-11-29
+- [x] Updated `TENANT-VERIFICATION.md` with current recipe versions, exact inventory, import order, safety/rollback guidance, content definition checks, and API smoke checks.
+- [x] Added `docs/phase-6/PHASE-6-TEST-SCENARIOS.md` covering shared features, About cleanup, KPI, branches, Hero, Gallery, products, localization, responsiveness, and regression.
+- [x] Corrected Persian Test Data homepage ordering so StatisticsSection appears directly after AboutSection.
+- [x] Strengthened `validate-recipe.mjs` for the Phase 6 14-section order, shared Feature field contract and attachments, removal of legacy About fields, KPI/branch picker references and values, and exact seed inventory.
+- [x] Updated Recipe descriptions/tags to include shared Feature, statistics, and branches.
+- [x] Added `phase-6/site-experience` to the MyWebApp CI push trigger so the next branch push runs the Node Recipe validator, frontend typecheck/build, and .NET build.
+- [x] In-memory structural audit passed: 32 Content Types, 33 Content Parts, 710 unique IDs, 657 SiteResource items, 53 other fa-IR items, 14 ordered homepage sections, 47 allowed same-culture Content Picker references, and all 219 RESX keys/values matching in each of fa-IR, en-US, and ar-SA.
+- [ ] Node CLI validator and full GitHub Actions run pending after this tracking commit.
+- [ ] OrchardCore Recipe import not run: no live disposable OrchardCore tenant/database/Admin connection is available in this environment. Import instructions are documented; do not claim runtime import success.
+- [ ] Frontend/.NET builds and browser/API checks remain pending; CI run will provide build/validator evidence if it starts and completes successfully.
