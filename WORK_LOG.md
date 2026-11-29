@@ -336,3 +336,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Before implementation, reviewed this Work Log, Project Tracker, current Content Settings Recipe, SiteContentEndpoints, homepage renderer, product listing page, and Phase 5 test scenarios.
 - Implementation sequence: (1) shared feature part/type and About cleanup; (2) statistics and branch content definitions/projections; (3) Hero and Gallery UI; (4) KPI/branches and product UI; (5) test Recipe/validator/docs and source audits.
 - Verification boundary: no Recipe import, SQL/runtime/API/browser test, npm install, frontend build/typecheck, or .NET build is claimed unless actually run.
+
+
+## P6-002 — Phase 6 documentation, recipe validation, and import verification — Started — 2026-11-29
+- Owner requested completion of Phase 6 documentation/test scenarios and execution of Recipe validation plus OrchardCore import verification.
+- Reviewed the current Work Log, Project Tracker, content settings/test-data Recipes, validator, tenant verification guide, Phase 5 scenarios, and server content projection.
+- Initial audit found Phase 6 documentation drift: tenant guide and Phase 5 scenarios still describe pre-Phase-6 counts and section ordering; validator needs to be checked against actual definitions and data.
+- Scope: update Phase 6-specific documentation and owner-run test scenarios; strengthen and run the static Recipe validator; inspect whether a disposable OrchardCore tenant/import runtime and a safe automation workflow are available. Never import into a production or non-disposable tenant.
+- Verification boundary: GitHub repository access alone does not establish a running OrchardCore host or disposable database. Report static validation and actual recipe import as separate outcomes; do not claim import unless it is executed against a live disposable tenant.
