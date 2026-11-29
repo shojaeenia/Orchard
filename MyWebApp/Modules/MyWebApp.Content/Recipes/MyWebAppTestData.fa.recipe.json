@@ -466,6 +466,7 @@
               "ContentItemIds": [
                 "herofa0000000000000001",
                 "aboutfa000000000000001",
+                "statssecfa000000000001",
                 "newssecfa000000000001",
                 "eventsecfa000000000001",
                 "branchsecfa000000000001",
@@ -476,8 +477,7 @@
                 "testimfa000000000000001",
                 "faqsecfa000000000001",
                 "contactfa00000000000001",
-                "ctafa0000000000000001",
-                "statssecfa000000000001"
+                "ctafa0000000000000001"
               ]
             },
             "SeoTitle": {
