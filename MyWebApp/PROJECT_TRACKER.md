@@ -280,6 +280,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Updated Recipe descriptions/tags to include shared Feature, statistics, and branches.
 - [x] Added `phase-6/site-experience` to the MyWebApp CI push trigger so the next branch push runs the Node Recipe validator, frontend typecheck/build, and .NET build.
 - [x] In-memory structural audit passed: 32 Content Types, 33 Content Parts, 710 unique IDs, 657 SiteResource items, 53 other fa-IR items, 14 ordered homepage sections, 47 allowed same-culture Content Picker references, and all 219 RESX keys/values matching in each of fa-IR, en-US, and ar-SA.
-- [ ] Node CLI validator and full GitHub Actions run pending after this tracking commit.
+- [x] Node CLI validator passed in GitHub Actions run `46254414791`: 32 Content Types, 710 items, 657 localized SiteResource items, DefaultCulture=fa-IR, 14 ordered homepage sections.
+- [x] Frontend dependency installation and TypeScript validation passed in run `46254414791`. npm reported 2 audit vulnerabilities (1 moderate, 1 high); no automatic dependency upgrade was applied.
+- [ ] Static Next.js build is still running in `46254414791`; .NET restore/build and publish steps have not started yet.
 - [ ] OrchardCore Recipe import not run: no live disposable OrchardCore tenant/database/Admin connection is available in this environment. Import instructions are documented; do not claim runtime import success.
-- [ ] Frontend/.NET builds and browser/API checks remain pending; CI run will provide build/validator evidence if it starts and completes successfully.
+- [ ] Live API and browser checks remain pending.
+
+
+### Phase 6-003 — CI TypeScript contract fix — 2026-11-29
+- [x] CI exposed that homepage `CmsItem` omitted the optional product `specifications` projection. Added a dedicated `CmsFeature` type and `specifications?: CmsFeature[]` to the homepage model; no `any` escape was introduced for this property.
+- [x] Follow-up run `46254414791` passed the Recipe validator, npm install, and TypeScript validation.
+- [ ] Next.js static build and subsequent .NET build/publish steps are still in progress/pending at the time of this update.
