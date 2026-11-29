@@ -114,6 +114,41 @@ for (const typeName of ["AboutFeature", "ProductSpecification"]) {
 }
 assert(!["Feature1Title","Feature1Text","Feature2Title","Feature2Text"].some(name => items.find(x => x.ContentType === "AboutSection")?.AboutSection?.[name]),
   "AboutSection must not retain the two fixed feature pairs");
+const aboutDefinition = definitions.ContentParts.find(x => x.Name === "AboutSection");
+assert(aboutDefinition, "AboutSection Content Part is missing");
+assert(!aboutDefinition.ContentPartFieldDefinitionRecords.some(x => ["Feature1Title","Feature1Text","Feature2Title","Feature2Text"].includes(x.Name)),
+  "AboutSection definition must not contain the legacy fixed feature fields");
+const sharedFeatureFields = ["Title", "Description", "Icon", "Value", "ValueType", "DisplayType", "Unit"];
+assert.deepEqual(sharedFeaturePart.ContentPartFieldDefinitionRecords.map(x => x.Name), sharedFeatureFields,
+  "Shared Feature fields or order differ from the approved contract");
+for (const field of sharedFeaturePart.ContentPartFieldDefinitionRecords) {
+  assert.equal(field.FieldName, "TextField", `Feature.${field.Name} must use TextField`);
+}
+for (const item of items.filter(x => ["AboutFeature", "ProductSpecification"].includes(x.ContentType))) {
+  const feature = item.Feature;
+  assert(feature, `${item.ContentType} seed must include shared Feature part`);
+  for (const field of sharedFeatureFields) assert(feature[field] !== undefined, `Missing shared Feature field ${item.ContentType}.${field}`);
+  assert(["number", "string", "boolean", "currency"].includes(feature.ValueType.Text), `Invalid Feature.ValueType: ${item.ContentItemId}`);
+  assert(["stars", "percentage", "progress", "normal"].includes(feature.DisplayType.Text), `Invalid Feature.DisplayType: ${item.ContentItemId}`);
+}
+const statisticsSection = items.find(x => x.ContentType === "StatisticsSection");
+assert.equal(statisticsSection?.StatisticsSection?.Statistics?.ContentItemIds?.length, 3, "StatisticsSection must reference three Statistic items");
+for (const id of statisticsSection.StatisticsSection.Statistics.ContentItemIds) {
+  assert.equal(items.find(x => x.ContentItemId === id)?.ContentType, "Statistic", `StatisticsSection has invalid Statistic reference: ${id}`);
+}
+const branchesSection = items.find(x => x.ContentType === "BranchesSection");
+assert.equal(branchesSection?.BranchesSection?.Branches?.ContentItemIds?.length, 2, "BranchesSection must reference two Branch items");
+for (const id of branchesSection.BranchesSection.Branches.ContentItemIds) {
+  assert.equal(items.find(x => x.ContentItemId === id)?.ContentType, "Branch", `BranchesSection has invalid Branch reference: ${id}`);
+}
+for (const branch of items.filter(x => x.ContentType === "Branch")) {
+  assert(["individual", "legal"].includes(branch.Branch?.EntityType?.Text), `Invalid Branch.EntityType: ${branch.ContentItemId}`);
+  assert(branch.Branch?.Mobile?.Text, `Branch mobile is required in test data: ${branch.ContentItemId}`);
+  assert(branch.Branch?.Address?.Text, `Branch address is required in test data: ${branch.ContentItemId}`);
+}
+assert.equal(items.length, 710, "Expected 710 test items for Phase 6");
+assert.equal(resources.length, 657, "Expected 657 localized SiteResource items (219 per culture)");
+assert.equal(items.length - resources.length, 53, "Expected 53 Persian editorial/content items");
 const aboutSeed = items.find(x => x.ContentType === "AboutSection");
 assert(aboutSeed?.AboutSection?.SummaryHtml?.Html, "AboutSection must seed its HTML summary");
 assert.equal(aboutSeed.AboutSection.ContentBlocks.ContentItemIds.length, 2, "AboutSection must reference two dynamic content blocks");
@@ -236,8 +271,9 @@ assert(home, "fa-IR HomePage is missing");
 assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa-IR HomePage");
 
 const expectedSections = [
-  "HeroSection", "AboutSection", "NewsSection", "EventsSection", "ServicesSection", "ApproachSection",
-  "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "FAQSection", "ContactSection", "CallToActionSection"
+  "HeroSection", "AboutSection", "StatisticsSection", "NewsSection", "EventsSection", "BranchesSection",
+  "ServicesSection", "ApproachSection", "ProductShowcaseSection", "GallerySection", "TestimonialsSection",
+  "FAQSection", "ContactSection", "CallToActionSection"
 ];
 const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
 const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
