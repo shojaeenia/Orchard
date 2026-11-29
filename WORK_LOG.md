@@ -359,3 +359,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - CI run `46254356477` passed the Node Recipe validator but failed TypeScript validation at `app/page.tsx:355`: `CmsItem` does not declare the newly projected `specifications` property.
 - Scope: inspect the homepage CMS item type and product API projection, update the TypeScript contract to model the optional product specifications accurately, then rerun CI.
 - Do not weaken type safety with broad `any` or claim success before the workflow confirms it.
+
+
+### P6-002 / P6-003 — CI results — 2026-11-29
+- GitHub Actions run `46254414791` passed `node MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs`; output: `Recipes OK: 32 content types; 710 test items (including 657 localized SiteResource items); DefaultCulture=fa-IR; 14 ordered homepage sections.`
+- The same run passed `npm install` and `npm run typecheck` after adding the typed optional `CmsFeature[]` projection to `CmsItem`.
+- npm install reported two audit vulnerabilities (one moderate, one high); no `npm audit fix` was run.
+- The Next.js static build was still in progress at the time of this log update. .NET build/publish steps had not yet started.
+- No OrchardCore import was performed because no disposable tenant/database/Admin runtime is connected. This remains an explicit outstanding verification item.
