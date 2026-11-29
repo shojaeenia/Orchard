@@ -1,7 +1,7 @@
 {
   "name": "MyWebAppContentSettings",
   "displayName": "تنظیمات و تعریف ساختار محتوای MyWebApp",
-  "description": "تعریف انواع محتوای وب‌سایت شامل درباره ما، ویژگی‌های پویا، پرسش‌های پرتکرار، اخبار و رویدادها.",
+  "description": "تعریف انواع محتوای وب‌سایت شامل ویژگی مشترک، درباره ما، آمار، نمایندگی‌ها، پرسش‌های پرتکرار، اخبار و رویدادها.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
   "version": "3.5.0",
@@ -9,7 +9,10 @@
   "tags": [
     "MyWebApp",
     "ContentDefinitions",
-    "Settings"
+    "Settings",
+    "Statistics",
+    "Branches",
+    "SharedFeature"
   ],
   "steps": [
     {
