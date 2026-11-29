@@ -1,53 +1,123 @@
-# MyWebApp Recipes — disposable tenant verification
+# MyWebApp Recipes — Phase 6 disposable-tenant verification
 
-Import these recipes only on a disposable Orchard Core 3.0.1 tenant. Do not run against a tenant containing important content without a verified backup.
+> **Safety:** Import only into a newly created disposable Orchard Core tenant/database. Never use a production tenant or a tenant containing valuable content. Take a database backup before any repeat import. The test-data Recipe is a seed, not an idempotent content migration.
 
 ## Prerequisites
-- .NET 10 / Orchard Core 3.0.1 host with MyWebApp.Content deployed.
-- Administrator access for content definitions, recipes, media, and GraphQL.
-- Use a disposable tenant/database.
+
+- The deployed host uses the repository's pinned Orchard Core version (currently Orchard Core 3.0.1) and .NET 10.
+- The `MyWebApp.Content` module is deployed and enabled.
+- Administrator access to Orchard Admin and recipe import.
+- A fresh tenant and a fresh database (recommended); note its base URL and tenant identifier.
+- Required media files referenced by the seed are present in the deployed media store. Missing optional media must be recorded separately from recipe import success.
+
+## Validate before importing
+
+From the repository root:
+
+```bash
+node MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs
+```
+
+Expected final summary:
+
+```text
+Recipes OK: 32 content types; 710 test items (including 657 localized SiteResource items); DefaultCulture=fa-IR; 14 ordered homepage sections.
+```
+
+A non-zero exit code means stop; do not import. The validator checks JSON parsing, definitions, shared Feature contract, legacy About-field removal, content counts, culture, localization resource parity, Content Picker references and target types, Hero slide references, and homepage section ordering.
 
 ## Import order
-1. Import **MyWebAppContentSettings**. It enables required features, configures DefaultCulture=`fa-IR` and SupportedCultures=`fa-IR`, `en-US`, `ar-SA`, and defines 28 Content Types including `SiteResource`, `NewsArticle`, `Event`, dynamic About blocks/features, FAQ, and homepage News/Events sections.
-2. Import **MyWebAppTestDataFa**. It seeds 703 sample Content Items: 46 Persian editorial items (including dynamic About blocks/features, three FAQ items, two `NewsArticle`, and two `Event` items) plus 657 localized `SiteResource` items (219 per supported culture).
-3. Confirm HomeRoute points to the seeded fa-IR HomePage.
 
-## Content and reference checks
-- Confirm all 28 Content Types exist, including `SiteResource`, `NewsArticle`, `Event`, `AboutFeature`, `AboutContentBlock`, `FAQSection`, `FAQItem`, `NewsSection`, and `EventsSection`. A fresh tenant no longer defines `ContactMessage`; an upgraded tenant may retain its old definition, but new submissions must not create items of that type.
-- Confirm the three HeroSlide items and all twelve ordered HomePage.Sections references.
-- Confirm every Content Picker reference resolves to an existing Content Item of the intended type.
-- Confirm all 46 Persian editorial items use `LocalizationPart.Culture=fa-IR`; verify two published news articles and two published events with localized routes and ISO 8601 date fields; verify the AboutSection HTML summary, two AboutContentBlock references, dynamic AboutFeature pickers, and FAQSection with three FAQItem references; Resource items cover all three supported cultures.
-- Confirm `SiteResource` has 219 unique keys per culture and that each translation shares a LocalizationSet with its corresponding key in other cultures.
-- Contact submissions are stored in SQL Server table `dbo.ContactMessages`, not Orchard Content Items. Apply the operational EF migration before testing `POST /api/site/contact`. The endpoint requires `CaptchaToken` and `CaptchaAnswer` from `GET /api/captcha`; new messages are visible through the admin contact-message API. Legacy Orchard `ContactMessage` items remain hidden from public GraphQL and are retained in the admin API for backward visibility.
+1. In Orchard Admin on the disposable tenant, import `MyWebAppContentSettings.recipe.json`.
+2. Wait for the recipe execution to finish and inspect its result/error message. Confirm the tenant returns to Admin normally.
+3. Import `MyWebAppTestData.fa.recipe.json`.
+4. Inspect the result/error message again. Do not interpret an HTTP redirect alone as success or failure; verify the destination page and the resulting content.
+5. Do not re-import the test-data Recipe into the same tenant without restoring the original clean database. It creates seeded Content Items and is not intended as an update/merge operation.
 
-## Recipe format and SiteResource definition contract
-- The JSON supplied from Orchard's Content Definitions export uses the wrapper names `ContentTypeDefinitionRecords` and `ContentPartDefinitionRecords`. Inside an Orchard Recipe, the same records are represented by the supported `ContentDefinition` step arrays `ContentTypes` and `ContentParts`; do not paste the export wrapper object as a Recipe step.
-- `SiteResource` attaches parts in this order: `SiteResource`, `TitlePart`, `LocalizationPart`.
-- The reusable `SiteResource` part contains exactly four TextFields: `Key` (required), `Value` (required), `Category`, and `Description`.
-- The Recipe validator compares all three Orchard dictionaries against the corresponding checked-in `UiResource.fa-IR.resx`, `UiResource.en-US.resx`, and `UiResource.ar-SA.resx` files, including every key and value.
+## Expected definitions and seed inventory
 
-## Understanding HTTP 302 during verification
-- A 302 response by itself does not prove that a Recipe or resource request failed. The browser's Recipe execution form may use POST/redirect/GET after execution; inspect the `Location` response header and the destination page/result message.
-- The public resource endpoint is `GET /api/site/ui-resources` and is configured with `AllowAnonymous`. When requested on the canonical HTTPS Tenant origin, its expected result is HTTP 200 with JSON containing `culture`, `defaultCulture`, `source`, and `resources`.
-- Check the redirect without automatically following it: `curl -i https://YOUR-TENANT-HOST/api/site/ui-resources`. Then follow it to inspect the final response: `curl -i -L https://YOUR-TENANT-HOST/api/site/ui-resources`.
-- If `Location` points to a login page, record the full request URL, method, response `Location`, and whether the response came from the app/API or Orchard Admin. If it points to the HTTPS or canonical host, retry directly at that destination. Do not treat the intermediate 302 as a failed import without checking the final response.
-- Do not share cookies, authorization headers, passwords, or other credentials when reporting the redirect.
+- **32 Content Types** and **33 Content Parts**.
+- **710 Content Items** total:
+  - 657 `SiteResource` items: 219 each for `fa-IR`, `en-US`, and `ar-SA`.
+  - 53 Persian content/editorial items, including 3 HeroSlide, 2 NewsArticle, 2 Event, 3 AboutFeature, 2 AboutContentBlock, 3 FAQItem, 3 Statistic, and 2 Branch items, plus their sections and related site content.
+- **14 ordered homepage sections**:
+  1. HeroSection
+  2. AboutSection
+  3. StatisticsSection
+  4. NewsSection
+  5. EventsSection
+  6. BranchesSection
+  7. ServicesSection
+  8. ApproachSection
+  9. ProductShowcaseSection
+  10. GallerySection
+  11. TestimonialsSection
+  12. FAQSection
+  13. ContactSection
+  14. CallToActionSection
 
-## Resource management checks
-- Sign in as Administrator or SiteManager and open the Orchard Content management area in the application.
-- Select the `SiteResource` Content Type. Create, edit, publish, and delete a test resource item.
-- Verify the Key is unique within a culture and Value is returned by `GET /api/site/ui-resources` for the active culture.
-- Verify an absent translated key falls back to the Tenant default culture; it must not merge partial values from an unrelated item.
+## Content Definition checks
 
-## Culture selector checks
-- Request `GET /api/site/culture`; verify `supportedCultures` and `supportedCultureOptions` are generated from Orchard's configured cultures.
-- Confirm each option includes its native display name and region-derived flag; no culture/flag list is maintained in Next.js.
-- Switch cultures on homepage, login, registration, and products. Verify OrchardCore's `RedirectToLocalizedContent` retains the current route and the server reports the selected culture after redirect.
+### Shared Feature
 
-## GraphQL and media checks
-- Query HomePage, Product, HeroSlide, SiteConfiguration, NewsArticle, and Event in each supported culture. Verify `GET /api/site/news-events` returns only published items resolved to the active culture (falling back to the tenant default culture).
-- Confirm anonymous permissions expose only intended published public content and never ContactMessage.
-- Confirm selected MediaField paths resolve through the Tenant media URL pipeline.
+- Confirm the reusable `Feature` Content Part contains exactly these TextFields, in this order:
+  1. `Title`
+  2. `Description`
+  3. `Icon`
+  4. `Value`
+  5. `ValueType`
+  6. `DisplayType`
+  7. `Unit`
+- Confirm both `AboutFeature` and `ProductSpecification` attach the shared `Feature` part.
+- Confirm editor field labels are Persian and that the field order is shared by both Content Types.
+- Confirm `ValueType` values used by the UI are `number`, `string`, `boolean`, and `currency`.
+- Confirm `DisplayType` values used by the UI are `stars`, `percentage`, `progress`, and `normal`.
+- Confirm `AboutSection` no longer defines or stores `Feature1Title`, `Feature1Text`, `Feature2Title`, or `Feature2Text`.
 
-## Result record
-Record the tenant URL (without credentials), date, Orchard version, recipe import results, CRUD results, API payloads, GraphQL results, and errors. Do not mark runtime verification complete until these checks pass.
+### Statistics / KPI
+
+- Confirm `StatisticsSection` has a Content Picker to `Statistic` items.
+- Confirm the seeded section references exactly three published `Statistic` items.
+- Confirm each statistic exposes value, unit, Lucide icon, description, and display order.
+- Create a fourth statistic, publish it, add it to the section picker, and confirm the public page reflects the new item after refresh.
+
+### Branches / representatives
+
+- Confirm `BranchesSection` has a Content Picker to `Branch` items.
+- Confirm the two seeded records cover both `individual` and `legal` entity types.
+- Confirm fields: entity type, first name, last name, organization name, landline, mobile, address, and display order.
+- Verify the individual record displays a person's name and the legal record displays the organization name.
+- Create and publish a third branch, add it to the section picker, and confirm the public list reflects it.
+
+## Content and localization checks
+
+- Confirm HomeRoute points to the seeded fa-IR `HomePage`.
+- Confirm all 14 HomePage section references resolve and appear in the exact order above.
+- Confirm three HeroSlide items are published, referenced exactly once, and ordered 1–3.
+- Confirm two NewsArticle and two Event items are published and have valid localized routes.
+- Confirm AboutSection contains an HTML summary and two AboutContentBlock references; AboutFeature items are dynamic Content Items.
+- Confirm FAQSection references three FAQItem items.
+- Confirm every Content Picker target exists, is an allowed target Content Type, and has the same culture as its source item.
+- Confirm all 53 non-resource seed items use `LocalizationPart.Culture=fa-IR`.
+- Confirm each supported culture has exactly 219 unique SiteResource keys, with matching LocalizationSets across translations and values matching the checked-in RESX files.
+
+## Public/API smoke checks
+
+Run these against the disposable tenant after import and host startup:
+
+- Open the localized homepage for `fa-IR`; confirm the Hero, About, KPI, News, Events, Branches, Services, Products, Gallery, FAQ, Contact, and CTA sections load.
+- Open the About page; verify its dynamic feature list and HTML summary.
+- Open the product listing and a product detail; verify shared feature values and their selected display modes.
+- Open a news detail and an event detail; verify route, title, image, and localized content.
+- Verify `GET /api/site/ui-resources` returns HTTP 200 and the expected culture/resource JSON.
+- Verify the homepage content API includes the StatisticsSection and BranchesSection records and product feature fields.
+- Verify the product details API exposes Feature fields: title/label, description, icon, value, value type, display type, and unit.
+- Verify API responses contain only published content for the requested culture.
+
+## Import failure handling
+
+- Capture the exact Recipe execution error and relevant server log excerpt (remove secrets, cookies, tokens, and personal data).
+- If the Settings Recipe fails, do not run the Test Data Recipe.
+- If Test Data fails after Settings succeeds, discard the disposable tenant/database and recreate it before retrying; do not attempt repeated partial imports on the same tenant.
+- Record Orchard Core version, recipe filename/version, tenant culture, failing step, and exception.
+- A successful static validator is not proof of a successful OrchardCore runtime import. Record those outcomes separately.
