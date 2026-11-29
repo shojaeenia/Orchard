@@ -353,3 +353,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Updated Recipe descriptions/tags and configured the existing MyWebApp CI workflow to run on pushes to `phase-6/site-experience`.
 - Passed an in-memory structural audit of current repository files: 32 Content Types, 33 Content Parts, 710 unique Content Items (657 localized SiteResource + 53 fa-IR content/editorial items), 14 homepage sections, 47 allowed same-culture Content Picker references, and exact 219-key/219-value RESX parity for fa-IR, en-US, and ar-SA.
 - Verification boundary: the Node CLI validator has not been run in a local Node checkout; CI is expected to run it after the tracking commit. No live disposable OrchardCore tenant/database/Admin connection is available, so Recipe import was not executed. Frontend/.NET builds, live API checks, and browser tests remain unverified.
+
+
+## P6-003 — Fix homepage product type contract reported by CI — Started — 2026-11-29
+- CI run `46254356477` passed the Node Recipe validator but failed TypeScript validation at `app/page.tsx:355`: `CmsItem` does not declare the newly projected `specifications` property.
+- Scope: inspect the homepage CMS item type and product API projection, update the TypeScript contract to model the optional product specifications accurately, then rerun CI.
+- Do not weaken type safety with broad `any` or claim success before the workflow confirms it.
