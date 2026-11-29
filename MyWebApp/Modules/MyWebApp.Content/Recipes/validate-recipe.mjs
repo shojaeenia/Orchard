@@ -146,6 +146,7 @@ for (const branch of items.filter(x => x.ContentType === "Branch")) {
   assert(branch.Branch?.Mobile?.Text, `Branch mobile is required in test data: ${branch.ContentItemId}`);
   assert(branch.Branch?.Address?.Text, `Branch address is required in test data: ${branch.ContentItemId}`);
 }
+const resources = items.filter(x => x.ContentType === "SiteResource");
 assert.equal(items.length, 710, "Expected 710 test items for Phase 6");
 assert.equal(resources.length, 657, "Expected 657 localized SiteResource items (219 per culture)");
 assert.equal(items.length - resources.length, 53, "Expected 53 Persian editorial/content items");
@@ -202,7 +203,6 @@ for (const typeName of typeNames) {
   if (typeName === "ContactMessage") continue;
   assert(items.some(x => x.ContentType === typeName && x.LocalizationPart?.Culture === "fa-IR"), `No fa-IR test item for Content Type: ${typeName}`);
 }
-const resources = items.filter(x => x.ContentType === "SiteResource");
 const resourceCultures = ["fa-IR", "en-US", "ar-SA"];
 for (const culture of resourceCultures) {
   const cultureResources = resources.filter(x => x.LocalizationPart?.Culture === culture);
