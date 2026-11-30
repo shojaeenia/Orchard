@@ -468,3 +468,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit passed: media URL normalization, image/video binding, video/overlay/copy stacking, three per-slide texture variants, adjacent slide controls, all four reference-zone treatments, scenario/tracker updates, one P6-008 start record, and balanced CSS braces.
 - P6-007 CI run `46371009753` completed successfully, including Recipe validation, TypeScript, Next.js static build, .NET restore/build/publish, EF migration script generation, and publish-output verification. P6-008 CI for the newest commits is pending.
 - Browser/device and live CMS media-field verification have not been performed; selected media rendering must be confirmed in the running OrchardCore site. No PR or merge was created.
+
+
+### P6-008 — CI correction note — 2026-11-30
+- The first three P6-008 workflow runs failed at TypeScript validation because the media-path normalizer's regular-expression escaping was emitted incorrectly. The failure was identified from the CI logs and corrected by using a simple string-based backslash normalization and prefix checks; no business/API changes were involved.
+- Corrected source is committed as `8887d4ff06bba7fd94ac13fcb3ff4b5b7ad168e5`. Retry workflow `46373558487` was queued at this checkpoint; final result remains pending.
