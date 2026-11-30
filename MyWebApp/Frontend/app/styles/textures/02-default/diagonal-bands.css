@@ -1,0 +1,1 @@
+html body .site .section:nth-of-type(even):not(.hero)::before{background-image:repeating-linear-gradient(135deg,transparent 0 112px,rgba(255,255,255,.24) 112px 116px,transparent 116px 228px),linear-gradient(135deg,transparent 0 40%,rgba(255,255,255,.16) 40% 55%,transparent 55%)!important}
