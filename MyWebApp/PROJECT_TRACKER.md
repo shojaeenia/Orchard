@@ -315,3 +315,16 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-004 — CI final result — 2026-11-30
 - [x] GitHub Actions run 46359933348 passed all workflow steps, including Recipe validation, npm install, TypeScript validation, Next.js static build, .NET restore/build, ASP.NET publish, idempotent EF migration script generation, and publish-output verification.
 - [ ] The EF script has not been executed against a database; live OrchardCore Recipe import, API smoke tests, and browser visual verification remain pending.
+
+
+## P6-005 — Cross-route theme persistence and Hero/Gallery refinements — 2026-11-30
+- [x] Correct ThemeProvider's supported palette list to include all 12 options; restore the saved theme on the document root using a layout effect, and ensure ThemeSelector also applies the resolved theme to the root on mount.
+- [x] Make Hero slide dots visibly actionable with larger focusable targets and a full-width bottom control rail.
+- [x] Read each HeroSlide's existing CMS `AnimationDuration` field and apply it to the slide transition CSS duration (clamped to a safe 200–10000 ms range).
+- [x] Move left/right Hero copy closer to the physical screen edges with a small inset and use an approximately 95%-opaque theme-aware copy surface.
+- [x] Reduce Gallery thumbnail tilt/lift and shadow; use `object-fit: contain` for the featured image and thumbnails.
+- [x] Remove the P6-004 decorative Hero/section background texture rules.
+- [ ] Run source audits and inspect the new CI result; browser/device tests remain owner-run.
+- [ ] Owner verifies all 12 themes while navigating between homepage, News, Products, and other public routes; verify selected theme survives route changes and refresh.
+- [ ] Owner verifies slide-dot click behavior, CMS AnimationDuration, Hero edge positioning/opacity, Gallery contain sizing, restrained hover lift, and texture removal at desktop/mobile RTL/LTR.
+- No API, server, OrchardCore schema, Recipe, data contract, database, culture-resolution, or business-rule changes. No PR or merge.
