@@ -2064,7 +2064,7 @@ body { transition:background-color .25s ease,color .25s ease; }
 .site .section:nth-of-type(even):not(.hero)::before {
   opacity:.30;
   background-image:
-    linear-gradient(45deg,transparent 48.8%,color-mix(in srgb,var(--accent,var(--primary)) 4%,transparent) 49.5% 50.5%,transparent 51.2%),
+    linear-gradient(45deg,transparent 48.8%,color-mix(in srgb,var(--accent,var(--primary)) 4%,transparent) 49.5% 50.5%,transparent 51.2%);
   background-size:34px 34px;
 }
 .site .hero-slide::before {
