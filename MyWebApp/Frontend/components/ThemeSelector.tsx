@@ -9,6 +9,11 @@ const themes = [
   ["red", "قرمز مدرن"],
   ["burgundy", "عنابی و زرشکی"],
   ["indigo", "بنفش نیلی"],
+  ["industrial-navy", "سرمه‌ای صنعتی و نارنجی ایمنی"],
+  ["cobalt-yellow", "آبی کاربنی و زرد صنعتی"],
+  ["olive-titanium", "سبز زیتونی و تیتانیومی"],
+  ["graphite-copper", "گرافیتی و مسی مات"],
+  ["mineral-sand", "آبی معدنی و شنی"],
   ["dark", "دارک"]
 ] as const;
 
@@ -21,7 +26,7 @@ export default function ThemeSelector() {
       const saved = window.localStorage.getItem("mywebapp.site-theme");
       if (saved && themes.some(([key]) => key === saved)) current = saved;
     } catch {
-      // ThemeProvider's default remains available when storage is disabled.
+      // Keep the default palette when browser storage is unavailable.
     }
     setTheme(themes.some(([key]) => key === current) ? current : "teal");
   }, []);
