@@ -117,3 +117,14 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 6. Verify Hero eyebrow, title, subtitle, description, and CTA independently choose among all four entrance directions on slide changes.
 7. Repeat with all 12 themes, fa-IR RTL and en-US LTR, and at desktop/tablet/mobile widths. Check no clipping, horizontal overflow, or contrast regressions.
 8. Enable reduced-motion preference; all text must remain visible without entrance animation, while static textures remain legible.
+
+
+## K. Four-zone homepage reference and Hero media rendering
+
+1. Approach section: verify pale diagonal planes and dotted clusters match the top-left reference; the Orchard-selected background image remains visible, especially toward the open/faded side; text stays readable in RTL and LTR.
+2. Hero: verify each selected image displays as the full slide background and each selected video plays muted/looped/inline without being hidden by overlays. Test MediaField paths stored as relative `media/...`, root-relative `/media/...`, and absolute HTTP(S) URLs.
+3. Hero copy: verify each active slide selects one of three related theme-colored texture variants, the radial shadow fades outward, and the background photo/video remains clearly recognizable.
+4. Hero controls: verify the existing slide count and dot controls are unchanged and clickable, keyboard accessible, and horizontally adjacent as one centered group on desktop and mobile.
+5. Final CTA: verify the dark irregular Polygon field with restrained warm accent resembles the bottom-left reference and maintains text/button contrast.
+6. Other homepage sections: verify low-contrast diagonal planes and fine dot clusters resemble the bottom-right reference, adapt to active themes, and do not cover media/cards/controls.
+7. Verify all checks in fa-IR RTL and en-US LTR at desktop/tablet/mobile widths; include reduced-motion mode.
