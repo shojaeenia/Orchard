@@ -38,10 +38,10 @@ export default function HomePage() {
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
-  const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-left", "from-right", "from-left", "from-right"]);
+  const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
 
   useEffect(() => {
-    setHeroEntryDirections(Array.from({ length: 6 }, () => Math.random() < 0.5 ? "from-left" : "from-right"));
+    setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
   }, [activeSlide]);
 
   useEffect(() => {
@@ -149,6 +149,12 @@ export default function HomePage() {
         if (!entry.isIntersecting) return;
         const shell = entry.target as HTMLElement;
         shell.classList.add("is-visible");
+        const entranceDirections = ["from-top", "from-bottom", "from-left", "from-right"];
+        shell.querySelectorAll<HTMLElement>(".eyebrow, h2, .about-copy h2, .section-heading h2, .parallax-content h2, .cta-inner h2, .contact-grid h2").forEach((heading, index) => {
+          if (heading.classList.contains("section-enter")) return;
+          heading.classList.add("section-enter", entranceDirections[Math.floor(Math.random() * entranceDirections.length)]);
+          heading.style.setProperty("--section-enter-delay", Math.min(index * 75, 300) + "ms");
+        });
         shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
           if (counters.has(element)) return;
           counters.add(element);
