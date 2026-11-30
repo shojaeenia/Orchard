@@ -526,3 +526,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Redesigned Default texture as subtle angular glass planes and long diagonal cuts. No dots or halftone introduced.
 - Updated visual test scenarios and Project Tracker. Source audit run on the five changed modules; browser visual check remains pending.
 - CI status pending inspection. No PR or merge.
+
+
+## P6-012 — Modern monochrome CTA, Header/Footer and continuous section texture — Started — 2026-11-30
+- Owner requests a redesign of the Final CTA, Header and Footer textures: the CTA must be colorless/monochrome (remove the current blue tint), and all three treatments should feel more modern and visually engaging.
+- Redesign Default texture so neighboring section backgrounds visually flow into one another without an obvious texture reset or seam.
+- Correct Approach depth motion: rear image moves very slowly, middle texture moves at a moderate rate, and foreground text remains in normal document scroll flow. Preserve the visual order image → texture → text.
+- Preserve the no-dot requirement, theme/content behavior, responsive layout, and reduced-motion accessibility. Keep changes within texture/background and decorative motion only; no API, content, layout dimensions, or business logic changes. No PR or merge.
