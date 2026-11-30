@@ -1,1 +1,15 @@
-html body .site .hero-content::before{mask-image:radial-gradient(ellipse at center,#000 0%,rgba(0,0,0,.78) 46%,transparent 100%)}
+/* Seamless title texture: feather all four edges into the selected slide media. */
+html body .site .hero-content::before {
+  inset:-78px -112px!important;
+  border-radius:0!important;
+  background-image:
+    radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--primary) 28%,transparent) 0%,color-mix(in srgb,var(--accent,var(--primary)) 16%,transparent) 34%,transparent 76%),
+    repeating-linear-gradient(135deg,transparent 0 46px,color-mix(in srgb,var(--hero-highlight,#fff) 12%,transparent) 46px 48px,transparent 48px 94px),
+    linear-gradient(115deg,transparent 0%,color-mix(in srgb,var(--primary) 10%,transparent) 42%,transparent 76%)!important;
+  mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,#000 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,.38) 62%,transparent 100%)!important;
+  -webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 50%,#000 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,.38) 62%,transparent 100%)!important;
+  filter:blur(1.5px) drop-shadow(0 0 42px color-mix(in srgb,var(--primary) 22%,transparent))!important;
+  opacity:1!important;
+  animation:heroTitleTextureIn 1.35s cubic-bezier(.18,.72,.2,1) both;
+}
+html body .site .hero-content { background:transparent!important; border:0!important; box-shadow:none!important; }
