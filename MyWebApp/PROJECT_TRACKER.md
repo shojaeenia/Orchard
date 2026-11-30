@@ -346,5 +346,6 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Add animated, theme-colored Hero title texture with outward-fading shadow; remove hard title-panel border and keep slide imagery clearly visible.
 - [x] Add irregular Polygon texture to the final CTA section and subtle white-dot/diagonal texture to other sections.
 - [x] Randomize Hero and section-title entrance directions across top, bottom, left, and right; honor reduced-motion.
-- [x] Update owner test scenarios. Source audit and CI verification pending.
+- [x] Update owner test scenarios and pass the source audit (all four texture treatments, Hero visibility/fade, four-direction entrance logic, reduced-motion behavior, and CSS brace balance).
+- [ ] GitHub Actions static build and remaining .NET workflow steps are still running; inspect final CI result.
 - No PR or merge.
