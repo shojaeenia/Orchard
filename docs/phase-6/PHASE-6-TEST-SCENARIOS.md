@@ -96,12 +96,12 @@ Record each result as **Pass / Fail / Not Run**. Include:
 Do not mark the phase complete while Recipe import, frontend build/typecheck, .NET build, or critical browser checks remain unverified.
 
 
-## I. Theme palettes and clean backgrounds
+## I. Theme palettes and subtle background texture
 
 1. Confirm the six original color themes remain available with their original identifiers and visual character: teal, blue, orange, red, burgundy, and indigo. The existing dark theme remains available as a separate seventh legacy option.
 2. Confirm five additional industrial palettes are selectable: industrial navy/safety orange, cobalt/industrial yellow, olive/titanium, graphite/matte copper, and mineral blue/sand.
 3. Confirm each new industrial palette uses five coordinated colors and verify the graphite/copper swatches remain exactly `#292c2d`, `#555b5c`, `#a16f51`, `#d1c6b8`, `#f0eee9`.
 4. Switch through all 12 options from the homepage and secondary pages (including News and Products); verify the selected palette applies immediately and remains unchanged after navigating back to the homepage, refreshing, or opening another route.
 5. Verify palette colors apply to buttons/links/forms/cards/header/footer, Hero overlay/highlight, and product/admin surfaces.
-6. Confirm no decorative background texture or pattern remains on the Hero or site sections; retain clean theme surfaces.
+6. Confirm the subtle geometric texture is visible on the Hero media and site sections, remains low-contrast behind text/cards, follows the selected palette, and does not reduce readability or interfere with images and controls.
 7. With reduced motion enabled, confirm Hero entry animation and thumbnail depth transitions are suppressed while all content remains visible.
