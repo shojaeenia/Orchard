@@ -379,3 +379,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Confirm the corrected source around the reported location; no visual values or non-background styles changed.
 - [ ] Verify corrected commit through GitHub Actions frontend build and full workflow.
 - No PR or merge.
+
+
+## P6-011 — Modern depth and directional texture refinement — 2026-11-30
+- [x] Feather Hero title texture on all edges with theme-colored fade and no hard panel boundary.
+- [x] Replace repeated Header/Footer patterns with opposite-side asymmetric, non-tiled directional sweeps.
+- [x] Establish Approach's rear image, middle animated texture plane, and foreground copy with reduced-motion fallback.
+- [x] Refresh Default texture with subtle angular glass planes and diagonal cuts; preserve no-dot rule.
+- [x] Update visual test scenarios; verify modules are background/texture scoped.
+- [ ] Frontend build/CI and browser visual review pending.
+- No PR or merge.
