@@ -506,3 +506,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ## P6-010 — Fix CSS parser error reported by owner — Started — 2026-11-30
 - Owner reports `npm run build` fails parsing `globals.css` at line 2067, column 139 with `Missed semicolon`.
 - Inspect exact source around the reported line, make the smallest syntax-only correction, then run/inspect CI. Do not change visual styling, layout, controls, animations, media, API, or business logic. No PR or merge.
+
+
+### P6-010 — Syntax correction and source verification — 2026-11-30
+- Fixed the exact parser error at the reported `globals.css` location: the final `linear-gradient(...)` item in `.site .section:nth-of-type(even):not(.hero)::before` incorrectly ended with a comma before the `background-size` declaration. Replaced that comma with the declaration's terminating semicolon; no values or visual properties changed.
+- Re-read the corrected lines and confirmed the declaration now terminates before `background-size`; correction committed as `334de57baf2a714f6f29a98747b7bf38e360f4ab`.
+- CI run `46381971750` queued for the corrected commit. Awaiting frontend build and full workflow result. No PR or merge.
