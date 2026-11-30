@@ -533,3 +533,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Redesign Default texture so neighboring section backgrounds visually flow into one another without an obvious texture reset or seam.
 - Correct Approach depth motion: rear image moves very slowly, middle texture moves at a moderate rate, and foreground text remains in normal document scroll flow. Preserve the visual order image → texture → text.
 - Preserve the no-dot requirement, theme/content behavior, responsive layout, and reduced-motion accessibility. Keep changes within texture/background and decorative motion only; no API, content, layout dimensions, or business logic changes. No PR or merge.
+
+
+### P6-012 — Implementation and source-audit checkpoint — 2026-11-30
+- Reworked the Final CTA into a strictly achromatic graphite/smoke/silver polygon composition. Removed the theme-accent conic layers and added a stronger grayscale base; explicitly overrode the legacy dark-theme CTA surface so it cannot revert to green/blue tint.
+- Redesigned Header and Footer as asymmetric, non-repeating glass-ribbon/faceted compositions with opposing visual weight. Added important background-image declarations where later public-theme background shorthands would otherwise erase the texture layers.
+- Rebuilt Default texture around a shared fixed-coordinate geometric canvas with soft top/bottom fades, intended to visually connect adjacent sections instead of restarting the pattern at each boundary.
+- Approach now has three distinct motion rates: background image drifts on a 48-second alternate cycle, middle texture moves on an 18-second alternate cycle, and foreground copy has no independent animation/transform so it follows natural page scroll. Layer order remains image (z0), shade (z1), texture (z2), copy (z3). Reduced-motion disables both moving planes.
+- Added P6-012 browser checks to the Phase 6 scenarios and updated Project Tracker.
+- Source audit of eight changed texture files: balanced CSS braces, no dot/halftone/point patterns, and all requested layer selectors/motion rules present. Final CTA color declarations are grayscale only (black/white alpha facets plus graphite hex surfaces); no theme accent is mixed into the texture.
+- No frontend build or browser session was run from this GitHub source-edit environment. CI status must be checked separately; visual continuity, motion rates, and theme overrides remain to be confirmed in the running site. No PR or merge.
