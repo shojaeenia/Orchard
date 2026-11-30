@@ -291,3 +291,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] CI exposed that homepage `CmsItem` omitted the optional product `specifications` projection. Added a dedicated `CmsFeature` type and `specifications?: CmsFeature[]` to the homepage model; no `any` escape was introduced for this property.
 - [x] Follow-up run `46254414791` passed the Recipe validator, npm install, and TypeScript validation.
 - [ ] Next.js static build and subsequent .NET build/publish steps are still in progress/pending at the time of this update.
+
+
+### Phase 6-004 — Hero, Gallery, textures, and industrial palettes — 2026-11-30
+- [x] Restored full-bleed Hero media with overlaid copy on desktop and mobile; the former 30/70 split panel has been removed.
+- [x] Added independent, per-slide left/right entrance directions for eyebrow, title, subtitle, description, and CTA elements; reduced-motion users see content without entrance animation.
+- [x] Added perspective/alternating tilt and lifted hover/active states to Gallery thumbnails; lightbox image remains uncropped with contain sizing.
+- [x] Added restrained CSS-only architectural texture to non-Hero sections and a finer Hero texture.
+- [x] Preserved the six original palette identifiers and the existing dark option; added five industrial palettes (12 selectable options total).
+- [x] Preserved the graphite/copper palette values exactly as supplied: #292c2d, #555b5c, #a16f51, #d1c6b8, #f0eee9.
+- [ ] Run frontend typecheck and Next.js production build; inspect CI result.
+- [ ] Owner browser verification for Hero, Gallery, texture, all palettes, persistence, reduced motion, RTL/LTR, and responsive sizes.
+- Source changes are committed; no OrchardCore schemas, Recipes, APIs, database, localization, or business logic were changed. No PR or merge was created.
