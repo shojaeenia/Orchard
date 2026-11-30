@@ -349,3 +349,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Update owner test scenarios and pass the source audit (all four texture treatments, Hero visibility/fade, four-direction entrance logic, reduced-motion behavior, and CSS brace balance).
 - [ ] GitHub Actions static build and remaining .NET workflow steps are still running; inspect final CI result.
 - No PR or merge.
+
+
+## P6-008 — Match visual reference and repair Hero media rendering — 2026-11-30
+- [x] Map the four reference quadrants to Approach, Hero, final CTA, and remaining homepage sections.
+- [x] Refine Approach into a pale diagonal-plane texture with dotted clusters and a visible background image.
+- [x] Refine Hero media/copy layering, add three randomized title-texture variants per active slide, and keep the selected background media visible.
+- [x] Keep slide-count and slide-dot controls unchanged in content/behavior and align them side by side in one compact bottom control group.
+- [x] Refine final CTA into dark faceted Polygon styling and other sections into low-contrast diagonal/dot texture.
+- [x] Harden media URL normalization for Orchard MediaField paths, absolute URLs, and common path variants.
+- [ ] Source audit and CI verification pending; browser check required to confirm real selected MediaField values load.
+- No PR or merge.
