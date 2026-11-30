@@ -450,3 +450,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Updated docs/phase-6/PHASE-6-TEST-SCENARIOS.md and MyWebApp/PROJECT_TRACKER.md.
 - Source audit passed: all four requested texture treatments, colored Hero texture/outward fade, no hard Hero border, softened media overlay, four-direction randomization for Hero and section titles, reduced-motion handling, scenario/tracker updates, and balanced CSS braces.
 - TypeScript/build and GitHub Actions verification are pending. No browser visual review, live OrchardCore runtime test, PR, or merge has been performed.
+
+
+## P6-008 — Match visual reference and repair Hero media rendering — Started — 2026-11-30
+- Owner supplied a four-quadrant reference: top-left Approach, top-right Hero slides, bottom-left final CTA, bottom-right other sections. Hero slide count and dots must remain unchanged but sit adjacent; each slide may use a randomized composition in the same visual family.
+- Owner reports selected Hero images/videos are not rendering. Investigate media field projection/shape, URL normalization, video rendering, and CSS stacking/overlays before changing presentation.
+- Scope: refine the four texture treatments to match the reference composition, place Hero copy and media/texture layers as shown, preserve existing slide-count and slide-dot controls while aligning them side by side, and fix selected image/video display. Preserve CMS contracts, theme behavior, RTL/LTR, mobile behavior, and reduced-motion.
+- Verify with source inspection, update scenarios/tracker, run CI. No PR or merge.
