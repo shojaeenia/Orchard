@@ -512,3 +512,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Fixed the exact parser error at the reported `globals.css` location: the final `linear-gradient(...)` item in `.site .section:nth-of-type(even):not(.hero)::before` incorrectly ended with a comma before the `background-size` declaration. Replaced that comma with the declaration's terminating semicolon; no values or visual properties changed.
 - Re-read the corrected lines and confirmed the declaration now terminates before `background-size`; correction committed as `334de57baf2a714f6f29a98747b7bf38e360f4ab`.
 - CI run `46381971750` queued for the corrected commit. Awaiting frontend build and full workflow result. No PR or merge.
+
+
+## P6-011 — Modern depth and directional texture refinement — Started — 2026-11-30
+- Owner requests: (1) Hero title texture must fade seamlessly at all edges into the visible slide media, with no visible panel boundary; (2) Header/Footer textures should be asymmetrical, side-weighted and non-repeating; (3) Approach should have three perceptible parallax planes: background image, middle texture, foreground text; (4) Default texture should be redesigned with a more modern, attractive geometric composition.
+- Preserve no-dot requirement and strict scope: modify only texture/background declarations and the minimum Approach decorative-layer markup/positioning needed for three planes. Do not alter typography, content, component styling, dimensions, spacing, controls, slide behavior, media selection/rendering, or business logic. No PR or merge.
