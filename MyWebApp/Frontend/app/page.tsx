@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -38,6 +38,7 @@ export default function HomePage() {
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
+  const heroEntryDirections = useMemo(() => Array.from({ length: 5 }, () => Math.random() < 0.5 ? "from-left" : "from-right"), [activeSlide]);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
@@ -257,10 +258,12 @@ export default function HomePage() {
         })}
         <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
         {slide && <div className={"hero-content pos-" + (field(sf.TextPosition) || "right")} key={slide.id}>
-          <span className="eyebrow light">{field(sf.Eyebrow)}</span><h1>{field(sf.Title)}<br/><span>{field(sf.Subtitle)}</span></h1><p>{field(sf.Description)}</p>
+          <span className={"eyebrow light hero-enter " + heroEntryDirections[0]}>{field(sf.Eyebrow)}</span>
+          <h1 className={"hero-enter " + heroEntryDirections[1]}>{field(sf.Title)}<br/><span className={"hero-enter " + heroEntryDirections[2]}>{field(sf.Subtitle)}</span></h1>
+          <p className={"hero-enter " + heroEntryDirections[3]}>{field(sf.Description)}</p>
           <div className="hero-buttons">
-            <a className="btn btn-primary" href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
-            {field(sf.SecondaryButtonLabel) ? <a className="play-link" href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className="play-link" onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
+            <a className={"btn btn-primary hero-enter " + heroEntryDirections[4]} href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
+            {field(sf.SecondaryButtonLabel) ? <a className={"play-link hero-enter " + heroEntryDirections[(activeSlide + 2) % 5]} href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className={"play-link hero-enter " + heroEntryDirections[(activeSlide + 2) % 5]} onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
           </div>
         </div>}
         <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
@@ -456,7 +459,7 @@ export default function HomePage() {
       {lightboxIndex !== null && galleryImages.length > 0 && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={read("Gallery", "Gallery")} onClick={() => setLightboxIndex(null)}>
         <button type="button" className="gallery-lightbox-close" onClick={() => setLightboxIndex(null)} aria-label={read("Close", "Close")}>×</button>
         <button type="button" className="gallery-lightbox-prev" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length); }} aria-label="Previous image">‹</button>
-        <img src={galleryImages[lightboxIndex]} alt={field(gallerySection?.fields?.Title) + " " + (lightboxIndex + 1)} onClick={event => event.stopPropagation()}/>
+        <img src={galleryImages[lightboxIndex]} alt={field(gallerySection?.fields?.Title) + " " + (lightboxIndex + 1)} decoding="async" onClick={event => event.stopPropagation()}/>
         <button type="button" className="gallery-lightbox-next" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index + 1) % galleryImages.length); }} aria-label="Next image">›</button>
       </div>}
     </SiteChrome>
