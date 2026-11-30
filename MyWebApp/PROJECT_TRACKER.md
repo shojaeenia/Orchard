@@ -361,3 +361,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Source audit passed, including URL normalization, media/video stacking, four-zone textures, adjacent controls, and CSS structure.
 - [ ] Initial CI attempts exposed an escaping typo in the media URL helper; corrected in commit `8887d4ff06bba7fd94ac13fcb3ff4b5b7ad168e5`. Retry CI `46373558487` is queued. Browser check required to confirm real selected MediaField values load.
 - No PR or merge.
+
+
+## P6-009 — Modular texture CSS, no dots, background-only scope — 2026-11-30
+- [x] Create five isolated CSS folders: Slides, Default, Approach, Final Section, and Header/Footer (with separate header.css and footer.css).
+- [x] Compose each folder through its own index.css and import all five from globals.css.
+- [x] Remove dot/halftone visual patterns from the active texture layers; use continuous woven/checker, diagonal bands, translucent planes, and irregular polygons only.
+- [x] Make Default the shared subtle background family for homepage sections and general page background; keep Approach, Hero, Final CTA, Header, and Footer treatments independent.
+- [x] Restrict new stylesheets to background/texture properties; preserve layout, typography, dimensions, spacing, component borders/shadows, controls, animations, and media behavior.
+- [x] Update Phase 6 test scenarios and audit texture source files.
+- [ ] TypeScript/build and CI verification pending; browser visual review remains owner-run.
+- No PR or merge.
