@@ -372,3 +372,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Update Phase 6 test scenarios and audit texture source files.
 - [ ] TypeScript/build and CI verification pending; browser visual review remains owner-run.
 - No PR or merge.
+
+
+## P6-010 — CSS parser error repair — 2026-11-30
+- [x] Fix the malformed comma after the final `linear-gradient(...)` in `globals.css` line 2067; terminate the `background-image` declaration with a semicolon.
+- [x] Confirm the corrected source around the reported location; no visual values or non-background styles changed.
+- [ ] Verify corrected commit through GitHub Actions frontend build and full workflow.
+- No PR or merge.
