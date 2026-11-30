@@ -2084,10 +2084,8 @@ body { transition:background-color .25s ease,color .25s ease; }
   border-radius:16px;
   backdrop-filter:blur(5px);
 }
-.site .hero-content.pos-left { inset-inline-start:8px; inset-inline-end:auto; margin:0; }
-.site .hero-content.pos-right { inset-inline-end:8px; inset-inline-start:auto; margin:0; }
-[dir="ltr"] .site .hero-content.pos-left { inset-inline-start:8px; inset-inline-end:auto; }
-[dir="ltr"] .site .hero-content.pos-right { inset-inline-end:8px; inset-inline-start:auto; }
+.site .hero-content.pos-left { left:8px; right:auto; margin:0; }
+.site .hero-content.pos-right { right:8px; left:auto; margin:0; }
 .site .hero-bottom {
   left:0; right:0; width:100%; transform:none;
   justify-content:space-between; padding-inline:18px;
