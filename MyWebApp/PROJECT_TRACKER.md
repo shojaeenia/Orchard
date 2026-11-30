@@ -308,5 +308,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-004 — Source audit and CI checkpoint — 2026-11-30
 - [x] Source audit confirms 12 theme selector options (six original, five new industrial, one existing dark), exact graphite/copper swatches, six independent Hero entry directions, desktop/mobile overlay layouts, reduced-motion fallback, dimensional thumbnails, contain-mode lightbox, and CSS texture.
 - [x] GitHub Actions run 46359933348 passed Recipe validation, frontend dependency installation, TypeScript validation, static Next.js build, and static frontend staging.
-- [ ] .NET restore/build/publish and EF idempotent script generation were still running/pending at this checkpoint; inspect the final workflow result before claiming completion.
+- [x] GitHub Actions run 46359933348 completed successfully: .NET restore/build, ASP.NET publish, EF Core CLI installation, idempotent EF migration script generation, and publish-output verification passed.
 - [ ] Browser visual checks, live OrchardCore Recipe import, and runtime API checks remain owner-run.
+
+
+### P6-004 — CI final result — 2026-11-30
+- [x] GitHub Actions run 46359933348 passed all workflow steps, including Recipe validation, npm install, TypeScript validation, Next.js static build, .NET restore/build, ASP.NET publish, idempotent EF migration script generation, and publish-output verification.
+- [ ] The EF script has not been executed against a database; live OrchardCore Recipe import, API smoke tests, and browser visual verification remain pending.
