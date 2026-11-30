@@ -433,3 +433,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Updated the Phase 6 test scenarios to require visible but subtle texture and the Project Tracker with P6-006.
 - Source audit passed: section/Hero texture selectors, palette-aware pattern colors, alternating pattern, pointer transparency, reduced-motion handling, scenario/tracker/work-log updates, and balanced CSS braces.
 - CI has not yet been inspected for this texture-only commit. Browser/visual review remains pending; no PR or merge was created.
+
+
+## P6-007 — Approved section textures and directional entrance motion — Started — 2026-11-30
+- Owner approved the four-panel visual concept and supplied the reference texture for the Approach section. Additional requirement: Hero title-area texture must be colored, the slide background image must remain clearly visible, and the title shadow must fade outward rather than appear as a hard border.
+- Scope: implement the approved carbon-fiber/diagonal Approach texture; animated colored texture and soft outward-fading shadow behind Hero copy; irregular polygon texture for the final CTA section; low-opacity white dots plus diagonal lines for remaining sections; and randomized entrance directions (top/bottom/left/right) for section titles and Hero copy.
+- Preserve existing OrchardCore content/API contracts, theme palettes, responsive layouts, slide controls, and route/theme behavior. Respect reduced-motion and RTL/LTR. Review current files before editing, update owner scenarios and Project Tracker, run source audits and CI where available. No PR or merge.
