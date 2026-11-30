@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -38,7 +38,11 @@ export default function HomePage() {
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
-  const heroEntryDirections = useMemo(() => Array.from({ length: 5 }, () => Math.random() < 0.5 ? "from-left" : "from-right"), [activeSlide]);
+  const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-left", "from-right", "from-left", "from-right"]);
+
+  useEffect(() => {
+    setHeroEntryDirections(Array.from({ length: 6 }, () => Math.random() < 0.5 ? "from-left" : "from-right"));
+  }, [activeSlide]);
 
   useEffect(() => {
     setOrderCart(readOrderCart());
@@ -263,7 +267,7 @@ export default function HomePage() {
           <p className={"hero-enter " + heroEntryDirections[3]}>{field(sf.Description)}</p>
           <div className="hero-buttons">
             <a className={"btn btn-primary hero-enter " + heroEntryDirections[4]} href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
-            {field(sf.SecondaryButtonLabel) ? <a className={"play-link hero-enter " + heroEntryDirections[(activeSlide + 2) % 5]} href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className={"play-link hero-enter " + heroEntryDirections[(activeSlide + 2) % 5]} onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
+            {field(sf.SecondaryButtonLabel) ? <a className={"play-link hero-enter " + heroEntryDirections[5]} href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className={"play-link hero-enter " + heroEntryDirections[(activeSlide + 2) % 5]} onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
           </div>
         </div>}
         <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
