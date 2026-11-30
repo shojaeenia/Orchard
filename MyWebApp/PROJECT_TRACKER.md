@@ -342,9 +342,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 
 ## P6-007 — Approved section textures and directional entrance motion — 2026-11-30
-- [ ] Implement the supplied diagonal carbon-fiber-inspired Approach texture.
-- [ ] Add animated, theme-colored Hero title texture with outward-fading shadow; remove hard title-panel border and keep slide imagery clearly visible.
-- [ ] Add irregular Polygon texture to the final CTA section and subtle white-dot/diagonal texture to other sections.
-- [ ] Randomize Hero and section-title entrance directions across top, bottom, left, and right; honor reduced-motion.
-- [ ] Update test scenarios, run source audit, TypeScript/build and inspect CI.
+- [x] Implement the supplied diagonal carbon-fiber-inspired Approach texture.
+- [x] Add animated, theme-colored Hero title texture with outward-fading shadow; remove hard title-panel border and keep slide imagery clearly visible.
+- [x] Add irregular Polygon texture to the final CTA section and subtle white-dot/diagonal texture to other sections.
+- [x] Randomize Hero and section-title entrance directions across top, bottom, left, and right; honor reduced-motion.
+- [x] Update owner test scenarios. Source audit and CI verification pending.
 - No PR or merge.
