@@ -57,9 +57,9 @@
 3. Confirm thumbnails have a restrained dimensional/perspective treatment with only a slight hover/selection lift, retain visible focus, and do not clip.
 4. Verify the main Gallery image and thumbnails use `object-fit: contain` so complete images remain visible without cropping.
 5. Click the main image; verify the lightbox displays the full image uncropped with `object-fit: contain` and centered sizing.
-5. Verify keyboard focus and activation for thumbnails, previous/next navigation, and first/last image behavior.
-6. Test 320px, 375px, 768px, and desktop widths; thumbnails must remain usable without causing page overflow.
-7. Verify image alt text, loading behavior, and graceful behavior when the gallery has one image or no images.
+6. Verify keyboard focus and activation for thumbnails, previous/next navigation, and first/last image behavior.
+7. Test 320px, 375px, 768px, and desktop widths; thumbnails must remain usable without causing page overflow.
+8. Verify image alt text, loading behavior, and graceful behavior when the gallery has one image or no images.
 
 ## G. Product homepage/catalog/detail
 
