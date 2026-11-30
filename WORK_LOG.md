@@ -391,3 +391,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Passed source audit against the latest visual implementation: all six original theme IDs plus dark remain; five new theme IDs are present (12 selector options total); the graphite/copper five-color sequence matches the owner's exact hex values; CSS braces are balanced; Hero directions cover all six animated elements; desktop/mobile full-bleed overlays, physical left/right positioning, reduced-motion fallback, 3D thumbnails, contain-mode lightbox, and CSS texture rules are present.
 - GitHub Actions run 46359933348 on commit aea39adc9b0c40d25895c6bbdbbc9c32ebb646ec: Recipe validation, dependency installation, TypeScript validation, static Next.js build, and static frontend staging passed. .NET restore was still in progress at this checkpoint; subsequent .NET build/publish and EF script steps had not yet completed.
 - No live OrchardCore Recipe import, browser/device/visual test, or runtime API test was executed. No PR or merge was created.
+
+
+### P6-004 — GitHub Actions final result — 2026-11-30
+- GitHub Actions run 46359933348 completed successfully on source commit aea39adc9b0c40d25895c6bbdbbc9c32ebb646ec: Recipe validation, npm dependency installation, TypeScript validation, Next.js static build, static frontend staging, .NET restore, .NET build, ASP.NET publish, EF Core CLI installation, idempotent EF migration script generation, and publish-output verification all passed.
+- The run verifies compilation/build/publish and migration-script generation only. It does not execute the script against a database, import Orchard Recipes, start a live OrchardCore site, or perform browser/visual tests.
+- All requested source and tracking changes remain on phase-6/site-experience. No PR or merge was created.
