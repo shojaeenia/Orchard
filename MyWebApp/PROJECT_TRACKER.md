@@ -330,3 +330,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Owner verifies all 12 themes while navigating between homepage, News, Products, and other public routes; verify selected theme survives route changes and refresh.
 - [ ] Owner verifies slide-dot click behavior, CMS AnimationDuration, Hero edge positioning/opacity, Gallery contain sizing, restrained hover lift, and texture removal at desktop/mobile RTL/LTR.
 - No API, server, OrchardCore schema, Recipe, data contract, database, culture-resolution, or business-rule changes. No PR or merge.
+
+
+## P6-006 — Restore subtle site background texture — 2026-11-30
+- [x] Clarified the owner's intent: texture was missing from the previous design and should be added, not removed.
+- [x] Added a low-contrast CSS-only geometric texture to site sections using palette-aware fine dots and diagonal linework; alternating sections use a complementary diamond-like pattern.
+- [x] Added a finer, low-opacity texture overlay to Hero slide media; no images, external assets, theme swatches, content models, APIs, or layout dimensions changed.
+- [x] Texture layers are static, pointer-transparent, and respect reduced-motion preferences; owner scenarios now check visibility, subtlety, palette compatibility, and readability.
+- [ ] Source audit and CI verification pending.
+- No PR or merge.
