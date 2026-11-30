@@ -367,3 +367,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - npm install reported two audit vulnerabilities (one moderate, one high); no `npm audit fix` was run.
 - The Next.js static build was still in progress at the time of this log update. .NET build/publish steps had not yet started.
 - No OrchardCore import was performed because no disposable tenant/database/Admin runtime is connected. This remains an explicit outstanding verification item.
+
+
+## P6-004 — Hero overlay motion, dimensional gallery, textures, and expanded palettes — Started — 2026-11-30
+- Owner approved the pending visual refinements after the Phase 6 branch and tracking files were reviewed.
+- Scope: restore the desktop Hero to full-bleed media with overlaid copy; animate individual text/action elements from independently selected horizontal directions; retain a responsive mobile overlay; give Gallery thumbnails layered depth and render the full-resolution lightbox image with contain sizing; introduce subtle CSS-only background textures; preserve the six existing color themes and add five five-color industrial palettes, including the owner's exact graphite/copper palette.
+- Before edits, reviewed WORK_LOG.md, MyWebApp/PROJECT_TRACKER.md, homepage Hero/Gallery rendering, global styles, ThemeSelector, and Phase 6 owner test scenarios.
+- Preserve existing theme identifiers and localStorage behavior; add five new identifiers without replacing the six original palettes or the existing dark theme. Do not change OrchardCore schemas, APIs, recipes, culture resolution, or business behavior.
+- Verification boundary: perform source-level checks for palette counts/values, independent Hero animation hooks, CSS structure and accessibility/reduced-motion behavior. Run CI checks if the GitHub workflow can be triggered and inspected; do not claim browser/runtime validation unless actually performed.
+- No PR or merge is authorized.
