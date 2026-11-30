@@ -2129,8 +2129,8 @@ body { transition:background-color .25s ease,color .25s ease; }
   box-shadow:0 6px 11px rgba(18,28,38,.12);
 }
 @media(max-width:640px) {
-  .site .hero-content { margin-inline:6px; border-radius:13px; }
-  .site .hero-content.pos-left,.site .hero-content.pos-right { inset:auto 6px 0; }
+  .site .hero-content { width:calc(100% - 12px); left:6px; right:6px; margin:0; border-radius:13px; }
+  .site .hero-content.pos-left,.site .hero-content.pos-right,.site .hero-content.pos-center { inset:auto 6px 0; width:calc(100% - 12px); transform:none; }
   .site .hero-bottom { padding-inline:12px; }
   .site .slide-dots { gap:7px; padding:8px 10px; }
 }
