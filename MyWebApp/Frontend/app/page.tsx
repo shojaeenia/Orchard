@@ -255,8 +255,13 @@ export default function HomePage() {
           const image = media(x.Media);
           const mediaType = field(x.MediaType).trim().toLowerCase();
           const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
+          const animationDuration = Math.max(200, Math.min(10000, Number(field(x.AnimationDuration)) || 800));
+          const slideStyle = {
+            ...(!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}),
+            "--hero-animation-duration": animationDuration + "ms"
+          } as CSSProperties;
           return <div key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "none")}
-            style={!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}}>
+            style={slideStyle}>
             {isVideo && image && <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={media(x.Poster)} aria-hidden="true" tabIndex={-1}><source src={image}/></video>}
           </div>;
         })}
