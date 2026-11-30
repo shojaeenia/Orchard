@@ -2174,3 +2174,139 @@ body { transition:background-color .25s ease,color .25s ease; }
   .site .hero-bottom { padding-inline:12px; }
   .site .slide-dots { gap:7px; padding:8px 10px; }
 }
+
+
+/* P6-007 — approved texture system and directional title entrances. */
+/* Hero: keep the photographic/video slide legible; the colored texture belongs to the copy zone. */
+.site .hero-slide:after {
+  background:linear-gradient(90deg,rgba(7,16,25,.48) 0%,rgba(7,16,25,.18) 48%,rgba(7,16,25,.06) 100%);
+}
+[dir="rtl"] .site .hero-slide:after {
+  background:linear-gradient(270deg,rgba(7,16,25,.48) 0%,rgba(7,16,25,.18) 48%,rgba(7,16,25,.06) 100%);
+}
+.site .hero-content {
+  isolation:isolate;
+  overflow:visible;
+  border:0;
+  border-radius:18px;
+  background:radial-gradient(ellipse at 48% 48%,color-mix(in srgb,var(--primary) 24%,transparent) 0%,color-mix(in srgb,var(--hero-bg,#10213c) 12%,transparent) 48%,transparent 78%);
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.site .hero-content::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-34px -56px;
+  border-radius:30px;
+  pointer-events:none;
+  opacity:0;
+  background:
+    radial-gradient(ellipse at 45% 48%,color-mix(in srgb,var(--primary) 38%,transparent) 0%,color-mix(in srgb,var(--accent,var(--primary)) 16%,transparent) 43%,transparent 76%),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.25) .8px,transparent 1.7px),
+    repeating-linear-gradient(135deg,transparent 0 30px,color-mix(in srgb,var(--hero-highlight,#fff) 15%,transparent) 30px 32px,transparent 32px 58px);
+  background-size:auto,18px 18px,auto;
+  filter:drop-shadow(0 0 34px color-mix(in srgb,var(--primary) 25%,transparent));
+  mask-image:radial-gradient(ellipse at center,#000 0%,rgba(0,0,0,.82) 48%,transparent 100%);
+  animation:heroTitleTextureIn 1.15s cubic-bezier(.18,.72,.2,1) both;
+}
+.site .hero-content > * { position:relative; z-index:1; }
+@keyframes heroTitleTextureIn {
+  0% { opacity:0; transform:scale(.94) translateY(10px); }
+  100% { opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* Approach: diagonal carbon-fiber/checker texture inspired by the owner's reference. */
+.site .parallax-band { isolation:isolate; }
+.site .parallax-band::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  opacity:.42;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(45deg,transparent 0 105px,rgba(255,255,255,.10) 105px 108px,transparent 108px 210px),
+    linear-gradient(135deg,rgba(0,0,0,.20),transparent 48%,rgba(255,255,255,.10));
+  background-size:8px 8px,8px 8px,auto,auto;
+  mix-blend-mode:overlay;
+}
+.site .parallax-bg,.site .parallax-shade { z-index:0; }
+.site .parallax-content { position:relative; z-index:2; }
+
+/* Closing CTA: irregular, faceted polygon field, tinted by the active palette. */
+.site .cta-band { position:relative; isolation:isolate; overflow:hidden; }
+.site .cta-band::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.46;
+  background:
+    conic-gradient(from 28deg at 18% 28%,transparent 0 18%,color-mix(in srgb,var(--hero-highlight,var(--accent)) 14%,transparent) 18% 31%,transparent 31% 58%,rgba(255,255,255,.055) 58% 72%,transparent 72%),
+    conic-gradient(from 205deg at 76% 64%,transparent 0 17%,rgba(0,0,0,.13) 17% 34%,transparent 34% 61%,color-mix(in srgb,var(--hero-highlight,var(--accent)) 12%,transparent) 61% 76%,transparent 76%),
+    repeating-linear-gradient(135deg,transparent 0 118px,rgba(255,255,255,.055) 118px 120px,transparent 120px 236px);
+  background-size:310px 270px,390px 330px,auto;
+  mix-blend-mode:soft-light;
+}
+.site .cta-band > .container { position:relative; z-index:1; }
+
+/* Remaining sections: restrained white dots and diagonal streaks over the theme background. */
+.site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band) {
+  position:relative;
+  isolation:isolate;
+}
+.site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band)::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.24;
+  background-image:
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.72) 1px,transparent 1.8px),
+    repeating-linear-gradient(135deg,transparent 0 62px,rgba(255,255,255,.10) 62px 64px,transparent 64px 124px);
+  background-size:20px 20px,auto;
+}
+.site .home-section-shell > section:nth-of-type(even):not(.hero):not(.parallax-band):not(.cta-band)::before {
+  opacity:.18;
+  background-size:25px 25px,auto;
+  background-position:10px 8px,32px 0;
+}
+
+/* Randomized top/bottom/left/right title entrance; each title gets its own direction. */
+.site .hero-enter.from-top { animation-name:heroEnterFromTop; }
+.site .hero-enter.from-bottom { animation-name:heroEnterFromBottom; }
+@keyframes heroEnterFromTop {
+  from { opacity:0; transform:translate3d(0,-48px,0); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes heroEnterFromBottom {
+  from { opacity:0; transform:translate3d(0,48px,0); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+.site .section-enter {
+  animation:sectionTitleEnter .78s cubic-bezier(.18,.72,.2,1) both;
+  animation-delay:var(--section-enter-delay,0ms);
+}
+.site .section-enter.from-top { --enter-x:0; --enter-y:-34px; }
+.site .section-enter.from-bottom { --enter-x:0; --enter-y:34px; }
+.site .section-enter.from-left { --enter-x:-42px; --enter-y:0; }
+.site .section-enter.from-right { --enter-x:42px; --enter-y:0; }
+@keyframes sectionTitleEnter {
+  from { opacity:0; transform:translate3d(var(--enter-x,0),var(--enter-y,24px),0); filter:blur(4px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@media(max-width:640px) {
+  .site .hero-slide:after,[dir="rtl"] .site .hero-slide:after {
+    background:linear-gradient(0deg,rgba(7,16,25,.72) 0%,rgba(7,16,25,.28) 48%,rgba(7,16,25,.04) 100%);
+  }
+  .site .hero-content::before { inset:-18px -12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site .hero-content::before { animation:none!important; opacity:.72; transform:none!important; }
+  .site .hero-enter,.site .section-enter { opacity:1!important; animation:none!important; filter:none!important; transform:none!important; }
+}
