@@ -44,10 +44,10 @@
 
 1. Desktop ≥ 1024px: verify the image/video fills the Hero and the text, subtitle, description, and actions sit directly over the media rather than in a separate side panel.
 2. Verify each Hero text/action element independently enters from a randomly selected left or right direction when the active slide changes; ensure the elements do not all share one animation direction.
-3. Verify image and video slides, text contrast, clearly visible/clickable slide dots, slide transition behavior, and left/right/center CMS text positions.
+3. Verify image and video slides remain clearly visible behind the copy; confirm the title area has a theme-colored animated texture and soft outward-fading shadow (no hard rectangular border), text contrast, clearly visible/clickable slide dots, slide transition behavior, and left/right/center CMS text positions.
 4. Confirm each slide's CMS AnimationDuration value controls the media transition duration (including a non-default test value); do not confuse transition duration with the automatic 7-second rotation interval.
 5. Test 1440px, 1280px, and 1024px widths; confirm left/right copy is inset only slightly from the physical screen edge, the dark copy surface is approximately 95% opaque, and there is no overlap, clipping, or horizontal scroll.
-6. Mobile 320px, 375px, and 430px: verify full-bleed media with copy overlaid near the bottom, readable title and CTA, usable slide controls, and no media distortion.
+6. Mobile 320px, 375px, and 430px: verify full-bleed media remains visible with copy overlaid near the bottom, readable title and CTA, usable slide controls, colored title texture/shadow, and no media distortion.
 7. Repeat in fa-IR RTL, en-US LTR, and ar-SA RTL.
 
 ## F. Gallery slideshow
@@ -105,3 +105,15 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 5. Verify palette colors apply to buttons/links/forms/cards/header/footer, Hero overlay/highlight, and product/admin surfaces.
 6. Confirm the subtle geometric texture is visible on the Hero media and site sections, remains low-contrast behind text/cards, follows the selected palette, and does not reduce readability or interfere with images and controls.
 7. With reduced motion enabled, confirm Hero entry animation and thumbnail depth transitions are suppressed while all content remains visible.
+
+
+## J. Approved section textures and randomized title entrances
+
+1. Approach section: verify the supplied diagonal carbon-fiber/checker-inspired texture is visible, layered over the approach background, and remains subtle enough for the copy to read.
+2. Hero: verify the title-area texture uses the active theme's colors, animates into view with the slide, and fades softly outward; confirm there is no hard border and the slide's photo/video remains a recognizable focal point on desktop and mobile.
+3. Final CTA section: verify the irregular faceted Polygon texture is visible and palette-aware without reducing button/text contrast.
+4. Other homepage sections: verify low-opacity white dots and diagonal lines appear over the section background without covering cards, imagery, or controls.
+5. Verify section eyebrow/title headings independently choose top, bottom, left, or right entrance directions when first revealed; confirm timing is smooth, staggered, and not distracting.
+6. Verify Hero eyebrow, title, subtitle, description, and CTA independently choose among all four entrance directions on slide changes.
+7. Repeat with all 12 themes, fa-IR RTL and en-US LTR, and at desktop/tablet/mobile widths. Check no clipping, horizontal overflow, or contrast regressions.
+8. Enable reduced-motion preference; all text must remain visible without entrance animation, while static textures remain legible.
