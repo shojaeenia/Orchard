@@ -424,3 +424,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner clarified the previous “texture ندیم” message meant the design did not yet have texture and they want texture added, not removed.
 - Scope: restore a subtle, refined CSS-only texture across site sections and the Hero without changing palette colors, content, layout, or readability. Use low-contrast layered geometric/grain-like detailing, keep text and controls above the decorative layer, and respect reduced-motion (texture itself is static).
 - Review the current global stylesheet and relevant section/Hero pseudo-elements before editing; then update owner test scenarios, Project Tracker, and this Work Log. Run source audit and CI if available. No PR or merge.
+
+
+### P6-006 — Implementation and source-audit checkpoint — 2026-11-30
+- Restored texture as requested after clarification. Added a restrained CSS-only pattern to all non-Hero site sections: fine palette-aware dot texture plus subtle diagonal geometry, with an alternate complementary pattern on alternating sections.
+- Added a finer low-opacity geometric overlay to Hero slide media. Texture uses no external images/assets, does not intercept pointer input, does not animate, and is explicitly static under reduced-motion preferences.
+- Did not alter palette values, content, layout dimensions, APIs, OrchardCore models, Recipes, or runtime behavior.
+- Updated the Phase 6 test scenarios to require visible but subtle texture and the Project Tracker with P6-006.
+- Source audit passed: section/Hero texture selectors, palette-aware pattern colors, alternating pattern, pointer transparency, reduced-motion handling, scenario/tracker/work-log updates, and balanced CSS braces.
+- CI has not yet been inspected for this texture-only commit. Browser/visual review remains pending; no PR or merge was created.
