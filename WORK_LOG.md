@@ -473,3 +473,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-008 — CI correction note — 2026-11-30
 - The first three P6-008 workflow runs failed at TypeScript validation because the media-path normalizer's regular-expression escaping was emitted incorrectly. The failure was identified from the CI logs and corrected by using a simple string-based backslash normalization and prefix checks; no business/API changes were involved.
 - Corrected source is committed as `8887d4ff06bba7fd94ac13fcb3ff4b5b7ad168e5`. Retry workflow `46373558487` was queued at this checkpoint; final result remains pending.
+
+
+## P6-009 — Texture-only modular CSS architecture — Started — 2026-11-30
+- Owner approved five isolated texture folders: `01-slides`, `02-default`, `03-approach`, `04-final-section`, and `05-header-footer` (separate header/footer files). Texture layers must contain no dots, dot grids, halftone, or point patterns.
+- The default texture applies to other homepage sections and other pages using the bottom-right reference style; Approach uses the supplied diagonal woven/checker reference; final CTA uses irregular Polygon facets; Hero title area uses theme-colored layered diagonals with soft outward fade; header and footer get separate background treatments.
+- Strict change boundary: change background/texture declarations only. Do not change typography, dimensions, spacing, borders, shadows of content components, layout, controls, animation behavior, media rendering, content, API, or business logic. Preserve existing layout and functionality.
+- Add imports and modular CSS files, remove dot-pattern texture declarations by overriding only their background layers, update scenarios/tracker, source-audit all five modules and absence of dot patterns. No PR or merge.
