@@ -112,7 +112,7 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 1. Approach section: verify the supplied diagonal carbon-fiber/checker-inspired texture is visible, layered over the approach background, and remains subtle enough for the copy to read.
 2. Hero: verify the title-area texture uses the active theme's colors, animates into view with the slide, and fades softly outward; confirm there is no hard border and the slide's photo/video remains a recognizable focal point on desktop and mobile.
 3. Final CTA section: verify the irregular faceted Polygon texture is visible and palette-aware without reducing button/text contrast.
-4. Other homepage sections: verify low-opacity white dots and diagonal lines appear over the section background without covering cards, imagery, or controls.
+4. Other homepage sections: verify low-opacity diagonal bands and translucent geometric planes, with absolutely no dots appear over the section background without covering cards, imagery, or controls.
 5. Verify section eyebrow/title headings independently choose top, bottom, left, or right entrance directions when first revealed; confirm timing is smooth, staggered, and not distracting.
 6. Verify Hero eyebrow, title, subtitle, description, and CTA independently choose among all four entrance directions on slide changes.
 7. Repeat with all 12 themes, fa-IR RTL and en-US LTR, and at desktop/tablet/mobile widths. Check no clipping, horizontal overflow, or contrast regressions.
@@ -121,10 +121,22 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 
 ## K. Four-zone homepage reference and Hero media rendering
 
-1. Approach section: verify pale diagonal planes and dotted clusters match the top-left reference; the Orchard-selected background image remains visible, especially toward the open/faded side; text stays readable in RTL and LTR.
+1. Approach section: verify the supplied diagonal woven/checker texture with broad angled bands and no dots match the top-left reference; the Orchard-selected background image remains visible, especially toward the open/faded side; text stays readable in RTL and LTR.
 2. Hero: verify each selected image displays as the full slide background and each selected video plays muted/looped/inline without being hidden by overlays. Test MediaField paths stored as relative `media/...`, root-relative `/media/...`, and absolute HTTP(S) URLs.
 3. Hero copy: verify each active slide selects one of three related theme-colored texture variants, the radial shadow fades outward, and the background photo/video remains clearly recognizable.
 4. Hero controls: verify the existing slide count and dot controls are unchanged and clickable, keyboard accessible, and horizontally adjacent as one centered group on desktop and mobile.
 5. Final CTA: verify the dark irregular Polygon field with restrained warm accent resembles the bottom-left reference and maintains text/button contrast.
-6. Other homepage sections: verify low-contrast diagonal planes and fine dot clusters resemble the bottom-right reference, adapt to active themes, and do not cover media/cards/controls.
+6. Other homepage sections: verify low-contrast diagonal planes and geometric bands without dots resemble the bottom-right reference, adapt to active themes, and do not cover media/cards/controls.
 7. Verify all checks in fa-IR RTL and en-US LTR at desktop/tablet/mobile widths; include reduced-motion mode.
+
+
+## L. Modular texture CSS and strict background-only scope
+
+1. Confirm the five texture folders exist under `MyWebApp/Frontend/app/styles/textures`: `01-slides`, `02-default`, `03-approach`, `04-final-section`, and `05-header-footer`.
+2. Confirm each folder composes its texture from the local files referenced by its `index.css`; Header and Footer remain separate CSS files in folder 05.
+3. Search every texture stylesheet for dot grids, radial circle dots, halftone, point patterns, or equivalent motifs; expected result: none.
+4. Confirm the Hero title background uses theme-colored diagonal layers and a soft outward fade; selected slide image/video remains visible and existing animation/controls are unchanged.
+5. Confirm Default texture uses the bottom-right reference family (diagonal bands and translucent planes) on other homepage sections and public-page background surfaces.
+6. Confirm Approach uses the supplied woven/checker diagonal reference; Final Section uses irregular polygon facets; Header/Footer use separate restrained diagonal background treatments.
+7. Compare before/after CSS declarations: only background/texture-related properties may change. Typography, dimensions, spacing, borders, component shadows, positioning/layout, controls, animation behavior, and media rendering must remain unchanged.
+8. Verify all 12 themes, fa-IR RTL, en-US LTR, desktop/tablet/mobile, and reduced-motion. Ensure decorative layers remain non-interactive and do not obscure content.
