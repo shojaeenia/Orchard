@@ -376,3 +376,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Preserve existing theme identifiers and localStorage behavior; add five new identifiers without replacing the six original palettes or the existing dark theme. Do not change OrchardCore schemas, APIs, recipes, culture resolution, or business behavior.
 - Verification boundary: perform source-level checks for palette counts/values, independent Hero animation hooks, CSS structure and accessibility/reduced-motion behavior. Run CI checks if the GitHub workflow can be triggered and inspected; do not claim browser/runtime validation unless actually performed.
 - No PR or merge is authorized.
+
+### P6-004 — Implementation checkpoint — 2026-11-30
+- Restored a full-bleed Hero with CMS text overlaid on the media; removed the desktop 30/70 panel override and the mobile split-media layout.
+- Added per-slide randomized horizontal entry directions for eyebrow, title, subtitle, description, and CTA elements; added reduced-motion fallback.
+- Added 3D perspective/tilt to gallery thumbnails and preserved a centered, uncropped contain-mode lightbox image.
+- Added low-contrast CSS-only geometric texture to homepage sections and Hero.
+- Kept six original palette IDs and the dark option; added five five-color industrial palettes. Graphite/copper exact swatches: #292c2d, #555b5c, #a16f51, #d1c6b8, #f0eee9.
+- Updated owner test scenarios and Project Tracker.
+- Source-level verification is pending final audit; no frontend build, browser test, Orchard import, or runtime validation is claimed.
