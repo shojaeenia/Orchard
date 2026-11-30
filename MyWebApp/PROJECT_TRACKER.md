@@ -389,3 +389,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Update visual test scenarios; verify modules are background/texture scoped.
 - [ ] Frontend build/CI and browser visual review pending.
 - No PR or merge.
+
+
+## P6-012 — Modern monochrome and seamless texture refinement — 2026-11-30
+- [x] Redesign Final CTA as an achromatic graphite/smoke/silver polygon texture; remove blue and theme-colored tint, including the dark-theme override.
+- [x] Refine Header and Footer with more modern, asymmetric glass-ribbon/faceted textures weighted toward opposite sides; preserve the overlays on public theme surfaces.
+- [x] Make Default's geometric background continuous across adjacent sections with fixed-coordinate texture planes and soft vertical fades to avoid visible section seams.
+- [x] Set Approach's rear image to very slow drift, middle texture to medium-speed motion, and foreground text to natural document scroll; retain image → texture → text stacking.
+- [x] Add reduced-motion fallback and update owner visual test scenarios.
+- [ ] Frontend build/CI and owner browser visual verification pending.
+- Source-level CSS review only; no API, OrchardCore content, data contract, layout dimensions, or business logic changed. No PR or merge.
