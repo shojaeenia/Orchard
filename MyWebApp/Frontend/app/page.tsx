@@ -15,11 +15,11 @@ const media = (value: any): string => {
     ? value
     : value?.Paths?.[0] ?? value?.paths?.[0] ?? value?.Url ?? value?.url ?? value?.Path ?? value?.path ?? value?.Value ?? "";
   if (typeof raw !== "string" || !raw.trim()) return "";
-  const path = raw.trim().replace(/\\\\/g, "/");
-  if (/^(?:https?:)?\\/\\//i.test(path) || path.startsWith("data:")) return path;
+  const path = raw.trim().split("\\").join("/");
+  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("//") || path.startsWith("data:")) return path;
   if (path.startsWith("~/")) return "/" + path.slice(2);
   if (path.startsWith("/")) return path;
-  return path.startsWith("media/") ? "/" + path : "/media/" + path.replace(/^\\/+/, "");
+  return path.startsWith("media/") ? "/" + path : "/media/" + path;
 };
 const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
