@@ -501,3 +501,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Removed the superseded radial-circle dot declarations from the legacy texture blocks in `globals.css` (Hero media, Hero title, Approach, and generic sections); preserved the independent functional Hero slide-dot controls.
 - Final CSS source scan: zero `radial-gradient(circle at 1px 1px)` decorative patterns and no halftone/dotted-field declarations remain; CSS brace balance is zero. This cleanup changes background texture declarations only.
 - New CI run triggered by the final cleanup commit; awaiting result.
+
+
+## P6-010 — Fix CSS parser error reported by owner — Started — 2026-11-30
+- Owner reports `npm run build` fails parsing `globals.css` at line 2067, column 139 with `Missed semicolon`.
+- Inspect exact source around the reported line, make the smallest syntax-only correction, then run/inspect CI. Do not change visual styling, layout, controls, animations, media, API, or business logic. No PR or merge.
