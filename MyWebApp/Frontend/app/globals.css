@@ -2057,17 +2057,15 @@ body { transition:background-color .25s ease,color .25s ease; }
   pointer-events:none;
   opacity:.42;
   background-image:
-    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--primary) 13%,transparent) 1px,transparent 1.7px),
     repeating-linear-gradient(135deg,transparent 0 46px,color-mix(in srgb,var(--primary) 3.2%,transparent) 46px 47px);
-  background-size:22px 22px,auto;
+  background-size:auto;
   background-position:0 0,center;
 }
 .site .section:nth-of-type(even):not(.hero)::before {
   opacity:.30;
   background-image:
     linear-gradient(45deg,transparent 48.8%,color-mix(in srgb,var(--accent,var(--primary)) 4%,transparent) 49.5% 50.5%,transparent 51.2%),
-    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--primary) 10%,transparent) 1px,transparent 1.7px);
-  background-size:34px 34px,26px 26px;
+  background-size:34px 34px;
 }
 .site .hero-slide::before {
   content:"";
@@ -2077,9 +2075,8 @@ body { transition:background-color .25s ease,color .25s ease; }
   pointer-events:none;
   opacity:.20;
   background-image:
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.30) .8px,transparent 1.5px),
     repeating-linear-gradient(135deg,transparent 0 58px,rgba(255,255,255,.075) 58px 59px);
-  background-size:20px 20px,auto;
+  background-size:auto;
   mix-blend-mode:soft-light;
 }
 @media(prefers-reduced-motion:reduce) {
@@ -2208,9 +2205,8 @@ body { transition:background-color .25s ease,color .25s ease; }
   opacity:0;
   background:
     radial-gradient(ellipse at 45% 48%,color-mix(in srgb,var(--primary) 38%,transparent) 0%,color-mix(in srgb,var(--accent,var(--primary)) 16%,transparent) 43%,transparent 76%),
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.25) .8px,transparent 1.7px),
     repeating-linear-gradient(135deg,transparent 0 30px,color-mix(in srgb,var(--hero-highlight,#fff) 15%,transparent) 30px 32px,transparent 32px 58px);
-  background-size:auto,18px 18px,auto;
+  background-size:auto,auto;
   filter:drop-shadow(0 0 34px color-mix(in srgb,var(--primary) 25%,transparent));
   mask-image:radial-gradient(ellipse at center,#000 0%,rgba(0,0,0,.82) 48%,transparent 100%);
   animation:heroTitleTextureIn 1.15s cubic-bezier(.18,.72,.2,1) both;
@@ -2259,7 +2255,7 @@ body { transition:background-color .25s ease,color .25s ease; }
 }
 .site .cta-band > .container { position:relative; z-index:1; }
 
-/* Remaining sections: restrained white dots and diagonal streaks over the theme background. */
+/* Remaining sections: restrained diagonal planes only. */
 .site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band) {
   position:relative;
   isolation:isolate;
@@ -2272,9 +2268,8 @@ body { transition:background-color .25s ease,color .25s ease; }
   pointer-events:none;
   opacity:.24;
   background-image:
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.72) 1px,transparent 1.8px),
     repeating-linear-gradient(135deg,transparent 0 62px,rgba(255,255,255,.10) 62px 64px,transparent 64px 124px);
-  background-size:20px 20px,auto;
+  background-size:auto;
 }
 .site .home-section-shell > section:nth-of-type(even):not(.hero):not(.parallax-band):not(.cta-band)::before {
   opacity:.18;
@@ -2334,16 +2329,14 @@ body { transition:background-color .25s ease,color .25s ease; }
   inset:-38px -58px;
   background:
     radial-gradient(ellipse at 44% 48%,color-mix(in srgb,var(--primary) 40%,transparent) 0%,color-mix(in srgb,var(--accent,var(--primary)) 20%,transparent) 38%,transparent 76%),
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.28) .8px,transparent 1.8px),
     repeating-linear-gradient(135deg,transparent 0 28px,color-mix(in srgb,var(--hero-highlight,#fff) 18%,transparent) 28px 30px,transparent 30px 56px);
-  background-size:auto,17px 17px,auto;
+  background-size:auto,auto;
 }
 .site .hero-content.texture-variant-1::before {
   background:
     radial-gradient(ellipse at 45% 50%,color-mix(in srgb,var(--accent,var(--primary)) 34%,transparent),transparent 74%),
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.30) .85px,transparent 1.8px),
     repeating-linear-gradient(45deg,transparent 0 38px,color-mix(in srgb,var(--primary) 18%,transparent) 38px 41px,transparent 41px 78px);
-  background-size:auto,19px 19px,auto;
+  background-size:auto,auto;
 }
 .site .hero-content.texture-variant-2::before {
   background:
@@ -2375,7 +2368,7 @@ body { transition:background-color .25s ease,color .25s ease; }
 .site .slide-dots button { flex:0 0 auto; width:8px; height:8px; }
 .site .slide-dots button.selected { width:9px; height:9px; transform:scale(1.16); }
 
-/* Approach / top-left: pale diagonal planes, dotted field, and a visible architectural image. */
+/* Approach / top-left: woven diagonal texture and visible background image. */
 .site .parallax-band {
   min-height:390px;
   color:var(--ink);
@@ -2400,10 +2393,9 @@ body { transition:background-color .25s ease,color .25s ease; }
   opacity:.72;
   mix-blend-mode:normal;
   background:
-    radial-gradient(circle at 1px 1px,rgba(80,100,130,.22) 1px,transparent 1.8px),
     repeating-linear-gradient(135deg,transparent 0 94px,rgba(255,255,255,.70) 94px 97px,transparent 97px 188px),
     linear-gradient(135deg,transparent 0 36%,rgba(255,255,255,.38) 36% 49%,transparent 49% 100%);
-  background-size:17px 17px,auto,auto;
+  background-size:auto,auto;
   mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 54%,transparent 100%);
 }
 [dir="rtl"] .site .parallax-band::before {
@@ -2428,15 +2420,14 @@ body { transition:background-color .25s ease,color .25s ease; }
 .site .cta-inner p { color:rgba(240,244,250,.82); }
 .site .cta-inner .eyebrow { color:color-mix(in srgb,var(--accent,var(--primary)) 75%,#fff); }
 
-/* Other sections / bottom-right: soft gray diagonal planes and fine dot clusters. */
+/* Other sections / bottom-right: soft gray diagonal planes without dots. */
 .site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band)::before {
   z-index:0;
   opacity:.48;
   background-image:
-    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 20%,transparent) 1px,transparent 1.9px),
     repeating-linear-gradient(135deg,transparent 0 76px,rgba(255,255,255,.62) 76px 79px,transparent 79px 152px),
     linear-gradient(135deg,transparent 0 42%,rgba(255,255,255,.20) 42% 55%,transparent 55% 100%);
-  background-size:19px 19px,auto,auto;
+  background-size:auto,auto;
 }
 .site .home-section-shell > section:nth-of-type(even):not(.hero):not(.parallax-band):not(.cta-band)::before {
   opacity:.34;
