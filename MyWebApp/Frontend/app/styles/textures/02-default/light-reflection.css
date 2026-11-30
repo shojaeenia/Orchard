@@ -1,0 +1,1 @@
+html body .site .section:not(.hero)::before{background-blend-mode:normal,screen,normal}
