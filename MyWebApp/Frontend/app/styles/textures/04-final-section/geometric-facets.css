@@ -1,1 +1,1 @@
-html body .site .cta-band::before{background-blend-mode:normal,normal,soft-light}
+html body .site .cta-band::before{background-size:clamp(280px,34vw,520px) 340px,clamp(340px,42vw,620px) 390px,clamp(300px,38vw,560px) 360px}
