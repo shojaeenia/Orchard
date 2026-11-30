@@ -495,3 +495,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit passed: recursive Git tree confirms all five directories and 28 entries (including each index and separate Header/Footer files); `globals.css` imports all five indexes; the new texture modules contain no radial-circle dot pattern or halftone; Hero/Approach/Default/CTA/Header/Footer modules are scoped to decorative background layers; Header/Footer modules only set background-image.
 - Confirmed the new texture modules do not declare typography, sizing, spacing, borders, layout, control, or media rules. Existing unrelated component styles were not edited in this task.
 - CI run `46381194030`: Recipe validation, dependency installation, and TypeScript validation passed; static frontend build was running at checkpoint. Remaining .NET workflow steps pending. Browser visual review not performed.
+
+
+### P6-009 — Legacy dot-layer cleanup — 2026-11-30
+- Removed the superseded radial-circle dot declarations from the legacy texture blocks in `globals.css` (Hero media, Hero title, Approach, and generic sections); preserved the independent functional Hero slide-dot controls.
+- Final CSS source scan: zero `radial-gradient(circle at 1px 1px)` decorative patterns and no halftone/dotted-field declarations remain; CSS brace balance is zero. This cleanup changes background texture declarations only.
+- New CI run triggered by the final cleanup commit; awaiting result.
