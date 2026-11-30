@@ -149,3 +149,14 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 3. Approach: verify the three visual planes in order: selected background image (rear), moving diagonal texture (middle), and readable text (front). Scroll through the section and confirm a restrained depth/parallax effect without obscuring the image or copy. Check reduced-motion behavior.
 4. Default: verify the revised angular glass planes and long diagonal cuts on other sections/pages; ensure low contrast and no dot, halftone, or point motifs.
 5. Confirm all changes remain limited to background/texture layers and the Approach decorative plane; typography, component dimensions, spacing, cards, controls, media selection, and business behavior remain unchanged.
+
+
+## N. Modern monochrome textures and three-speed Approach depth
+
+1. Final CTA: verify the section texture is fully achromatic (graphite, smoke, silver); no blue, teal, or active-theme hue appears in its background or polygon facets. Confirm copy and CTA contrast remain clear across all 12 themes, including dark.
+2. Header: verify the glass-ribbon texture is asymmetrical, concentrated toward one side, and remains visible over the translucent/compact public header surfaces without tiling.
+3. Footer: verify the deeper angular facets are weighted toward the opposite side from the Header; confirm the texture remains visible over the theme footer surface and does not interfere with links or newsletter controls.
+4. Default: scroll across consecutive homepage sections and public pages. The geometric field should feel continuous, with no obvious restart, hard edge, or texture seam at section boundaries. Verify the texture remains subtle behind cards and content.
+5. Approach: while scrolling through the section, compare three planes: the background image drifts very slowly, the middle geometric texture moves at a noticeably faster but still restrained rate, and the foreground text follows normal page scrolling without independent animation. Confirm the text remains the topmost layer.
+6. Repeat at desktop/tablet/mobile widths, fa-IR RTL and en-US LTR, and all themes. Enable reduced motion and confirm both moving planes become static while the text remains readable and in normal flow.
+7. Confirm no decorative dots/halftone are introduced and no content, dimensions, spacing, media selection, controls, or business behavior changes.
