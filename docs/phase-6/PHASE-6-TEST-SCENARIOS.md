@@ -140,3 +140,12 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 6. Confirm Approach uses the supplied woven/checker diagonal reference; Final Section uses irregular polygon facets; Header/Footer use separate restrained diagonal background treatments.
 7. Compare before/after CSS declarations: only background/texture-related properties may change. Typography, dimensions, spacing, borders, component shadows, positioning/layout, controls, animation behavior, and media rendering must remain unchanged.
 8. Verify all 12 themes, fa-IR RTL, en-US LTR, desktop/tablet/mobile, and reduced-motion. Ensure decorative layers remain non-interactive and do not obscure content.
+
+
+## M. Modern depth and directional texture refinement
+
+1. Hero: inspect each slide at desktop and mobile. The theme-colored title texture must feather out on all edges into the selected image/video; no rectangular/rounded panel edge or abrupt contrast boundary. The actual slide media must remain clearly visible beneath and around the copy.
+2. Header/Footer: verify the header sweep is weighted to one side and the footer treatment to the opposite side; patterns must be asymmetrical, non-tiled, and not visibly repeat across wide screens.
+3. Approach: verify the three visual planes in order: selected background image (rear), moving diagonal texture (middle), and readable text (front). Scroll through the section and confirm a restrained depth/parallax effect without obscuring the image or copy. Check reduced-motion behavior.
+4. Default: verify the revised angular glass planes and long diagonal cuts on other sections/pages; ensure low contrast and no dot, halftone, or point motifs.
+5. Confirm all changes remain limited to background/texture layers and the Approach decorative plane; typography, component dimensions, spacing, cards, controls, media selection, and business behavior remain unchanged.
