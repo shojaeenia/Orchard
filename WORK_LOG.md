@@ -457,3 +457,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner reports selected Hero images/videos are not rendering. Investigate media field projection/shape, URL normalization, video rendering, and CSS stacking/overlays before changing presentation.
 - Scope: refine the four texture treatments to match the reference composition, place Hero copy and media/texture layers as shown, preserve existing slide-count and slide-dot controls while aligning them side by side, and fix selected image/video display. Preserve CMS contracts, theme behavior, RTL/LTR, mobile behavior, and reduced-motion.
 - Verify with source inspection, update scenarios/tracker, run CI. No PR or merge.
+
+
+### P6-008 — Implementation and source-audit checkpoint — 2026-11-30
+- Refined the homepage's four zones to match the supplied quadrant reference: Approach now uses a pale diagonal-plane/dot treatment with a directional fade over its background image; Hero uses full-slide media layering and three randomized related title-texture variants; the final CTA uses a dark faceted Polygon field with a restrained warm accent; remaining sections use subtle diagonal planes and dot clusters.
+- Hardened the frontend Orchard media URL resolver to accept MediaField `Paths`, common `path`/`Url` variants, root-relative and absolute URLs, and avoid generating duplicate `/media/media/...` prefixes for already media-rooted paths. Existing API response and OrchardCore content contracts are unchanged.
+- Made Hero image/video stacking explicit: video fills the slide with cover sizing, the overlay remains translucent above media, and copy remains above both. Existing CMS MediaType, poster, animation, and slide content mappings remain intact.
+- Preserved slide-count text and slide-dot controls and behavior; grouped them horizontally as a centered adjacent control set. Randomized one of three related Hero title-texture treatments when the active slide changes.
+- Updated Phase 6 test scenarios and Project Tracker.
+- Source audit passed: media URL normalization, image/video binding, video/overlay/copy stacking, three per-slide texture variants, adjacent slide controls, all four reference-zone treatments, scenario/tracker updates, one P6-008 start record, and balanced CSS braces.
+- P6-007 CI run `46371009753` completed successfully, including Recipe validation, TypeScript, Next.js static build, .NET restore/build/publish, EF migration script generation, and publish-output verification. P6-008 CI for the newest commits is pending.
+- Browser/device and live CMS media-field verification have not been performed; selected media rendering must be confirmed in the running OrchardCore site. No PR or merge was created.
