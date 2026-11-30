@@ -44,17 +44,19 @@
 
 1. Desktop ≥ 1024px: verify the image/video fills the Hero and the text, subtitle, description, and actions sit directly over the media rather than in a separate side panel.
 2. Verify each Hero text/action element independently enters from a randomly selected left or right direction when the active slide changes; ensure the elements do not all share one animation direction.
-3. Verify image and video slides, text contrast, controls, slide transition behavior, and left/right/center CMS text positions.
-4. Test 1440px, 1280px, and 1024px widths; confirm no overlap, clipped text, or horizontal scroll.
-5. Mobile 320px, 375px, and 430px: verify full-bleed media with copy overlaid near the bottom, readable title and CTA, usable slide controls, and no media distortion.
-6. Repeat in fa-IR RTL, en-US LTR, and ar-SA RTL.
+3. Verify image and video slides, text contrast, clearly visible/clickable slide dots, slide transition behavior, and left/right/center CMS text positions.
+4. Confirm each slide's CMS AnimationDuration value controls the media transition duration (including a non-default test value); do not confuse transition duration with the automatic 7-second rotation interval.
+5. Test 1440px, 1280px, and 1024px widths; confirm left/right copy is inset only slightly from the physical screen edge, the dark copy surface is approximately 95% opaque, and there is no overlap, clipping, or horizontal scroll.
+6. Mobile 320px, 375px, and 430px: verify full-bleed media with copy overlaid near the bottom, readable title and CTA, usable slide controls, and no media distortion.
+7. Repeat in fa-IR RTL, en-US LTR, and ar-SA RTL.
 
 ## F. Gallery slideshow
 
 1. Verify the selected/main image is displayed prominently above the thumbnail strip.
 2. Click each thumbnail; confirm the selected image changes and selected-thumbnail state updates.
-3. Confirm thumbnails have a subtle dimensional/perspective treatment, retain visible focus, and lift cleanly on hover/selection without clipping.
-4. Click the main image; verify the lightbox displays the full image uncropped with `object-fit: contain` and centered sizing.
+3. Confirm thumbnails have a restrained dimensional/perspective treatment with only a slight hover/selection lift, retain visible focus, and do not clip.
+4. Verify the main Gallery image and thumbnails use `object-fit: contain` so complete images remain visible without cropping.
+5. Click the main image; verify the lightbox displays the full image uncropped with `object-fit: contain` and centered sizing.
 5. Verify keyboard focus and activation for thumbnails, previous/next navigation, and first/last image behavior.
 6. Test 320px, 375px, 768px, and desktop widths; thumbnails must remain usable without causing page overflow.
 7. Verify image alt text, loading behavior, and graceful behavior when the gallery has one image or no images.
@@ -94,11 +96,12 @@ Record each result as **Pass / Fail / Not Run**. Include:
 Do not mark the phase complete while Recipe import, frontend build/typecheck, .NET build, or critical browser checks remain unverified.
 
 
-## I. Theme palettes and background texture
+## I. Theme palettes and clean backgrounds
 
 1. Confirm the six original color themes remain available with their original identifiers and visual character: teal, blue, orange, red, burgundy, and indigo. The existing dark theme remains available as a separate seventh legacy option.
 2. Confirm five additional industrial palettes are selectable: industrial navy/safety orange, cobalt/industrial yellow, olive/titanium, graphite/matte copper, and mineral blue/sand.
 3. Confirm each new industrial palette uses five coordinated colors and verify the graphite/copper swatches remain exactly `#292c2d`, `#555b5c`, `#a16f51`, `#d1c6b8`, `#f0eee9`.
-4. Switch through all 12 options and verify persistence after refresh, readable contrast, buttons/links/forms/cards/header/footer, Hero overlay/highlight, and product/admin surfaces.
-5. Verify the subtle CSS texture is visible without reducing text contrast or interfering with images, cards, overlays, or section backgrounds.
-6. With reduced motion enabled, confirm Hero entry animation and thumbnail depth transitions are suppressed while all content remains visible.
+4. Switch through all 12 options from the homepage and secondary pages (including News and Products); verify the selected palette applies immediately and remains unchanged after navigating back to the homepage, refreshing, or opening another route.
+5. Verify palette colors apply to buttons/links/forms/cards/header/footer, Hero overlay/highlight, and product/admin surfaces.
+6. Confirm no decorative background texture or pattern remains on the Hero or site sections; retain clean theme surfaces.
+7. With reduced motion enabled, confirm Hero entry animation and thumbnail depth transitions are suppressed while all content remains visible.
