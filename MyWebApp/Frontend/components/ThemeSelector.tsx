@@ -28,7 +28,9 @@ export default function ThemeSelector() {
     } catch {
       // Keep the default palette when browser storage is unavailable.
     }
-    setTheme(themes.some(([key]) => key === current) ? current : "teal");
+    const resolved = themes.some(([key]) => key === current) ? current : "teal";
+    document.documentElement.dataset.theme = resolved;
+    setTheme(resolved);
   }, []);
 
   function changeTheme(next: string) {
