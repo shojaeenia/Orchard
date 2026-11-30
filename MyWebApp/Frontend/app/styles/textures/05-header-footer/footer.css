@@ -1,0 +1,2 @@
+/* Footer background texture only. */
+html body .site .footer{background-image:linear-gradient(135deg,transparent 0 34%,rgba(255,255,255,.045) 34% 49%,transparent 49%),repeating-linear-gradient(135deg,transparent 0 96px,rgba(255,255,255,.035) 96px 99px,transparent 99px 195px)}
