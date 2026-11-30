@@ -358,5 +358,6 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Keep slide-count and slide-dot controls unchanged in content/behavior and align them side by side in one compact bottom control group.
 - [x] Refine final CTA into dark faceted Polygon styling and other sections into low-contrast diagonal/dot texture.
 - [x] Harden media URL normalization for Orchard MediaField paths, absolute URLs, and common path variants.
-- [ ] Source audit and CI verification pending; browser check required to confirm real selected MediaField values load.
+- [x] Source audit passed, including URL normalization, media/video stacking, four-zone textures, adjacent controls, and CSS structure.
+- [ ] Initial CI attempts exposed an escaping typo in the media URL helper; corrected in commit `8887d4ff06bba7fd94ac13fcb3ff4b5b7ad168e5`. Retry CI `46373558487` is queued. Browser check required to confirm real selected MediaField values load.
 - No PR or merge.
