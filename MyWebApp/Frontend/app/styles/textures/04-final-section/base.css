@@ -1,4 +1,4 @@
 /* Achromatic sculpted facets: graphite, smoke and soft silver only. */
-html body .site .cta-band{background:linear-gradient(112deg,#17191b 0%,#25282b 52%,#1c1f22 100%)!important;color:#fff;}
+html body .site .cta-band,:root[data-theme="dark"] html body .site .cta-band{background:linear-gradient(112deg,#17191b 0%,#25282b 52%,#1c1f22 100%)!important;color:#fff;}
 html body .site .cta-band::before{background-image:conic-gradient(from 24deg at 18% 24%,transparent 0 17%,rgba(255,255,255,.11) 17% 31%,transparent 31% 58%,rgba(255,255,255,.055) 58% 72%,transparent 72%),conic-gradient(from 205deg at 76% 64%,transparent 0 16%,rgba(0,0,0,.32) 16% 34%,transparent 34% 60%,rgba(255,255,255,.075) 60% 77%,transparent 77%),conic-gradient(from 315deg at 48% 82%,transparent 0 19%,rgba(255,255,255,.07) 19% 35%,transparent 35% 63%,rgba(0,0,0,.22) 63% 78%,transparent 78%)!important;background-size:340px 300px,420px 350px,380px 320px!important;opacity:.92!important;filter:none!important}
 html body .site .cta-inner .eyebrow{color:rgba(255,255,255,.76)!important}
