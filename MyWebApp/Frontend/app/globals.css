@@ -2310,3 +2310,142 @@ body { transition:background-color .25s ease,color .25s ease; }
   .site .hero-content::before { animation:none!important; opacity:.72; transform:none!important; }
   .site .hero-enter,.site .section-enter { opacity:1!important; animation:none!important; filter:none!important; transform:none!important; }
 }
+
+
+/* P6-008 — align the four visual zones with the approved reference. */
+/* Hero media must occupy the complete slide beneath the copy and decorative layers. */
+.site .hero-slide { z-index:0; overflow:hidden; background-repeat:no-repeat; }
+.site .hero-slide::after { z-index:1; }
+.site .hero-video {
+  z-index:0;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  opacity:1;
+}
+.site .hero-content { z-index:3; }
+.site .hero-orb { z-index:2; }
+.site .hero-content::before {
+  inset:-38px -58px;
+  background:
+    radial-gradient(ellipse at 44% 48%,color-mix(in srgb,var(--primary) 40%,transparent) 0%,color-mix(in srgb,var(--accent,var(--primary)) 20%,transparent) 38%,transparent 76%),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.28) .8px,transparent 1.8px),
+    repeating-linear-gradient(135deg,transparent 0 28px,color-mix(in srgb,var(--hero-highlight,#fff) 18%,transparent) 28px 30px,transparent 30px 56px);
+  background-size:auto,17px 17px,auto;
+}
+.site .hero-content.texture-variant-1::before {
+  background:
+    radial-gradient(ellipse at 45% 50%,color-mix(in srgb,var(--accent,var(--primary)) 34%,transparent),transparent 74%),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.30) .85px,transparent 1.8px),
+    repeating-linear-gradient(45deg,transparent 0 38px,color-mix(in srgb,var(--primary) 18%,transparent) 38px 41px,transparent 41px 78px);
+  background-size:auto,19px 19px,auto;
+}
+.site .hero-content.texture-variant-2::before {
+  background:
+    radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--primary) 38%,transparent),transparent 75%),
+    repeating-linear-gradient(135deg,transparent 0 42px,rgba(255,255,255,.13) 42px 44px,transparent 44px 86px),
+    repeating-linear-gradient(45deg,transparent 0 70px,color-mix(in srgb,var(--accent,var(--primary)) 16%,transparent) 70px 72px,transparent 72px 140px);
+}
+
+/* The reference's bottom controls form one compact centered group; keep both controls intact. */
+.site .hero-bottom {
+  left:50%;
+  right:auto;
+  width:max-content;
+  max-width:calc(100% - 32px);
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  padding:9px 15px;
+  border-radius:999px;
+  background:rgba(8,18,32,.22);
+  backdrop-filter:blur(8px);
+}
+.site .slide-count { flex-direction:row; align-items:center; gap:9px; white-space:nowrap; }
+.site .slide-count span { width:24px; }
+.site .slide-dots { display:flex; flex-direction:row; align-items:center; gap:9px; }
+.site .slide-dots button { flex:0 0 auto; width:8px; height:8px; }
+.site .slide-dots button.selected { width:9px; height:9px; transform:scale(1.16); }
+
+/* Approach / top-left: pale diagonal planes, dotted field, and a visible architectural image. */
+.site .parallax-band {
+  min-height:390px;
+  color:var(--ink);
+  background:var(--surface-alt,#eef1f7);
+}
+.site .parallax-bg {
+  opacity:1;
+  background-position:center right;
+  background-size:cover;
+}
+.site .parallax-shade {
+  background:linear-gradient(105deg,rgba(246,248,252,.97) 0%,rgba(239,242,249,.88) 43%,rgba(231,236,246,.42) 100%);
+}
+[dir="rtl"] .site .parallax-shade {
+  background:linear-gradient(255deg,rgba(246,248,252,.97) 0%,rgba(239,242,249,.88) 43%,rgba(231,236,246,.42) 100%);
+}
+.site .parallax-content { max-width:650px; margin-inline-start:clamp(24px,7vw,110px); }
+.site .parallax-content .eyebrow { color:var(--primary); }
+.site .parallax-content h2 { color:#172638; text-shadow:0 1px 0 rgba(255,255,255,.5); }
+.site .parallax-content p { color:#344357; }
+.site .parallax-band::before {
+  opacity:.72;
+  mix-blend-mode:normal;
+  background:
+    radial-gradient(circle at 1px 1px,rgba(80,100,130,.22) 1px,transparent 1.8px),
+    repeating-linear-gradient(135deg,transparent 0 94px,rgba(255,255,255,.70) 94px 97px,transparent 97px 188px),
+    linear-gradient(135deg,transparent 0 36%,rgba(255,255,255,.38) 36% 49%,transparent 49% 100%);
+  background-size:17px 17px,auto,auto;
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 54%,transparent 100%);
+}
+[dir="rtl"] .site .parallax-band::before {
+  mask-image:linear-gradient(270deg,#000 0%,rgba(0,0,0,.75) 54%,transparent 100%);
+}
+
+/* Final CTA / bottom-left: dark navy faceted polygons with a restrained warm accent. */
+.site .cta-band {
+  background:linear-gradient(115deg,#0d192b 0%,#142238 58%,#263044 100%);
+  color:#fff;
+}
+.site .cta-band::before {
+  opacity:.78;
+  mix-blend-mode:normal;
+  background:
+    conic-gradient(from 24deg at 18% 28%,transparent 0 18%,rgba(83,112,151,.22) 18% 31%,transparent 31% 58%,rgba(255,255,255,.07) 58% 72%,transparent 72%),
+    conic-gradient(from 205deg at 76% 64%,transparent 0 17%,rgba(0,0,0,.28) 17% 34%,transparent 34% 61%,color-mix(in srgb,var(--accent,var(--primary)) 35%,transparent) 61% 76%,transparent 76%),
+    repeating-linear-gradient(135deg,transparent 0 118px,rgba(255,255,255,.08) 118px 120px,transparent 120px 236px);
+  background-size:310px 270px,390px 330px,auto;
+}
+.site .cta-inner h2 { color:#fff; }
+.site .cta-inner p { color:rgba(240,244,250,.82); }
+.site .cta-inner .eyebrow { color:color-mix(in srgb,var(--accent,var(--primary)) 75%,#fff); }
+
+/* Other sections / bottom-right: soft gray diagonal planes and fine dot clusters. */
+.site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band)::before {
+  z-index:0;
+  opacity:.48;
+  background-image:
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 20%,transparent) 1px,transparent 1.9px),
+    repeating-linear-gradient(135deg,transparent 0 76px,rgba(255,255,255,.62) 76px 79px,transparent 79px 152px),
+    linear-gradient(135deg,transparent 0 42%,rgba(255,255,255,.20) 42% 55%,transparent 55% 100%);
+  background-size:19px 19px,auto,auto;
+}
+.site .home-section-shell > section:nth-of-type(even):not(.hero):not(.parallax-band):not(.cta-band)::before {
+  opacity:.34;
+  background-position:9px 6px,36px 0,0 0;
+}
+
+/* Keep the media, texture, copy and controls layered independently on narrow screens. */
+@media(max-width:640px) {
+  .site .hero { min-height:620px; }
+  .site .hero-video { object-position:center; }
+  .site .hero-bottom { bottom:18px; gap:14px; padding:8px 12px; }
+  .site .slide-count { font-size:10px; gap:6px; }
+  .site .slide-count span { width:15px; }
+  .site .slide-dots { gap:7px; }
+  .site .parallax-band { min-height:340px; }
+  .site .parallax-content { margin-inline:24px; }
+}
