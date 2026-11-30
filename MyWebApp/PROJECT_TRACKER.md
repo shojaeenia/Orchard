@@ -324,7 +324,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Move left/right Hero copy closer to the physical screen edges with a small inset and use an approximately 95%-opaque theme-aware copy surface.
 - [x] Reduce Gallery thumbnail tilt/lift and shadow; use `object-fit: contain` for the featured image and thumbnails.
 - [x] Remove the P6-004 decorative Hero/section background texture rules.
-- [ ] Run source audits and inspect the new CI result; browser/device tests remain owner-run.
+- [x] Source audit passed for all 12 theme IDs, cross-route root restoration, CMS animation-duration binding, slide controls, Hero edge positioning/95% surface, Gallery contain sizing/restrained lift, texture removal, and balanced CSS.
+- [x] CI run 46363970362 passed the full workflow on commit 44a14a2b8d793a321bdacf6889281baeefdb7474.
+- [ ] Latest-source CI run 46364238358 passed Recipe validation, npm install, and TypeScript validation; static build was still running at the time of the Work Log checkpoint.
 - [ ] Owner verifies all 12 themes while navigating between homepage, News, Products, and other public routes; verify selected theme survives route changes and refresh.
 - [ ] Owner verifies slide-dot click behavior, CMS AnimationDuration, Hero edge positioning/opacity, Gallery contain sizing, restrained hover lift, and texture removal at desktop/mobile RTL/LTR.
 - No API, server, OrchardCore schema, Recipe, data contract, database, culture-resolution, or business-rule changes. No PR or merge.
