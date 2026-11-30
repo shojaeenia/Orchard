@@ -517,3 +517,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ## P6-011 — Modern depth and directional texture refinement — Started — 2026-11-30
 - Owner requests: (1) Hero title texture must fade seamlessly at all edges into the visible slide media, with no visible panel boundary; (2) Header/Footer textures should be asymmetrical, side-weighted and non-repeating; (3) Approach should have three perceptible parallax planes: background image, middle texture, foreground text; (4) Default texture should be redesigned with a more modern, attractive geometric composition.
 - Preserve no-dot requirement and strict scope: modify only texture/background declarations and the minimum Approach decorative-layer markup/positioning needed for three planes. Do not alter typography, content, component styling, dimensions, spacing, controls, slide behavior, media selection/rendering, or business logic. No PR or merge.
+
+
+### P6-011 — Implementation and source audit — 2026-11-30
+- Refined Hero title texture with a much wider theme-colored feathered mask, edge transparency, and softened shadow; removed any explicit content panel background/border/shadow override from the title surface. The selected slide media remains the underlying visual field.
+- Replaced Header/Footer repeated stripes with asymmetric, non-repeating angular gradients, weighted to opposite sides.
+- Approach now layers image (rear), section pseudo-element texture (middle), and copy (front), with a subtle independent texture-plane motion and reduced-motion fallback; the existing shade remains between image and texture to retain text contrast.
+- Redesigned Default texture as subtle angular glass planes and long diagonal cuts. No dots or halftone introduced.
+- Updated visual test scenarios and Project Tracker. Source audit run on the five changed modules; browser visual check remains pending.
+- CI status pending inspection. No PR or merge.
