@@ -11,8 +11,15 @@ type CmsItem = { id: string; contentType?: string; displayText?: string; title?:
 type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
 const field = (value: any): string => typeof value === "string" ? value : typeof value?.Html === "string" ? value.Html : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
 const media = (value: any): string => {
-  const path = value?.Paths?.[0] || "";
-  return path ? (String(path).startsWith("/") ? String(path) : "/media/" + String(path)) : "";
+  const raw = typeof value === "string"
+    ? value
+    : value?.Paths?.[0] ?? value?.paths?.[0] ?? value?.Url ?? value?.url ?? value?.Path ?? value?.path ?? value?.Value ?? "";
+  if (typeof raw !== "string" || !raw.trim()) return "";
+  const path = raw.trim().replace(/\\\\/g, "/");
+  if (/^(?:https?:)?\\/\\//i.test(path) || path.startsWith("data:")) return path;
+  if (path.startsWith("~/")) return "/" + path.slice(2);
+  if (path.startsWith("/")) return path;
+  return path.startsWith("media/") ? "/" + path : "/media/" + path.replace(/^\\/+/, "");
 };
 const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
@@ -39,9 +46,11 @@ export default function HomePage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
+  const [heroTextureVariant, setHeroTextureVariant] = useState(0);
 
   useEffect(() => {
     setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
+    setHeroTextureVariant(Math.floor(Math.random() * 3));
   }, [activeSlide]);
 
   useEffect(() => {
@@ -272,7 +281,7 @@ export default function HomePage() {
           </div>;
         })}
         <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
-        {slide && <div className={"hero-content pos-" + (field(sf.TextPosition) || "right")} key={slide.id}>
+        {slide && <div className={"hero-content pos-" + (field(sf.TextPosition) || "right") + " texture-variant-" + heroTextureVariant} key={slide.id}>
           <span className={"eyebrow light hero-enter " + heroEntryDirections[0]}>{field(sf.Eyebrow)}</span>
           <h1 className={"hero-enter " + heroEntryDirections[1]}>{field(sf.Title)}<br/><span className={"hero-enter " + heroEntryDirections[2]}>{field(sf.Subtitle)}</span></h1>
           <p className={"hero-enter " + heroEntryDirections[3]}>{field(sf.Description)}</p>
