@@ -2039,7 +2039,47 @@ body { transition:background-color .25s ease,color .25s ease; }
 .gallery-lightbox { padding:4vh 5vw; }
 .gallery-lightbox>img { display:block; width:auto; height:auto; max-width:min(92vw,1600px); max-height:90vh; object-fit:contain; object-position:center; }
 
-/* P6-005: remove decorative background textures; retain clean theme surfaces. */
+/* P6-006 — subtle architectural texture on site surfaces and Hero media. */
+.site .section:not(.hero) {
+  position:relative;
+  isolation:isolate;
+}
+.site .section:not(.hero)::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.42;
+  background-image:
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--primary) 13%,transparent) 1px,transparent 1.7px),
+    repeating-linear-gradient(135deg,transparent 0 46px,color-mix(in srgb,var(--primary) 3.2%,transparent) 46px 47px);
+  background-size:22px 22px,auto;
+  background-position:0 0,center;
+}
+.site .section:nth-of-type(even):not(.hero)::before {
+  opacity:.30;
+  background-image:
+    linear-gradient(45deg,transparent 48.8%,color-mix(in srgb,var(--accent,var(--primary)) 4%,transparent) 49.5% 50.5%,transparent 51.2%),
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--primary) 10%,transparent) 1px,transparent 1.7px);
+  background-size:34px 34px,26px 26px;
+}
+.site .hero-slide::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.20;
+  background-image:
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.30) .8px,transparent 1.5px),
+    repeating-linear-gradient(135deg,transparent 0 58px,rgba(255,255,255,.075) 58px 59px);
+  background-size:20px 20px,auto;
+  mix-blend-mode:soft-light;
+}
+@media(prefers-reduced-motion:reduce) {
+  .site .section:not(.hero)::before,.site .hero-slide::before { animation:none!important; }
+}
 @media(max-width:900px) {
   .site .hero-content { width:78%; padding:clamp(24px,5vw,48px); }
 }
