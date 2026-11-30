@@ -418,3 +418,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - GitHub Actions run `46363970362` passed Recipe validation, npm install, TypeScript validation, Next.js static build, static staging, .NET restore/build, ASP.NET publish, EF CLI installation, migration-script generation, and publish-output verification on commit `44a14a2b8d793a321bdacf6889281baeefdb7474`.
 - A later run on the latest visual-source commit `2a506005a7ca2e53a0dede187fdf32c110b8de0b` (`46364238358`) has passed Recipe validation, npm install, and TypeScript validation; the static build was still running at the time of this log entry. No claim is made that this latest run has completed.
 - No browser/device/visual test, live OrchardCore Recipe import, runtime API test, or database operation was executed. No PR or merge was created.
+
+
+## P6-006 — Restore subtle site background texture — Started — 2026-11-30
+- Owner clarified the previous “texture ندیم” message meant the design did not yet have texture and they want texture added, not removed.
+- Scope: restore a subtle, refined CSS-only texture across site sections and the Hero without changing palette colors, content, layout, or readability. Use low-contrast layered geometric/grain-like detailing, keep text and controls above the decorative layer, and respect reduced-motion (texture itself is static).
+- Review the current global stylesheet and relevant section/Hero pseudo-elements before editing; then update owner test scenarios, Project Tracker, and this Work Log. Run source audit and CI if available. No PR or merge.
