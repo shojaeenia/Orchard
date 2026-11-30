@@ -303,3 +303,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Run frontend typecheck and Next.js production build; inspect CI result.
 - [ ] Owner browser verification for Hero, Gallery, texture, all palettes, persistence, reduced motion, RTL/LTR, and responsive sizes.
 - Source changes are committed; no OrchardCore schemas, Recipes, APIs, database, localization, or business logic were changed. No PR or merge was created.
+
+
+### P6-004 — Source audit and CI checkpoint — 2026-11-30
+- [x] Source audit confirms 12 theme selector options (six original, five new industrial, one existing dark), exact graphite/copper swatches, six independent Hero entry directions, desktop/mobile overlay layouts, reduced-motion fallback, dimensional thumbnails, contain-mode lightbox, and CSS texture.
+- [x] GitHub Actions run 46359933348 passed Recipe validation, frontend dependency installation, TypeScript validation, static Next.js build, and static frontend staging.
+- [ ] .NET restore/build/publish and EF idempotent script generation were still running/pending at this checkpoint; inspect the final workflow result before claiming completion.
+- [ ] Browser visual checks, live OrchardCore Recipe import, and runtime API checks remain owner-run.
