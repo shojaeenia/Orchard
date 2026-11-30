@@ -439,3 +439,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner approved the four-panel visual concept and supplied the reference texture for the Approach section. Additional requirement: Hero title-area texture must be colored, the slide background image must remain clearly visible, and the title shadow must fade outward rather than appear as a hard border.
 - Scope: implement the approved carbon-fiber/diagonal Approach texture; animated colored texture and soft outward-fading shadow behind Hero copy; irregular polygon texture for the final CTA section; low-opacity white dots plus diagonal lines for remaining sections; and randomized entrance directions (top/bottom/left/right) for section titles and Hero copy.
 - Preserve existing OrchardCore content/API contracts, theme palettes, responsive layouts, slide controls, and route/theme behavior. Respect reduced-motion and RTL/LTR. Review current files before editing, update owner scenarios and Project Tracker, run source audits and CI where available. No PR or merge.
+
+
+### P6-007 — Implementation and source-audit checkpoint — 2026-11-30
+- Implemented the approved Approach texture as a diagonal carbon-fiber/checker-inspired CSS layer, matching the supplied reference's angled bands and fine woven grid.
+- Reworked Hero copy styling: removed the hard border and opaque card treatment, added a theme-colored animated dot/diagonal texture with a radial outward fade and soft shadow, and softened the slide overlay so the underlying photo/video remains visible as a primary visual element.
+- Added an irregular faceted Polygon texture to the final CTA section and subtle white-dot/diagonal-line textures to the other homepage sections. Decorative layers are pointer-transparent and use existing theme variables.
+- Expanded randomized entrance directions for each Hero copy element to top, bottom, left, or right. Section eyebrow/title headings independently receive one of the same four directions as their section enters view, with a small stagger.
+- Reduced-motion styles suppress entrance animations while leaving content visible and keeping the static texture treatment.
+- Updated docs/phase-6/PHASE-6-TEST-SCENARIOS.md and MyWebApp/PROJECT_TRACKER.md.
+- Source audit passed: all four requested texture treatments, colored Hero texture/outward fade, no hard Hero border, softened media overlay, four-direction randomization for Hero and section titles, reduced-motion handling, scenario/tracker updates, and balanced CSS braces.
+- TypeScript/build and GitHub Actions verification are pending. No browser visual review, live OrchardCore runtime test, PR, or merge has been performed.
