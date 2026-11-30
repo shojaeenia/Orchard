@@ -2079,6 +2079,7 @@ body { transition:background-color .25s ease,color .25s ease; }
   animation-duration:var(--hero-animation-duration,800ms);
 }
 .site .hero-content {
+  padding:clamp(18px,2.5vw,38px);
   background:color-mix(in srgb,var(--hero-bg,#10213c) 95%,transparent);
   border:1px solid color-mix(in srgb,var(--hero-text,#fff) 12%,transparent);
   border-radius:16px;
