@@ -2054,7 +2054,8 @@ body { transition:background-color .25s ease,color .25s ease; }
     border-radius:0; background:linear-gradient(0deg,rgba(8,17,27,.82),rgba(8,17,27,.08));
     align-items:flex-start; text-align:start; transform:none;
   }
-  .site .hero-content.pos-center { inset-inline:0; transform:none; align-items:center; text-align:center; }
+  .site .hero-content.pos-left,.site .hero-content.pos-right { inset:auto 0 0; }
+  .site .hero-content.pos-center { inset:auto 0 0; transform:none; align-items:center; text-align:center; }
   .site .hero-content h1 { font-size:clamp(27px,8vw,39px); line-height:1.42; margin-bottom:8px; }
   .site .hero-content>p { font-size:12px; line-height:1.85; margin-bottom:15px; }
   .site .hero-content .eyebrow { margin-bottom:8px; }
