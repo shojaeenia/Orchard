@@ -385,3 +385,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Kept six original palette IDs and the dark option; added five five-color industrial palettes. Graphite/copper exact swatches: #292c2d, #555b5c, #a16f51, #d1c6b8, #f0eee9.
 - Updated owner test scenarios and Project Tracker.
 - Source-level verification is pending final audit; no frontend build, browser test, Orchard import, or runtime validation is claimed.
+
+
+### P6-004 — Source audit and CI checkpoint — 2026-11-30
+- Passed source audit against the latest visual implementation: all six original theme IDs plus dark remain; five new theme IDs are present (12 selector options total); the graphite/copper five-color sequence matches the owner's exact hex values; CSS braces are balanced; Hero directions cover all six animated elements; desktop/mobile full-bleed overlays, physical left/right positioning, reduced-motion fallback, 3D thumbnails, contain-mode lightbox, and CSS texture rules are present.
+- GitHub Actions run 46359933348 on commit aea39adc9b0c40d25895c6bbdbbc9c32ebb646ec: Recipe validation, dependency installation, TypeScript validation, static Next.js build, and static frontend staging passed. .NET restore was still in progress at this checkpoint; subsequent .NET build/publish and EF script steps had not yet completed.
+- No live OrchardCore Recipe import, browser/device/visual test, or runtime API test was executed. No PR or merge was created.
