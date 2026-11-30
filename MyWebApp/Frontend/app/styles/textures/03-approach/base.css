@@ -1,2 +1,8 @@
-/* Woven checker texture and wide diagonal bands from the supplied reference. */
-html body .site .parallax-band::before{background-image:repeating-conic-gradient(rgba(255,255,255,.055) 0% 25%,rgba(0,0,0,.10) 0% 50%),repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.12) 3px 4px,transparent 4px 7px),repeating-linear-gradient(135deg,transparent 0 3px,rgba(0,0,0,.14) 3px 4px,transparent 4px 7px),linear-gradient(135deg,transparent 0 30%,rgba(255,255,255,.20) 30% 47%,transparent 47%)!important;background-size:12px 12px,8px 8px,8px 8px,auto!important;mix-blend-mode:overlay}
+/* Approach: dedicated middle texture plane above the image and below copy. */
+html body .site .parallax-band{isolation:isolate;}
+html body .site .parallax-band::before{content:"";position:absolute;z-index:2;inset:-9% -4%;pointer-events:none;opacity:.48;background-image:repeating-linear-gradient(135deg,transparent 0 42px,rgba(255,255,255,.17) 42px 44px,transparent 44px 86px),repeating-linear-gradient(45deg,transparent 0 76px,rgba(0,0,0,.16) 76px 80px,transparent 80px 154px),linear-gradient(125deg,transparent 0 28%,rgba(255,255,255,.14) 28.2% 42%,transparent 42.2% 100%);background-size:auto,auto,auto;background-position:0 0,35px 18px,center;mix-blend-mode:overlay;will-change:transform;animation:approachTextureDepth 12s ease-in-out infinite alternate;}
+html body .site .parallax-band .parallax-bg{z-index:0;background-attachment:fixed;will-change:transform;}
+html body .site .parallax-band .parallax-shade{z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,28,38,.70),rgba(28,54,67,.34) 54%,rgba(18,28,38,.62));}
+html body .site .parallax-band .parallax-content{position:relative;z-index:3;}
+@keyframes approachTextureDepth{from{transform:translate3d(0,-1.2%,0) scale(1.015)}to{transform:translate3d(0,1.2%,0) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){html body .site .parallax-band::before{animation:none;transform:none}}
