@@ -452,3 +452,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Remaining .NET build/publish/migration workflow steps; CI run 46613492139 still in progress.
 - [ ] Owner browser verification across product links, pagination, Jalali date displays, themes, RTL/LTR, and responsive widths.
 - No OrchardCore content/API/data-contract changes. No PR or merge.
+### P6-015 — Implementation checkpoint — 2026-12-01
+- [x] Remove superseded duplicate generic-section, Approach, and CTA background/texture declarations; preserve independent theme surfaces, Hero, and Header treatments.
+- [x] Remove Approach decorative shade/texture effects; retain the CMS-selected photo as the sole background plane.
+- [x] Increase the parallax image multiplier to 0.8; foreground copy remains in normal flow and reduced-motion freezes the image.
+- [x] Set Approach to 100svh/100vh and hide homepage scrollbar chrome without disabling native wheel/touch/keyboard scrolling or existing navigation.
+- [x] Add P6-015 regression scenarios for section order, navigation, responsive, RTL/LTR, and reduced motion.
+- [ ] GitHub Actions frontend/full workflow verification; browser visual verification across viewports and themes remains pending.
+- Source checks passed: requested multiplier and 100svh present, shade markup removed, obsolete texture blocks removed, CSS braces balanced. No local browser/build execution performed.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
