@@ -243,14 +243,14 @@ export default function HomePage() {
     const background = section?.querySelector<HTMLElement>(".parallax-bg");
     if (!section || !background) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
-      background.style.setProperty("--parallax-image-offset", "0px");
-      section.style.setProperty("--parallax-texture-offset", "0px");
-      return;
-    }
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
+      if (reducedMotion.matches) {
+        background.style.setProperty("--parallax-image-offset", "0px");
+        section.style.setProperty("--parallax-texture-offset", "0px");
+        return;
+      }
       frame = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
         const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
@@ -265,12 +265,7 @@ export default function HomePage() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        background.style.setProperty("--parallax-image-offset", "0px");
-        section.style.setProperty("--parallax-texture-offset", "0px");
-      } else update();
-    };
+    const onMotionPreferenceChange = () => update();
     reducedMotion.addEventListener?.("change", onMotionPreferenceChange);
     return () => {
       cancelAnimationFrame(frame);
