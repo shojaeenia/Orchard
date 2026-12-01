@@ -255,8 +255,8 @@ export default function HomePage() {
       frame = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
         const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-        // The image counteracts 12% of natural scroll; the texture
-        // counteracts 42%. The copy remains in normal document flow.
+        // The oversized photographic plane counteracts a small part of scroll
+        // to create a calm depth cue; foreground copy remains in normal flow.
         const imageOffset = -relativeCenter * 0.08;
         background.style.setProperty("--parallax-image-offset", imageOffset.toFixed(1) + "px");
       });
