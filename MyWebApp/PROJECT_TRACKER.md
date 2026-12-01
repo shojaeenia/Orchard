@@ -461,3 +461,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] GitHub Actions frontend/full workflow verification; browser visual verification across viewports and themes remains pending.
 - Source checks passed: requested multiplier and 100svh present, shade markup removed, obsolete texture blocks removed, CSS braces balanced. No local browser/build execution performed.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+## P6-016 — Fixed Approach image and stacked sticky homepage sections — In Progress
+- [ ] Remove Approach parallax listener and transform; keep the image stationary.
+- [ ] Implement viewport-height sticky section layers with later sections covering earlier ones.
+- [ ] Preserve access to long content, keyboard/touch/wheel navigation, anchors, section rail, header, and footer.
+- [ ] Validate mobile and reduced-motion behavior; update regression scenarios and inspect CI.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
