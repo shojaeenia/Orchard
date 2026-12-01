@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import CultureSelector from "./CultureSelector";
 import ThemeSelector from "./ThemeSelector";
 import type { SiteContent } from "../lib/site-content";
@@ -98,6 +98,17 @@ export default function SiteChrome({
   const culturePrefix = pathname.match(/^\/(fa|en|ar)(?=\/|$)/i)?.[0] || "";
   const isHomePath = pathname === "/" || pathname.toLowerCase() === culturePrefix.toLowerCase();
   const resolveNavUrl = (url: string) => url.startsWith("#") && !isHomePath ? culturePrefix + "/" + url : url;
+  const navigateHomeAnchor = (event: MouseEvent<HTMLAnchorElement>, url: string) => {
+    if (!homeOverlay || !url.startsWith("#")) return;
+    const target = document.getElementById(url.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    const section = target.closest<HTMLElement>(".home-section-shell") || target;
+    let top = 0;
+    let node: HTMLElement | null = section;
+    while (node && node !== document.body) { top += node.offsetTop; node = node.offsetParent as HTMLElement | null; }
+    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   const navClass = (url: string) => activeSection && url.startsWith("#") && url.slice(1) === activeSection ? "nav-active" : "";
   const routeLabels: Record<string, string> = {
     about: read("navAbout", "درباره ما"), news: read("navNews", "اخبار"), events: read("navEvents", "رویدادها"),
@@ -134,7 +145,7 @@ export default function SiteChrome({
               <span>{read("BrandName", content?.brandName || "NewCms")}</span>
             </a>
             <nav className={mobileMenu ? "mobile-open" : ""} aria-label={read("MainNavigationLabel", "Main navigation")}>
-              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={resolveNavUrl(item.url)} target={item.target || "_self"} onClick={event => { if (homeOverlay && item.url.startsWith("#")) { const target = document.getElementById(item.url.slice(1)); if (target) { event.preventDefault(); const section = target.closest<HTMLElement>(".home-section-shell") || target; let top = 0; let node: HTMLElement | null = section; while (node && node !== document.body) { top += node.offsetTop; node = node.offsetParent as HTMLElement | null; } window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } } setMobileMenu(false); }}>{item.label}</a>)}
+              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={resolveNavUrl(item.url)} target={item.target || "_self"} onClick={event => { navigateHomeAnchor(event, item.url); setMobileMenu(false); }}>{item.label}</a>)}
             </nav>
             <div className="nav-actions">
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
@@ -167,7 +178,7 @@ export default function SiteChrome({
           </div>
           <div>
             <h4>{read("QuickLinksLabel", "دسترسی سریع")}</h4>
-            {(footerLinks.length ? footerLinks : navigation).map(item => <a key={item.id} href={resolveNavUrl(item.url)}>{item.label}</a>)}
+            {(footerLinks.length ? footerLinks : navigation).map(item => <a key={item.id} href={resolveNavUrl(item.url)} onClick={event => navigateHomeAnchor(event, item.url)}>{item.label}</a>)}
           </div>
           <div>
             <h4>{read("Contact", "ارتباط با ما")}</h4>
