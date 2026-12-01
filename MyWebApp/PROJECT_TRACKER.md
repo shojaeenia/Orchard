@@ -408,3 +408,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Keep both moving layers static under prefers-reduced-motion and avoid layout shifts or horizontal overflow.
 - [ ] Update test scenarios and perform source audit; inspect CI status. Browser verification remains pending unless performed with evidence.
 - Scope is frontend presentation only; no API, OrchardCore, CMS content, localization, or business logic changes. No PR or merge.
+
+
+### P6-013 — Implementation checkpoint — 2026-12-01
+- [x] Remove Default decorative texture imports and disable remaining legacy generic-section pseudo-textures; preserve section surface colors and layout.
+- [x] Remove Footer texture rules/import while preserving the independent Header texture and existing Footer theme surface.
+- [x] Replace Final CTA color accents with a blended graphite/smoke gradient and achromatic grayscale geometric planes; retain readable CTA content.
+- [x] Implement true scroll-linked Approach parallax: rear image at 12%, middle texture at 42%, foreground copy in natural flow; clamp offsets and honor reduced-motion, including live preference changes.
+- [x] Add P6-013 regression scenarios for texture removal, neutral CTA, scroll direction/rates, stationary-page behavior, and reduced motion.
+- [ ] Frontend typecheck/build and GitHub Actions verification.
+- [ ] Owner browser verification across themes, RTL/LTR, and responsive widths; source review only so far.
+- No API, OrchardCore, CMS content, localization, or business logic changes. No PR or merge.
