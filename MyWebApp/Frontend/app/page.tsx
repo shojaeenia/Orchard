@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useEffect, useState, type CSSProperties } from "react";
+import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -43,6 +43,11 @@ export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
+  const activeSlideRef = useRef(0);
+  const heroWheelLockRef = useRef(false);
+  const heroWheelAccumulatorRef = useRef(0);
+  const heroExitStepsRef = useRef(0);
+  const heroGateReleasedRef = useRef(false);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
@@ -124,8 +129,11 @@ export default function HomePage() {
   const rtl = direction === "rtl";
   const slides = payload?.sections.find(x => x.contentType === "HeroSection")?.items || [];
   const go = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
     setActiveSection(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top);
+    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   useEffect(() => {
@@ -192,9 +200,71 @@ export default function HomePage() {
   }, [payload]);
 
   useEffect(() => {
+    activeSlideRef.current = activeSlide;
+    heroExitStepsRef.current = 0;
+    heroWheelAccumulatorRef.current = 0;
+  }, [activeSlide]);
+
+  useEffect(() => {
     if (slides.length < 2) return;
-    const timer = window.setInterval(() => setActiveSlide(value => (value + 1) % slides.length), 7000);
-    return () => window.clearInterval(timer);
+    const onWheel = (event: WheelEvent) => {
+      const hero = document.getElementById("home");
+      if (!hero) return;
+      const rect = hero.getBoundingClientRect();
+      if (rect.top > 2 || rect.bottom < window.innerHeight * 0.7) return;
+      if (event.deltaY === 0) return;
+      const direction = Math.sign(event.deltaY);
+      if (heroWheelLockRef.current) {
+        event.preventDefault();
+        return;
+      }
+      const current = activeSlideRef.current;
+      if (direction < 0 && current === 0) {
+        if (window.scrollY <= hero.offsetTop + 2) heroGateReleasedRef.current = false;
+        return;
+      }
+      if (direction > 0 && current === slides.length - 1 && heroGateReleasedRef.current) return;
+
+      heroWheelAccumulatorRef.current += event.deltaY;
+      if (Math.abs(heroWheelAccumulatorRef.current) < 82) {
+        if (direction > 0 || current > 0) event.preventDefault();
+        return;
+      }
+
+      if (direction > 0 && current < slides.length - 1) {
+        event.preventDefault();
+        activeSlideRef.current = current + 1;
+        setActiveSlide(current + 1);
+        heroExitStepsRef.current = 0;
+        heroWheelAccumulatorRef.current = 0;
+        heroWheelLockRef.current = true;
+        window.setTimeout(() => { heroWheelLockRef.current = false; }, 620);
+        return;
+      }
+
+      if (direction < 0 && current > 0) {
+        event.preventDefault();
+        activeSlideRef.current = current - 1;
+        setActiveSlide(current - 1);
+        heroExitStepsRef.current = 0;
+        heroWheelAccumulatorRef.current = 0;
+        heroWheelLockRef.current = true;
+        window.setTimeout(() => { heroWheelLockRef.current = false; }, 620);
+        return;
+      }
+
+      if (direction > 0 && current === slides.length - 1) {
+        heroExitStepsRef.current += 1;
+        heroWheelAccumulatorRef.current = 0;
+        if (heroExitStepsRef.current < 3) {
+          event.preventDefault();
+          return;
+        }
+        heroGateReleasedRef.current = true;
+      }
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
   }, [slides.length]);
 
   async function refreshContactCaptcha() {
