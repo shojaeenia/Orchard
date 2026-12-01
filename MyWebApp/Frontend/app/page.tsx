@@ -249,17 +249,15 @@ export default function HomePage() {
       return;
     }
     let frame = 0;
-    const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
         const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-        // The image counteracts only 12% of the section's natural scroll;
-        // the texture counteracts 42%, so it moves faster than the image
-        // while the foreground copy remains in normal document flow.
-        const imageOffset = clamp(-relativeCenter * 0.12, 110);
-        const textureOffset = clamp(-relativeCenter * 0.42, 220);
+        // The image counteracts 12% of natural scroll; the texture
+        // counteracts 42%. The copy remains in normal document flow.
+        const imageOffset = -relativeCenter * 0.12;
+        const textureOffset = -relativeCenter * 0.42;
         background.style.setProperty("--parallax-image-offset", imageOffset.toFixed(1) + "px");
         section.style.setProperty("--parallax-texture-offset", textureOffset.toFixed(1) + "px");
       });
