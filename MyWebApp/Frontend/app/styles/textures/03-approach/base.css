@@ -6,7 +6,7 @@ html body .site .parallax-band .parallax-bg {
   inset:-22% 0;
   background-attachment:scroll;
   background-size:cover;
-  transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.28);
+  transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.32);
   transform-origin:50% 50%;
   will-change:transform;
   animation:none !important;
@@ -17,5 +17,5 @@ html body .site .parallax-band .parallax-shade {
 }
 html body .site .parallax-band .parallax-content { position:relative; z-index:2; transform:none; }
 @media(prefers-reduced-motion:reduce) {
-  html body .site .parallax-band .parallax-bg { transform:scale(1.12) !important; will-change:auto; animation:none !important; }
+  html body .site .parallax-band .parallax-bg { transform:scale(1.18) !important; will-change:auto; animation:none !important; }
 }
