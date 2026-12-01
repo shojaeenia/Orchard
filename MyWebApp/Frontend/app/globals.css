@@ -2658,6 +2658,12 @@ html body .site.home-site .home-section-shell > section.parallax-band .parallax-
   opacity:1;
   transform:none;
 }
+html body .site.home-site .home-section-shell > section.parallax-band .parallax-content,
+html body .site.home-site .home-section-shell > section.parallax-band .parallax-content * {
+  opacity:1 !important;
+  transform:none !important;
+  transition:none !important;
+}
 html body .site.home-site .section-rail,
 html body .site.home-site .back-top {
   position:fixed;
