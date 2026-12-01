@@ -639,3 +639,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - For other sections, randomly select among multiple entrance animation models for content cards, media, feature blocks, and headings when their section enters view. Respect reduced motion and do not animate Hero/Approach as generic sections.
 - Convert StatisticsSection values to animated numeric counters while preserving units; retain the About experience-years counter and make number formatting culture-aware.
 - Update regression scenarios, work log, and tracker; run CI and source audits. Browser interaction/visual verification remains pending unless performed with evidence. No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+### P6-018 — Implementation checkpoint — 2026-12-01
+- Moved the section rail and Back to Top button out of the main section stack, so their fixed hit targets are no longer nested under the content/section stacking context. Raised them above the homepage layers. Back to Top now calls document-level scrollTo(0); section navigation calculates the target from the cumulative layout heights of preceding section shells.
+- Applied the same cumulative layout navigation to header and footer anchors.
+- Removed sticky stacking from every homepage shell except the first Hero shell. All other CMS sections now follow normal document flow; they no longer pin or slide over one another. The first Hero retains its scroll-driven slide stage and subsequent content can cover it.
+- Approach is normal-flow content with its CMS background plane using fixed background attachment. Its foreground remains visible in normal flow and is excluded from generic randomized entrance transforms.
+- Added five randomized entrance models (rise, left, right, scale, blur) for non-Hero/non-Approach content cards, media, feature blocks, and section content. Motion is staggered, assigned once on first intersection, and disabled for reduced-motion.
+- StatisticsSection numeric values now render as culture-aware animated counters, preserving numeric suffixes and units. Existing About experience-years counter uses the same culture-aware formatter.
+- Added P6-018 regression scenarios. Source audit confirms controls are outside main, back-to-top targets scrollY=0, navigation uses cumulative layout positions, only the first shell is sticky in the final CSS cascade, other sections are normal flow, Approach fixed background is retained, randomized reveal models and statistics counters are present, and CSS braces are balanced.
+- GitHub Actions run 46629537586: TypeScript validation passed; static frontend build was in progress at checkpoint. Browser visual verification remains pending; no browser/device test is claimed.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
