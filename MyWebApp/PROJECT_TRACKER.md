@@ -481,12 +481,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 
 ## P6-017 — Scroll navigation, scroll-driven Hero slides, section handoff, and Footer layer — In Progress
-- [ ] Fix section-rail and anchor navigation for both earlier and later sections; use document-level scrolling, not nested section scrollers.
-- [ ] Correct sticky stacking by removing the homepage wrapper's overflow-hidden containment while preserving horizontal clipping.
-- [ ] Replace Hero autoplay with wheel/trackpad-controlled animated slides and a deliberate final-slide exit threshold; add a subtle next-layer shadow.
-- [ ] Add a short, consistent handoff interval after each section while preserving natural document scrolling for long content.
-- [ ] Keep the Approach image stationary behind its moving/stacked section content.
-- [ ] Make Footer a full-viewport sticky layer after the final CMS section, including long-content access and layered shadow.
-- [ ] Preserve responsive RTL/LTR, reduced-motion, header/menu, section rail, back-to-top, and all existing CMS content and routes.
-- [ ] Update regression scenarios; inspect frontend/full CI. Browser visual verification remains pending until actually performed.
+- [x] Fix section-rail and anchor navigation for both earlier and later sections; use natural document positions, not nested section scrollers.
+- [x] Preserve safe root clipping (overflow:clip) and remove nested section overflow containers that hijacked navigation.
+- [x] Replace Hero autoplay with wheel/trackpad-controlled animated slides and a two-step final-slide exit threshold; add a subtle incoming-layer shadow.
+- [x] Add an 8svh section handoff interval while preserving natural document scrolling for long content.
+- [x] Keep the Approach image stationary behind its pinned section layer and foreground content.
+- [x] Make Footer a full-viewport sticky layer after the final CMS section, with a top shadow and natural scrolling for long content.
+- [x] Preserve responsive RTL/LTR, reduced-motion, header/menu, section rail, back-to-top, and existing CMS content/routes in source.
+- [x] Repair the Markdown regression-scenarios file and add P6-017 navigation, Hero, Approach, Footer, responsive, and accessibility checks.
+- [x] Source audit and TypeScript validation passed (GitHub Actions run 46625911710).
+- [ ] Static frontend build and remaining .NET CI steps; browser visual verification remains pending.
+- Source review only for visual/interaction behavior; no browser/device test is claimed.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
