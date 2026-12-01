@@ -490,6 +490,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Preserve responsive RTL/LTR, reduced-motion, header/menu, section rail, back-to-top, and existing CMS content/routes in source.
 - [x] Repair the Markdown regression-scenarios file and add P6-017 navigation, Hero, Approach, Footer, responsive, and accessibility checks.
 - [x] Source audit and TypeScript validation passed (GitHub Actions run 46625911710).
-- [ ] Static frontend build and remaining .NET CI steps; browser visual verification remains pending.
+- [x] Static frontend build and full .NET CI workflow passed (run 46625911710).
+- [ ] Browser visual verification remains pending.
 - Source review only for visual/interaction behavior; no browser/device test is claimed.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
