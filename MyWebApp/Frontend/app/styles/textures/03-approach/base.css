@@ -20,7 +20,7 @@ html body .site .parallax-band::before {
   content:"";
   position:absolute;
   z-index:2;
-  inset:-14% -5%;
+  inset:-65% -5%;
   pointer-events:none;
   opacity:.48;
   background-image:
