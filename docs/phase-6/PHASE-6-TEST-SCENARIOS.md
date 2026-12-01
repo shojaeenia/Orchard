@@ -173,3 +173,14 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 7. Enable prefers-reduced-motion. Confirm the image and texture offsets become zero/static and copy remains in normal flow. Toggle the preference while the page is open if supported.
 8. Repeat at desktop/tablet/mobile widths and fa-IR RTL/en-US LTR. Confirm the image remains visible, texture remains behind text, and text remains the topmost readable layer.
 9. Run frontend `npm run typecheck` and `npm run build`; record CI separately. Browser visual checks must be marked pending unless actually performed.
+
+## P. P6-014 — Persian dates, editorial sequence/pagination, storefront, and texture cleanup
+
+1. Across News, Events, their detail pages, homepage editorial cards, profile order/history/feedback, and Management customer/order/feedback/message views, verify every visible date uses the Persian (Jalali) calendar. Check date-only values do not shift by one day in different time zones; check date-time values retain the correct local time.
+2. On News and Events pages, verify the editorial hero is substantially shorter and does not dominate the first viewport on desktop/mobile.
+3. Return 1–6, 7–12, and 13+ records from the existing endpoint. Verify the list preserves the exact server array order and visible ordinals are 01…N based on array position, not a JSON field, ID, or sort. Verify no pagination for six or fewer items and pagination appears at seven or more; previous/next and direct page buttons work, ordinals continue across pages, and navigation resets to page one after a fresh load.
+4. Verify the homepage Product Showcase cards and /products/ catalog cards share the same modern responsive visual language, show image/category/title/summary/features clearly, and navigate to /products/{id} without a modal.
+5. Open product details from both homepage and catalog. Verify the dedicated detail page resolves the correct API product by ID or Orchard content item ID and displays image, category, code, summary/description, technical specifications, FAQ, and order action. Verify add/decrease/increase quantity persists in the existing order cart and /orders/ continues correctly.
+6. Verify Approach has no decorative texture pseudo-element or texture imports. Scroll up/down: only the enlarged background image moves subtly relative to the section; foreground text remains in natural page flow. Confirm no visible image edges or blank gaps at all viewport sizes and under reduced motion.
+7. Verify Final CTA has no pseudo-element texture, polygons, or repeating geometry. Only a smooth grayscale blended gradient remains, with no theme hue tint in light/dark themes.
+8. Check desktop/tablet/mobile, RTL/LTR, keyboard focus, and reduced motion. Run frontend TypeScript validation and static build; record full CI result separately. Browser visual verification must remain pending unless actually performed.
