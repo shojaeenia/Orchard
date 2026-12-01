@@ -1,21 +1,30 @@
-/* P6-014 — Approach keeps only the photographic depth plane; no decorative texture. */
+/* P6-015 — clean photographic Approach plane; no texture, tint, or overlay. */
 html body .site .parallax-band { position:relative; isolation:isolate; overflow:hidden; }
-html body .site .parallax-band::before { content:none !important; display:none !important; background:none !important; }
+html body .site .parallax-band::before,
+html body .site .parallax-band::after,
+html body .site .parallax-band .parallax-shade {
+  content:none !important;
+  display:none !important;
+  background:none !important;
+}
 html body .site .parallax-band .parallax-bg {
+  position:absolute;
   z-index:0;
   inset:-22% 0;
   background-attachment:scroll;
+  background-position:center;
   background-size:cover;
+  background-repeat:no-repeat;
   transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.32);
-  transform-origin:50% 50%;
+  transform-origin:center;
   will-change:transform;
-  animation:none !important;
+  pointer-events:none;
 }
-html body .site .parallax-band .parallax-shade {
-  position:absolute; z-index:1; inset:0; pointer-events:none;
-  background:linear-gradient(90deg,rgba(14,22,29,.72),rgba(22,39,48,.38) 52%,rgba(14,22,29,.68));
+html body .site .parallax-band .parallax-content {
+  position:relative;
+  z-index:1;
+  transform:none;
 }
-html body .site .parallax-band .parallax-content { position:relative; z-index:2; transform:none; }
 @media(prefers-reduced-motion:reduce) {
-  html body .site .parallax-band .parallax-bg { transform:scale(1.18) !important; will-change:auto; animation:none !important; }
+  html body .site .parallax-band .parallax-bg { transform:scale(1.18) !important; will-change:auto; }
 }
