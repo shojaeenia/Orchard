@@ -419,3 +419,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Frontend typecheck/build and GitHub Actions verification.
 - [ ] Owner browser verification across themes, RTL/LTR, and responsive widths; source review only so far.
 - No API, OrchardCore, CMS content, localization, or business logic changes. No PR or merge.
+
+
+## P6-014 — Persian dates, editorial pagination, storefront redesign, and texture cleanup — In Progress
+- [ ] Add shared Jalali date formatting and apply it to every visible frontend date (editorial lists/details, homepage news/events, profile order/history/feedback timestamps).
+- [ ] Reduce News/Events editorial hero height substantially.
+- [ ] Preserve News/Events API order; show sequential record numbers derived from array position; paginate at six items per page with working previous/next/page controls.
+- [ ] Modernize product cards consistently on homepage and catalog, with responsive imagery, clearer hierarchy, and accessible navigation.
+- [ ] Replace product details modal with a dedicated product detail route in an ecommerce-style layout (gallery/image, specifications, FAQ, and order action), reusing current API and cart.
+- [ ] Remove all decorative texture layers from Approach and Final CTA; retain only a restrained scroll-linked background-image depth effect that does not move the copy.
+- [ ] Update regression scenarios; source audit, TypeScript/build CI, and browser visual verification.
+- No OrchardCore content/API/data-contract changes. No PR or merge.
