@@ -610,10 +610,23 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 ## P6-017 — Scroll navigation, scroll-driven Hero slides, section handoff, and Footer layer — Started — 2026-12-01
 - Correct the section-rail/header anchor navigation by removing nested per-section scroll containers and targeting the document scroll position explicitly.
-- Fix sticky stacking at its root: the homepage site wrapper must not establish an overflow-hidden scroll container; retain horizontal clipping without suppressing vertical sticky behavior.
+- Audit the final CSS cascade for sticky containment. The public homepage resolves to overflow:clip (not a scroll container); retain that safe clipping and remove nested overflow-y:auto section scrollers that hijack anchor navigation.
 - Replace Hero's time-based seven-second slide rotation with deliberate wheel/trackpad-driven slide transitions. Keep the final slide in place for a small number of additional scroll steps before releasing page progression; preserve manual slide-dot selection and add a subtle handoff shadow.
 - Give each section a short, consistent scroll handoff interval while keeping content taller than the viewport naturally scrollable in the document.
 - Keep the Approach CMS image stationary as a loaded background plane while its section layer is pinned and covered; the foreground remains above it.
 - Promote the Footer into a full-viewport sticky layer after the final CMS section, with a top shadow and natural scrolling for tall footer content.
 - Preserve CMS section order, IDs, OrchardCore content, existing routes/API/culture behavior, header/menu, section rail, back-to-top, keyboard and touch accessibility. Update regression scenarios and inspect CI.
 - Source-level verification only unless a browser runtime is actually available; do not claim visual/browser testing without evidence. No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+### P6-017 — Implementation checkpoint — 2026-12-01
+- Replaced nested section scroll surfaces with natural document scrolling. Each CMS section remains a sticky layer, has a short 8svh handoff allowance, and grows naturally when its content exceeds the viewport.
+- Fixed section-rail, Hero next-section, back-to-top, header anchors, and footer anchors to navigate to each sticky section's natural layout position rather than its currently pinned viewport rectangle. This fixes clicks on sections above the current layer.
+- Removed the Hero's seven-second autoplay. Wheel/trackpad input now advances and reverses slides with a transition lock; after the final slide, two further deliberate scroll steps are absorbed and the third releases page progression. Manual slide dots remain available, and returning to slide one resets the exit gate.
+- Added a subtle upper shadow to incoming section layers. The Approach CMS image is loaded in the existing background plane and uses fixed background attachment while its sticky section is visible; foreground copy remains above it. Reduced-motion returns the background to scroll attachment and disables nonessential motion.
+- Wrapped the Footer in a viewport-height sticky layer after the CMS sections. It has a top shadow, remains above the preceding section, and retains natural page scrolling if its content exceeds the viewport.
+- Corrected the Phase 6 test-scenarios document: removed an accidentally pasted CSS block from the Markdown document, restored a Markdown test structure, and added P6-017 regression cases.
+- Cascade audit correction: the final .public-site rule already overrides the generic .site overflow:hidden with overflow:clip; clip does not create a scroll container. The verified anchor-navigation defect was caused by the per-section overflow-y:auto surfaces. The final implementation retains safe clipping and removes those nested scrollers.
+- Source audit passed: no Hero interval autoplay; wheel handler is non-passive; natural sticky positions are used for navigation; no nested section overflow-y:auto; 8svh handoff exists; Approach fixed background rule exists; Footer sticky wrapper is present; CSS braces are balanced.
+- GitHub Actions run 46625911710: TypeScript validation passed; static frontend build was in progress at checkpoint. Full .NET build/publish/migration steps were pending. No local browser session was available; visual interaction testing remains pending and is not claimed.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
