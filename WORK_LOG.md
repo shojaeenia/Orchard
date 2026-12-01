@@ -561,6 +561,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No frontend build or browser session was run in this GitHub source-edit environment. CI and browser visual verification remain pending. No API, OrchardCore, CMS content, localization, or business logic changes. No PR or merge.
 
 
+## P6-015 — CSS background consolidation and full-viewport Approach navigation — Started — 2026-12-01
+- Audit accumulated global background/gradient rules and remove superseded duplicate declarations rather than layering more overrides; preserve intentional theme surfaces and component states.
+- Remove all decorative/background effects from Approach, retain only the photographic parallax plane, and increase its scroll-response multiplier from 0.08 to 0.8.
+- Set Approach to a viewport-height composition and hide the visible scrollbar while preserving wheel, touch, keyboard, section-rail, and header navigation; evaluate scroll-snap behavior against the Snapa reference without trapping users or hiding other CMS-driven sections.
+- Preserve Orchard section order, menu/header/footer, routes, content, and all non-visual behavior. Update responsive/reduced-motion tests and inspect CI; browser verification remains pending unless performed with evidence.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
 ## P6-014 — Persian dates, editorial listing UX, product commerce experience, and texture cleanup — Started — 2026-12-01
 - Owner requests: render all displayed dates using the Persian (Jalali) calendar across the frontend; reduce the oversized News/Events editorial page hero; preserve API array order and show one-based record sequence numbers in News/Events lists; paginate those lists at six records per page; redesign product cards on homepage and catalog; replace the product modal with a dedicated ecommerce-style product detail page; remove decorative textures from Approach and Final CTA while improving only the image's scroll-depth behavior.
 - Read current Work Log, Phase 6 tracker, EditorialListing/Detail, News/Events routes, product catalog, homepage section rendering, profile date displays, and global stylesheet. News/Events API arrays are rendered in received order; product catalog currently re-sorts by displayOrder and opens a modal; homepage cards link to a catalog fragment.
