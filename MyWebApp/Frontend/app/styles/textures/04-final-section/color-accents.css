@@ -1,2 +1,1 @@
-/* Intentionally achromatic: no palette hue is mixed into the final-section texture. */
-html body .site .cta-band::before{filter:none}
+/* P6-013: No palette accent or chromatic color is permitted in the Final CTA. */
