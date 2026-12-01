@@ -598,3 +598,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Keep long section content reachable using an inner section scroll surface; ensure wheel/touch/keyboard behavior can leave a section and advance the stack without mandatory scroll-snap traps. Check mobile/reduced-motion behavior.
 - Update regression scenarios, work log, and tracker; run source checks and inspect CI. Browser visual verification remains pending unless performed with evidence.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+### P6-016 — Implementation checkpoint — 2026-12-01
+- Removed the Approach scroll/resize/requestAnimationFrame listener and all scroll-derived image offset calculations. The Approach image now uses `inset:0` and `transform:none`; it remains stationary inside its section layer.
+- Wrapped each server-ordered CMS section in a viewport-height sticky shell with an ascending z-index. Later sections therefore enter above and cover earlier sections while the header/menu remain above the stack.
+- Each section is a viewport-height scroll surface with hidden scrollbar chrome and native scroll chaining, so long content can be read before the page advances to the next layer. No mandatory scroll-snap or body scroll lock was added.
+- Preserved the CMS section array order, IDs, section rail, header anchors, Hero next-section button, back-to-top, and footer placement. Added responsive and reduced-motion rules plus P6-016 regression scenarios.
+- Source audit confirms no Approach parallax listener/formula remains, inline z-index follows CMS index, and the Approach image transform is explicitly disabled. GitHub Actions runs 46621752203/46621745645/46621735832 were in progress at checkpoint. No local browser/build execution performed; visual verification remains pending.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
