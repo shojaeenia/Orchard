@@ -2473,3 +2473,73 @@ html body .site .parallax-band .parallax-content p { color:inherit; }
     will-change:auto;
   }
 }
+
+
+/* P6-016 — stacked sticky viewport sections; later CMS sections cover earlier layers. */
+html body .site .home-content {
+  position:relative;
+  overflow:visible;
+  isolation:isolate;
+}
+html body .site .home-section-shell {
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  min-height:100vh;
+  min-height:100svh;
+  width:100%;
+  isolation:isolate;
+  background:var(--surface, #fff);
+}
+html body .site .home-section-shell > section {
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-height:100%;
+  max-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  touch-action:pan-y;
+}
+html body .site .home-section-shell > section::-webkit-scrollbar {
+  display:none;
+  width:0;
+  height:0;
+}
+html body .site .home-section-shell > .home-next-section {
+  position:absolute;
+  z-index:12;
+}
+/* The Approach photograph is stationary inside its sticky viewport layer. */
+html body .site .parallax-band .parallax-bg {
+  inset:0;
+  transform:none !important;
+  transition:none !important;
+  animation:none !important;
+  will-change:auto;
+  background-attachment:scroll;
+}
+@media(max-width:700px) {
+  html body .site .home-section-shell,
+  html body .site .home-section-shell > section {
+    height:100svh;
+    min-height:100svh;
+    max-height:100svh;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body .site .home-section-shell,
+  html body .site .home-section-shell > section {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+  html body .site .parallax-band .parallax-bg {
+    transform:none !important;
+    will-change:auto;
+  }
+}
