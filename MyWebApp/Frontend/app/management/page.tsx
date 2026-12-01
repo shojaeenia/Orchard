@@ -16,7 +16,7 @@ const sectionDefinitions:{id:Section;resource:keyof SiteContent;fallback:string;
 ];
 const statuses=["Submitted","UnderReview","Approved","Preparing","Shipped","Delivered","Rejected","Cancelled"];
 const statusResources:Record<string,keyof SiteContent>={Submitted:"statusSubmitted",UnderReview:"statusUnderReview",Approved:"statusApproved",Preparing:"statusPreparing",Shipped:"statusShipped",Delivered:"statusDelivered",Rejected:"statusRejected",Cancelled:"statusCancelled"};
-const dateFa=(value:string,culture?:string)=>value&&culture?new Intl.DateTimeFormat(culture,{dateStyle:"medium",timeStyle:"short"}).format(new Date(value)):"";
+const dateFa=(value:string,culture?:string)=>value?formatPersianDate(value,true):"";
 
 export default function AdminPage(){
  const [ui,setUi]=useState<SiteContent|null>(null);
