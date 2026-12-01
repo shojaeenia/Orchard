@@ -134,7 +134,7 @@ export default function SiteChrome({
               <span>{read("BrandName", content?.brandName || "NewCms")}</span>
             </a>
             <nav className={mobileMenu ? "mobile-open" : ""} aria-label={read("MainNavigationLabel", "Main navigation")}>
-              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={resolveNavUrl(item.url)} target={item.target || "_self"} onClick={() => setMobileMenu(false)}>{item.label}</a>)}
+              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={resolveNavUrl(item.url)} target={item.target || "_self"} onClick={event => { if (homeOverlay && item.url.startsWith("#")) { const target = document.getElementById(item.url.slice(1)); if (target) { event.preventDefault(); const section = target.closest<HTMLElement>(".home-section-shell") || target; let top = 0; let node: HTMLElement | null = section; while (node && node !== document.body) { top += node.offsetTop; node = node.offsetParent as HTMLElement | null; } window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } } setMobileMenu(false); }}>{item.label}</a>)}
             </nav>
             <div className="nav-actions">
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
