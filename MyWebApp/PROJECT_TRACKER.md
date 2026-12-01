@@ -430,3 +430,16 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Remove all decorative texture layers from Approach and Final CTA; retain only a restrained scroll-linked background-image depth effect that does not move the copy.
 - [ ] Update regression scenarios; source audit, TypeScript/build CI, and browser visual verification.
 - No OrchardCore content/API/data-contract changes. No PR or merge.
+
+### P6-014 — Implementation checkpoint — 2026-12-01
+- [x] Add shared Jalali date formatting and apply it to homepage/editorial/profile/management date displays.
+- [x] Reduce News/Events editorial hero height.
+- [x] Preserve News/Events API order; show sequential record numbers derived from array position; paginate at six items per page.
+- [x] Modernize product cards consistently on homepage and catalog, with responsive imagery, clearer hierarchy, and accessible navigation.
+- [x] Replace product details modal with a dedicated ecommerce-style static detail route at /products/detail/?id=..., using the existing product API and cart.
+- [x] Remove decorative texture layers from Approach and Final CTA; retain only a restrained scroll-linked background-image depth effect with copy in natural flow.
+- [x] Update regression scenarios and source-audit key implementation conditions.
+- [x] TypeScript validation passed on CI run 46613492139.
+- [ ] Static frontend build and remaining .NET workflow steps; CI run 46613492139 still in progress at checkpoint.
+- [ ] Owner browser verification across product links, pagination, Jalali date displays, themes, RTL/LTR, and responsive widths.
+- No OrchardCore content/API/data-contract changes. No PR or merge.
