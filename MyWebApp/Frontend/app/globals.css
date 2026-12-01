@@ -2551,3 +2551,6 @@ html body .site .footer {
 .product-detail-loading { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 @media(max-width:800px) { .product-detail-overview { grid-template-columns:1fr; } .product-purchase-panel { position:static; } }
 @media(max-width:560px) { .product-detail-gallery { min-height:260px; } .product-specification-table { grid-template-columns:1fr; } .product-detail-description { padding:20px; } }
+
+.product-card.product-card-modern .catalog-product-placeholder { display:grid; place-items:center; width:100%; height:clamp(180px,20vw,250px); border-radius:16px; background:linear-gradient(145deg,rgba(125,135,145,.12),rgba(125,135,145,.025)); color:var(--primary); font-size:58px; text-decoration:none; }
+.product-detail-page .faq-item { margin-bottom:10px; }
