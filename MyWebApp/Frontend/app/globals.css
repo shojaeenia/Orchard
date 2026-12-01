@@ -2602,7 +2602,7 @@ html body .site.home-site .home-content {
 html body .site.home-site .home-section-shell {
   position:relative;
   top:auto;
-  z-index:auto !important;
+  z-index:3 !important;
   width:100%;
   min-height:0;
   height:auto;
