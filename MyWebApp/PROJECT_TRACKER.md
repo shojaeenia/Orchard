@@ -478,3 +478,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] GitHub Actions frontend/full workflow verification and browser visual verification.
 - Source audit passed: no Approach parallax listener/formula remains; image transform disabled; section z-index follows CMS array order. No local browser/build execution performed.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+## P6-017 — Scroll navigation, scroll-driven Hero slides, section handoff, and Footer layer — In Progress
+- [ ] Fix section-rail and anchor navigation for both earlier and later sections; use document-level scrolling, not nested section scrollers.
+- [ ] Correct sticky stacking by removing the homepage wrapper's overflow-hidden containment while preserving horizontal clipping.
+- [ ] Replace Hero autoplay with wheel/trackpad-controlled animated slides and a deliberate final-slide exit threshold; add a subtle next-layer shadow.
+- [ ] Add a short, consistent handoff interval after each section while preserving natural document scrolling for long content.
+- [ ] Keep the Approach image stationary behind its moving/stacked section content.
+- [ ] Make Footer a full-viewport sticky layer after the final CMS section, including long-content access and layered shadow.
+- [ ] Preserve responsive RTL/LTR, reduced-motion, header/menu, section rail, back-to-top, and all existing CMS content and routes.
+- [ ] Update regression scenarios; inspect frontend/full CI. Browser visual verification remains pending until actually performed.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
