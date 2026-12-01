@@ -1,25 +1,12 @@
-/* P6-014 — Approach keeps only the photographic depth plane; no decorative texture. */
-html body .site .parallax-band { position:relative; isolation:isolate; overflow:hidden; }
-html body .site .parallax-band::before { content:none !important; display:none !important; background:none !important; }
-html body .site .parallax-band .parallax-bg {
-  z-index:0;
-  inset:-22% 0;
-  background-attachment:scroll;
-  background-size:cover;
-  transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.32);
-  transform-origin:50% 50%;
-  will-change:transform;
-  animation:none !important;
-}
-html body .site .parallax-band .parallax-shade {
-  position:absolute; z-index:1; inset:0; pointer-events:none;
-  background:linear-gradient(90deg,rgba(14,22,29,.72),rgba(22,39,48,.38) 52%,rgba(14,22,29,.68));
-}
-html body .site .parallax-band .parallax-content { position:relative; z-index:2; transform:none; }
-@media(prefers-reduced-motion:reduce) {
-  html body .site .parallax-band .parallax-bg { transform:scale(1.18) !important; will-change:auto; animation:none !important; }
-}
+# Phase 6 — Frontend regression test scenarios
 
+## P6-014 — Persian dates, editorial lists, product experience, and texture cleanup
+
+1. Confirm all visible homepage, editorial, profile, and management dates use the Persian calendar and do not shift date-only values by timezone.
+2. Confirm News/Events listing order matches the server array, record numbers follow the original array index, and pagination appears only above six items.
+3. Confirm product cards on the homepage and catalog navigate to the static product detail URL with the correct item ID; verify cart controls and existing order submission remain unchanged.
+4. Confirm Approach and Final CTA contain no decorative dot/halftone texture; verify the CMS Approach image and neutral CTA treatment.
+5. Test RTL/LTR, responsive widths, keyboard focus, and reduced-motion behavior. Browser verification must be explicitly recorded as Not Run until performed.
 
 ## Q. P6-015 — Consolidated backgrounds and full-viewport Approach navigation
 
@@ -42,3 +29,17 @@ html body .site .parallax-band .parallax-content { position:relative; z-index:2;
 6. Confirm footer remains reachable after the final CMS section and does not become trapped behind the final sticky layer.
 7. Test RTL/LTR at 320px, 375px, 430px, 768px, 1024px, and desktop; check section overflow, cards/forms, gallery controls, sticky layer overlap, and fixed header.
 8. Under prefers-reduced-motion, preserve the same accessible section order and stationary image; remove nonessential entrance animations. Run frontend typecheck/build and inspect CI. Browser visual verification remains Not Run until performed.
+
+
+## S. P6-017 — Document scroll, Hero slide progression, section handoff, and Footer layer
+
+1. From any current section, click every section-rail item above and below it. Each must reach the natural document position of the requested section; no click may scroll only an inner section or appear to do nothing.
+2. Click homepage header anchors while positioned on later sticky layers. They must use the same document-level navigation and land on the requested section.
+3. On the first Hero section, verify there is no timed/autoplay slide rotation. Each deliberate downward wheel/trackpad gesture advances exactly one slide with the configured transition; upward gestures return to prior slides. Manual slide dots remain functional.
+4. After the final Hero slide, verify two additional deliberate scroll steps are absorbed and the next step releases progression to the following section. A subtle upper shadow on the entering layer should communicate the cover transition. Confirm the gate resets when returning to the top.
+5. Confirm each CMS section remains in the exact OrchardCore array order, stays pinned while the next layer moves above it, and has a short handoff interval. Content taller than the viewport must scroll naturally in the document; there must be no nested per-section scrollbars or hidden content.
+6. Verify the Approach image is present from initial page render, remains visually stationary while the Approach layer is pinned, and does not slide upward with the foreground. The content must remain above the image.
+7. Verify the Footer enters as a full-viewport sticky layer after the last CMS section, with a visible top shadow. All footer columns, links, and copyright remain reachable; if content exceeds the viewport, normal document scrolling must expose it.
+8. Verify header/menu remains above the section stack, and section rail, Hero next-section button, back-to-top, PageUp/PageDown, keyboard, touch, wheel, and trackpad remain usable.
+9. Test 320px, 375px, 430px, 768px, 1024px, and desktop in fa-IR RTL and en-US LTR. Check theme palettes, horizontal overflow, fixed header overlap, Footer layout, and touch behavior.
+10. Under prefers-reduced-motion, preserve all navigation and slide access while disabling nonessential transitions. Run frontend typecheck/build and inspect CI. Browser verification remains Not Run until actually performed.
