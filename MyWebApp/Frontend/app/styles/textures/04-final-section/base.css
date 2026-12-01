@@ -1,4 +1,33 @@
-/* Achromatic sculpted facets: graphite, smoke and soft silver only. */
-html body .site .cta-band,:root[data-theme="dark"] html body .site .cta-band{background:linear-gradient(112deg,#17191b 0%,#25282b 52%,#1c1f22 100%)!important;color:#fff;}
-html body .site .cta-band::before{background-image:conic-gradient(from 24deg at 18% 24%,transparent 0 17%,rgba(255,255,255,.11) 17% 31%,transparent 31% 58%,rgba(255,255,255,.055) 58% 72%,transparent 72%),conic-gradient(from 205deg at 76% 64%,transparent 0 16%,rgba(0,0,0,.32) 16% 34%,transparent 34% 60%,rgba(255,255,255,.075) 60% 77%,transparent 77%),conic-gradient(from 315deg at 48% 82%,transparent 0 19%,rgba(255,255,255,.07) 19% 35%,transparent 35% 63%,rgba(0,0,0,.22) 63% 78%,transparent 78%)!important;background-size:340px 300px,420px 350px,380px 320px!important;opacity:.92!important;filter:none!important}
-html body .site .cta-inner .eyebrow{color:rgba(255,255,255,.76)!important}
+/* P6-013 — Neutral blended graphite field with achromatic sculpted geometry. */
+html body .site .cta-band,
+:root[data-theme="dark"] html body .site .cta-band {
+  background:
+    radial-gradient(ellipse at 14% 0%,rgba(255,255,255,.12),transparent 42%),
+    radial-gradient(ellipse at 88% 100%,rgba(0,0,0,.22),transparent 48%),
+    linear-gradient(116deg,#202326 0%,#303437 34%,#292d30 68%,#1d2023 100%) !important;
+  background-color:#25292c !important;
+  color:#fff !important;
+}
+html body .site .cta-band::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.72 !important;
+  background-image:
+    linear-gradient(128deg,transparent 0 22%,rgba(255,255,255,.085) 22.1% 35%,transparent 35.1% 100%),
+    linear-gradient(310deg,transparent 0 54%,rgba(0,0,0,.24) 54.1% 72%,transparent 72.1% 100%),
+    conic-gradient(from 218deg at 82% 18%,transparent 0 20%,rgba(255,255,255,.075) 20% 34%,transparent 34% 64%,rgba(0,0,0,.15) 64% 79%,transparent 79%),
+    linear-gradient(42deg,transparent 0 68%,rgba(255,255,255,.055) 68.1% 82%,transparent 82.1% 100%) !important;
+  background-size:100% 100%,100% 100%,min(620px,58vw) 100%,100% 100% !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-blend-mode:screen,multiply,soft-light,screen !important;
+  mix-blend-mode:normal !important;
+  filter:none !important;
+}
+html body .site .cta-band > .container { position:relative; z-index:1; }
+html body .site .cta-inner h2 { color:#fff !important; }
+html body .site .cta-inner p { color:rgba(255,255,255,.78) !important; }
+html body .site .cta-inner .eyebrow { color:rgba(255,255,255,.68) !important; }
