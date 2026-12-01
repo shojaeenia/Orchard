@@ -2610,9 +2610,11 @@ html body .site.home-site .home-section-shell {
   background:transparent;
 }
 html body .site.home-site .home-section-shell:first-child {
-  position:sticky;
-  top:0;
+  position:relative;
+  top:auto;
   z-index:2 !important;
+  height:calc(100vh + 8vh);
+  height:calc(100svh + 8svh);
   min-height:calc(100vh + 8vh);
   min-height:calc(100svh + 8svh);
   isolation:isolate;
@@ -2627,8 +2629,14 @@ html body .site.home-site .home-section-shell > section {
   box-shadow:none;
 }
 html body .site.home-site .home-section-shell:first-child > section.hero {
-  min-height:calc(100vh + 8vh);
-  min-height:calc(100svh + 8svh);
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  min-height:100vh;
+  min-height:100svh;
+  max-height:100vh;
+  max-height:100svh;
   overflow:hidden;
   box-shadow:none;
 }
@@ -2709,9 +2717,14 @@ html.home-reveal-ready .site.home-site .home-section-shell.is-visible .home-moti
 @media(max-width:700px) {
   html body .site.home-site .section-rail { z-index:90; }
   html body .site.home-site .back-top { z-index:91; }
-  html body .site.home-site .home-section-shell:first-child,
-  html body .site.home-site .home-section-shell:first-child > section.hero {
+  html body .site.home-site .home-section-shell:first-child {
+    height:calc(100svh + 8svh);
     min-height:calc(100svh + 8svh);
+  }
+  html body .site.home-site .home-section-shell:first-child > section.hero {
+    height:100svh;
+    min-height:100svh;
+    max-height:100svh;
   }
   html body .site.home-site .home-section-shell > section.parallax-band {
     min-height:100svh;
