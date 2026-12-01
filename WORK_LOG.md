@@ -543,3 +543,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added P6-012 browser checks to the Phase 6 scenarios and updated Project Tracker.
 - Source audit of eight changed texture files: balanced CSS braces, no dot/halftone/point patterns, and all requested layer selectors/motion rules present. Final CTA color declarations are grayscale only (black/white alpha facets plus graphite hex surfaces); no theme accent is mixed into the texture.
 - No frontend build or browser session was run from this GitHub source-edit environment. CI status must be checked separately; visual continuity, motion rates, and theme overrides remain to be confirmed in the running site. No PR or merge.
+
+
+## P6-013 — Remove Default/Footer textures and implement scroll-linked Approach parallax — Started — 2026-12-01
+- Owner clarified the desired refinements: remove all decorative texture from Footer and Default/public section backgrounds; redesign Final CTA with a soft blended neutral gradient plus a new achromatic geometric texture (light/shadow only, no colored facets or theme hue); replace time-based Approach drift with true scroll-linked parallax where the rear image moves slowest, the middle texture moves at a medium rate, and foreground text stays in normal document flow at the exact page-scroll speed.
+- Read current Work Log, Phase 6 tracker, texture module sources, test scenarios, homepage source, and global stylesheet. Existing P6-012 styles are present; Approach currently uses time-based CSS animations rather than scroll-position-linked movement.
+- Scope: texture/background CSS plus the minimum client-side homepage scroll handler needed to update the two decorative planes. Preserve CMS content, media selection, section geometry, typography, controls, theme behavior outside the requested neutral CTA treatment, and all server/API/business behavior. Respect reduced motion. No PR or merge.
