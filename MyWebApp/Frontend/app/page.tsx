@@ -174,7 +174,6 @@ export default function HomePage() {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const shell = entry.target as HTMLElement;
-        shell.classList.add("is-visible");
         const isHero = shell.querySelector(":scope > section.hero");
         const isApproach = shell.querySelector(":scope > section.parallax-band");
         if (!isHero && !isApproach) {
@@ -190,6 +189,9 @@ export default function HomePage() {
             heading.classList.add("section-enter", entranceDirections[Math.floor(Math.random() * entranceDirections.length)]);
             heading.style.setProperty("--section-enter-delay", Math.min(index * 65, 260) + "ms");
           });
+          window.requestAnimationFrame(() => shell.classList.add("is-visible"));
+        } else {
+          shell.classList.add("is-visible");
         }
         shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
           if (counters.has(element)) return;
@@ -433,9 +435,10 @@ export default function HomePage() {
           const iconName=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join("");
           const Icon=(LucideIcons as unknown as Record<string,any>)[iconName]||LucideIcons.BarChart3;
           const normalizedValue=rawValue.replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-          const numericValue=Number(normalizedValue.replace(/[^0-9.+-]/g,""));
+          const numericMatch=normalizedValue.match(/[-+]?\d[\d,]*(?:\.\d+)?/);
+          const numericValue=numericMatch ? Number(numericMatch[0].replace(/,/g,"")) : Number.NaN;
           const hasNumericValue=rawValue.length>0 && Number.isFinite(numericValue);
-          const suffix=hasNumericValue ? normalizedValue.replace(/[0-9.,\s+-]/g,"") : "";
+          const suffix=hasNumericValue && numericMatch ? normalizedValue.replace(numericMatch[0],"").trim() : "";
           return <article className="kpi-card" key={item.id}><span className="kpi-icon"><Icon size={25}/></span><strong><span className="kpi-number" data-counter={hasNumericValue ? numericValue : undefined} data-counter-suffix={suffix}>{hasNumericValue ? "0" : rawValue}</span><small>{field(sf.Unit)}</small></strong><h3>{item.displayText}</h3><p>{field(sf.Description)}</p></article>;
         })}</div>
       </div></section>;
