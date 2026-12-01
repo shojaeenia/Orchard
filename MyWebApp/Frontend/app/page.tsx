@@ -206,6 +206,7 @@ export default function HomePage() {
     activeSlideRef.current = activeSlide;
     heroExitStepsRef.current = 0;
     heroWheelAccumulatorRef.current = 0;
+    if (activeSlide === 0) heroGateReleasedRef.current = false;
   }, [activeSlide]);
 
   useEffect(() => {
