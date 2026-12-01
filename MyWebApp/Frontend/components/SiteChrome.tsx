@@ -103,11 +103,11 @@ export default function SiteChrome({
     const target = document.getElementById(url.slice(1));
     if (!target) return;
     event.preventDefault();
-    const section = target.closest<HTMLElement>(".home-section-shell") || target;
-    let top = 0;
-    let node: HTMLElement | null = section;
-    while (node && node !== document.body) { top += node.offsetTop; node = node.offsetParent as HTMLElement | null; }
-    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-content > .home-section-shell"));
+    const section = target.closest<HTMLElement>(".home-section-shell");
+    const index = section ? shells.indexOf(section) : -1;
+    const top = index >= 0 ? shells.slice(0, index).reduce((total, item) => total + item.offsetHeight, 0) : Math.max(0, window.scrollY + target.getBoundingClientRect().top);
+    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const navClass = (url: string) => activeSection && url.startsWith("#") && url.slice(1) === activeSection ? "nav-active" : "";
   const routeLabels: Record<string, string> = {
