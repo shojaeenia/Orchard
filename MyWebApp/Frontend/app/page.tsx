@@ -249,7 +249,7 @@ export default function HomePage() {
       cancelAnimationFrame(frame);
       if (reducedMotion.matches) {
         background.style.setProperty("--parallax-image-offset", "0px");
-        section.style.setProperty("--parallax-texture-offset", "0px");
+        
         return;
       }
       frame = requestAnimationFrame(() => {
@@ -257,10 +257,8 @@ export default function HomePage() {
         const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
         // The image counteracts 12% of natural scroll; the texture
         // counteracts 42%. The copy remains in normal document flow.
-        const imageOffset = -relativeCenter * 0.12;
-        const textureOffset = -relativeCenter * 0.42;
+        const imageOffset = -relativeCenter * 0.08;
         background.style.setProperty("--parallax-image-offset", imageOffset.toFixed(1) + "px");
-        section.style.setProperty("--parallax-texture-offset", textureOffset.toFixed(1) + "px");
       });
     };
     update();
@@ -396,9 +394,9 @@ export default function HomePage() {
       return <section id="products" className="section products-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
         <div className="product-grid">{items.map((item, index) => <article className="product-card product-card-modern" key={item.id}>
-          {media(item.fields?.PrimaryImage) ? <img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/> : <div className="product-icon">◈</div>}
+          {media(item.fields?.PrimaryImage) ? <a className="home-product-media" href={"/products/" + encodeURIComponent(item.id)} aria-label={item.displayText || ""}><img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/></a> : <a className="product-icon" href={"/products/" + encodeURIComponent(item.id)} aria-label={item.displayText || ""}>◈</a>}
           {field(item.fields?.Badge) && <span className="product-badge">{field(item.fields?.Badge)}</span>}
-          <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
+          <span className="card-index">0{index + 1}</span><h3><a href={"/products/" + encodeURIComponent(item.id)}>{item.displayText}</a></h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
           {Array.isArray(item.specifications) && item.specifications.length > 0 && <div className="product-feature-chips">{item.specifications.slice(0,3).map((feature:any)=><span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
           <a href={"/products/" + encodeURIComponent(item.id)} aria-label={read("ProductDetailsLabel")}>↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
