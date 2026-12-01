@@ -606,3 +606,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Preserved the CMS section array order, IDs, section rail, header anchors, Hero next-section button, back-to-top, and footer placement. Added responsive and reduced-motion rules plus P6-016 regression scenarios.
 - Source audit confirms no Approach parallax listener/formula remains, inline z-index follows CMS index, and the Approach image transform is explicitly disabled. GitHub Actions runs 46621752203/46621745645/46621735832 were in progress at checkpoint. No local browser/build execution performed; visual verification remains pending.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+## P6-017 — Scroll navigation, scroll-driven Hero slides, section handoff, and Footer layer — Started — 2026-12-01
+- Correct the section-rail/header anchor navigation by removing nested per-section scroll containers and targeting the document scroll position explicitly.
+- Fix sticky stacking at its root: the homepage site wrapper must not establish an overflow-hidden scroll container; retain horizontal clipping without suppressing vertical sticky behavior.
+- Replace Hero's time-based seven-second slide rotation with deliberate wheel/trackpad-driven slide transitions. Keep the final slide in place for a small number of additional scroll steps before releasing page progression; preserve manual slide-dot selection and add a subtle handoff shadow.
+- Give each section a short, consistent scroll handoff interval while keeping content taller than the viewport naturally scrollable in the document.
+- Keep the Approach CMS image stationary as a loaded background plane while its section layer is pinned and covered; the foreground remains above it.
+- Promote the Footer into a full-viewport sticky layer after the final CMS section, with a top shadow and natural scrolling for tall footer content.
+- Preserve CMS section order, IDs, OrchardCore content, existing routes/API/culture behavior, header/menu, section rail, back-to-top, keyboard and touch accessibility. Update regression scenarios and inspect CI.
+- Source-level verification only unless a browser runtime is actually available; do not claim visual/browser testing without evidence. No backend/API/OrchardCore/data-contract changes. No PR or merge.
