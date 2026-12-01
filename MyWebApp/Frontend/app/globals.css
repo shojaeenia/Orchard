@@ -2045,43 +2045,6 @@ body { transition:background-color .25s ease,color .25s ease; }
 .gallery-lightbox>img { display:block; width:auto; height:auto; max-width:min(92vw,1600px); max-height:90vh; object-fit:contain; object-position:center; }
 
 /* P6-006 — subtle architectural texture on site surfaces and Hero media. */
-.site .section:not(.hero) {
-  position:relative;
-  isolation:isolate;
-}
-.site .section:not(.hero)::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.42;
-  background-image:
-    repeating-linear-gradient(135deg,transparent 0 46px,color-mix(in srgb,var(--primary) 3.2%,transparent) 46px 47px);
-  background-size:auto;
-  background-position:0 0,center;
-}
-.site .section:nth-of-type(even):not(.hero)::before {
-  opacity:.30;
-  background-image:
-    linear-gradient(45deg,transparent 48.8%,color-mix(in srgb,var(--accent,var(--primary)) 4%,transparent) 49.5% 50.5%,transparent 51.2%);
-  background-size:34px 34px;
-}
-.site .hero-slide::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  opacity:.20;
-  background-image:
-    repeating-linear-gradient(135deg,transparent 0 58px,rgba(255,255,255,.075) 58px 59px);
-  background-size:auto;
-  mix-blend-mode:soft-light;
-}
-@media(prefers-reduced-motion:reduce) {
-  .site .section:not(.hero)::before,.site .hero-slide::before { animation:none!important; }
-}
 @media(max-width:900px) {
   .site .hero-content { width:78%; padding:clamp(24px,5vw,48px); }
 }
@@ -2217,66 +2180,6 @@ body { transition:background-color .25s ease,color .25s ease; }
   100% { opacity:1; transform:scale(1) translateY(0); }
 }
 
-/* Approach: diagonal carbon-fiber/checker texture inspired by the owner's reference. */
-.site .parallax-band { isolation:isolate; }
-.site .parallax-band::before {
-  content:"";
-  position:absolute;
-  z-index:1;
-  inset:0;
-  pointer-events:none;
-  opacity:.42;
-  background:
-    repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 2px,transparent 2px 6px),
-    repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 2px,transparent 2px 6px),
-    repeating-linear-gradient(45deg,transparent 0 105px,rgba(255,255,255,.10) 105px 108px,transparent 108px 210px),
-    linear-gradient(135deg,rgba(0,0,0,.20),transparent 48%,rgba(255,255,255,.10));
-  background-size:8px 8px,8px 8px,auto,auto;
-  mix-blend-mode:overlay;
-}
-.site .parallax-bg,.site .parallax-shade { z-index:0; }
-.site .parallax-content { position:relative; z-index:2; }
-
-/* Closing CTA: irregular, faceted polygon field, tinted by the active palette. */
-.site .cta-band { position:relative; isolation:isolate; overflow:hidden; }
-.site .cta-band::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.46;
-  background:
-    conic-gradient(from 28deg at 18% 28%,transparent 0 18%,color-mix(in srgb,var(--hero-highlight,var(--accent)) 14%,transparent) 18% 31%,transparent 31% 58%,rgba(255,255,255,.055) 58% 72%,transparent 72%),
-    conic-gradient(from 205deg at 76% 64%,transparent 0 17%,rgba(0,0,0,.13) 17% 34%,transparent 34% 61%,color-mix(in srgb,var(--hero-highlight,var(--accent)) 12%,transparent) 61% 76%,transparent 76%),
-    repeating-linear-gradient(135deg,transparent 0 118px,rgba(255,255,255,.055) 118px 120px,transparent 120px 236px);
-  background-size:310px 270px,390px 330px,auto;
-  mix-blend-mode:soft-light;
-}
-.site .cta-band > .container { position:relative; z-index:1; }
-
-/* Remaining sections: restrained diagonal planes only. */
-.site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band) {
-  position:relative;
-  isolation:isolate;
-}
-.site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band)::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  pointer-events:none;
-  opacity:.24;
-  background-image:
-    repeating-linear-gradient(135deg,transparent 0 62px,rgba(255,255,255,.10) 62px 64px,transparent 64px 124px);
-  background-size:auto;
-}
-.site .home-section-shell > section:nth-of-type(even):not(.hero):not(.parallax-band):not(.cta-band)::before {
-  opacity:.18;
-  background-size:25px 25px,auto;
-  background-position:10px 8px,32px 0;
-}
-
 /* Randomized top/bottom/left/right title entrance; each title gets its own direction. */
 .site .hero-enter.from-top { animation-name:heroEnterFromTop; }
 .site .hero-enter.from-bottom { animation-name:heroEnterFromBottom; }
@@ -2367,72 +2270,6 @@ body { transition:background-color .25s ease,color .25s ease; }
 .site .slide-dots { display:flex; flex-direction:row; align-items:center; gap:9px; }
 .site .slide-dots button { flex:0 0 auto; width:8px; height:8px; }
 .site .slide-dots button.selected { width:9px; height:9px; transform:scale(1.16); }
-
-/* Approach / top-left: woven diagonal texture and visible background image. */
-.site .parallax-band {
-  min-height:390px;
-  color:var(--ink);
-  background:var(--surface-alt,#eef1f7);
-}
-.site .parallax-bg {
-  opacity:1;
-  background-position:center right;
-  background-size:cover;
-}
-.site .parallax-shade {
-  background:linear-gradient(105deg,rgba(246,248,252,.97) 0%,rgba(239,242,249,.88) 43%,rgba(231,236,246,.42) 100%);
-}
-[dir="rtl"] .site .parallax-shade {
-  background:linear-gradient(255deg,rgba(246,248,252,.97) 0%,rgba(239,242,249,.88) 43%,rgba(231,236,246,.42) 100%);
-}
-.site .parallax-content { max-width:650px; margin-inline-start:clamp(24px,7vw,110px); }
-.site .parallax-content .eyebrow { color:var(--primary); }
-.site .parallax-content h2 { color:#172638; text-shadow:0 1px 0 rgba(255,255,255,.5); }
-.site .parallax-content p { color:#344357; }
-.site .parallax-band::before {
-  opacity:.72;
-  mix-blend-mode:normal;
-  background:
-    repeating-linear-gradient(135deg,transparent 0 94px,rgba(255,255,255,.70) 94px 97px,transparent 97px 188px),
-    linear-gradient(135deg,transparent 0 36%,rgba(255,255,255,.38) 36% 49%,transparent 49% 100%);
-  background-size:auto,auto;
-  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 54%,transparent 100%);
-}
-[dir="rtl"] .site .parallax-band::before {
-  mask-image:linear-gradient(270deg,#000 0%,rgba(0,0,0,.75) 54%,transparent 100%);
-}
-
-/* Final CTA / bottom-left: dark navy faceted polygons with a restrained warm accent. */
-.site .cta-band {
-  background:linear-gradient(115deg,#0d192b 0%,#142238 58%,#263044 100%);
-  color:#fff;
-}
-.site .cta-band::before {
-  opacity:.78;
-  mix-blend-mode:normal;
-  background:
-    conic-gradient(from 24deg at 18% 28%,transparent 0 18%,rgba(83,112,151,.22) 18% 31%,transparent 31% 58%,rgba(255,255,255,.07) 58% 72%,transparent 72%),
-    conic-gradient(from 205deg at 76% 64%,transparent 0 17%,rgba(0,0,0,.28) 17% 34%,transparent 34% 61%,color-mix(in srgb,var(--accent,var(--primary)) 35%,transparent) 61% 76%,transparent 76%),
-    repeating-linear-gradient(135deg,transparent 0 118px,rgba(255,255,255,.08) 118px 120px,transparent 120px 236px);
-  background-size:310px 270px,390px 330px,auto;
-}
-.site .cta-inner h2 { color:#fff; }
-.site .cta-inner p { color:rgba(240,244,250,.82); }
-.site .cta-inner .eyebrow { color:color-mix(in srgb,var(--accent,var(--primary)) 75%,#fff); }
-
-/* Other sections / bottom-right: soft gray diagonal planes without dots. */
-.site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band)::before {
-  z-index:0;
-  opacity:.48;
-  background-image:
-    repeating-linear-gradient(135deg,transparent 0 76px,rgba(255,255,255,.62) 76px 79px,transparent 79px 152px),
-    linear-gradient(135deg,transparent 0 42%,rgba(255,255,255,.20) 42% 55%,transparent 55% 100%);
-  background-size:auto,auto;
-}
-.site .home-section-shell > section:nth-of-type(even):not(.hero):not(.parallax-band):not(.cta-band)::before {
-  opacity:.34;
-  background-position:9px 6px,36px 0,0 0;
-}
 
 /* Keep the media, texture, copy and controls layered independently on narrow screens. */
 @media(max-width:640px) {
@@ -2554,3 +2391,85 @@ html body .site .footer {
 
 .product-card.product-card-modern .catalog-product-placeholder { display:grid; place-items:center; width:100%; height:clamp(180px,20vw,250px); border-radius:16px; background:linear-gradient(145deg,rgba(125,135,145,.12),rgba(125,135,145,.025)); color:var(--primary); font-size:58px; text-decoration:none; }
 .product-detail-page .faq-item { margin-bottom:10px; }
+
+
+/* P6-015 — canonical homepage surfaces and full-viewport Approach. */
+html:has(.home-content), body:has(.home-content) {
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+html:has(.home-content)::-webkit-scrollbar,
+body:has(.home-content)::-webkit-scrollbar {
+  display:none;
+  width:0;
+  height:0;
+}
+.site .home-content { overflow-x:clip; }
+html body .site .parallax-band {
+  position:relative;
+  display:flex;
+  align-items:center;
+  isolation:isolate;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  min-height:100vh;
+  min-height:100svh;
+  padding-block:clamp(88px,12vh,132px) clamp(32px,6vh,72px);
+  overflow:hidden;
+  color:#fff;
+  background:transparent;
+}
+html body .site .parallax-band::before,
+html body .site .parallax-band::after,
+html body .site .parallax-band .parallax-shade {
+  content:none !important;
+  display:none !important;
+  background:none !important;
+}
+html body .site .parallax-band .parallax-bg {
+  position:absolute;
+  z-index:0;
+  inset:-22% 0;
+  opacity:1;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.32);
+  transform-origin:center;
+  will-change:transform;
+  pointer-events:none;
+}
+html body .site .parallax-band .parallax-content {
+  position:relative;
+  z-index:1;
+  width:min(100% - 48px, 1180px);
+  max-width:760px;
+  margin-inline:auto;
+  padding-block:20px;
+  color:#fff;
+  transform:none;
+  text-shadow:0 2px 18px rgba(0,0,0,.42);
+}
+html body .site .parallax-band .parallax-content .eyebrow,
+html body .site .parallax-band .parallax-content h2,
+html body .site .parallax-band .parallax-content p { color:inherit; }
+@media(max-width:700px) {
+  html body .site .parallax-band {
+    padding-block:90px 36px;
+  }
+  html body .site .parallax-band .parallax-content {
+    width:calc(100% - 40px);
+    margin-inline:20px;
+  }
+  html body .site .parallax-band .parallax-bg {
+    background-position:center;
+    transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.42);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body .site .parallax-band .parallax-bg {
+    transform:scale(1.18) !important;
+    will-change:auto;
+  }
+}
