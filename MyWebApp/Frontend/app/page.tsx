@@ -132,8 +132,11 @@ export default function HomePage() {
     const target = document.getElementById(id);
     if (!target) return;
     setActiveSection(id);
-    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top);
-    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const section = target.closest<HTMLElement>(".home-section-shell") || target;
+    let top = 0;
+    let node: HTMLElement | null = section;
+    while (node && node !== document.body) { top += node.offsetTop; node = node.offsetParent as HTMLElement | null; }
+    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   useEffect(() => {
