@@ -591,3 +591,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added P6-015 regression scenarios covering CSS consolidation, full viewport, hidden scrollbar with functional navigation, CMS section order, RTL/LTR, responsive, and reduced motion.
 - Source checks: multiplier present; shade markup absent; legacy Approach texture blocks absent; CSS braces balanced. GitHub Actions run 46619909134 was in progress at the last check. No local browser/build execution performed; owner visual verification remains pending.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+## P6-016 — Fixed Approach image and stacked sticky homepage sections — Started — 2026-12-01
+- Remove the Approach scroll listener/parallax transform entirely; keep its CMS image stationary within the section.
+- Implement layered homepage progression: each section shell occupies a viewport-height sticky layer, with later sections painting above earlier ones while preserving CMS order, anchor/rail navigation, and header/footer.
+- Keep long section content reachable using an inner section scroll surface; ensure wheel/touch/keyboard behavior can leave a section and advance the stack without mandatory scroll-snap traps. Check mobile/reduced-motion behavior.
+- Update regression scenarios, work log, and tracker; run source checks and inspect CI. Browser visual verification remains pending unless performed with evidence.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
