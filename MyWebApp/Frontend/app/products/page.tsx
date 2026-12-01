@@ -144,7 +144,7 @@ export default function ProductsPage() {
                   {product.specifications.length > 0 && <div className="catalog-feature-preview">{product.specifications.slice(0,2).map(feature => <div key={feature.id}><b>{feature.label}</b><span>{feature.value} {feature.unit}</span></div>)}</div>}
                   <span className="card-index">0{index + 1}</span>
                   <small className="eyebrow">{product.categoryName}</small>
-                  <h3>{product.name}</h3>
+                  <h3><a href={"/products/detail/?id=" + encodeURIComponent(product.id)}>{product.name}</a></h3>
                   <p>{product.summary || product.description}</p>
                   <a className="text-link product-details-link" href={"/products/detail/?id=" + encodeURIComponent(product.id)}>
                     {content?.catalogDetails || "مشاهده محصول"} ↗
