@@ -440,6 +440,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Remove decorative texture layers from Approach and Final CTA; retain only a restrained scroll-linked background-image depth effect with copy in natural flow.
 - [x] Update regression scenarios and source-audit key implementation conditions.
 - [x] TypeScript validation passed on CI run 46613492139.
-- [ ] Static frontend build and remaining .NET workflow steps; CI run 46613492139 still in progress at checkpoint.
+- [x] TypeScript validation and static frontend build passed on CI run 46613492139.
+- [ ] Remaining .NET build/publish/migration workflow steps; CI run 46613492139 still in progress.
 - [ ] Owner browser verification across product links, pagination, Jalali date displays, themes, RTL/LTR, and responsive widths.
 - No OrchardCore content/API/data-contract changes. No PR or merge.
