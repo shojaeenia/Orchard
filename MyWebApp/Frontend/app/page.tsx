@@ -394,11 +394,11 @@ export default function HomePage() {
       return <section id="products" className="section products-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
         <div className="product-grid">{items.map((item, index) => <article className="product-card product-card-modern" key={item.id}>
-          {media(item.fields?.PrimaryImage) ? <a className="home-product-media" href={"/products/" + encodeURIComponent(item.id)} aria-label={item.displayText || ""}><img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/></a> : <a className="product-icon" href={"/products/" + encodeURIComponent(item.id)} aria-label={item.displayText || ""}>◈</a>}
+          {media(item.fields?.PrimaryImage) ? <a className="home-product-media" href={"/products/detail/?id=" + encodeURIComponent(item.id)} aria-label={item.displayText || ""}><img className="catalog-image" src={media(item.fields?.PrimaryImage)} alt={item.displayText || ""}/></a> : <a className="product-icon" href={"/products/detail/?id=" + encodeURIComponent(item.id)} aria-label={item.displayText || ""}>◈</a>}
           {field(item.fields?.Badge) && <span className="product-badge">{field(item.fields?.Badge)}</span>}
-          <span className="card-index">0{index + 1}</span><h3><a href={"/products/" + encodeURIComponent(item.id)}>{item.displayText}</a></h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
+          <span className="card-index">0{index + 1}</span><h3><a href={"/products/detail/?id=" + encodeURIComponent(item.id)}>{item.displayText}</a></h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
           {Array.isArray(item.specifications) && item.specifications.length > 0 && <div className="product-feature-chips">{item.specifications.slice(0,3).map((feature:any)=><span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
-          <a href={"/products/" + encodeURIComponent(item.id)} aria-label={read("ProductDetailsLabel")}>↗</a>
+          <a href={"/products/detail/?id=" + encodeURIComponent(item.id)} aria-label={read("ProductDetailsLabel")}>↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
             {(orderCart[item.id] || 0) > 0 ? <>
               <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(item.id, (orderCart[item.id] || 0) - 1)}>−</button>
