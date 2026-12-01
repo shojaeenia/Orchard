@@ -154,6 +154,7 @@ export default function SiteChrome({
         </div>
       </nav>}
       {children}
+      <div className={homeOverlay ? "home-footer-shell" : undefined}>
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand">
@@ -185,6 +186,7 @@ export default function SiteChrome({
           <a href="/management/">{read("FooterManagementLabel", "مدیریت")}</a>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
