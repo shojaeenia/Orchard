@@ -421,6 +421,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - No API, OrchardCore, CMS content, localization, or business logic changes. No PR or merge.
 
 
+## P6-015 — CSS background consolidation and full-viewport Approach navigation — In Progress
+- [ ] Audit and consolidate duplicate/obsolete background and gradient rules; retain intentional theme surfaces and component states.
+- [ ] Remove Approach decorative/background effects; retain photographic parallax only and change multiplier to 0.8.
+- [ ] Make Approach 100svh/100vh responsive and hide scrollbar chrome without disabling scroll input or navigation.
+- [ ] Validate section navigation, CMS section order, header/menu, touch/keyboard access, reduced motion, and responsive layouts.
+- [ ] Update regression scenarios; inspect frontend build/CI. Browser visual verification pending unless evidenced.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
 ## P6-014 — Persian dates, editorial pagination, storefront redesign, and texture cleanup — In Progress
 - [ ] Add shared Jalali date formatting and apply it to every visible frontend date (editorial lists/details, homepage news/events, profile order/history/feedback timestamps).
 - [ ] Reduce News/Events editorial hero height substantially.
