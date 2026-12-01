@@ -2669,7 +2669,7 @@ html body .site.home-site .back-top { z-index:91; }
 html body .site.home-site .home-footer-shell {
   position:relative;
   top:auto;
-  z-index:auto;
+  z-index:3;
   min-height:100vh;
   min-height:100svh;
   isolation:auto;
