@@ -140,13 +140,13 @@ export default function ProductsPage() {
             <div className="product-grid">
               {shown.map((product, index) => (
                 <article className="product-card product-card-modern catalog-product-card storefront-card" id={"product-" + product.id} key={product.id}>
-                  {product.imageUrl ? <a className="catalog-product-media" href={"/products/" + encodeURIComponent(product.id)} aria-label={product.name}><img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" />{product.code && <span className="catalog-product-code">{product.code}</span>}</a> : <a className="catalog-product-placeholder" href={"/products/" + encodeURIComponent(product.id)} aria-label={product.name}>◈</a>}
+                  {product.imageUrl ? <a className="catalog-product-media" href={"/products/detail/?id=" + encodeURIComponent(product.id)} aria-label={product.name}><img className="catalog-image" src={product.imageUrl} alt={product.name} loading="lazy" />{product.code && <span className="catalog-product-code">{product.code}</span>}</a> : <a className="catalog-product-placeholder" href={"/products/detail/?id=" + encodeURIComponent(product.id)} aria-label={product.name}>◈</a>}
                   {product.specifications.length > 0 && <div className="catalog-feature-preview">{product.specifications.slice(0,2).map(feature => <div key={feature.id}><b>{feature.label}</b><span>{feature.value} {feature.unit}</span></div>)}</div>}
                   <span className="card-index">0{index + 1}</span>
                   <small className="eyebrow">{product.categoryName}</small>
                   <h3>{product.name}</h3>
                   <p>{product.summary || product.description}</p>
-                  <a className="text-link product-details-link" href={"/products/" + encodeURIComponent(product.id)}>
+                  <a className="text-link product-details-link" href={"/products/detail/?id=" + encodeURIComponent(product.id)}>
                     {content?.catalogDetails || "مشاهده محصول"} ↗
                   </a>
                   <div className="catalog-cart-actions" aria-label="Product order quantity">
