@@ -255,9 +255,9 @@ export default function HomePage() {
       frame = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
         const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-        // The oversized photographic plane counteracts a small part of scroll
-        // to create a calm depth cue; foreground copy remains in normal flow.
-        const imageOffset = -relativeCenter * 0.08;
+        // The photographic plane follows 80% of the section's relative scroll displacement.
+        // Foreground copy remains in normal document flow.
+        const imageOffset = -relativeCenter * 0.8;
         background.style.setProperty("--parallax-image-offset", imageOffset.toFixed(1) + "px");
       });
     };
@@ -323,7 +323,7 @@ export default function HomePage() {
     if (section.contentType === "ApproachSection") {
       const background = media(f.BackgroundImage);
       return <section id="approach" className="parallax-band" key={section.id}>
-        <div className="parallax-bg" style={background ? { backgroundImage: 'url("' + background + '")' } : undefined}/><div className="parallax-shade"/>
+        <div className="parallax-bg" style={background ? { backgroundImage: 'url("' + background + '")' } : undefined}/>
         <div className="container parallax-content"><span className="eyebrow light">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Body)}</p></div>
       </section>;
     }
