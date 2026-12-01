@@ -468,3 +468,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Preserve access to long content, keyboard/touch/wheel navigation, anchors, section rail, header, and footer.
 - [ ] Validate mobile and reduced-motion behavior; update regression scenarios and inspect CI.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+### P6-016 — Implementation checkpoint — 2026-12-01
+- [x] Remove Approach parallax listener and transform; keep the image stationary.
+- [x] Implement viewport-height sticky section layers with later sections covering earlier ones in CMS order.
+- [x] Keep long content reachable in each section's scroll surface; preserve native scroll chaining without mandatory snap/scroll lock.
+- [x] Preserve header/menu, anchors, section rail, Hero next-section, back-to-top, and footer placement.
+- [x] Add P6-016 regression scenarios for section stack, long content, navigation, responsive, RTL/LTR, and reduced motion.
+- [ ] GitHub Actions frontend/full workflow verification and browser visual verification.
+- Source audit passed: no Approach parallax listener/formula remains; image transform disabled; section z-index follows CMS array order. No local browser/build execution performed.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
