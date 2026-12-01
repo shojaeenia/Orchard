@@ -399,3 +399,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Add reduced-motion fallback and update owner visual test scenarios.
 - [ ] Frontend build/CI and owner browser visual verification pending.
 - Source-level CSS review only; no API, OrchardCore content, data contract, layout dimensions, or business logic changed. No PR or merge.
+
+
+## P6-013 — Default/Footer removal, neutral Final CTA, and scroll-linked Approach parallax — In Progress
+- [ ] Remove decorative texture from Default surfaces and Footer while preserving their existing base colors, content, and layout.
+- [ ] Replace Final CTA styling with a softly blended neutral gradient and a new achromatic geometric texture using only grayscale light/shadow; eliminate blue/teal/theme-colored facets.
+- [ ] Implement true scroll-position-linked parallax: rear image at low movement ratio, middle texture at medium ratio, and foreground copy in normal flow with no independent transform.
+- [ ] Keep both moving layers static under prefers-reduced-motion and avoid layout shifts or horizontal overflow.
+- [ ] Update test scenarios and perform source audit; inspect CI status. Browser verification remains pending unless performed with evidence.
+- Scope is frontend presentation only; no API, OrchardCore, CMS content, localization, or business logic changes. No PR or merge.
