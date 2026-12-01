@@ -1,4 +1,4 @@
-/* P6-015 — clean photographic Approach plane; no texture, tint, or overlay. */
+/* P6-016 — stationary CMS Approach photograph; no scroll-linked movement. */
 html body .site .parallax-band { position:relative; isolation:isolate; overflow:hidden; }
 html body .site .parallax-band::before,
 html body .site .parallax-band::after,
@@ -10,21 +10,19 @@ html body .site .parallax-band .parallax-shade {
 html body .site .parallax-band .parallax-bg {
   position:absolute;
   z-index:0;
-  inset:-22% 0;
+  inset:0;
   background-attachment:scroll;
   background-position:center;
   background-size:cover;
   background-repeat:no-repeat;
-  transform:translate3d(0,var(--parallax-image-offset,0px),0) scale(1.32);
-  transform-origin:center;
-  will-change:transform;
+  transform:none !important;
+  transition:none !important;
+  animation:none !important;
+  will-change:auto;
   pointer-events:none;
 }
 html body .site .parallax-band .parallax-content {
   position:relative;
   z-index:1;
   transform:none;
-}
-@media(prefers-reduced-motion:reduce) {
-  html body .site .parallax-band .parallax-bg { transform:scale(1.18) !important; will-change:auto; }
 }
