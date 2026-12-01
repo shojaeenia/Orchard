@@ -497,12 +497,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 
 ## P6-018 — Reliable navigation, normal-flow sections, randomized reveals, and statistic counters — In Progress
-- [ ] Move section rail/back-to-top outside the homepage content stacking context and raise their z-index.
-- [ ] Navigate to sections using deterministic normal-flow positions; back-to-top targets scrollY=0.
-- [ ] Keep sticky/scroll-driven behavior only for Hero and Approach; render all other sections in normal flow.
-- [ ] Preserve the fixed Approach photo and moving foreground content.
-- [ ] Add randomized reveal models for non-Hero/non-Approach section content.
-- [ ] Animate statistics values with culture-aware number formatting and preserved units.
-- [ ] Add P6-018 regression tests; run TypeScript, static frontend build, full CI, and source audit.
-- [ ] Browser visual verification remains pending until performed.
+- [x] Move section rail/back-to-top outside the main content stacking context and raise their z-index.
+- [x] Navigate using cumulative section layout heights; back-to-top targets document scrollY=0. Header/footer anchors use the same navigation.
+- [x] Keep only the first Hero shell sticky; all other CMS sections now use normal document flow.
+- [x] Preserve Approach fixed background while its foreground moves naturally with document scrolling.
+- [x] Add five randomized reveal models for non-Hero/non-Approach content, with stagger and reduced-motion support.
+- [x] Animate numeric statistics using active-culture formatting and preserve suffix/unit; keep About experience counter.
+- [x] Add P6-018 regression scenarios and pass source audit.
+- [x] TypeScript validation passed on CI run 46629537586.
+- [ ] Static frontend build and remaining .NET CI steps; browser visual verification remains pending.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
