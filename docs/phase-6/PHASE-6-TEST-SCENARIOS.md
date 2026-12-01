@@ -30,3 +30,15 @@ html body .site .parallax-band .parallax-content { position:relative; z-index:2;
 5. Verify every Orchard-provided homepage section remains present and in server-provided order; the header, menu, footer, links, and all section content remain accessible. Confirm no mandatory snap behavior traps or skips variable-height sections.
 6. Test 320px, 375px, 430px, 768px, 1024px, and desktop widths in fa-IR RTL and en-US LTR; verify no horizontal overflow, clipped content, or overlap with the overlaid header.
 7. Run frontend typecheck/build and inspect GitHub Actions. Browser/device validation remains Not Run until performed in the deployed/local browser.
+
+
+## R. P6-016 — Stationary Approach image and layered sticky section scroll
+
+1. Confirm the Approach scroll listener/requestAnimationFrame parallax effect is removed from the homepage. Its CMS-selected background image remains stationary while the section is visible and while following sections cover it; no transform/transition/animation shifts the image.
+2. Confirm every CMS section is rendered in the original server order as a viewport-height sticky layer. While scrolling down, the current section remains pinned and the next section visibly enters above it; scrolling upward reverses the stack naturally.
+3. Confirm later section layers paint above earlier layers, including Hero, About, Services, Approach, CTA, Products, Gallery, Testimonials, Contact, and any additional CMS section types. Header and menu remain above all sections.
+4. Confirm each section's full content remains reachable. For content taller than the viewport, scroll within that section; once its content is exhausted, normal scroll chaining advances to the next section. No mandatory scroll-snap or scroll lock.
+5. Confirm section rail, header anchors, Hero next-section button, back-to-top, PageUp/PageDown, wheel, trackpad, and touch navigation still work and update active-section state.
+6. Confirm footer remains reachable after the final CMS section and does not become trapped behind the final sticky layer.
+7. Test RTL/LTR at 320px, 375px, 430px, 768px, 1024px, and desktop; check section overflow, cards/forms, gallery controls, sticky layer overlap, and fixed header.
+8. Under prefers-reduced-motion, preserve the same accessible section order and stationary image; remove nonessential entrance animations. Run frontend typecheck/build and inspect CI. Browser visual verification remains Not Run until performed.
