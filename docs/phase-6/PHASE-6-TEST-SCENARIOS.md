@@ -43,3 +43,17 @@
 8. Verify header/menu remains above the section stack, and section rail, Hero next-section button, back-to-top, PageUp/PageDown, keyboard, touch, wheel, and trackpad remain usable.
 9. Test 320px, 375px, 430px, 768px, 1024px, and desktop in fa-IR RTL and en-US LTR. Check theme palettes, horizontal overflow, fixed header overlap, Footer layout, and touch behavior.
 10. Under prefers-reduced-motion, preserve all navigation and slide access while disabling nonessential transitions. Run frontend typecheck/build and inspect CI. Browser verification remains Not Run until actually performed.
+
+
+## T. P6-018 — Reliable navigation, normal-flow sections, randomized reveals, and statistic counters
+
+1. From every scroll position, click each section-rail control. Verify both earlier and later targets scroll to their correct normal-flow positions and the control remains above all section content and clickable.
+2. Scroll down, activate Back to Top, and verify the document reaches scrollY=0 and the Hero is visible. Repeat after visiting the Footer and after using a header/footer anchor.
+3. Confirm only the first Hero shell is sticky/scroll-driven. The Hero slides still advance/reverse by deliberate wheel/trackpad gestures; after its final slide the next normal-flow section covers it. No other content section pins or overlays another.
+4. Confirm About, Services, Editorial, Statistics, Branches, FAQ, Products, Gallery, Testimonials, Contact, CTA, and unknown CMS sections remain in normal document flow with all content reachable and no nested scroll containers.
+5. Confirm the Approach section is normal-flow content with its CMS image held by a fixed background plane while its foreground copy scrolls naturally over it. Verify the image is not translated or animated with scroll.
+6. On each non-Hero/non-Approach section, verify entrance effects are selected from multiple models (rise, left/right, scale, blur) and assigned per content element with staggered timing. Re-entering a section must not replay or duplicate animations. Hero and Approach must not receive generic reveal transforms.
+7. Verify statistics values count from zero when their cards enter view, format using the active culture, and retain any suffix and unit. Confirm the About experience-years counter still works.
+8. Verify reduced-motion shows all content immediately, skips counter interpolation, and preserves the same section navigation and page flow.
+9. Test RTL/LTR and 320px, 375px, 430px, 768px, 1024px, and desktop widths. Confirm rail/back-to-top hit targets, mobile touch, footer links, fixed header, and no horizontal overflow.
+10. Run TypeScript validation, static frontend build, full .NET CI, and source audit. Browser/device validation remains Not Run until actually performed.
