@@ -239,40 +239,7 @@ export default function HomePage() {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKeyDown); };
   }, [lightboxIndex]);
 
-  useEffect(() => {
-    const section = document.getElementById("approach");
-    const background = section?.querySelector<HTMLElement>(".parallax-bg");
-    if (!section || !background) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      if (reducedMotion.matches) {
-        background.style.setProperty("--parallax-image-offset", "0px");
-        
-        return;
-      }
-      frame = requestAnimationFrame(() => {
-        const rect = section.getBoundingClientRect();
-        const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-        // The photographic plane follows 80% of the section's relative scroll displacement.
-        // Foreground copy remains in normal document flow.
-        const imageOffset = -relativeCenter * 0.8;
-        background.style.setProperty("--parallax-image-offset", imageOffset.toFixed(1) + "px");
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    const onMotionPreferenceChange = () => update();
-    reducedMotion.addEventListener?.("change", onMotionPreferenceChange);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      reducedMotion.removeEventListener?.("change", onMotionPreferenceChange);
-    };
-  }, [payload]);
+
 
   function renderSection(section: CmsItem) {
     const f = section.fields || {};
@@ -483,7 +450,7 @@ export default function HomePage() {
           const next = payload.sections[index + 1];
           const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
           const nextLabel = next?.displayText || nextId;
-          return <div className="home-section-shell" key={section.id}>
+          return <div className="home-section-shell" key={section.id} style={{ zIndex: index + 1 }}>
             {renderSection(section)}
             {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
           </div>;
