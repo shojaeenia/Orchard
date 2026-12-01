@@ -2445,3 +2445,16 @@ body { transition:background-color .25s ease,color .25s ease; }
   .site .parallax-band { min-height:340px; }
   .site .parallax-content { margin-inline:24px; }
 }
+
+
+/* P6-013 — remove Default decorative textures and Footer texture without changing surfaces. */
+html body .site .section:not(.hero):not(.parallax-band):not(.cta-band)::before,
+html body .site .home-section-shell > section:not(.hero):not(.parallax-band):not(.cta-band)::before {
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  opacity:0 !important;
+}
+html body .site .footer {
+  background-image:none !important;
+}
