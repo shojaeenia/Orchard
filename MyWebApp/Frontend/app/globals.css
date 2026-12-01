@@ -2591,3 +2591,136 @@ html body .site.home-site .home-footer-shell .footer-bottom {
     will-change:auto;
   }
 }
+
+
+/* P6-018 — keep only the Hero scroll stage; normal-flow content elsewhere. */
+html body .site.home-site .home-content {
+  position:relative;
+  overflow:visible;
+  isolation:auto;
+}
+html body .site.home-site .home-section-shell {
+  position:relative;
+  top:auto;
+  z-index:auto !important;
+  width:100%;
+  min-height:0;
+  height:auto;
+  isolation:auto;
+  background:transparent;
+}
+html body .site.home-site .home-section-shell:first-child {
+  position:sticky;
+  top:0;
+  z-index:2 !important;
+  min-height:calc(100vh + 8vh);
+  min-height:calc(100svh + 8svh);
+  isolation:isolate;
+  background:var(--surface,#fff);
+}
+html body .site.home-site .home-section-shell > section {
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  box-shadow:none;
+}
+html body .site.home-site .home-section-shell:first-child > section.hero {
+  min-height:calc(100vh + 8vh);
+  min-height:calc(100svh + 8svh);
+  overflow:hidden;
+  box-shadow:none;
+}
+html body .site.home-site .home-section-shell > section.parallax-band {
+  display:flex;
+  height:100vh;
+  height:100svh;
+  min-height:100vh;
+  min-height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+}
+html body .site.home-site .home-section-shell > section.parallax-band .parallax-bg {
+  position:absolute;
+  inset:0;
+  background-attachment:fixed;
+  background-position:center center;
+  background-size:cover;
+  transform:none !important;
+  transition:none !important;
+  animation:none !important;
+  will-change:auto;
+}
+html body .site.home-site .home-section-shell > section.parallax-band .parallax-content {
+  position:relative;
+  z-index:1;
+  opacity:1;
+  transform:none;
+}
+html body .site.home-site .section-rail,
+html body .site.home-site .back-top {
+  position:fixed;
+  z-index:90;
+  pointer-events:auto;
+}
+html body .site.home-site .section-rail { isolation:isolate; }
+html body .site.home-site .back-top { z-index:91; }
+html body .site.home-site .home-footer-shell {
+  position:relative;
+  top:auto;
+  z-index:auto;
+  min-height:100vh;
+  min-height:100svh;
+  isolation:auto;
+  box-shadow:0 -16px 38px rgba(10,18,24,.14);
+}
+html body .site.home-site .home-footer-shell .footer {
+  min-height:100vh;
+  min-height:100svh;
+}
+html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item {
+  opacity:0 !important;
+  transition:opacity .72s ease, transform .72s cubic-bezier(.2,.72,.25,1), filter .72s ease !important;
+  transition-delay:var(--motion-delay,0ms) !important;
+}
+html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item.motion-rise { transform:translate3d(0,34px,0) !important; }
+html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item.motion-slide-left { transform:translate3d(-42px,0,0) !important; }
+html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item.motion-slide-right { transform:translate3d(42px,0,0) !important; }
+html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item.motion-scale { transform:scale(.91) !important; }
+html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item.motion-blur { transform:translateY(12px) !important; filter:blur(8px) !important; }
+html.home-reveal-ready .site.home-site .home-section-shell.is-visible .home-motion-item {
+  opacity:1 !important;
+  transform:none !important;
+  filter:none !important;
+}
+.site.home-site .home-motion-item {
+  transition:opacity .72s ease, transform .72s cubic-bezier(.2,.72,.25,1), filter .72s ease;
+  transition-delay:var(--motion-delay,0ms);
+}
+.site.home-site .kpi-number { display:inline-block; font-variant-numeric:tabular-nums; }
+.site.home-site .kpi-card strong { display:flex; align-items:baseline; gap:5px; }
+@media(max-width:700px) {
+  html body .site.home-site .section-rail { z-index:90; }
+  html body .site.home-site .back-top { z-index:91; }
+  html body .site.home-site .home-section-shell:first-child,
+  html body .site.home-site .home-section-shell:first-child > section.hero {
+    min-height:calc(100svh + 8svh);
+  }
+  html body .site.home-site .home-section-shell > section.parallax-band {
+    min-height:100svh;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html.home-reveal-ready .site.home-site .home-section-shell:not(.is-visible) .home-motion-item,
+  .site.home-site .home-motion-item {
+    opacity:1 !important;
+    transform:none !important;
+    filter:none !important;
+    transition:none !important;
+    animation:none !important;
+  }
+  html body .site.home-site .home-section-shell > section.parallax-band .parallax-bg {
+    background-attachment:scroll;
+  }
+}
