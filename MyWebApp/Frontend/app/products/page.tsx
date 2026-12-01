@@ -189,7 +189,6 @@ export default function ProductsPage() {
           )}
         </div>
       </section>
-}
     </main>
     </SiteChrome>
   );
