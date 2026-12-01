@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import * as LucideIcons from "lucide-react";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 import SiteChrome from "../../components/SiteChrome";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../../lib/order-cart";
@@ -24,22 +23,6 @@ type Product = {
 };
 type Category = { id: string; name: string };
 
-
-function FeatureValue({ feature }: { feature: Specification }) {
-  const numeric = Number(feature.value);
-  const validNumber = Number.isFinite(numeric);
-  const display = (feature.displayType || "normal").toLowerCase();
-  const raw = (feature.icon || "").trim();
-  const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
-  const Icon = (LucideIcons as unknown as Record<string, any>)[iconName] || LucideIcons.Sparkles;
-  const booleanValue = ["true","1","yes","بله"].includes(String(feature.value).toLowerCase());
-  if (display === "stars") return <div className="feature-stars" aria-label={feature.value + " / 5"}>{"★".repeat(Math.max(0,Math.min(5,validNumber?Math.round(numeric):0))) + "☆".repeat(Math.max(0,5-Math.min(5,validNumber?Math.round(numeric):0)))}</div>;
-  if (display === "percentage" || display === "progress") {
-    const amount = Math.max(0,Math.min(100,validNumber?numeric:0));
-    return <div className="feature-progress"><div className="feature-progress-label"><b>{feature.value}{display==="percentage"?"%":""}</b><span>{feature.unit}</span></div><span className="feature-progress-track"><i style={{width:amount+"%"}}/></span></div>;
-  }
-  return <div className="feature-normal"><Icon size={18}/><span>{feature.valueType==="boolean"?(booleanValue?"✓":"—"):feature.value} {feature.unit}</span></div>;
-}
 
 export default function ProductsPage() {
   const [content, setContent] = useState<SiteContent | null>(null);
