@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState, type CSSProperties } from "react";
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
+import { formatPersianDate } from "../lib/date-format";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 
@@ -358,7 +359,7 @@ export default function HomePage() {
           <a className="text-link" href={isNews ? "/news/" : "/events/"}>{read("More")} <span>←</span></a></div>
         <div className="editorial-grid">{items.slice(0, Math.max(1, Number(field(f.DisplayCount)) || 3)).map(item => <article className="editorial-card" key={item.id}>
           {item.featuredImageUrl && <img src={item.featuredImageUrl} alt={item.title || item.displayText || ""} loading="lazy"/>}
-          <div className="editorial-card-body"><small>{item.publishDate || item.startDateTime || ""}</small><h3>{item.title || item.displayText}</h3><p>{item.summary || ""}</p>
+          <div className="editorial-card-body">{(item.publishDate || item.startDateTime) && <time dateTime={item.publishDate || item.startDateTime}>{formatPersianDate(item.publishDate || item.startDateTime)}</time>}<h3>{item.title || item.displayText}</h3><p>{item.summary || ""}</p>
             <a className="text-link" href={href + encodeURIComponent(item.slug || item.id)}>{read("More")} <span>←</span></a></div>
         </article>)}</div>
         {items.length === 0 && <p className="empty-state">{read("EditorialEmpty", "موردی برای نمایش وجود ندارد.")}</p>}
@@ -399,7 +400,7 @@ export default function HomePage() {
           {field(item.fields?.Badge) && <span className="product-badge">{field(item.fields?.Badge)}</span>}
           <span className="card-index">0{index + 1}</span><h3>{item.displayText}</h3><p>{field(item.fields?.Summary) || field(item.fields?.Description)}</p>
           {Array.isArray(item.specifications) && item.specifications.length > 0 && <div className="product-feature-chips">{item.specifications.slice(0,3).map((feature:any)=><span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
-          <a href={"/products/#product-" + item.id} aria-label={read("ProductDetailsLabel")}>↗</a>
+          <a href={"/products/" + encodeURIComponent(item.id)} aria-label={read("ProductDetailsLabel")}>↗</a>
           <div className="catalog-cart-actions" aria-label="Product order quantity">
             {(orderCart[item.id] || 0) > 0 ? <>
               <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(item.id, (orderCart[item.id] || 0) - 1)}>−</button>
