@@ -132,11 +132,13 @@ export default function HomePage() {
     const target = document.getElementById(id);
     if (!target) return;
     setActiveSection(id);
-    const section = target.closest<HTMLElement>(".home-section-shell") || target;
-    let top = 0;
-    let node: HTMLElement | null = section;
-    while (node && node !== document.body) { top += node.offsetTop; node = node.offsetParent as HTMLElement | null; }
-    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const shell = target.closest<HTMLElement>(".home-section-shell");
+    const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-content > .home-section-shell"));
+    const index = shell ? shells.indexOf(shell) : -1;
+    const top = index >= 0
+      ? shells.slice(0, index).reduce((total, item) => total + item.offsetHeight, 0)
+      : Math.max(0, window.scrollY + target.getBoundingClientRect().top);
+    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   useEffect(() => {
@@ -165,42 +167,61 @@ export default function HomePage() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.add("home-reveal-ready");
     const counters = new WeakSet<Element>();
+    const revealTargets = ".about-visual, .about-copy, .feature-list > div, .service-card, .product-card, .editorial-card, .testimonial-card, .kpi-card, .branch-card, .faq-item, .gallery-grid > *, .contact-grid > *, .contact-form, .cta-inner > *";
+    const motionModels = ["rise", "slide-left", "slide-right", "scale", "blur"];
+    const numberFormat = new Intl.NumberFormat(culture || undefined, { maximumFractionDigits: 2 });
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const shell = entry.target as HTMLElement;
         shell.classList.add("is-visible");
-        const entranceDirections = ["from-top", "from-bottom", "from-left", "from-right"];
-        shell.querySelectorAll<HTMLElement>(".eyebrow, h2, .about-copy h2, .section-heading h2, .parallax-content h2, .cta-inner h2, .contact-grid h2").forEach((heading, index) => {
-          if (heading.classList.contains("section-enter")) return;
-          heading.classList.add("section-enter", entranceDirections[Math.floor(Math.random() * entranceDirections.length)]);
-          heading.style.setProperty("--section-enter-delay", Math.min(index * 75, 300) + "ms");
-        });
+        const isHero = shell.querySelector(":scope > section.hero");
+        const isApproach = shell.querySelector(":scope > section.parallax-band");
+        if (!isHero && !isApproach) {
+          shell.querySelectorAll<HTMLElement>(revealTargets).forEach((element, index) => {
+            if (element.classList.contains("home-motion-item")) return;
+            const model = motionModels[Math.floor(Math.random() * motionModels.length)];
+            element.classList.add("home-motion-item", "motion-" + model);
+            element.style.setProperty("--motion-delay", Math.min(index * 65, 390) + "ms");
+          });
+          const entranceDirections = ["from-top", "from-bottom", "from-left", "from-right"];
+          shell.querySelectorAll<HTMLElement>(".eyebrow, h2").forEach((heading, index) => {
+            if (heading.closest(".hero, .parallax-band") || heading.classList.contains("section-enter")) return;
+            heading.classList.add("section-enter", entranceDirections[Math.floor(Math.random() * entranceDirections.length)]);
+            heading.style.setProperty("--section-enter-delay", Math.min(index * 65, 260) + "ms");
+          });
+        }
         shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
           if (counters.has(element)) return;
           counters.add(element);
           const target = Number(element.dataset.counter);
           if (!Number.isFinite(target)) return;
-          if (reducedMotion) { element.textContent = Math.round(target).toLocaleString(); return; }
-          const duration = 1400;
+          const suffix = element.dataset.counterSuffix || "";
+          if (reducedMotion) { element.textContent = numberFormat.format(target) + suffix; return; }
+          const duration = 1500;
           const started = performance.now();
           const tick = (now: number) => {
             const progress = Math.min(1, (now - started) / duration);
             const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = Math.round(target * eased).toLocaleString();
+            element.textContent = numberFormat.format(target * eased) + suffix;
             if (progress < 1) window.requestAnimationFrame(tick);
           };
           window.requestAnimationFrame(tick);
         });
       });
-    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-section-shell"));
     shells.forEach((shell, index) => {
-      if (index === 0) shell.classList.add("is-visible");
-      else observer.observe(shell);
+      if (index === 0) {
+        shell.classList.add("is-visible");
+        shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
+          const target = Number(element.dataset.counter);
+          if (Number.isFinite(target)) element.textContent = numberFormat.format(target) + (element.dataset.counterSuffix || "");
+        });
+      } else observer.observe(shell);
     });
     return () => { observer.disconnect(); document.documentElement.classList.remove("home-reveal-ready"); };
-  }, [payload]);
+  }, [payload, culture]);
 
   useEffect(() => {
     activeSlideRef.current = activeSlide;
@@ -408,10 +429,14 @@ export default function HomePage() {
       return <section id="statistics" className="section statistics-section" key={section.id}><div className="container">
         <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
         <div className="kpi-grid">{items.map(item => {
-          const sf=item.fields||{}, raw=field(sf.Icon).trim();
+          const sf=item.fields||{}, raw=field(sf.Icon).trim(), rawValue=field(sf.Value).trim();
           const iconName=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join("");
           const Icon=(LucideIcons as unknown as Record<string,any>)[iconName]||LucideIcons.BarChart3;
-          return <article className="kpi-card" key={item.id}><span className="kpi-icon"><Icon size={25}/></span><strong>{field(sf.Value)}<small>{field(sf.Unit)}</small></strong><h3>{item.displayText}</h3><p>{field(sf.Description)}</p></article>;
+          const normalizedValue=rawValue.replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+          const numericValue=Number(normalizedValue.replace(/[^0-9.+-]/g,""));
+          const hasNumericValue=rawValue.length>0 && Number.isFinite(numericValue);
+          const suffix=hasNumericValue ? normalizedValue.replace(/[0-9.,\s+-]/g,"") : "";
+          return <article className="kpi-card" key={item.id}><span className="kpi-icon"><Icon size={25}/></span><strong><span className="kpi-number" data-counter={hasNumericValue ? numericValue : undefined} data-counter-suffix={suffix}>{hasNumericValue ? "0" : rawValue}</span><small>{field(sf.Unit)}</small></strong><h3>{item.displayText}</h3><p>{field(sf.Description)}</p></article>;
         })}</div>
       </div></section>;
     }
@@ -524,7 +549,7 @@ export default function HomePage() {
           const next = payload.sections[index + 1];
           const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
           const nextLabel = next?.displayText || nextId;
-          return <div className="home-section-shell" key={section.id} style={{ zIndex: index + 1 }}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2 } : undefined}>
             {renderSection(section)}
             {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
           </div>;
@@ -535,9 +560,9 @@ export default function HomePage() {
             <section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section>
           </div>
         )}
-        <aside className="section-rail">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
-        <button className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => go("home")}>↑</button>
       </main>
+      <aside className="section-rail" aria-label="Homepage sections">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button type="button" key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
+      <button type="button" className={"back-top " + (scrolled ? "shown" : "")} aria-label={read("BackToTopLabel")} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>↑</button>
       {lightboxIndex !== null && galleryImages.length > 0 && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={read("Gallery", "Gallery")} onClick={() => setLightboxIndex(null)}>
         <button type="button" className="gallery-lightbox-close" onClick={() => setLightboxIndex(null)} aria-label={read("Close", "Close")}>×</button>
         <button type="button" className="gallery-lightbox-prev" onClick={event => { event.stopPropagation(); setLightboxIndex(index => index === null ? null : (index - 1 + galleryImages.length) % galleryImages.length); }} aria-label="Previous image">‹</button>
