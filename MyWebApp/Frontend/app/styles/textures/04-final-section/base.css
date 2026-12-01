@@ -4,8 +4,8 @@ html body .site .cta-band,
   background:
     radial-gradient(ellipse at 14% 0%,rgba(255,255,255,.12),transparent 42%),
     radial-gradient(ellipse at 88% 100%,rgba(0,0,0,.22),transparent 48%),
-    linear-gradient(116deg,#202326 0%,#303437 34%,#292d30 68%,#1d2023 100%) !important;
-  background-color:#25292c !important;
+    linear-gradient(116deg,#202020 0%,#333333 34%,#292929 68%,#1c1c1c 100%) !important;
+  background-color:#252525 !important;
   color:#fff !important;
 }
 html body .site .cta-band::before {
