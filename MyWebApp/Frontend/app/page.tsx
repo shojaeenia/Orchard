@@ -241,20 +241,45 @@ export default function HomePage() {
   useEffect(() => {
     const section = document.getElementById("approach");
     const background = section?.querySelector<HTMLElement>(".parallax-bg");
-    if (!section || !background || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!section || !background) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) {
+      background.style.setProperty("--parallax-image-offset", "0px");
+      section.style.setProperty("--parallax-texture-offset", "0px");
+      return;
+    }
     let frame = 0;
+    const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
-        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.16;
-        background.style.setProperty("--parallax-offset", offset.toFixed(1) + "px");
+        const relativeCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
+        // The image counteracts only 12% of the section's natural scroll;
+        // the texture counteracts 42%, so it moves faster than the image
+        // while the foreground copy remains in normal document flow.
+        const imageOffset = clamp(-relativeCenter * 0.12, 110);
+        const textureOffset = clamp(-relativeCenter * 0.42, 220);
+        background.style.setProperty("--parallax-image-offset", imageOffset.toFixed(1) + "px");
+        section.style.setProperty("--parallax-texture-offset", textureOffset.toFixed(1) + "px");
       });
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        background.style.setProperty("--parallax-image-offset", "0px");
+        section.style.setProperty("--parallax-texture-offset", "0px");
+      } else update();
+    };
+    reducedMotion.addEventListener?.("change", onMotionPreferenceChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      reducedMotion.removeEventListener?.("change", onMotionPreferenceChange);
+    };
   }, [payload]);
 
   function renderSection(section: CmsItem) {
