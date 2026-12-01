@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadSiteContent, type SiteContent } from "../lib/site-content";
 import SiteChrome from "./SiteChrome";
+import { formatPersianDate } from "../lib/date-format";
 
 type Detail = {
   id: string; title: string; summary: string; body: string; slug: string;
@@ -53,12 +54,12 @@ export default function EditorialDetail({ kind }: { kind: "news" | "event" }) {
       : <article className="container editorial-detail">
         <a className="text-link" href={kind === "news" ? "/news/" : "/events/"}>← {labels.back} · {kind === "news" ? labels.news : labels.event}</a>
         <header><span className="eyebrow">{kind === "news" ? labels.detailNews : labels.detailEvent}</span><h1>{item.title}</h1>
-          {date && <time>{date}</time>}{item.summary && <p className="editorial-detail-summary">{item.summary}</p>}</header>
+          {date && <time dateTime={date}>{formatPersianDate(date)}</time>}{item.summary && <p className="editorial-detail-summary">{item.summary}</p>}</header>
         {item.featuredImageUrl && <img className="editorial-detail-image" src={item.featuredImageUrl} alt={item.title}/>}
         <div className="editorial-detail-body">{item.body}</div>
         {kind === "news" ? <div className="editorial-detail-meta">{item.author && <span>{labels.author}: {item.author}</span>}{item.tags && <span>{labels.tags}: {item.tags}</span>}</div>
         : <div className="editorial-detail-meta">
-          {item.endDateTime && <span>{labels.end}: {item.endDateTime}</span>}
+          {item.endDateTime && <span>{labels.end}: {formatPersianDate(item.endDateTime)}</span>}
           {item.location && <span>{labels.location}: {item.location}</span>}
           {item.eventMode && <span>{labels.mode}: {item.eventMode}</span>}
           {item.organizer && <span>{labels.organizer}: {item.organizer}</span>}
