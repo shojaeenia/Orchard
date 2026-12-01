@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DynamicContentManager from "./DynamicContentManager";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
+import { formatPersianDate } from "../../lib/date-format";
 import ThemeSelector from "../../components/ThemeSelector";
 
 type Section = "overview" | "content" | "orders" | "customers" | "feedback" | "surveys" | "messages";
