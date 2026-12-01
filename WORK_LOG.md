@@ -630,3 +630,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit passed: no Hero interval autoplay; wheel handler is non-passive; natural sticky positions are used for navigation; no nested section overflow-y:auto; 8svh handoff exists; Approach fixed background rule exists; Footer sticky wrapper is present; CSS braces are balanced.
 - GitHub Actions run 46625911710 completed successfully: TypeScript validation, static frontend build, .NET solution build, ASP.NET publish, EF CLI setup, idempotent migration-script generation, and publish-output verification all passed. No local browser session was available; visual interaction testing remains pending and is not claimed.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+## P6-018 — Reliable navigation, normal-flow sections, randomized reveals, and statistic counters — Started — 2026-12-01
+- Fix section-rail and back-to-top controls by moving them out of the CMS section stacking context, raising their stacking order, and using a deterministic document-flow offset for section navigation; back-to-top scrolls directly to document origin.
+- Remove sticky/overlap/slide behavior from all homepage sections except the first Hero and the Approach image section. Keep those two intentional pinned experiences only; other sections remain in normal document flow.
+- Preserve the fixed Approach background image while the Approach foreground content moves over it.
+- For other sections, randomly select among multiple entrance animation models for content cards, media, feature blocks, and headings when their section enters view. Respect reduced motion and do not animate Hero/Approach as generic sections.
+- Convert StatisticsSection values to animated numeric counters while preserving units; retain the About experience-years counter and make number formatting culture-aware.
+- Update regression scenarios, work log, and tracker; run CI and source audits. Browser interaction/visual verification remains pending unless performed with evidence. No backend/API/OrchardCore/data-contract changes. No PR or merge.
