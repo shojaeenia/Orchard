@@ -160,3 +160,16 @@ Do not mark the phase complete while Recipe import, frontend build/typecheck, .N
 5. Approach: while scrolling through the section, compare three planes: the background image drifts very slowly, the middle geometric texture moves at a noticeably faster but still restrained rate, and the foreground text follows normal page scrolling without independent animation. Confirm the text remains the topmost layer.
 6. Repeat at desktop/tablet/mobile widths, fa-IR RTL and en-US LTR, and all themes. Enable reduced motion and confirm both moving planes become static while the text remains readable and in normal flow.
 7. Confirm no decorative dots/halftone are introduced and no content, dimensions, spacing, media selection, controls, or business behavior changes.
+
+
+## O. P6-013 — Remove Default/Footer textures, neutral Final CTA, and true Approach parallax
+
+1. Scroll across adjacent homepage sections and public pages. Confirm Default decorative textures are absent: no geometric bands, planes, background texture canvas, or pseudo-element overlays. Verify section background colors and content layout remain unchanged and no visible seams are introduced by texture removal.
+2. Inspect the Footer on desktop, tablet, and mobile. Confirm all decorative background textures are absent while the existing theme-driven footer surface, text, links, social controls, and newsletter remain intact.
+3. Inspect the Final CTA under all 12 themes, including dark. Confirm its background is a blended graphite/smoke gradient with only grayscale tonal transitions. Its geometric texture must use light/shadow and transparency only; no blue, teal, orange, copper, active-theme hue, colored polygon, or colored accent may appear in the CTA background/texture.
+4. Verify the Final CTA heading, eyebrow, body, and button remain legible against the neutral dark background at desktop/mobile widths and in RTL/LTR.
+5. Scroll slowly through Approach. The background image must move in the same general direction as the page but at a visibly slower relative rate; the middle texture must move faster than the image but slower than the page; the foreground copy must remain in normal flow and move exactly with the page scroll (no independent parallax transform).
+6. Scroll both down and up, pause, and change scroll speed. Confirm both parallax planes respond directly to scroll position without time-based drift, looping, or motion while the page is stationary. Confirm no abrupt jumps, clipping, or horizontal overflow.
+7. Enable prefers-reduced-motion. Confirm the image and texture offsets become zero/static and copy remains in normal flow. Toggle the preference while the page is open if supported.
+8. Repeat at desktop/tablet/mobile widths and fa-IR RTL/en-US LTR. Confirm the image remains visible, texture remains behind text, and text remains the topmost readable layer.
+9. Run frontend `npm run typecheck` and `npm run build`; record CI separately. Browser visual checks must be marked pending unless actually performed.
