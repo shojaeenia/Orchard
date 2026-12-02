@@ -873,3 +873,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit: verified no Products/Gallery snap block or obsolete settled-index refs remain; Hero end and shell runway both use 42%; Hero visible stage remains 100svh; no next-section arrow was reintroduced.
 - Not run: frontend TypeScript validation, Next.js production build, browser/device testing, or live CMS behavior. Do not treat source audit as runtime verification.
 - No PR or merge.
+
+- Follow-up navigation correction: the Hero shell now reserves an additional 14svh after the ScrollTrigger end. Previously the final slide dot mapped exactly to the trigger end, which was also the sticky parent's release boundary; clicking the final dot could therefore unstick the Hero immediately and expose the next section instead of holding the selected slide. The extra tail is a short final-slide dwell, not extra visible Hero height.
