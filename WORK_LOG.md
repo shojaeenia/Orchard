@@ -736,3 +736,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Tighten Gallery snapping to one sequence step per completed snap using a bounded directional snap target and disabled inertia. Keep product sequence snapping behavior unchanged.
 - Keep the upper Gallery heading fixed; remove the repeated lower title caption. Move the image number to a stage-level static counter driven by active index, outside the animated image scene. Restrict Gallery scrub transitions to image media only.
 - Preserve CMS data, product detail/cart actions, lightbox, RTL/LTR, reduced motion, and existing GSAP lifecycle. No backend/API/OrchardCore changes.
+
+### P6-020 — Implementation checkpoint — Source audit passed — 2026-12-02
+- ProductShowcaseSection now uses the homepage payload's `products` collection when populated (falling back to section-linked items), so the cinematic sequence count and rendered product scenes reflect the complete server-provided product list. Original product IDs continue to drive detail links and cart actions.
+- Gallery snap uses a ref for the last settled image and bounds each ordinary scroll snap to at most one adjacent step. Snap inertia is disabled; the settled index is updated on snap completion. Thumbnail/previous-next navigation sets the requested target before scrolling so non-adjacent direct navigation remains possible.
+- Gallery scene wrappers are no longer scrubbed. The timeline only animates outgoing/incoming image clip-path and scale; the fixed top heading remains, the duplicated bottom title caption is removed, and the counter is rendered at stage level outside the animated scenes.
+- CSS keeps Gallery image layers visible for mask reveals, preserves pointer interaction only on the current scene, styles the static counter, and retains reduced-motion overrides.
+- Source audit passed: product collection binding, bounded snap and inertia=false, snap-completion state, image-only timeline, no repeated caption, stage-level counter, CSS visibility override, and balanced CSS braces. Updated tracker and regression scenarios.
+- TypeScript validation, frontend production build, and browser/device verification have not been executed in this environment. Runtime behavior, especially rapid wheel gestures and the exact product list returned by `/api/site/home`, must still be confirmed in the owner's checkout/browser.
+- No backend/API/OrchardCore/content-schema/localization/data-contract changes. No PR or merge.
