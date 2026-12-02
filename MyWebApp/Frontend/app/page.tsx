@@ -167,7 +167,7 @@ export default function HomePage() {
         heroSnapIndexRef.current=Math.min(activeSlide,slides.length-1);
         slides.forEach((slide,i)=>gsap.set(slide,{clipPath:i===heroSnapIndexRef.current?full:heroMask(i),zIndex:i+1}));
         let last=0;
-        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const next=heroSnapIndexRef.current+(e.deltaY>0?1:-1);if(next<0||next>=slides.length)return;e.preventDefault();last=now;heroSnapIndexRef.current=next;setActiveSlide(next);gsap.set(slides[next],{zIndex:slides.length+2,clipPath:heroMask(next)});gsap.to(slides[next],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
+        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const next=heroSnapIndexRef.current+(e.deltaY>0?1:-1);if(next<0||next>=slides.length)return;e.preventDefault();last=now;heroSnapIndexRef.current=next;setActiveSlide(next);gsap.set(slides[heroSnapIndexRef.current===next?Math.max(0,next+(e.deltaY>0?-1:1)):next],{zIndex:slides.length+1});gsap.set(slides[next],{zIndex:slides.length+2,clipPath:heroMask(next)});gsap.to(slides[next],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
         hero.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>hero.removeEventListener("wheel",wheel));
       }
       const sequences=gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root);
@@ -180,7 +180,7 @@ export default function HomePage() {
         const mask=(i:number)=>i%3===0?"circle(0% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")":i%3===1?"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)":gallery?"inset(0% 0% 100% 0%)":(document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)");
         scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===index?full:mask(i),zIndex:i===index?scenes.length+1:i+1}));
         let last=0;
-        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index)});gsap.to(scenes[index],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
+        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;gsap.set(scenes[currentIndex],{zIndex:scenes.length+1});index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index)});gsap.to(scenes[index],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
         stage.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>stage.removeEventListener("wheel",wheel));
       });
       const pendingImages=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(image=>!image.complete);
@@ -239,7 +239,18 @@ export default function HomePage() {
     section.dataset.activeIndex=String(index);
     window.scrollTo({top,behavior:"auto"});
   };
-  const jumpToHeroSlide = (index: number) => { heroSnapIndexRef.current=index;setActiveSlide(index); };
+  const jumpToHeroSlide = (index: number) => {
+    const hero=document.querySelector<HTMLElement>("[data-gsap-hero]");
+    const slides=hero?Array.from(hero.querySelectorAll<HTMLElement>(".hero-slide")):[];
+    const previous=heroSnapIndexRef.current;
+    heroSnapIndexRef.current=index;
+    setActiveSlide(index);
+    if(!slides[index]||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const mask=index%3===0?"circle(0% at 50% 50%)":index%3===1?"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)":"inset(0% 100% 0% 0%)";
+    if(slides[previous])gsap.set(slides[previous],{zIndex:slides.length+1});
+    gsap.set(slides[index],{zIndex:slides.length+2,clipPath:mask});
+    gsap.to(slides[index],{clipPath:"inset(0% 0% 0% 0%)",duration:.72,ease:"power3.inOut",overwrite:true});
+  };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
 
