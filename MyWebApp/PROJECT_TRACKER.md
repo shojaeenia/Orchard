@@ -572,3 +572,19 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Run frontend TypeScript validation and production build.
 - [ ] Browser verification: header/menu, section rail, back-to-top, Hero dots, direct product/gallery navigation, reverse mask motion, image loading, mobile, RTL/LTR, and reduced motion.
 - No PR or merge.
+
+
+## P6-023 — Section seams, varied cinematic masks, vertical product gauge, and scroll-driven Hero — In Progress
+
+- [x] Add a subtle layered shadow and fading seam between homepage section shells; do not introduce dot-grid, halftone, or point textures.
+- [x] Restore Hero slide progression from document scroll using a bounded sticky viewport and Hero-only GSAP scrub/directional snap; retain direct dot navigation and natural handoff after the final slide.
+- [x] Rotate Products and Gallery reveals among center-origin circle, diagonal polygon, and side/edge wipe masks; keep masks reversible and avoid image zoom/fade.
+- [x] Replace the horizontal product arc with a vertical curved gauge, progress stroke, selectable product markers, and a centered live product-group label/index.
+- [x] Add bounded one-scene directional snap for Products/Gallery; direct product/gallery navigation can still select non-adjacent scenes.
+- [x] Add one proximity snap point at ordinary section starts; exclude Hero and cinematic sequences from competing shell-level snap points.
+- [x] Preserve CMS order, IDs, media, product details/cart, Gallery lightbox, RTL/LTR, and reduced-motion behavior in source.
+- [x] Source audit passed for Hero timeline/dots, no wheel interception or pin, varied reversible masks, bounded snap, vertical gauge, section seams, CSS brace balance, and reduced-motion overrides.
+- [ ] Frontend TypeScript validation and Next.js production build.
+- [ ] Browser verification: Hero scroll/dots/final handoff, one/two pause behavior, section shadows, all mask directions and reverse scroll, vertical gauge label/progress/markers, mobile, RTL/LTR, and reduced motion.
+- CI not triggered: the active branch is excluded from workflow push triggers and the available connector has no workflow-dispatch action.
+- No PR or merge.
