@@ -3653,3 +3653,91 @@ html body .site.home-site .home-section-shell:first-child { min-height:100svh !i
   font-size:13px;
 }
 .site.home-site .gallery-cinema-image { object-fit:cover; }
+
+
+/* P6-022 — natural document flow; ScrollTrigger is limited to scrub-only image masks. */
+html body .site.home-site .home-section-shell:first-child {
+  height:auto !important;
+  min-height:100svh !important;
+}
+html body .site.home-site .home-section-shell > section.hero {
+  height:100svh !important;
+  min-height:100svh !important;
+  max-height:none !important;
+}
+.site.home-site .hero-slide {
+  transition:none !important;
+  transform:none !important;
+}
+html body .site.home-site .home-section-shell > section.products-cinema-section,
+html body .site.home-site .home-section-shell > section.gallery-cinema-section {
+  min-height:calc(var(--sequence-count,1) * 100svh) !important;
+  height:auto !important;
+  overflow:visible !important;
+}
+.site.home-site .products-cinema-stage,
+.site.home-site .gallery-cinema-stage {
+  position:sticky !important;
+  top:0;
+  height:100svh !important;
+  min-height:100svh !important;
+  overflow:hidden !important;
+}
+.site.home-site .product-cinema-scene,
+.site.home-site .product-cinema-scene:not(.is-current),
+.site.home-site .gallery-cinema-scene,
+.site.home-site .gallery-cinema-scene:not(.is-current) {
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+}
+.site.home-site .product-cinema-backdrop img,
+.site.home-site .gallery-cinema-image {
+  transform:none !important;
+  transition:none !important;
+  will-change:clip-path;
+}
+.site.home-site .gallery-cinema-empty {
+  position:absolute;
+  z-index:6;
+  inset:50% 20px auto;
+  transform:translateY(-50%);
+  margin:0;
+  color:#ffffffb8;
+  text-align:center;
+}
+@media(max-width:700px) {
+  html body .site.home-site .home-section-shell > section.products-cinema-section,
+  html body .site.home-site .home-section-shell > section.gallery-cinema-section {
+    min-height:calc(var(--sequence-count,1) * 100svh) !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body .site.home-site .home-section-shell > section.products-cinema-section,
+  html body .site.home-site .home-section-shell > section.gallery-cinema-section {
+    min-height:0 !important;
+    height:auto !important;
+  }
+  .site.home-site .products-cinema-stage,
+  .site.home-site .gallery-cinema-stage {
+    position:relative !important;
+    top:auto;
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+  .site.home-site .products-cinema-scenes,
+  .site.home-site .gallery-cinema-scenes {
+    position:relative;
+    inset:auto;
+    overflow:visible;
+  }
+  .site.home-site .product-cinema-scene,
+  .site.home-site .gallery-cinema-scene {
+    position:relative;
+    inset:auto;
+    display:block;
+    min-height:100svh;
+    clip-path:none !important;
+  }
+}
