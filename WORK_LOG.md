@@ -965,3 +965,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Preserve the central ScrollTrigger architecture, pin spacing, CMS data, reduced-motion behavior, navigation surfaces, cart/lightbox, Orchard APIs, and current branch. Update regression scenarios and tracker after implementation.
 - Verification must include source assertions and GitHub Actions typecheck/build. A real browser test is not available in this session; do not claim visual verification.
 - No PR or merge.
+
+
+### P6-030 implementation checkpoint — 2026-12-02
+- Updated `MyWebApp/Frontend/app/page.tsx`:
+  - Replaced the permanent ascending scene z-index with a reversible timeline-owned z-index transition. Resting scenes are ordered behind the initial scene; each incoming scene is raised at its timeline segment. Reversing the playhead reverts that stacking change, so the prior scene is restored above later scenes.
+  - Replaced Hero's alternating center circle/degenerate polygon/edge masks with a deterministic RTL/LTR-aware edge wipe, removing the collapsed center polygon that could appear as an abrupt center divider.
+  - Kept Product transitions visually distinct with alternating side-origin radial reveals; Gallery now uses a valid upper-corner radial reveal (diagonal sweep) rather than the previous alternating degenerate polygon/edge masks.
+  - Direct Hero/Product/Gallery navigation now kills an in-flight ScrollTrigger snap tween and jumps immediately to the exact requested label. This prevents smooth-scroll interpolation and directional snap from competing when a user clicks a Gallery thumbnail.
+- Updated regression scenarios in section AG and the P6-030 tracker entry. Preserved central pin/scrub/snap architecture, CMS content, reduced-motion handling, cart/lightbox, API contracts, and branch; no server changes.
+- Static source assertions: 10/10 passed (single helper declarations, deterministic Hero mask, distinct Product/Gallery masks, timeline-owned reversible z-index, exact direct navigation, snap cancellation).
+- GitHub Actions run [#46863461231](https://github.com/shojaeenia/Orchard/actions/runs/46863461231) was triggered on descendant commit `47083e49dc271de5c9be34d23ae44404c6cd4543` and is still in progress at this checkpoint. TypeScript/production build are not yet claimed.
+- Real-browser verification is not available in this session. The source correction is not a substitute for re-testing the actual visual transitions and thumbnail selection in a browser. No PR or merge.
