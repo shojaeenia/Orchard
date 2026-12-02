@@ -653,3 +653,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
 
 - Final Hero-stage refinement: moved stickiness from the first section wrapper to its Hero child, constrained to a 108svh wrapper with a 100svh sticky viewport. This prevents the Hero itself from remaining pinned behind the entire homepage after the slide sequence is released.
+
+
+## P6-019 — Full-viewport homepage sections, circular product showcase, and masked-scroll gallery — Started — 2026-12-02
+- Create a dedicated work branch `phase-6/immersive-sections` from `phase-6/site-experience`; preserve all prior homepage navigation, Hero, reveal, counter, theme, and server-driven content behavior.
+- Restore a viewport-height baseline for every non-Hero homepage section (100svh with 100vh fallback), allowing content to grow beyond the viewport when necessary; keep the Hero's existing bounded scroll stage unchanged.
+- Redesign the Products showcase as an immersive circular selector inspired by the reference site's `choose_circle-screen`: a prominent central/featured product, circular arrangement of product choices, animated active-item transition, and responsive/touch/keyboard-accessible controls. Continue to use the exact Orchard-provided product array, images, descriptions, IDs, detail links, and existing cart actions; do not introduce mock content or API changes.
+- Redesign Gallery as a full-viewport masked image presentation inspired by `section-mask-scroll`: selected image transitions with a directional mask/clip reveal, compact vertically aligned thumbnails beside the navigation with deliberate spacing, active thumbnail state, and accessible previous/next/keyboard controls. Preserve the existing CMS MediaField paths and lightbox behavior.
+- Respect RTL/LTR, mobile layouts, reduced-motion preferences, and long-content reachability. Keep section rail/header navigation and scroll flow functional.
+- Update regression scenarios, tracker, and this log. Run source audits and CI; explicitly distinguish CI/source checks from browser visual verification. No backend, API, OrchardCore schema/content, localization, or data-contract changes. No PR or merge.
