@@ -210,3 +210,9 @@
 11. Run `npm run typecheck` and `npm run build`. Browser/runtime verification remains Not Run until actually performed.
 
 > P6-026 discrete-wheel scenarios are retained as historical regression context and are superseded by this P6-028 pinned ScrollTrigger model.
+
+
+### P6-028 regression — duplicate scene navigation declarations
+- Confirm `page.tsx` contains exactly one top-level declaration each for `jumpToSequence`, `jumpToHeroSlide`, and `selectGalleryImage`.
+- Run frontend TypeScript validation and Next.js production build to ensure Webpack no longer reports duplicate identifier declarations.
+- Re-test Hero dots, Product selector, and Gallery thumbnail/arrow navigation after the build succeeds.
