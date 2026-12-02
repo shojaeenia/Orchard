@@ -522,3 +522,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Browser visual verification for desktop/mobile, RTL/LTR, Hero handoff, product scenes, gallery masks/thumbnails, and reduced-motion.
 - CI not triggered: .github/workflows/mywebapp.yml push branches currently exclude phase-6/immersive-sections; no PR was created.
 - No backend/API/OrchardCore content/schema/localization/data-contract changes. No PR or merge.
+
+
+### P6-019 snap typing correction — 2026-12-02
+- [x] Replace the one-item sequence `snap: false` branch with `snap: undefined`; this matches GSAP ScrollTrigger's optional snap type while keeping snap disabled when only one scene exists.
+- [ ] Re-run `npm run typecheck` and `npm run build` in the owner's checkout; remote source editing does not execute the frontend build.
