@@ -728,3 +728,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Re-fetched the committed TSX source and confirmed the previous `snap: ... : false` expression is absent.
 - Updated `MyWebApp/PROJECT_TRACKER.md` and `docs/phase-6/PHASE-6-TEST-SCENARIOS.md` with the correction and regression check.
 - TypeScript/production build and browser verification have not been executed in this environment; owner rerun remains required.
+
+
+### P6-020 — Gallery snap pacing, complete homepage product source, and static gallery counter — Started — 2026-12-02
+- Owner reported three runtime issues: one gallery scroll gesture can skip two images; a homepage ProductShowcaseSection configured with two products displays only one; and Gallery repeats its title in a lower caption while the image counter inherits scene animation.
+- Audit found ProductShowcaseSection currently reads only `section.items`, although the homepage payload also supplies the complete `products` collection. Prefer the server-provided `payload.products` collection for this section when populated, preserving its order and item IDs.
+- Tighten Gallery snapping to one sequence step per completed snap using a bounded directional snap target and disabled inertia. Keep product sequence snapping behavior unchanged.
+- Keep the upper Gallery heading fixed; remove the repeated lower title caption. Move the image number to a stage-level static counter driven by active index, outside the animated image scene. Restrict Gallery scrub transitions to image media only.
+- Preserve CMS data, product detail/cart actions, lightbox, RTL/LTR, reduced motion, and existing GSAP lifecycle. No backend/API/OrchardCore changes.
