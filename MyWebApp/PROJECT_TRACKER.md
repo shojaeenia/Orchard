@@ -519,3 +519,11 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] TypeScript/static build and full CI on this branch (no push run is configured for this branch; PR validation remains available when a PR is requested).
 - [ ] Owner browser verification for circular layout, mask transition, section heights, mobile/RTL/LTR, and keyboard/touch behavior.
 - No backend/API/OrchardCore content/schema/localization/data-contract changes. No PR or merge.
+
+
+### P6-019 scroll-driven refinement — 2026-12-02
+- [x] Replace click-only product selection with a native document-scroll sequence: one Orchard product per viewport step, a pinned viewport composition, reverse-scroll restoration, and scroll-linked circular item state.
+- [x] Replace click-only gallery switching with one image per viewport step, a pinned masked-image stage, synchronized numbered thumbnails, and reverse-scroll restoration.
+- [x] Keep thumbnail/product controls as direct navigation aids that scroll to the corresponding sequence step; retain product detail/cart actions and gallery lightbox.
+- [x] Preserve CMS ordering and media resolution; use native page scrolling without wheel interception or page scroll locking.
+- [ ] TypeScript/static build and CI verification; browser visual verification remains pending.
