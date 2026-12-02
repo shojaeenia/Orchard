@@ -1,9 +1,7 @@
 "use client";
-import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
+import { FormEvent, useEffect, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -53,7 +51,6 @@ export default function HomePage() {
   const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
-  const scrollTimelinesRef = useRef<Record<string, gsap.core.Timeline>>({});
 
   useEffect(() => {
     setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
@@ -130,7 +127,7 @@ export default function HomePage() {
   const rtl = direction === "rtl";
   const scrollToPosition = (top: number) => window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   const navigateToTimelineLabel = (timelineId:string,label:string,sectionId:string,index:number) => {
-    const trigger=scrollTimelinesRef.current[timelineId]?.scrollTrigger;
+    const trigger = ScrollTrigger.getById(timelineId);
     if(trigger) scrollToPosition(trigger.labelToScroll(label));
     else { const target=document.getElementById(sectionId); if(target)scrollToPosition(window.scrollY+target.getBoundingClientRect().top); }
     if(timelineId==="cinema-hero")setActiveSlide(index);
@@ -154,8 +151,8 @@ export default function HomePage() {
   useEffect(() => {
     if(!payload)return;
     const root=document.querySelector<HTMLElement>(".home-content");if(!root)return;
+    gsap.registerPlugin(ScrollTrigger);
     const context=gsap.context(()=>{
-      const timelines:Record<string,gsap.core.Timeline>={};
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const full="inset(0% 0% 0% 0%)",rtl=document.documentElement.dir==="rtl";
       const maskFor=(i:number,kind:"hero"|"products"|"gallery")=>{
@@ -185,7 +182,6 @@ export default function HomePage() {
         timeline.addLabel("item-0",0);
         scenes.slice(1).forEach((scene,offset)=>{const i=offset+1;timeline.addLabel("item-"+i,i-1);timeline.to(scene,{clipPath:full,duration:1},i-1);});
         timeline.eventCallback("onUpdate",()=>setActive(kind,Math.max(0,Math.min(scenes.length-1,Math.round(timeline.progress()*(scenes.length-1))))));
-        timelines[id]=timeline;
       };
       const hero=root.querySelector<HTMLElement>("[data-gsap-hero]");
       if(hero)createTimeline("hero",hero,gsap.utils.toArray<HTMLElement>(".hero-slide",hero));
@@ -210,14 +206,13 @@ export default function HomePage() {
           gsap.to(state,{value:target,duration:1.35,ease:"power2.out",scrollTrigger:{trigger:counter,start:"top 88%",once:true},onUpdate:()=>{counter.textContent=Math.round(state.value).toLocaleString(culture||undefined)+(suffix?" "+suffix:"");}});
         });
       }
-      scrollTimelinesRef.current=timelines;
       const refresh=()=>ScrollTrigger.refresh();
       const images=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(img=>!img.complete);
       images.forEach(img=>{img.addEventListener("load",refresh,{once:true});img.addEventListener("error",refresh,{once:true});});
       window.addEventListener("load",refresh,{once:true});document.fonts?.ready.then(refresh).catch(()=>undefined);requestAnimationFrame(refresh);
       return()=>{images.forEach(img=>{img.removeEventListener("load",refresh);img.removeEventListener("error",refresh);});window.removeEventListener("load",refresh);scrollTimelinesRef.current={};};
     },root);
-    return()=>{context.revert();scrollTimelinesRef.current={};};
+    return()=>{context.revert();};
   },[payload,culture,direction]);
 
   async function refreshContactCaptcha() {
