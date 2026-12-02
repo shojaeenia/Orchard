@@ -686,6 +686,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Synchronize `aria-hidden` and native `inert` on inactive Product/Gallery scenes; disable neither when reduced-motion mode presents all scenes as a readable stack.
 - [x] Rebuild the ScrollTrigger coordinator when the reduced-motion preference changes at runtime.
 - [x] Add regression coverage for one/multiple scenes, reduced motion, and keyboard focus.
-- [ ] TypeScript validation and Next.js production build via GitHub Actions.
+- [x] TypeScript validation and Next.js production build via GitHub Actions.
+- [x] Full CI run #46859313883 passed: frontend typecheck/build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
 - [ ] Browser verification for pin spacing, boundary handoff, keyboard focus, RTL/LTR, mobile, and reduced-motion.
 - No PR or merge.
