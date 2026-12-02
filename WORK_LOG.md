@@ -764,3 +764,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Updated regression scenarios for menu/rail/Hero navigation and Gallery image success/failure states.
 - TypeScript validation, frontend production build, and browser visual testing have not been executed. Gallery media URL correctness still requires checking the actual runtime response/network; this source change makes a failed path visible but cannot repair a missing media asset.
 - No server/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+### P6-021 — Server homepage product picker culture fallback — Implemented — 2026-12-02
+- Owner explicitly approved changes to the server API/Culture Resolver.
+- Updated /api/site/home picker resolution with an opt-in source-record fallback used only for the curated ProductShowcaseSection.Products references and their Specifications. Resolution order is active culture, configured default culture within the same LocalizationSet, then the exact published source item selected in Orchard. This prevents a published selected product without a translation/LocalizationSet (or without a matching localized/default sibling) from being silently dropped.
+- Preserved Content Picker order and de-duplicated by resolved ContentItemId while retaining the original CMS selection semantics. The endpoint still does not replace curated selections with the full catalog. Other picker types retain their previous strict localization behavior.
+- Commits: resolver fallback 234781c96ca3bb185746e3de4fa1aa3c55787cca; product specification fallback a71f25734c2c6460d27a2ee12f6c1054b4b8f243.
+- Validation limitation: no test project exists in the repository tree for this endpoint. GitHub Actions workflow supports workflow_dispatch, but the available GitHub connector does not expose a dispatch action; no local .NET SDK/build environment was used. Therefore compile/CI and live Orchard data verification remain pending.
+- No database/schema/recipe changes. No PR or merge.
