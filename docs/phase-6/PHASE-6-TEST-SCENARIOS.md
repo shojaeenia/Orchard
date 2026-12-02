@@ -161,7 +161,7 @@
 ## AB. P6-025 — Remove mid-sequence lag and compact the Hero scroll runway
 
 1. Confirm the visible Hero stage is exactly 100svh on desktop and mobile, independent of the number of CMS slides.
-2. With three or more Hero slides, verify the shell scroll runway is 100svh plus 42svh per additional slide; it must not create a large blank tail. The ScrollTrigger end must match the same 42% step distance.
+2. With three or more Hero slides, verify the shell scroll runway is 100svh plus 42svh per additional slide and a short 14svh final-slide dwell; it must not create a large blank tail. The ScrollTrigger end must match the same 42% step distance.
 3. Click every Hero slide dot from the first, middle, and final slide. Confirm it lands on the correct slide, without a blank/white viewport, and the final slide hands off naturally to the next section.
 4. Scroll Products slowly and at normal/high wheel or trackpad speed. Confirm the mask progress follows scroll directly and uniformly; there must be no snap settling, pause, or delayed catch-up after the gesture.
 5. Repeat for Gallery, including reverse scrolling. Confirm the same mask reverses continuously and no post-scroll snap animation is added.
