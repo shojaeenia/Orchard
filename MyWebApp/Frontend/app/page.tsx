@@ -240,11 +240,13 @@ export default function HomePage() {
 
   const gallerySection = payload?.sections.find(section => section.contentType === "GallerySection");
   const galleryMediaField = gallerySection?.fields?.Images;
-  const galleryRawPaths = galleryMediaField?.Paths ?? galleryMediaField?.paths ??
-    galleryMediaField?.MediaPaths ?? galleryMediaField?.mediaPaths ??
-    galleryMediaField?.Url ?? galleryMediaField?.url ??
-    galleryMediaField?.Path ?? galleryMediaField?.path ??
-    galleryMediaField?.Value ?? galleryMediaField?.value ?? [];
+  const galleryRawPaths = Array.isArray(galleryMediaField) || typeof galleryMediaField === "string"
+    ? galleryMediaField
+    : galleryMediaField?.Paths ?? galleryMediaField?.paths ??
+      galleryMediaField?.MediaPaths ?? galleryMediaField?.mediaPaths ??
+      galleryMediaField?.Url ?? galleryMediaField?.url ??
+      galleryMediaField?.Path ?? galleryMediaField?.path ??
+      galleryMediaField?.Value ?? galleryMediaField?.value ?? [];
   const galleryImages: string[] = (Array.isArray(galleryRawPaths) ? galleryRawPaths : [galleryRawPaths])
     .map((entry: unknown) => media(entry))
     .filter((src: string) => Boolean(src));
