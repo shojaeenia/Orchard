@@ -550,3 +550,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - No PR or merge.
 
 - [ ] Run .NET build/CI and verify /api/site/home against two selected products in Orchard (including one without a localization sibling); verify culture preference and picker order.
+
+
+### P6-021 server compile correction — 2026-12-02
+- [x] Replace the incompatible `.Select(Find)` method group with `.Select(id => Find(id))` after adding the optional fallback parameter; preserve strict fallback behavior for About ContentBlocks.
+- [x] Source audit confirms no remaining `.Select(Find)` method-group usages in the endpoint.
+- [ ] Re-run the .NET Server build and verify the endpoint against live Orchard picker data; not run by this correction.
