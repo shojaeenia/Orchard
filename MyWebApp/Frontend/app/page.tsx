@@ -201,7 +201,7 @@ export default function HomePage() {
           gsap.set(scenes,{autoAlpha:0,scale:1.035,yPercent:1});gsap.set(scenes[0],{autoAlpha:1,scale:1,yPercent:0});
           const firstArc=scenes[0].querySelector<SVGPathElement>(".product-gauge-progress");if(firstArc)gsap.set(firstArc,{strokeDashoffset:0});
           const tl=gsap.timeline({scrollTrigger:{
-            id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+((count-1)*window.innerHeight),
+            id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+(Math.max(1,count-1)*window.innerHeight),
             pin:count>1?stage:false,pinSpacing:false,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
             snap:count>1?{snapTo:1/(count-1),duration:{min:.18,max:.58},delay:.045,ease:"power2.inOut",directional:true}:false,
             onUpdate:self=>{const n=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));
@@ -229,7 +229,11 @@ export default function HomePage() {
           const counter={value:0},suffix=el.dataset.counterSuffix||"";
           gsap.to(counter,{value:target,duration:1.35,ease:"power2.out",onUpdate:()=>{el.textContent=numberFormat.format(counter.value)+suffix;},scrollTrigger:{trigger:el,start:"top 88%",once:true}});
         });
+        const refreshOnImageLoad=()=>ScrollTrigger.refresh();
+        const pendingImages=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(image=>!image.complete);
+        pendingImages.forEach(image=>image.addEventListener("load",refreshOnImageLoad,{once:true}));
         requestAnimationFrame(()=>ScrollTrigger.refresh());
+        return ()=>pendingImages.forEach(image=>image.removeEventListener("load",refreshOnImageLoad));
       });
       return ()=>media.revert();
     },root);
