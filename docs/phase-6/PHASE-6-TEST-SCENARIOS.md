@@ -72,3 +72,6 @@
 9. Test fa-IR RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Confirm the pinned stages do not overlap the site header, section rail, back-to-top, or fixed controls; no horizontal overflow or clipped long text.
 10. Under prefers-reduced-motion, verify pin/scrub/snap are disabled, all product/gallery scenes remain visible in normal document flow, scene navigation and product/cart/lightbox actions still work, and counters display their final values without interpolation.
 11. Run frontend TypeScript validation and production build, then inspect the full CI workflow. Browser visual verification remains Not Run until actually performed.
+
+### P6-019 snap type regression check
+- Build/typecheck must accept the conditional ScrollTrigger snap configuration. For sequences with more than one scene, verify snap lands on each step; for a single scene, verify snap is omitted (`undefined`) and the scene remains normally reachable without a snap point.
