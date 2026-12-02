@@ -3180,6 +3180,25 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
 
 
 /* P6-028 — canonical homepage motion and pinned-scene layout. */
+.site.home-site .home-section-shell:has(> section.hero),
+.site.home-site .home-section-shell:has(> section.products-cinema-section),
+.site.home-site .home-section-shell:has(> section.gallery-cinema-section) { z-index: 20 !important; }
+.site.home-site .products-cinema-heading { top: clamp(112px,14svh,160px); }
+.site.home-site .product-cinema-topline { top: clamp(122px,14svh,170px); }
+.site.home-site .gallery-cinema-heading { top: clamp(116px,14svh,165px); }
+.site.home-site .products-cinema-nav {
+  position: absolute;
+  z-index: 14;
+  inset-inline-start: clamp(16px,4.2vw,66px);
+  inset-inline-end: auto;
+  top: 50%;
+  width: clamp(116px,13vw,168px);
+  height: clamp(280px,48svh,410px);
+  transform: translateY(-50%);
+  display: block;
+  pointer-events: none;
+}
+
 html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
 .site.home-site .home-section-shell { position: relative; isolation: isolate; scroll-snap-align: none; }
 .site.home-site .home-section-shell::before {
@@ -3266,6 +3285,9 @@ html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
   .site.home-site .products-cinema-nav { inset-inline-start: 12px; width: 112px; height: 280px; }
 }
 @media (max-width: 700px) {
+  .site.home-site .products-cinema-heading { top: 106px; inset: 106px 16px auto; }
+  .site.home-site .product-cinema-topline { top: 112px; }
+  .site.home-site .gallery-cinema-heading { top: 112px; }
   .site.home-site .products-cinema-heading { inset: 16px 16px auto; }
   .site.home-site .products-cinema-heading h2 { font-size: 19px; }
   .site.home-site .products-cinema-heading p { max-width: 260px; font-size: 9px; }
