@@ -658,3 +658,17 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Browser reproduction, frontend TypeScript validation, and production build remain pending.
 - Next design decision: define one site-wide ScrollTrigger coordinator with a single source of truth for active section/scene, and route all four navigation surfaces (header menu, vertical section rail, Hero dots, Product selector) through shared navigation APIs.
 - No PR or merge.
+
+
+## P6-028 — Unified ScrollTrigger architecture and stylesheet consolidation — Implemented in source
+- [x] Reformat and centralize homepage scroll/navigation logic; remove independent wheel/touch interception and manually calculated per-scene scroll offsets.
+- [x] Hero uses a pinned ScrollTrigger timeline with scrub, directional snap, and a label for each slide.
+- [x] Products uses a pinned ScrollTrigger timeline with scrub, directional snap, and a label for each product.
+- [x] Gallery uses a pinned ScrollTrigger timeline with scrub, directional snap, and a label for each image.
+- [x] Route header/footer anchor links, vertical section rail, Hero dots, Product selector, and Gallery thumbnails/arrows through the same navigation coordinator and actual timeline labels.
+- [x] Keep all other sections in natural flow; use ScrollTrigger for section state, reveals, Approach parallax, and statistic counters.
+- [x] Consolidate accumulated P6-019–P6-026 cinema CSS; remove obsolete orbit, sticky-Hero, runway, scrub/snap override, and duplicate reduced-motion rules.
+- [x] Preserve existing API calls, Orchard content contracts, culture resolution, gallery media handling, and order cart behavior.
+- [ ] Run frontend TypeScript validation and Next.js production build.
+- [ ] Browser-test desktop/mobile, RTL/LTR, keyboard, touch, trackpad, reduced motion, CMS slide/product/image counts, direct navigation, reverse scrolling, and pin-boundary handoff.
+- Static source audit only; runtime verification remains pending. No PR or merge.
