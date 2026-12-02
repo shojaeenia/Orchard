@@ -256,10 +256,11 @@ export default function HomePage() {
     heroSnapIndexRef.current=index;
     setActiveSlide(index);
     if(!slides[index]||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const mask=index%3===0?"circle(0% at 50% 50%)":index%3===1?"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)":"inset(0% 100% 0% 0%)";
+    const full="inset(0% 0% 0% 0%)";
+    const mask=index%3===0?{from:"circle(0% at 50% 50%)",to:"circle(150% at 50% 50%)"}:index%3===1?{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"}:{from:"inset(0% 100% 0% 0%)",to:full};
     if(slides[previous])gsap.set(slides[previous],{zIndex:slides.length+1});
-    gsap.set(slides[index],{zIndex:slides.length+2,clipPath:mask});
-    gsap.to(slides[index],{clipPath:"inset(0% 0% 0% 0%)",duration:.72,ease:"power3.inOut",overwrite:true});
+    gsap.set(slides[index],{zIndex:slides.length+2,clipPath:mask.from});
+    gsap.to(slides[index],{clipPath:mask.to,duration:.72,ease:"power3.inOut",overwrite:true});
   };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
