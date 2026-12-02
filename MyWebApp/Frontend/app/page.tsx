@@ -48,7 +48,6 @@ export default function HomePage() {
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
-  const [galleryTransitionDirection, setGalleryTransitionDirection] = useState<"next" | "prev">("next");
   const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
@@ -174,7 +173,7 @@ export default function HomePage() {
           gsap.set(heroSlides,{autoAlpha:0,scale:1.08}); gsap.set(heroSlides[0],{autoAlpha:1,scale:1});
           const tl=gsap.timeline({scrollTrigger:{
             id:"home-hero-scroll",trigger:heroShell,start:"top top",
-            end:()=>"+="+((heroSlides.length-1)*window.innerHeight),pin:hero,pinSpacing:false,scrub:.85,
+            end:()=>"+="+((heroSlides.length-1)*window.innerHeight),pin:hero,pinSpacing:true,scrub:.85,
             anticipatePin:1,invalidateOnRefresh:true,
             snap:{snapTo:1/(heroSlides.length-1),duration:{min:.18,max:.55},delay:.04,ease:"power2.inOut",directional:true},
             onUpdate:self=>{const n=Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))));setActiveSlide(v=>v===n?v:n);}
@@ -196,7 +195,7 @@ export default function HomePage() {
             snap:count>1?{snapTo:1/(count-1),duration:{min:.18,max:.58},delay:.045,ease:"power2.inOut",directional:true}:false,
             onUpdate:self=>{const n=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));
               if(kind==="products")setProductActiveIndex(v=>v===n?v:n);
-              if(kind==="gallery")setGalleryActiveIndex(v=>{if(v!==n)setGalleryTransitionDirection(n>v?"next":"prev");return v===n?v:n;});
+              if(kind==="gallery")setGalleryActiveIndex(v=>v===n?v:n);
             }
           }});
           for(let i=1;i<scenes.length;i++){
@@ -271,15 +270,9 @@ export default function HomePage() {
   };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
-    setGalleryTransitionDirection(index > galleryActiveIndex ? "next" : "prev");
     jumpToSequence("gallery", index);
   };
-  const navigateGallery = (step: -1 | 1) => {
-    if (!galleryImages.length) return;
-    const next = (galleryActiveIndex + step + galleryImages.length) % galleryImages.length;
-    setGalleryTransitionDirection(step > 0 ? "next" : "prev");
-    jumpToSequence("gallery", next);
-  };
+
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -329,7 +322,7 @@ export default function HomePage() {
           </div>
         </div>}
         <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
-          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => jumpToHeroSlide(index)}/>)}</div>
+          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? setActiveSlide(index) : jumpToHeroSlide(index)}/>)}</div>
         </div>
       </section>;
     }
@@ -425,7 +418,7 @@ export default function HomePage() {
             const pf=product.fields||{},image=media(pf.PrimaryImage||pf.Image||pf.FeaturedImage);
             const group=field(pf.ProductGroup)||field(pf.GroupName)||field(pf.CategoryName)||field(pf.Category)||field(pf.Group)||read("Products",rtl?"محصولات":"Products");
             const title=product.displayText||field(pf.Title);
-            return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} aria-hidden={index!==productActiveIndex}>
+            return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} data-scene-index={index} aria-hidden={index!==productActiveIndex}>
               <div className="product-cinema-backdrop">{image?<img src={image} alt="" loading={index<2?"eager":"lazy"}/>:<div className="product-cinema-placeholder"/>}</div><div className="product-cinema-shade"/>
               <div className="product-cinema-topline"><span>{String(index+1).padStart(2,"0")} <i/> {String(count).padStart(2,"0")}</span><span>{rtl?"مجموعه محصولات":"PRODUCT COLLECTION"}</span></div>
               <div className="product-cinema-gauge" aria-label={(rtl?"گروه محصول: ":"Product group: ")+group}>
@@ -449,7 +442,7 @@ export default function HomePage() {
       return <section id="gallery" className="section gallery-cinema-section" key={section.id} data-gsap-sequence="gallery" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
         <div className="gallery-cinema-stage" dir={direction}>
           <div className="gallery-cinema-heading"><span className="eyebrow light">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
-          {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=><article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} aria-hidden={index!==galleryActiveIndex}>
+          {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=><article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} data-scene-index={index} aria-hidden={index!==galleryActiveIndex}>
             <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"}/></button>
             <div className="gallery-cinema-vignette"/><div className="gallery-cinema-caption"><span>{String(index+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><strong>{field(f.Title)}</strong></div>
           </article>)}</div>}
