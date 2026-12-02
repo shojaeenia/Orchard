@@ -156,3 +156,16 @@
 6. **Next-section arrow:** confirm no arrow/chevron control appears at the bottom of the Hero.
 7. **Reduced motion:** verify the Hero becomes normal-flow/non-sticky and the shell uses a single viewport; product/gallery scenes remain reachable without scrub animation.
 8. Test fa-IR RTL, en-US LTR, and mobile widths. Run frontend typecheck and production build before marking this scenario complete.
+
+
+## AB. P6-025 — Remove mid-sequence lag and compact the Hero scroll runway
+
+1. Confirm the visible Hero stage is exactly 100svh on desktop and mobile, independent of the number of CMS slides.
+2. With three or more Hero slides, verify the shell scroll runway is 100svh plus 42svh per additional slide; it must not create a large blank tail. The ScrollTrigger end must match the same 42% step distance.
+3. Click every Hero slide dot from the first, middle, and final slide. Confirm it lands on the correct slide, without a blank/white viewport, and the final slide hands off naturally to the next section.
+4. Scroll Products slowly and at normal/high wheel or trackpad speed. Confirm the mask progress follows scroll directly and uniformly; there must be no snap settling, pause, or delayed catch-up after the gesture.
+5. Repeat for Gallery, including reverse scrolling. Confirm the same mask reverses continuously and no post-scroll snap animation is added.
+6. Confirm product markers and Gallery thumbnails still navigate directly to the requested scene despite removal of sequence snapping.
+7. Confirm Hero retains its own one-step directional snap/dwell, while Products/Gallery have no ScrollTrigger snap and no shell-level scroll snap.
+8. Confirm the first-to-second-section arrow remains absent. Test keyboard, touch, RTL/LTR, mobile, and prefers-reduced-motion.
+9. Run frontend TypeScript validation and production build; browser verification remains Not Run until actually performed.
