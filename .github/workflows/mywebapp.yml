@@ -2,7 +2,7 @@ name: MyWebApp CI
 
 on:
   push:
-    branches: [ main, phase-6/site-experience ]
+    branches: [ main, phase-6/site-experience, phase-6/immersive-sections ]
     paths:
       - "MyWebApp/**"
       - ".github/workflows/mywebapp.yml"
