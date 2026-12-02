@@ -133,7 +133,7 @@ export default function HomePage() {
     const trigger=scrollTimelinesRef.current[timelineId]?.scrollTrigger;
     if(trigger) scrollToPosition(trigger.labelToScroll(label));
     else { const target=document.getElementById(sectionId); if(target)scrollToPosition(window.scrollY+target.getBoundingClientRect().top); }
-    if(timelineId==="cinema-home")setActiveSlide(index);
+    if(timelineId==="cinema-hero")setActiveSlide(index);
     if(timelineId==="cinema-products")setProductActiveIndex(index);
     if(timelineId==="cinema-gallery")setGalleryActiveIndex(index);
   };
@@ -263,7 +263,7 @@ export default function HomePage() {
     const timelineId=sectionId==="products"?"cinema-products":"cinema-gallery";
     navigateToTimelineLabel(timelineId,"item-"+index,sectionId,index);
   };
-  const jumpToHeroSlide=(index:number)=>navigateToTimelineLabel("cinema-home","item-"+index,"home",index);
+  const jumpToHeroSlide=(index:number)=>navigateToTimelineLabel("cinema-hero","item-"+index,"home",index);
   const selectGalleryImage=(index:number)=>jumpToSequence("gallery",index);
 
   useEffect(() => {
