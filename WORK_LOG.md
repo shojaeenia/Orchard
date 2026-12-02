@@ -773,3 +773,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Commits: resolver fallback 234781c96ca3bb185746e3de4fa1aa3c55787cca; product specification fallback a71f25734c2c6460d27a2ee12f6c1054b4b8f243.
 - Validation limitation: no test project exists in the repository tree for this endpoint. GitHub Actions workflow supports workflow_dispatch, but the available GitHub connector does not expose a dispatch action; no local .NET SDK/build environment was used. Therefore compile/CI and live Orchard data verification remain pending.
 - No database/schema/recipe changes. No PR or merge.
+
+
+### P6-021 — Server compile error correction — Started — 2026-12-02
+- Owner reported CS0411 at `SiteContentEndpoints.cs` around the AboutSection ContentBlocks picker chain.
+- Root cause identified: `Find` now has an optional second parameter (`bool retainSourceAsFallback = false`), so the method group `.Select(Find)` is no longer convertible to the expected one-argument selector and generic type inference fails. Replace the method group with an explicit one-argument lambda `.Select(id => Find(id))`; this preserves the original strict resolver behavior for About ContentBlocks.
+- Recheck all remaining `Select(Find)` method-group usages, update regression notes, and report build status without claiming a .NET build unless it is actually run.
