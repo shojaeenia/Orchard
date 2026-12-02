@@ -722,3 +722,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner reported frontend production build failure: the conditional `snap` expression inferred a union of `false | SnapVars`, which is not assignable to GSAP's declared `ScrollTrigger` snap type.
 - Correct the disabled branch to use `undefined` (an allowed optional value) rather than `false`, preserving the existing SnapVars configuration and the one-item no-snap behavior.
 - Re-run source-level checks and the frontend TypeScript/build validation if a runnable checkout is available. Do not claim build success without an actual run.
+
+### P6-019 — ScrollTrigger snap type correction — Source fix committed — 2026-12-02
+- Replaced the conditional `false` value with `undefined` in the Products/Gallery sequence ScrollTrigger configuration. This preserves the existing `SnapVars` object for multi-scene sequences and omits the optional snap setting for a single scene.
+- Re-fetched the committed TSX source and confirmed the previous `snap: ... : false` expression is absent.
+- Updated `MyWebApp/PROJECT_TRACKER.md` and `docs/phase-6/PHASE-6-TEST-SCENARIOS.md` with the correction and regression check.
+- TypeScript/production build and browser verification have not been executed in this environment; owner rerun remains required.
