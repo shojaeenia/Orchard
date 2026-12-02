@@ -165,6 +165,32 @@ export default function HomePage() {
   }, [payload?.sections]);
 
   useEffect(() => {
+    if (!payload) return;
+    const syncScrollSequences = () => {
+      const viewport = Math.max(1, window.innerHeight);
+      document.querySelectorAll<HTMLElement>("[data-scroll-sequence][data-sequence-count]").forEach(section => {
+        const count = Number(section.dataset.sequenceCount) || 0;
+        if (count < 1) return;
+        const rawIndex = Math.floor((-section.getBoundingClientRect().top + viewport * 0.5) / viewport);
+        const index = Math.max(0, Math.min(count - 1, rawIndex));
+        if (section.dataset.scrollSequence === "products") {
+          setProductActiveIndex(current => current === index ? current : index);
+        } else if (section.dataset.scrollSequence === "gallery" && index !== galleryActiveIndex) {
+          setGalleryTransitionDirection(index > galleryActiveIndex ? "next" : "prev");
+          setGalleryActiveIndex(index);
+        }
+      });
+    };
+    syncScrollSequences();
+    window.addEventListener("scroll", syncScrollSequences, { passive: true });
+    window.addEventListener("resize", syncScrollSequences);
+    return () => {
+      window.removeEventListener("scroll", syncScrollSequences);
+      window.removeEventListener("resize", syncScrollSequences);
+    };
+  }, [payload, galleryActiveIndex]);
+
+  useEffect(() => {
     if (!payload || typeof IntersectionObserver === "undefined") return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.add("home-reveal-ready");
@@ -325,15 +351,22 @@ export default function HomePage() {
 
   const gallerySection = payload?.sections.find(section => section.contentType === "GallerySection");
   const galleryImages: string[] = (gallerySection?.fields?.Images?.Paths || []).map((path: string) => media(path));
+  const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    const target = window.scrollY + section.getBoundingClientRect().top + Math.max(0, index) * window.innerHeight;
+    window.scrollTo({ top: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
     setGalleryTransitionDirection(index > galleryActiveIndex ? "next" : "prev");
-    setGalleryActiveIndex(index);
+    jumpToSequence("gallery", index);
   };
   const navigateGallery = (step: -1 | 1) => {
     if (!galleryImages.length) return;
+    const next = (galleryActiveIndex + step + galleryImages.length) % galleryImages.length;
     setGalleryTransitionDirection(step > 0 ? "next" : "prev");
-    setGalleryActiveIndex(index => (index + step + galleryImages.length) % galleryImages.length);
+    jumpToSequence("gallery", next);
   };
 
   useEffect(() => {
@@ -477,73 +510,81 @@ export default function HomePage() {
       const orbitIndices = Array.from({ length: orbitCount }, (_, offset) =>
         (productActiveIndex + offset - Math.floor(orbitCount / 2) + items.length) % items.length
       );
-      return <section id="products" className="section products-section" key={section.id}><div className="container products-circle-container">
-        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
-        {activeProduct ? <div className="products-circle-screen" dir={direction}>
-          <div className="products-orbit" aria-label={rtl ? "انتخاب محصول" : "Choose a product"}>
-            {orbitIndices.map(index => {
-              const product = items[index];
-              const angle = ((index - productActiveIndex + items.length) % items.length) * (360 / Math.max(orbitCount, 1));
-              return <button type="button" key={product.id} className={"products-orbit-item " + (index === productActiveIndex ? "active" : "")}
-                style={{ "--orbit-angle": angle + "deg" } as CSSProperties}
-                onClick={() => setProductActiveIndex(index)} aria-pressed={index === productActiveIndex}
-                aria-label={(rtl ? "نمایش محصول " : "Show product ") + (product.displayText || index + 1)}>
-                {media(product.fields?.PrimaryImage) ? <img src={media(product.fields?.PrimaryImage)} alt="" loading="lazy"/> : <span>◈</span>}
-              </button>;
-            })}
-            <span className="products-orbit-track" aria-hidden="true"/>
-            <article className="products-circle-feature" key={activeProduct.id}>
-              <a className="products-circle-image" href={"/products/detail/?id=" + encodeURIComponent(activeProduct.id)} aria-label={activeProduct.displayText || ""}>
-                {media(activeProduct.fields?.PrimaryImage) ? <img src={media(activeProduct.fields?.PrimaryImage)} alt={activeProduct.displayText || ""}/> : <span>◈</span>}
-              </a>
-              <div className="products-circle-copy">
-                <span className="eyebrow">{field(activeProduct.fields?.Badge) || String(productActiveIndex + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0")}</span>
-                <h3>{activeProduct.displayText || field(activeProduct.fields?.Title)}</h3>
-                <p>{field(activeProduct.fields?.Summary) || field(activeProduct.fields?.Description)}</p>
-                {Array.isArray(activeProduct.specifications) && activeProduct.specifications.length > 0 && <div className="product-feature-chips">{activeProduct.specifications.slice(0, 3).map((feature: any) => <span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
-                <div className="products-circle-actions">
-                  <a className="btn btn-primary" href={"/products/detail/?id=" + encodeURIComponent(activeProduct.id)}>{read("ProductDetailsLabel", rtl ? "مشاهده محصول" : "View product")} <span>↗</span></a>
-                  <div className="catalog-cart-actions" aria-label="Product order quantity">
-                    {(orderCart[activeProduct.id] || 0) > 0 ? <>
-                      <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(activeProduct.id, (orderCart[activeProduct.id] || 0) - 1)}>−</button>
-                      <output aria-live="polite">{orderCart[activeProduct.id]}</output>
-                      <button type="button" aria-label="Increase quantity" onClick={() => updateOrderCart(activeProduct.id, (orderCart[activeProduct.id] || 0) + 1)}>+</button>
-                      <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateOrderCart(activeProduct.id, 0)}>×</button>
-                    </> : <button type="button" className="cart-add" onClick={() => updateOrderCart(activeProduct.id, 1)}>{read("catalogOrderButton", "افزودن به سفارش")}</button>}
+      return <section id="products" className="section products-section" key={section.id}
+        data-scroll-sequence="products" data-sequence-count={Math.max(1, items.length)}
+        style={{ "--sequence-count": Math.max(1, items.length) } as CSSProperties}>
+        <div className="container products-circle-container">
+          <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
+          {activeProduct ? <div className="products-circle-screen" dir={direction}>
+            <div className="products-orbit" aria-label={rtl ? "نمایش مرحله‌ای محصولات" : "Scroll through products"}>
+              {orbitIndices.map(index => {
+                const product = items[index];
+                const angle = ((index - productActiveIndex + items.length) % items.length) * (360 / Math.max(orbitCount, 1));
+                return <button type="button" key={product.id} className={"products-orbit-item " + (index === productActiveIndex ? "active" : "")}
+                  style={{ "--orbit-angle": angle + "deg" } as CSSProperties}
+                  onClick={() => jumpToSequence("products", index)} aria-pressed={index === productActiveIndex}
+                  aria-label={(rtl ? "رفتن به محصول " : "Go to product ") + (product.displayText || index + 1)}>
+                  {media(product.fields?.PrimaryImage) ? <img src={media(product.fields?.PrimaryImage)} alt="" loading="lazy"/> : <span>◈</span>}
+                </button>;
+              })}
+              <span className="products-orbit-track" aria-hidden="true"/>
+              <article className="products-circle-feature" key={activeProduct.id}>
+                <a className="products-circle-image" href={"/products/detail/?id=" + encodeURIComponent(activeProduct.id)} aria-label={activeProduct.displayText || ""}>
+                  {media(activeProduct.fields?.PrimaryImage) ? <img src={media(activeProduct.fields?.PrimaryImage)} alt={activeProduct.displayText || ""}/> : <span>◈</span>}
+                </a>
+                <div className="products-circle-copy">
+                  <span className="eyebrow">{field(activeProduct.fields?.Badge) || String(productActiveIndex + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0")}</span>
+                  <h3>{activeProduct.displayText || field(activeProduct.fields?.Title)}</h3>
+                  <p>{field(activeProduct.fields?.Summary) || field(activeProduct.fields?.Description)}</p>
+                  {Array.isArray(activeProduct.specifications) && activeProduct.specifications.length > 0 && <div className="product-feature-chips">{activeProduct.specifications.slice(0, 3).map((feature: any) => <span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
+                  <div className="products-circle-actions">
+                    <a className="btn btn-primary" href={"/products/detail/?id=" + encodeURIComponent(activeProduct.id)}>{read("ProductDetailsLabel", rtl ? "مشاهده محصول" : "View product")} <span>↗</span></a>
+                    <div className="catalog-cart-actions" aria-label="Product order quantity">
+                      {(orderCart[activeProduct.id] || 0) > 0 ? <>
+                        <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(activeProduct.id, (orderCart[activeProduct.id] || 0) - 1)}>−</button>
+                        <output aria-live="polite">{orderCart[activeProduct.id]}</output>
+                        <button type="button" aria-label="Increase quantity" onClick={() => updateOrderCart(activeProduct.id, (orderCart[activeProduct.id] || 0) + 1)}>+</button>
+                        <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateOrderCart(activeProduct.id, 0)}>×</button>
+                      </> : <button type="button" className="cart-add" onClick={() => updateOrderCart(activeProduct.id, 1)}>{read("catalogOrderButton", "افزودن به سفارش")}</button>}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          </div>
-          {items.length > 1 && <div className="products-circle-navigation">
-            <button type="button" onClick={() => setProductActiveIndex(index => (index - 1 + items.length) % items.length)} aria-label={rtl ? "محصول قبلی" : "Previous product"}>‹</button>
-            <span>{String(productActiveIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
-            <button type="button" onClick={() => setProductActiveIndex(index => (index + 1) % items.length)} aria-label={rtl ? "محصول بعدی" : "Next product"}>›</button>
-          </div>}
-        </div> : <p className="empty-state">{read("ProductsEmpty")}</p>}
-      </div></section>;
+              </article>
+            </div>
+            {items.length > 1 && <div className="products-circle-navigation">
+              <button type="button" onClick={() => jumpToSequence("products", Math.max(0, productActiveIndex - 1))} aria-label={rtl ? "محصول قبلی" : "Previous product"}>‹</button>
+              <span>{String(productActiveIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")} <small>{rtl ? "با اسکرول جابه‌جا شوید" : "Scroll to explore"}</small></span>
+              <button type="button" onClick={() => jumpToSequence("products", Math.min(items.length - 1, productActiveIndex + 1))} aria-label={rtl ? "محصول بعدی" : "Next product"}>›</button>
+            </div>}
+          </div> : <p className="empty-state">{read("ProductsEmpty")}</p>}
+        </div>
+      </section>;
     }
     if (section.contentType === "GallerySection") {
       const images: string[] = (f.Images?.Paths || []).map((path: string) => media(path));
       const activeImage = images[galleryActiveIndex] || images[0];
-      return <section id="gallery" className="section gallery-section" key={section.id}><div className="container gallery-container">
-        <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        {images.length > 0 && <div className="gallery-mask-layout" dir={direction}>
-          <button type="button" className="gallery-mask-frame" onClick={() => setLightboxIndex(galleryActiveIndex)} aria-label={rtl ? "نمایش تمام‌صفحه تصویر منتخب" : "Open selected image fullscreen"}>
-            <img key={galleryActiveIndex} className={"gallery-mask-image " + galleryTransitionDirection} src={activeImage} alt={field(f.Title) + " " + (galleryActiveIndex + 1)} />
-            <span className="gallery-counter">{String(galleryActiveIndex + 1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</span>
-          </button>
-          <nav className="gallery-side-navigation" aria-label={rtl ? "ناوبری گالری" : "Gallery navigation"}>
-            <button type="button" className="gallery-nav-button" onClick={() => navigateGallery(-1)} aria-label={rtl ? "تصویر قبلی" : "Previous image"}>↑</button>
-            <div className="gallery-thumbnails" role="list" aria-label={rtl ? "تصاویر گالری" : "Gallery thumbnails"}>
-              {images.map((src: string, index: number) => <button type="button" role="listitem" key={src + index} className={"gallery-thumbnail " + (index === galleryActiveIndex ? "active" : "")} onClick={() => selectGalleryImage(index)} aria-pressed={index === galleryActiveIndex} aria-label={(rtl ? "انتخاب تصویر " : "Select image ") + (index + 1)}>
-                <img src={src} alt="" loading="lazy"/>
-              </button>)}
-            </div>
-            <button type="button" className="gallery-nav-button" onClick={() => navigateGallery(1)} aria-label={rtl ? "تصویر بعدی" : "Next image"}>↓</button>
-          </nav>
-        </div>}
-      </div></section>;
+      return <section id="gallery" className="section gallery-section" key={section.id}
+        data-scroll-sequence="gallery" data-sequence-count={Math.max(1, images.length)}
+        style={{ "--sequence-count": Math.max(1, images.length) } as CSSProperties}>
+        <div className="container gallery-container">
+          <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
+          {images.length > 0 && <div className="gallery-mask-layout" dir={direction}>
+            <button type="button" className="gallery-mask-frame" onClick={() => setLightboxIndex(galleryActiveIndex)} aria-label={rtl ? "نمایش تمام‌صفحه تصویر منتخب" : "Open selected image fullscreen"}>
+              <img key={galleryActiveIndex} className={"gallery-mask-image " + galleryTransitionDirection} src={activeImage} alt={field(f.Title) + " " + (galleryActiveIndex + 1)} />
+              <span className="gallery-counter">{String(galleryActiveIndex + 1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</span>
+            </button>
+            <nav className="gallery-side-navigation" aria-label={rtl ? "ناوبری گالری" : "Gallery navigation"}>
+              <button type="button" className="gallery-nav-button" onClick={() => navigateGallery(-1)} aria-label={rtl ? "تصویر قبلی" : "Previous image"}>↑</button>
+              <div className="gallery-thumbnails" role="list" aria-label={rtl ? "تصاویر گالری" : "Gallery thumbnails"}>
+                {images.map((src: string, index: number) => <button type="button" role="listitem" key={src + index} className={"gallery-thumbnail " + (index === galleryActiveIndex ? "active" : "")} onClick={() => selectGalleryImage(index)} aria-pressed={index === galleryActiveIndex} aria-label={(rtl ? "انتخاب تصویر " : "Select image ") + (index + 1)}>
+                  <img src={src} alt="" loading="lazy"/><span>{String(index + 1).padStart(2,"0")}</span>
+                </button>)}
+              </div>
+              <button type="button" className="gallery-nav-button" onClick={() => navigateGallery(1)} aria-label={rtl ? "تصویر بعدی" : "Next image"}>↓</button>
+            </nav>
+          </div>}
+        </div>
+      </section>;
     }
     if (section.contentType === "TestimonialsSection") {
       return <section id="testimonials" className="section testimonials-section" key={section.id}><div className="container">
