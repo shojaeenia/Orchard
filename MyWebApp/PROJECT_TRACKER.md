@@ -564,7 +564,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Remove global ScrollTrigger reveal/counter animations and retain only active-section tracking independent of animation.
 - [x] Keep Products/Gallery in normal document flow with one CSS sticky viewport stage; section height accounts for each scene and mobile.
 - [x] Products reveal each next full-screen scene from a small irregular side-edge polygon; no zoom, fade, opacity, or translation animation.
-- [x] Gallery reveals each next scene with a top-left-to-bottom-right diagonal polygon wipe; no image zoom, fade, opacity, or translation animation.
+- [x] Gallery reveals each next scene with a top-left-to-bottom-right diagonal corner wipe; no image zoom, fade, opacity, or translation animation.
 - [x] ScrollTriggers are scrub-only for Products/Gallery: no pin, pin spacing, snap, or wheel interception.
 - [x] Product/Gallery navigation uses document coordinates; Hero dots select a slide directly; active section uses IntersectionObserver only for navigation state.
 - [x] Fix Gallery source mismatch by rendering the normalized Orchard MediaField paths rather than reading only Images.Paths; add an empty state and retain failed-image diagnostics.
