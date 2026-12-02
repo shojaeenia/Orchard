@@ -694,3 +694,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Confirmed orbit markers, numbered gallery thumbnails, and previous/next controls navigate to the corresponding document-scroll step. Product detail/cart actions, CMS media resolution, and gallery lightbox remain wired.
 - Confirmed reverse scroll recalculates the prior item, the sections do not install their own wheel handlers or call preventDefault, and reduced-motion overrides remove the reveal animation.
 - CSS brace counts are balanced. This is source-level validation only. A local Git clone/build could not be run because the execution environment could not resolve github.com; GitHub Actions was not triggered for this branch because its push trigger excludes it. TypeScript/build and browser visual verification remain pending.
+
+
+### P6-019 — GSAP ScrollTrigger cinematic scroll system — Started — 2026-12-02
+- Owner approved replacing the remaining homepage scroll orchestration with GSAP ScrollTrigger using coordinated Pin + Scrub + Snap behavior.
+- Replace the incorrect circular/orbit product UI with full-viewport cinematic product scenes. Each scene uses the Orchard product image and existing server-provided details/actions; a custom kinetic arc/progress motif communicates sequence progression, with the product group label at its center (not a speedometer dial and not products arranged around a circle).
+- Replace the contained gallery frame with edge-to-edge fullscreen image scenes, scroll-scrubbed mask/zoom transitions, synchronized numbered thumbnails, and preserved lightbox access.
+- Migrate Hero slide progression and standard section reveal/counter effects from wheel/IntersectionObserver/manual animation logic to GSAP/ScrollTrigger. Remove wheel interception and native scroll-index polling; preserve normal document scrolling, navigation, RTL/LTR, reduced-motion fallback, and CMS order/data contracts.
+- Use GSAP context cleanup and ScrollTrigger refresh after CMS content/media layout is ready. Respect reduced-motion by disabling pin/snap/scrub and leaving content reachable in normal flow.
+- Reference URL `https://snapa.sites.uprock.pro/` could not be fetched (cache miss); design implementation is based on the owner's written description, not a claim of visual inspection.
+- No backend/API/OrchardCore/content-schema/localization/data-contract changes. No PR or merge.
