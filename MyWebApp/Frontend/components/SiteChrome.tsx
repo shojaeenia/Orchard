@@ -15,6 +15,7 @@ type Props = {
   children: ReactNode;
   homePayload?: HomePayload | null;
   activeSection?: string;
+  onHomeNavigate?: (id: string) => void;
   homeOverlay?: boolean;
   topControls?: ReactNode;
   direction?: string;
@@ -27,6 +28,7 @@ export default function SiteChrome({
   children,
   homePayload,
   activeSection,
+  onHomeNavigate,
   homeOverlay = false,
   topControls,
   direction,
@@ -103,7 +105,10 @@ export default function SiteChrome({
     const target = document.getElementById(url.slice(1));
     if (!target) return;
     event.preventDefault();
-    // Homepage sections now use normal document flow; navigate to the actual section position.
+    if (onHomeNavigate) {
+      onHomeNavigate(url.slice(1));
+      return;
+    }
     const shell = target.closest<HTMLElement>(".home-section-shell");
     const destination = shell || target;
     const top = Math.max(0, window.scrollY + destination.getBoundingClientRect().top);
