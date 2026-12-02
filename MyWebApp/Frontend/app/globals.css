@@ -3991,3 +3991,13 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
  .site.home-site .product-cinema-scene,.site.home-site .gallery-cinema-scene {position:absolute !important;inset:0 !important;min-height:0 !important;}
 }
 @media(prefers-reduced-motion:reduce){.site.home-site .product-cinema-scene,.site.home-site .gallery-cinema-scene,.site.home-site .hero-slide{clip-path:none !important;}}
+
+
+/* P6-026 final accessibility: reduced-motion mode keeps discrete navigation but removes reveal geometry. */
+@media(prefers-reduced-motion:reduce) {
+  .site.home-site .product-cinema-scene:not(.is-current),
+  .site.home-site .gallery-cinema-scene:not(.is-current) {display:none !important;}
+  .site.home-site .product-cinema-scene.is-current,
+  .site.home-site .gallery-cinema-scene.is-current {display:block !important;clip-path:none !important;}
+  .site.home-site .hero-slide {transition:none !important;animation:none !important;}
+}
