@@ -557,7 +557,7 @@ export default function HomePage() {
     >
       <main className="home-content" aria-busy={!payload}>
         {payload ? payload.sections.map((section, index) => {
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 42 + "svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1), "--hero-scroll-height": "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 42 + "svh)" } as CSSProperties : undefined}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(100svh + " + ((Math.max(1, section.items?.length || 1) - 1) * 42 + 14) + "svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1), "--hero-scroll-height": "calc(100svh + " + ((Math.max(1, section.items?.length || 1) - 1) * 42 + 14) + "svh)" } as CSSProperties : undefined}>
             {renderSection(section)}
 
           </div>;
