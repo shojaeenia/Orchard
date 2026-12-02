@@ -875,3 +875,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No PR or merge.
 
 - Follow-up navigation correction: the Hero shell now reserves an additional 14svh after the ScrollTrigger end. Previously the final slide dot mapped exactly to the trigger end, which was also the sticky parent's release boundary; clicking the final dot could therefore unstick the Hero immediately and expose the next section instead of holding the selected slide. The extra tail is a short final-slide dwell, not extra visible Hero height.
+
+
+### P6-026 — Discrete scroll-to-change transitions and single-viewport Hero — Started — 2026-12-02
+- Owner clarified the interaction: wheel/scroll is a discrete command to change the active slide/item; the geometric reveal must then run as a fixed-duration animation, not track scroll position. Previous scrub timelines did not satisfy this.
+- Replace Hero's long scroll runway and ScrollTrigger timeline with a one-viewport Hero stage. Wheel/touch/keyboard progression changes one slide per gesture; each slide transition is an independent GSAP mask animation. At first/last slide, allow natural page scrolling out of Hero.
+- Replace Products/Gallery scrub timelines with discrete scene stepping. Each wheel/touch/keyboard step advances exactly one item and consumes one viewport of the existing sequence section; animate the incoming scene's mask for a fixed duration independent of scroll distance. At the sequence boundaries, allow natural page scrolling.
+- Remove old scrub timelines, Hero runway calculations, and stale navigation calculations. Preserve direct product/galleries controls and reverse navigation.
+- Update tests/docs; do not claim build or browser verification unless executed.
