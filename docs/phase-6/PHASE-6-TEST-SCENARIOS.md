@@ -227,3 +227,9 @@
 6. Toggle the operating-system reduced-motion preference while the page is open. The coordinator must clean up/rebuild and update scene accessibility without duplicate ScrollTriggers.
 7. Test desktop/mobile, RTL/LTR, wheel, trackpad, keyboard, touch, direct header/rail/thumbnail navigation, and the first/last scene handoff.
 8. Run frontend `npm run typecheck` and `npm run build`; record CI result. Browser verification remains Not Run until actually performed.
+
+
+### P6-029 verification record
+- Source-level structural checks: 10/10 passed.
+- GitHub Actions run [#46859313883](https://github.com/shojaeenia/Orchard/actions/runs/46859313883) passed TypeScript validation, Next.js static production build, .NET restore/build/publish, EF idempotent migration-script generation, and publish-output verification.
+- Real-browser visual, keyboard, touch/trackpad, RTL/LTR, and reduced-motion checks remain pending.
