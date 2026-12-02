@@ -1,7 +1,6 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -146,10 +145,10 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!payload) return;
-    gsap.registerPlugin(ScrollTrigger);
     const root = document.querySelector<HTMLElement>(".home-content");
     if (!root) return;
     const context = gsap.context(() => {
+      const cleanup:Array<()=>void>=[];
       const sectionObserver = new IntersectionObserver(entries => {
         const current = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
         const id = (current?.target as HTMLElement | undefined)?.id;
@@ -160,94 +159,34 @@ export default function HomePage() {
         if(section?.id)sectionObserver.observe(section);
       });
       const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const full="inset(0% 0% 0% 0%)";
       const hero=root.querySelector<HTMLElement>("[data-gsap-hero]");
-      const heroSlides=hero?gsap.utils.toArray<HTMLElement>(".hero-slide",hero):[];
-      if(heroSlides.length>1&&!reducedMotion){
-        heroSnapIndexRef.current=0;
-        const fullInset="inset(0% 0% 0% 0%)";
-        const heroReveal=(index:number)=>{
-          if(index%3===0)return {from:"circle(0% at 50% 50%)",to:"circle(150% at 50% 50%)"};
-          if(index%3===1)return {from:"polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)",to:"polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)"};
-          return {from:"inset(0% 100% 0% 0%)",to:fullInset};
-        };
-        heroSlides.forEach((slide,index)=>{
-          const mask=index===0?{from:fullInset,to:fullInset}:heroReveal(index);
-          gsap.set(slide,{autoAlpha:1,zIndex:index+1,clipPath:mask.from});
-        });
-        const heroTimeline=gsap.timeline({scrollTrigger:{
-          id:"sequence-hero",trigger:hero,start:"top top",
-          end:()=>"+="+((heroSlides.length-1)*window.innerHeight*0.42),
-          scrub:true,invalidateOnRefresh:true,
-          snap:{
-            snapTo:(value:number)=>{
-              const last=heroSlides.length-1;
-              const target=Math.round(value*last);
-              const bounded=Math.max(heroSnapIndexRef.current-1,Math.min(heroSnapIndexRef.current+1,target));
-              return Math.max(0,Math.min(last,bounded))/last;
-            },
-            duration:{min:0.12,max:0.24},delay:0.025,ease:"power2.out",directional:true,inertia:false
-          },
-          onUpdate:self=>setActiveSlide(Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))))),
-          onSnapComplete:self=>{heroSnapIndexRef.current=Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))));}
-        }});
-        for(let index=1;index<heroSlides.length;index++){
-          const mask=heroReveal(index);
-          heroTimeline.to(heroSlides[index],{clipPath:mask.to,duration:0.28,ease:"none"},index-1+0.72);
-        }
+      const slides=hero?gsap.utils.toArray<HTMLElement>(".hero-slide",hero):[];
+      const heroMask=(i:number)=>i%3===0?"circle(0% at 50% 50%)":i%3===1?"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)":"inset(0% 100% 0% 0%)";
+      if(hero&&slides.length){
+        heroSnapIndexRef.current=Math.min(activeSlide,slides.length-1);
+        slides.forEach((slide,i)=>gsap.set(slide,{clipPath:i===heroSnapIndexRef.current?full:heroMask(i),zIndex:i+1}));
+        let last=0;
+        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const next=heroSnapIndexRef.current+(e.deltaY>0?1:-1);if(next<0||next>=slides.length)return;e.preventDefault();last=now;heroSnapIndexRef.current=next;setActiveSlide(next);gsap.set(slides[next],{zIndex:slides.length+2,clipPath:heroMask(next)});gsap.to(slides[next],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
+        hero.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>hero.removeEventListener("wheel",wheel));
       }
       const sequences=gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root);
       sequences.forEach(section=>{
-        const kind=section.dataset.gsapSequence;
-        const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
-        if(!scenes.length)return;
-        const isGallery=kind==="gallery";
-        const fullPolygon="polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)";
-        const fullInset="inset(0% 0% 0% 0%)";
-        const gaugeX=document.documentElement.dir==="rtl"?"88%":"12%";
-        const revealMask=(index:number)=>{
-          if(index%3===0){
-            const origin=isGallery?"50% 50%":gaugeX;
-            return {from:"circle(0% at "+origin+")",to:"circle(150% at "+origin+")"};
-          }
-          if(index%3===1)return {from:"polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)",to:fullPolygon};
-          return isGallery?{from:"inset(0% 0% 100% 0%)",to:fullInset}:{from:document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:fullInset};
-        };
-        if(reducedMotion){
-          scenes.forEach(scene=>gsap.set(scene,{clearProps:"all"}));
-          scenes.forEach((scene,index)=>ScrollTrigger.create({
-            trigger:scene,start:"top center",end:"bottom center",
-            onEnter:()=>isGallery?setGalleryActiveIndex(index):setProductActiveIndex(index),
-            onEnterBack:()=>isGallery?setGalleryActiveIndex(index):setProductActiveIndex(index)
-          }));
-          return;
-        }
-        scenes.forEach((scene,index)=>{
-          const mask=index===0?{from:fullInset,to:fullInset}:revealMask(index);
-          gsap.set(scene,{autoAlpha:1,scale:1,xPercent:0,yPercent:0,zIndex:index+1,clipPath:mask.from});
-          const image=scene.querySelector<HTMLElement>(isGallery?".gallery-cinema-image":".product-cinema-backdrop img");
-          if(image)gsap.set(image,{scale:1,x:0,y:0,clearProps:"transform"});
-        });
-        if(scenes.length<2)return;
-        const timeline=gsap.timeline({scrollTrigger:{
-          id:"sequence-"+kind,trigger:section,start:"top top",
-          end:()=>"+="+((scenes.length-1)*window.innerHeight),
-          scrub:true,invalidateOnRefresh:true,
-          onUpdate:self=>{
-            const index=Math.max(0,Math.min(scenes.length-1,Math.round(self.progress*(scenes.length-1))));
-            if(isGallery)setGalleryActiveIndex(value=>value===index?value:index);
-            else setProductActiveIndex(value=>value===index?value:index);
-          },
-        }});
-        for(let index=1;index<scenes.length;index++){
-          const mask=revealMask(index);
-          timeline.to(scenes[index],{clipPath:mask.to,duration:1,ease:"none"},index-1);
-        }
+        const gallery=section.dataset.gsapSequence==="gallery";
+        const scenes=gsap.utils.toArray<HTMLElement>(gallery?".gallery-cinema-scene":".product-cinema-scene",section);
+        const stage=section.querySelector<HTMLElement>(gallery?".gallery-cinema-stage":".products-cinema-stage");
+        if(!stage||!scenes.length)return;
+        let index=Math.max(0,Math.min(scenes.length-1,Number(section.dataset.activeIndex)||0));
+        const mask=(i:number)=>i%3===0?"circle(0% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")":i%3===1?"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)":gallery?"inset(0% 0% 100% 0%)":(document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)");
+        scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===index?full:mask(i),zIndex:i===index?scenes.length+1:i+1}));
+        let last=0;
+        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const next=index+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index)});gsap.to(scenes[index],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
+        stage.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>stage.removeEventListener("wheel",wheel));
       });
-      const refreshOnImageLoad=()=>ScrollTrigger.refresh();
       const pendingImages=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(image=>!image.complete);
+      const refreshOnImageLoad=()=>{};
       pendingImages.forEach(image=>image.addEventListener("load",refreshOnImageLoad,{once:true}));
-      requestAnimationFrame(()=>ScrollTrigger.refresh());
-      return ()=>{sectionObserver.disconnect();pendingImages.forEach(image=>image.removeEventListener("load",refreshOnImageLoad));};
+      return ()=>{sectionObserver.disconnect();cleanup.forEach(dispose=>dispose());pendingImages.forEach(image=>image.removeEventListener("load",refreshOnImageLoad));};
     },root);
     return ()=>{context.revert();ScrollTrigger.getAll().forEach(trigger=>{if(String(trigger.vars.id||"").startsWith("sequence-"))trigger.kill();});};
   },[payload,culture,direction]);
@@ -296,22 +235,11 @@ export default function HomePage() {
     const section = document.getElementById(sectionId);
     if (!section) return;
     const top = window.scrollY + section.getBoundingClientRect().top + Math.max(0,index)*window.innerHeight;
-    window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    if(sectionId==="products")setProductActiveIndex(index);else setGalleryActiveIndex(index);
+    section.dataset.activeIndex=String(index);
+    window.scrollTo({top,behavior:"auto"});
   };
-  const jumpToHeroSlide = (index: number) => {
-    const hero=document.querySelector<HTMLElement>("[data-gsap-hero]");
-    const shell=hero?.closest<HTMLElement>(".home-section-shell");
-    if(!hero||!shell){setActiveSlide(index);return;}
-    heroSnapIndexRef.current=index;
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setActiveSlide(index);return;}
-    const trigger=ScrollTrigger.getById("sequence-hero");
-    const count=hero.querySelectorAll<HTMLElement>(".hero-slide").length;
-    const progress=count>1?Math.max(0,Math.min(count-1,index))/(count-1):0;
-    const top=trigger
-      ? trigger.start+(trigger.end-trigger.start)*progress
-      : window.scrollY+shell.getBoundingClientRect().top+Math.max(0,index)*window.innerHeight;
-    window.scrollTo({top,behavior:"smooth"});
-  };
+  const jumpToHeroSlide = (index: number) => { heroSnapIndexRef.current=index;setActiveSlide(index); };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
 
@@ -557,7 +485,7 @@ export default function HomePage() {
     >
       <main className="home-content" aria-busy={!payload}>
         {payload ? payload.sections.map((section, index) => {
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(100svh + " + ((Math.max(1, section.items?.length || 1) - 1) * 42 + 14) + "svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1), "--hero-scroll-height": "calc(100svh + " + ((Math.max(1, section.items?.length || 1) - 1) * 42 + 14) + "svh)" } as CSSProperties : undefined}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "100svh", height: "100svh" } as CSSProperties : undefined}>
             {renderSection(section)}
 
           </div>;
