@@ -855,3 +855,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Commits: Hero/sequence navigation and mask changes d0db4b2b1bfebe1861a0e8c12b471227784702fd; shorter Hero runway a5735f1d439a46a470539a1e49cd3a2b62bd3bb2; Hero viewport CSS 7112edc2747378ec43ac4bc367122d6783462e3b; reduced-motion correction e12680286da861e93f70958db068b1376f2bbd34.
 - Not run: frontend TypeScript check, Next.js production build, browser/device visual and interaction tests. The live appearance and scroll feel still require browser verification.
 - No PR or merge.
+
+
+### P6-025 — Correct Hero viewport/runway and remove cinematic sequence catch-up — Started — 2026-12-02
+- Owner reports the previous P6-024 change increased perceived delay and Hero still feels too tall. Re-audit the actual scroll geometry and GSAP snap configuration before making further changes.
+- Reduce the Hero's additional document scroll runway per slide while keeping the visible sticky Hero stage exactly one viewport. Ensure the shell runway and ScrollTrigger end use the same viewport unit and ratio so dot navigation cannot target a blank tail.
+- Remove post-gesture snap settling from Products/Gallery: the owner wants direct, uniform scrub progress with no mid-transition slow-down or delayed catch-up. Keep the same reversible mask timelines and direct item navigation.
+- Preserve Hero's per-slide scroll progression and navigation, remove any competing shell snap from Hero, and keep the already-removed next-section arrow absent.
+- Update regression scenarios and tracking. No build/browser success will be claimed unless actually executed.
