@@ -988,3 +988,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-030 verification update — 2026-12-02
 - Corrected-source CI run [#46863654731](https://github.com/shojaeenia/Orchard/actions/runs/46863654731), tested commit `e1c04c45d71c9bdaa068c2920f48642a06374226`: **frontend TypeScript validation and Next.js static production build passed**. Orchard recipe validation, .NET restore, solution build, and ASP.NET publish also passed. At the latest check, EF idempotent migration-script generation was still in progress and publish-output verification had not yet run; therefore the full workflow is not marked successful.
 - Browser/visual verification remains unperformed in this session. The user has supplied prior observations, which informed the fixes, but the updated transitions still require the user's browser re-test.
+
+
+### P6-030 full CI completion — 2026-12-02
+- GitHub Actions run [#46863654731](https://github.com/shojaeenia/Orchard/actions/runs/46863654731) completed with **success**. All workflow steps passed: recipe validation, frontend dependency install, TypeScript validation, Next.js static build, static staging, .NET restore/build, ASP.NET publish, EF CLI setup, idempotent migration-script generation, and publish-output verification.
+- This confirms compilation/build/publish only. No browser session or screenshot-based visual verification was performed; Hero/Product/Gallery animation appearance and thumbnail behavior still require browser re-test.
+- No PR or merge.
