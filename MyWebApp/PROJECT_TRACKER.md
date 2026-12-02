@@ -545,6 +545,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Apply the same pin-aware target calculation to header/footer hash navigation in SiteChrome.
 - [x] Normalize supported Orchard Gallery MediaField path/url shapes, filter empty media values, and add image load/error handling with an explicit fallback instead of a silent black frame.
 - [x] Audit homepage and catalog product APIs. Homepage uses selected ContentPicker IDs and shared culture resolution; catalog independently returns published products. Confirm the configured picker supports multiple products.
-- [ ] Correct the server-side homepage picker culture-resolution behavior so all selected published products are returned without replacing the curated selection with the full catalog. Requires authorization to modify server/API code outside the current UI-only scope.
+- [x] Correct server-side homepage picker resolution: active culture, then default culture in the same LocalizationSet, then the exact selected published source item as fallback for ProductShowcaseSection.Products and product Specifications. Preserve picker order and de-duplicate resolved IDs; other picker types keep strict behavior.
 - [ ] Run frontend TypeScript validation, production build, and browser checks for menu, section rail, Hero dots, Gallery images, RTL/LTR, and reduced motion.
 - No PR or merge.
+
+- [ ] Run .NET build/CI and verify /api/site/home against two selected products in Orchard (including one without a localization sibling); verify culture preference and picker order.
