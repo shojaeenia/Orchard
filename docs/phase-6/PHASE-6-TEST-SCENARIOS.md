@@ -57,3 +57,16 @@
 8. Verify reduced-motion shows all content immediately, skips counter interpolation, and preserves the same section navigation and page flow.
 9. Test RTL/LTR and 320px, 375px, 430px, 768px, 1024px, and desktop widths. Confirm rail/back-to-top hit targets, mobile touch, footer links, fixed header, and no horizontal overflow.
 10. Run TypeScript validation, static frontend build, full .NET CI, and source audit. Browser/device validation remains Not Run until actually performed.
+
+
+## U. P6-019 — Full-viewport sections, circular product showcase, and masked-scroll gallery
+
+1. Confirm every homepage CMS section except the Hero has a minimum height of 100svh with a 100vh fallback. Verify long content expands naturally and remains fully reachable; the Hero's bounded scroll-driven stage remains unchanged.
+2. Confirm the Products section uses only Orchard-provided products in original order. Select each circular product control and verify the featured image, title, summary, specifications, detail URL, and cart quantity actions update for the selected item.
+3. Confirm previous/next product controls wrap correctly at the first and last product; verify the active orbit item is visibly distinguished and keyboard focus/activation works.
+4. Confirm the Gallery uses the existing Orchard MediaField image paths. Click every thumbnail and verify the main image changes with a directional mask reveal, the selected thumbnail is highlighted, and previous/next controls wrap correctly.
+5. Confirm thumbnails remain vertically aligned beside gallery navigation on desktop with deliberate spacing and scroll access for large image counts. On mobile, verify the rail becomes a horizontal thumbnail strip with usable previous/next controls.
+6. Confirm clicking the main gallery image still opens the existing lightbox; Escape, previous/next lightbox controls, and image navigation continue to work.
+7. Test fa-IR RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Check no horizontal overflow, clipped orbit controls, overlap, or inaccessible thumbnails.
+8. Under prefers-reduced-motion, confirm the product selector remains usable and gallery images switch without mask animation. Confirm all sections remain reachable and the section rail/header/back-to-top still work.
+9. Run TypeScript validation, static frontend build, full .NET CI, and source audits. Browser/device validation remains Not Run until actually performed.
