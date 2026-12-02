@@ -239,7 +239,7 @@
 1. Hero: move through every slide forward and backward. Each incoming slide must reveal from the inline edge (RTL/LTR-aware); no center-origin divider, collapsed polygon seam, blank frame, or abrupt unmasked swap.
 2. Products: verify each product transition visibly blooms from its side-origin mask. Move forward through all products, then reverse one-by-one; the prior product must be restored above later scenes and no product may disappear or appear without its reveal.
 3. Gallery: verify each image enters from the upper corner with a visible diagonal/radial reveal. Test 0→1→2→1→0, then non-adjacent thumbnail selections in both directions. The displayed image and active thumbnail/counter must always match the exact requested index.
-4. Click thumbnails rapidly while a snap tween is settling. Direct selection must cancel the competing snap tween and land on the exact selected label, never an adjacent image.
+4. Click thumbnails rapidly while a snap tween is settling. Direct selection must land immediately on the exact selected label without smooth-scroll interpolation, never an adjacent image.
 5. Verify the timeline's scene z-index changes reverse with its playhead: incoming scene is topmost during its transition; after reversing, the previous scene is topmost. Check both RTL and LTR.
 6. Re-test first/last pin handoff, direct header/rail navigation, reduced-motion stacked scenes, keyboard focus/inert state, desktop/mobile, and browser console.
 7. Run frontend typecheck and production build. Keep browser verification marked Not Run unless an actual browser session is completed.
