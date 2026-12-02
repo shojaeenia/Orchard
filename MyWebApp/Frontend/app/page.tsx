@@ -125,95 +125,351 @@ export default function HomePage() {
     return uiResources[key] || field(site[name]) || fallback;
   };
   const rtl = direction === "rtl";
-  const scrollToPosition = (top: number) => window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  const navigateToTimelineLabel = (timelineId:string,label:string,sectionId:string,index:number) => {
+  const scrollToPosition = (top: number) => {
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  };
+
+  const navigateToTimelineLabel = (
+    timelineId: string,
+    label: string,
+    sectionId: string,
+    index: number
+  ) => {
     const trigger = ScrollTrigger.getById(timelineId);
-    if(trigger) scrollToPosition(trigger.labelToScroll(label));
-    else { const target=document.getElementById(sectionId); if(target)scrollToPosition(window.scrollY+target.getBoundingClientRect().top); }
-    if(timelineId==="cinema-hero")setActiveSlide(index);
-    if(timelineId==="cinema-products")setProductActiveIndex(index);
-    if(timelineId==="cinema-gallery")setGalleryActiveIndex(index);
+
+    if (trigger) {
+      scrollToPosition(trigger.labelToScroll(label));
+    } else {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        scrollToPosition(window.scrollY + target.getBoundingClientRect().top);
+      }
+    }
+
+    if (timelineId === "cinema-hero") setActiveSlide(index);
+    if (timelineId === "cinema-products") setProductActiveIndex(index);
+    if (timelineId === "cinema-gallery") setGalleryActiveIndex(index);
   };
-  const go = (id:string) => {
-    const timelineId=id==="home"?"cinema-hero":id==="products"?"cinema-products":id==="gallery"?"cinema-gallery":"";
-    if(timelineId){navigateToTimelineLabel(timelineId,"item-0",id,0);return;}
-    const target=document.getElementById(id);if(!target)return;
-    const shell=target.closest<HTMLElement>(".home-section-shell");
-    scrollToPosition(window.scrollY+(shell||target).getBoundingClientRect().top);setActiveSection(id);
+
+  const go = (id: string) => {
+    const timelineId =
+      id === "home" ? "cinema-hero" :
+      id === "products" ? "cinema-products" :
+      id === "gallery" ? "cinema-gallery" : "";
+
+    if (timelineId) {
+      navigateToTimelineLabel(timelineId, "item-0", id, 0);
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const shell = target.closest<HTMLElement>(".home-section-shell");
+    const destination = shell || target;
+    scrollToPosition(window.scrollY + destination.getBoundingClientRect().top);
+    setActiveSection(id);
   };
 
   useEffect(() => {
-    const onScroll=()=>setScrolled(window.scrollY>=50);
-    onScroll();window.addEventListener("scroll",onScroll,{passive:true});
-    return()=>window.removeEventListener("scroll",onScroll);
-  },[]);
+    const onScroll = () => setScrolled(window.scrollY >= 50);
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
-    if(!payload)return;
-    const root=document.querySelector<HTMLElement>(".home-content");if(!root)return;
+    if (!payload) return;
+
+    const root = document.querySelector<HTMLElement>(".home-content");
+    if (!root) return;
+
     gsap.registerPlugin(ScrollTrigger);
-    const context=gsap.context(()=>{
-      const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const full="inset(0% 0% 0% 0%)",rtl=document.documentElement.dir==="rtl";
-      const maskFor=(i:number,kind:"hero"|"products"|"gallery")=>{
-        if(i%3===0){const origin=kind==="products"?(rtl?"88% 50%":"12% 50%"):"50% 50%";return{from:"circle(0% at "+origin+")",to:"circle(150% at "+origin+")"};}
-        if(i%3===1)return{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"};
-        return{from:kind==="gallery"?"inset(0% 0% 100% 0%)":rtl?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:full};
-      };
-      const setActive=(kind:"hero"|"products"|"gallery",index:number)=>{
-        const id=kind==="hero"?"home":kind;setActiveSection(v=>v===id?v:id);
-        if(kind==="hero")setActiveSlide(v=>v===index?v:index);
-        if(kind==="products")setProductActiveIndex(v=>v===index?v:index);
-        if(kind==="gallery")setGalleryActiveIndex(v=>v===index?v:index);
-      };
-      const createTimeline=(kind:"hero"|"products"|"gallery",section:HTMLElement,scenes:HTMLElement[])=>{
-        if(!scenes.length)return;
-        const id="cinema-"+kind;
-        scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===0?full:maskFor(i,kind).from,zIndex:i+1}));
-        if(scenes.length<2||reduced){setActive(kind,0);return;}
-        const timeline=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{
-          id,trigger:section,pin:section,pinSpacing:true,start:"top top",
-          end:() => "+="+(scenes.length-1)*window.innerHeight,
-          scrub:0.7,anticipatePin:1,invalidateOnRefresh:true,
-          snap:{snapTo:"labelsDirectional",duration:{min:0.18,max:0.46},delay:0.06,ease:"power1.inOut"},
-          onEnter:()=>setActiveSection(kind==="hero"?"home":kind),
-          onEnterBack:()=>setActiveSection(kind==="hero"?"home":kind)
-        }});
-        timeline.addLabel("item-0",0);
-        scenes.slice(1).forEach((scene,offset)=>{const i=offset+1;timeline.addLabel("item-"+i,i-1);timeline.to(scene,{clipPath:full,duration:1},i-1);});
-        timeline.eventCallback("onUpdate",()=>setActive(kind,Math.max(0,Math.min(scenes.length-1,Math.round(timeline.progress()*(scenes.length-1))))));
-      };
-      const hero=root.querySelector<HTMLElement>("[data-gsap-hero]");
-      if(hero)createTimeline("hero",hero,gsap.utils.toArray<HTMLElement>(".hero-slide",hero));
-      const products=root.querySelector<HTMLElement>('[data-gsap-sequence="products"]');
-      if(products)createTimeline("products",products,gsap.utils.toArray<HTMLElement>(".product-cinema-scene",products));
-      const gallery=root.querySelector<HTMLElement>('[data-gsap-sequence="gallery"]');
-      if(gallery)createTimeline("gallery",gallery,gsap.utils.toArray<HTMLElement>(".gallery-cinema-scene",gallery));
 
-      gsap.utils.toArray<HTMLElement>(".home-section-shell > section",root).forEach(section=>{
-        const id=section.id;if(!id||["home","products","gallery"].includes(id))return;
-        ScrollTrigger.create({trigger:section,start:"top 55%",end:"bottom 45%",onEnter:()=>setActiveSection(id),onEnterBack:()=>setActiveSection(id)});
+    const context = gsap.context(() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isRtl = document.documentElement.dir === "rtl";
+      const fullMask = "inset(0% 0% 0% 0%)";
+
+      const getTransitionMask = (
+        index: number,
+        kind: "hero" | "products" | "gallery"
+      ) => {
+        if (index % 3 === 0) {
+          const origin = kind === "products"
+            ? (isRtl ? "88% 50%" : "12% 50%")
+            : "50% 50%";
+
+          return {
+            from: "circle(0% at " + origin + ")",
+            to: "circle(150% at " + origin + ")"
+          };
+        }
+
+        if (index % 3 === 1) {
+          return {
+            from: "polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",
+            to: "polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"
+          };
+        }
+
+        return {
+          from: kind === "gallery"
+            ? "inset(0% 0% 100% 0%)"
+            : isRtl
+              ? "inset(0% 0% 0% 100%)"
+              : "inset(0% 100% 0% 0%)",
+          to: fullMask
+        };
+      };
+
+      const updateActiveScene = (
+        kind: "hero" | "products" | "gallery",
+        index: number
+      ) => {
+        const sectionId = kind === "hero" ? "home" : kind;
+        setActiveSection(current => current === sectionId ? current : sectionId);
+
+        if (kind === "hero") {
+          setActiveSlide(current => current === index ? current : index);
+        } else if (kind === "products") {
+          setProductActiveIndex(current => current === index ? current : index);
+        } else {
+          setGalleryActiveIndex(current => current === index ? current : index);
+        }
+      };
+
+      const createPinnedTimeline = (
+        kind: "hero" | "products" | "gallery",
+        section: HTMLElement,
+        scenes: HTMLElement[]
+      ) => {
+        if (scenes.length === 0) return;
+
+        scenes.forEach((scene, index) => {
+          const mask = getTransitionMask(index, kind);
+
+          gsap.set(scene, {
+            clipPath: index === 0 ? fullMask : mask.from,
+            zIndex: index + 1
+          });
+        });
+
+        if (scenes.length === 1 || reducedMotion) {
+          updateActiveScene(kind, 0);
+          return;
+        }
+
+        const timelineId = "cinema-" + kind;
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            id: timelineId,
+            trigger: section,
+            pin: section,
+            pinSpacing: true,
+            start: "top top",
+            end: () => "+=" + (scenes.length - 1) * window.innerHeight,
+            scrub: 0.7,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            snap: {
+              snapTo: "labelsDirectional",
+              duration: { min: 0.18, max: 0.46 },
+              delay: 0.06,
+              ease: "power1.inOut"
+            },
+            onEnter: () => setActiveSection(kind === "hero" ? "home" : kind),
+            onEnterBack: () => setActiveSection(kind === "hero" ? "home" : kind)
+          }
+        });
+
+        timeline.addLabel("item-0", 0);
+
+        scenes.slice(1).forEach((scene, offset) => {
+          const index = offset + 1;
+          const position = index - 1;
+
+          timeline.addLabel("item-" + index, position);
+          timeline.to(scene, {
+            clipPath: fullMask,
+            duration: 1
+          }, position);
+        });
+
+        timeline.eventCallback("onUpdate", () => {
+          const lastIndex = scenes.length - 1;
+          const activeIndex = Math.max(
+            0,
+            Math.min(lastIndex, Math.round(timeline.progress() * lastIndex))
+          );
+
+          updateActiveScene(kind, activeIndex);
+        });
+      };
+
+      const hero = root.querySelector<HTMLElement>("[data-gsap-hero]");
+      if (hero) {
+        createPinnedTimeline(
+          "hero",
+          hero,
+          gsap.utils.toArray<HTMLElement>(".hero-slide", hero)
+        );
+      }
+
+      const products = root.querySelector<HTMLElement>('[data-gsap-sequence="products"]');
+      if (products) {
+        createPinnedTimeline(
+          "products",
+          products,
+          gsap.utils.toArray<HTMLElement>(".product-cinema-scene", products)
+        );
+      }
+
+      const gallery = root.querySelector<HTMLElement>('[data-gsap-sequence="gallery"]');
+      if (gallery) {
+        createPinnedTimeline(
+          "gallery",
+          gallery,
+          gsap.utils.toArray<HTMLElement>(".gallery-cinema-scene", gallery)
+        );
+      }
+
+      gsap.utils.toArray<HTMLElement>(".home-section-shell > section", root).forEach(section => {
+        const id = section.id;
+        if (!id || ["home", "products", "gallery"].includes(id)) return;
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top 55%",
+          end: "bottom 45%",
+          onEnter: () => setActiveSection(id),
+          onEnterBack: () => setActiveSection(id)
+        });
       });
-      if(!reduced){
-        const targets=gsap.utils.toArray<HTMLElement>(".about-visual,.about-copy,.feature-list > div,.service-card,.editorial-card,.testimonial-card,.kpi-card,.branch-card,.faq-item,.contact-grid > *,.contact-form,.cta-inner > *",root);
-        targets.forEach((element,i)=>gsap.fromTo(element,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:0.78,delay:(i%5)*0.055,ease:"power2.out",scrollTrigger:{trigger:element,start:"top 88%",once:true}}));
-        gsap.utils.toArray<HTMLElement>(".parallax-band .parallax-bg",root).forEach(bg=>gsap.to(bg,{yPercent:16,ease:"none",scrollTrigger:{trigger:bg.parentElement,start:"top bottom",end:"bottom top",scrub:true}}));
-        gsap.utils.toArray<HTMLElement>("[data-counter]",root).forEach(counter=>{
-          const raw=counter.dataset.counter||"",normalized=raw.replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-          const match=normalized.match(/[-+]?\d[\d,]*(?:\.\d+)?/);if(!match)return;
-          const target=Number(match[0].replace(/,/g,""));if(!Number.isFinite(target))return;
-          const suffix=normalized.replace(match[0],"").trim(),state={value:0};
-          gsap.to(state,{value:target,duration:1.35,ease:"power2.out",scrollTrigger:{trigger:counter,start:"top 88%",once:true},onUpdate:()=>{counter.textContent=Math.round(state.value).toLocaleString(culture||undefined)+(suffix?" "+suffix:"");}});
+
+      if (!reducedMotion) {
+        const revealSelector = [
+          ".about-visual",
+          ".about-copy",
+          ".feature-list > div",
+          ".service-card",
+          ".editorial-card",
+          ".testimonial-card",
+          ".kpi-card",
+          ".branch-card",
+          ".faq-item",
+          ".contact-grid > *",
+          ".contact-form",
+          ".cta-inner > *"
+        ].join(", ");
+
+        gsap.utils.toArray<HTMLElement>(revealSelector, root).forEach((element, index) => {
+          gsap.fromTo(element,
+            { autoAlpha: 0, y: 28 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.78,
+              delay: (index % 5) * 0.055,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 88%",
+                once: true
+              }
+            }
+          );
+        });
+
+        gsap.utils.toArray<HTMLElement>(".parallax-band .parallax-bg", root).forEach(background => {
+          gsap.to(background, {
+            yPercent: 16,
+            ease: "none",
+            scrollTrigger: {
+              trigger: background.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true
+            }
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>("[data-counter]", root).forEach(counter => {
+          const rawValue = counter.dataset.counter || "";
+          const normalizedValue = rawValue
+            .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+            .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+          const match = normalizedValue.match(/[-+]?\d[\d,]*(?:\.\d+)?/);
+
+          if (!match) return;
+
+          const targetValue = Number(match[0].replace(/,/g, ""));
+          if (!Number.isFinite(targetValue)) return;
+
+          const suffix = normalizedValue.replace(match[0], "").trim();
+          const counterState = { value: 0 };
+
+          gsap.to(counterState, {
+            value: targetValue,
+            duration: 1.35,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: counter,
+              start: "top 88%",
+              once: true
+            },
+            onUpdate: () => {
+              const formattedValue = Math.round(counterState.value).toLocaleString(culture || undefined);
+              counter.textContent = formattedValue + (suffix ? " " + suffix : "");
+            }
+          });
         });
       }
-      const refresh=()=>ScrollTrigger.refresh();
-      const images=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(img=>!img.complete);
-      images.forEach(img=>{img.addEventListener("load",refresh,{once:true});img.addEventListener("error",refresh,{once:true});});
-      window.addEventListener("load",refresh,{once:true});document.fonts?.ready.then(refresh).catch(()=>undefined);requestAnimationFrame(refresh);
-      return()=>{images.forEach(img=>{img.removeEventListener("load",refresh);img.removeEventListener("error",refresh);});window.removeEventListener("load",refresh);};
-    },root);
-    return()=>{context.revert();};
-  },[payload,culture,direction]);
+
+      const refreshScrollGeometry = () => ScrollTrigger.refresh();
+      const pendingImages = Array.from(root.querySelectorAll<HTMLImageElement>("img"))
+        .filter(image => !image.complete);
+
+      pendingImages.forEach(image => {
+        image.addEventListener("load", refreshScrollGeometry, { once: true });
+        image.addEventListener("error", refreshScrollGeometry, { once: true });
+      });
+
+      window.addEventListener("load", refreshScrollGeometry, { once: true });
+      document.fonts?.ready.then(refreshScrollGeometry).catch(() => undefined);
+      requestAnimationFrame(refreshScrollGeometry);
+
+      return () => {
+        pendingImages.forEach(image => {
+          image.removeEventListener("load", refreshScrollGeometry);
+          image.removeEventListener("error", refreshScrollGeometry);
+        });
+
+        window.removeEventListener("load", refreshScrollGeometry);
+      };
+    }, root);
+
+    return () => context.revert();
+  }, [payload, culture, direction]);
+
+  const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
+    const timelineId = sectionId === "products" ? "cinema-products" : "cinema-gallery";
+    navigateToTimelineLabel(timelineId, "item-" + index, sectionId, index);
+  };
+
+  const jumpToHeroSlide = (index: number) => {
+    navigateToTimelineLabel("cinema-hero", "item-" + index, "home", index);
+  };
+
+  const selectGalleryImage = (index: number) => {
+    jumpToSequence("gallery", index);
+  };
 
   async function refreshContactCaptcha() {
     try { const response = await fetch("/api/captcha", { cache: "no-store" }); if (response.ok) { setContactCaptcha(await response.json()); setContactCaptchaAnswer(""); } } catch { /* keep the current challenge visible */ }
