@@ -180,7 +180,7 @@ export default function HomePage() {
         const mask=(i:number)=>i%3===0?"circle(0% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")":i%3===1?"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)":gallery?"inset(0% 0% 100% 0%)":(document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)");
         scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===index?full:mask(i),zIndex:i===index?scenes.length+1:i+1}));
         let last=0;
-        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const next=index+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index)});gsap.to(scenes[index],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
+        const wheel=(e:WheelEvent)=>{if(reducedMotion||Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index)});gsap.to(scenes[index],{clipPath:full,duration:.72,ease:"power3.inOut",overwrite:true});};
         stage.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>stage.removeEventListener("wheel",wheel));
       });
       const pendingImages=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(image=>!image.complete);
@@ -188,7 +188,7 @@ export default function HomePage() {
       pendingImages.forEach(image=>image.addEventListener("load",refreshOnImageLoad,{once:true}));
       return ()=>{sectionObserver.disconnect();cleanup.forEach(dispose=>dispose());pendingImages.forEach(image=>image.removeEventListener("load",refreshOnImageLoad));};
     },root);
-    return ()=>{context.revert();ScrollTrigger.getAll().forEach(trigger=>{if(String(trigger.vars.id||"").startsWith("sequence-"))trigger.kill();});};
+    return ()=>{context.revert();};
   },[payload,culture,direction]);
 
 
