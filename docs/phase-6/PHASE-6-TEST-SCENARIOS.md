@@ -86,3 +86,14 @@
 5. Click each thumbnail and previous/next control, including non-adjacent thumbnails. Verify navigation lands on the requested image even though ordinary scroll gestures are limited to one image per snap. Verify reverse scrolling and RTL reveal direction.
 6. Confirm reduced-motion keeps every image reachable in normal flow, removes image transitions, preserves the static counter and lightbox, and does not apply snap/pin.
 7. Run frontend TypeScript validation and production build. Browser verification remains Not Run until actually performed.
+
+
+## W. P6-021 — Menu/section navigation, homepage product source, and Gallery media
+1. Click every header-menu hash link from the top, from a pinned Hero state, and from Products/Gallery. It must land at the requested section after ScrollTrigger has inserted pin spacers.
+2. Repeat using every section-rail item, the Hero next-section affordance, footer hash links, and Back to Top. Confirm no target is offset by one or more pinned viewport lengths.
+3. Click every Hero slide dot. Confirm the selected dot and slide remain synchronized and reverse navigation works; repeat with reduced motion enabled.
+4. Verify Gallery Images MediaField data with both a single Paths entry and multiple entries. Every image should load edge-to-edge; thumbnails and the lightbox must use the same normalized source.
+5. Simulate a missing Gallery image URL. Confirm a visible fallback appears and the failed URL is reported in the browser console rather than showing an unexplained black frame.
+6. In Orchard, select two published products in ProductShowcaseSection.Products. Verify /api/site/home returns both selected IDs in picker order for the active culture, including items without a localized sibling; verify /api/products remains the full catalog. The current server culture resolver drops some unmatched picker references and is not changed in P6-021.
+7. Verify Products still preserves the selected product IDs, images, specification list, details links, and cart quantities after the server picker fix.
+8. Test desktop/mobile, fa-IR RTL and en-US LTR, and prefers-reduced-motion. Run frontend typecheck/build and browser verification; do not mark as passed until actually run.
