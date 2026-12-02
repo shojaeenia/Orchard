@@ -210,7 +210,7 @@ export default function HomePage() {
       const images=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(img=>!img.complete);
       images.forEach(img=>{img.addEventListener("load",refresh,{once:true});img.addEventListener("error",refresh,{once:true});});
       window.addEventListener("load",refresh,{once:true});document.fonts?.ready.then(refresh).catch(()=>undefined);requestAnimationFrame(refresh);
-      return()=>{images.forEach(img=>{img.removeEventListener("load",refresh);img.removeEventListener("error",refresh);});window.removeEventListener("load",refresh);scrollTimelinesRef.current={};};
+      return()=>{images.forEach(img=>{img.removeEventListener("load",refresh);img.removeEventListener("error",refresh);});window.removeEventListener("load",refresh);};
     },root);
     return()=>{context.revert();};
   },[payload,culture,direction]);
