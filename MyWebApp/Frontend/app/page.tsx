@@ -168,7 +168,7 @@ export default function HomePage() {
         heroSnapIndexRef.current=0;
         const fullInset="inset(0% 0% 0% 0%)";
         const heroReveal=(index:number)=>{
-          if(index%3===0)return {from:"circle(0% at 50% 50%)",to:"circle(76% at 50% 50%)"};
+          if(index%3===0)return {from:"circle(0% at 50% 50%)",to:"circle(150% at 50% 50%)"};
           if(index%3===1)return {from:"polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)",to:"polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)"};
           return {from:"inset(0% 100% 0% 0%)",to:fullInset};
         };
@@ -179,7 +179,7 @@ export default function HomePage() {
         const heroTimeline=gsap.timeline({scrollTrigger:{
           id:"sequence-hero",trigger:hero,start:"top top",
           end:()=>"+="+((heroSlides.length-1)*window.innerHeight),
-          scrub:0.55,invalidateOnRefresh:true,
+          scrub:true,invalidateOnRefresh:true,
           snap:{
             snapTo:(value:number)=>{
               const last=heroSlides.length-1;
@@ -187,7 +187,7 @@ export default function HomePage() {
               const bounded=Math.max(heroSnapIndexRef.current-1,Math.min(heroSnapIndexRef.current+1,target));
               return Math.max(0,Math.min(last,bounded))/last;
             },
-            duration:{min:0.16,max:0.42},delay:0.035,ease:"power2.out",directional:true,inertia:false
+            duration:{min:0.12,max:0.24},delay:0.025,ease:"power2.out",directional:true,inertia:false
           },
           onUpdate:self=>setActiveSlide(Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))))),
           onSnapComplete:self=>{heroSnapIndexRef.current=Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))));}
@@ -209,7 +209,7 @@ export default function HomePage() {
         const revealMask=(index:number)=>{
           if(index%3===0){
             const origin=isGallery?"50% 50%":gaugeX;
-            return {from:"circle(0% at "+origin+")",to:"circle(76% at "+origin+")"};
+            return {from:"circle(0% at "+origin+")",to:"circle(150% at "+origin+")"};
           }
           if(index%3===1)return {from:"polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)",to:fullPolygon};
           return isGallery?{from:"inset(0% 0% 100% 0%)",to:fullInset}:{from:document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:fullInset};
@@ -235,7 +235,7 @@ export default function HomePage() {
         const timeline=gsap.timeline({scrollTrigger:{
           id:"sequence-"+kind,trigger:section,start:"top top",
           end:()=>"+="+((scenes.length-1)*window.innerHeight),
-          scrub:0.65,invalidateOnRefresh:true,
+          scrub:true,invalidateOnRefresh:true,
           snap:{
             snapTo:(value:number)=>{
               const last=scenes.length-1;
@@ -243,7 +243,7 @@ export default function HomePage() {
               const bounded=Math.max(settledRef.current-1,Math.min(settledRef.current+1,target));
               return Math.max(0,Math.min(last,bounded))/last;
             },
-            duration:{min:0.14,max:0.38},delay:0.04,ease:"power2.out",directional:true,inertia:false
+            duration:{min:0.1,max:0.22},delay:0.025,ease:"power2.out",directional:true,inertia:false
           },
           onUpdate:self=>{
             const index=Math.max(0,Math.min(scenes.length-1,Math.round(self.progress*(scenes.length-1))));
@@ -320,7 +320,12 @@ export default function HomePage() {
     if(!hero||!shell){setActiveSlide(index);return;}
     heroSnapIndexRef.current=index;
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setActiveSlide(index);return;}
-    const top=window.scrollY+shell.getBoundingClientRect().top+Math.max(0,index)*window.innerHeight;
+    const trigger=ScrollTrigger.getById("sequence-hero");
+    const count=hero.querySelectorAll<HTMLElement>(".hero-slide").length;
+    const progress=count>1?Math.max(0,Math.min(count-1,index))/(count-1):0;
+    const top=trigger
+      ? trigger.start+(trigger.end-trigger.start)*progress
+      : window.scrollY+shell.getBoundingClientRect().top+Math.max(0,index)*window.innerHeight;
     window.scrollTo({top,behavior:"smooth"});
   };
   const selectGalleryImage = (index: number) => {
@@ -573,7 +578,7 @@ export default function HomePage() {
           const nextLabel = next?.displayText || nextId;
           return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(" + Math.max(1, section.items?.length || 1) + " * 100svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1) } as CSSProperties : undefined}>
             {renderSection(section)}
-            {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
+
           </div>;
         }) : (
           <div className="home-skeleton-content" aria-label="Loading homepage content">
