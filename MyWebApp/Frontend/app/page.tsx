@@ -49,8 +49,17 @@ export default function HomePage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
   const [productActiveIndex, setProductActiveIndex] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    syncPreference();
+    mediaQuery.addEventListener("change", syncPreference);
+    return () => mediaQuery.removeEventListener("change", syncPreference);
+  }, []);
 
   useEffect(() => {
     setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
@@ -194,7 +203,7 @@ export default function HomePage() {
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedMotion = prefersReducedMotion;
       const isRtl = document.documentElement.dir === "rtl";
       const fullMask = "inset(0% 0% 0% 0%)";
 
@@ -458,7 +467,7 @@ export default function HomePage() {
     }, root);
 
     return () => context.revert();
-  }, [payload, culture, direction]);
+  }, [payload, culture, direction, prefersReducedMotion]);
 
   const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
     const timelineId = sectionId === "products" ? "cinema-products" : "cinema-gallery";
@@ -661,7 +670,8 @@ export default function HomePage() {
           {count>0?<div className="products-cinema-scenes">{items.map((product,index)=>{
             const pf=product.fields||{},image=media(pf.PrimaryImage||pf.Image||pf.FeaturedImage);
             const title=product.displayText||field(pf.Title);
-            return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} data-scene-index={index} aria-hidden={index!==productActiveIndex}>
+            const inactive = !prefersReducedMotion && index !== productActiveIndex;
+            return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} data-scene-index={index} aria-hidden={inactive} inert={inactive}>
               <div className="product-cinema-backdrop">{image?<img src={image} alt="" loading={index<2?"eager":"lazy"}/>:<div className="product-cinema-placeholder"/>}</div><div className="product-cinema-shade"/>
               <div className="product-cinema-topline"><span>{String(index+1).padStart(2,"0")} <i/> {String(count).padStart(2,"0")}</span><span>{rtl?"مجموعه محصولات":"PRODUCT COLLECTION"}</span></div>
               <div className="product-cinema-copy"><span className="eyebrow light">{field(pf.Badge)||(rtl?"محصول منتخب":"FEATURED PRODUCT")}</span><h3>{title}</h3><p>{field(pf.Summary)||field(pf.Description)}</p>
@@ -688,10 +698,10 @@ export default function HomePage() {
       return <section id="gallery" className="section gallery-cinema-section" key={section.id} data-gsap-sequence="gallery" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
         <div className="gallery-cinema-stage" dir={direction}>
           <div className="gallery-cinema-heading"><span className="eyebrow light">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
-          {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=><article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} data-scene-index={index} aria-hidden={index!==galleryActiveIndex}>
+          {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=>{const inactive = !prefersReducedMotion && index !== galleryActiveIndex; return <article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} data-scene-index={index} aria-hidden={inactive} inert={inactive}>
             <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"} decoding="async" onLoad={event=>event.currentTarget.parentElement?.removeAttribute("data-image-error")} onError={event=>{event.currentTarget.parentElement?.setAttribute("data-image-error","true");console.warn("Gallery media failed to load:",src);}}/></button>
             <div className="gallery-cinema-vignette"/>
-          </article>)}</div>}
+          </article>;})}</div>}
           {count===0&&<p className="gallery-cinema-empty">{read("GalleryEmpty","تصویری برای نمایش در گالری ثبت نشده است.")}</p>}
           {count>0&&<div className="gallery-cinema-counter" aria-live="polite"><b>{String(galleryActiveIndex+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>}
           {count>1&&<nav className="gallery-cinema-rail" aria-label={rtl?"ناوبری گالری":"Gallery navigation"}><button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.max(0,galleryActiveIndex-1))} aria-label={rtl?"تصویر قبلی":"Previous image"}>↑</button>
