@@ -633,3 +633,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Update regression scenarios and work log.
 - [ ] Run frontend TypeScript/build and browser verification; report honestly.
 - No PR or merge.
+
+
+## P6-026 — Discrete scroll transitions and single-viewport Hero — Implemented in source
+- [x] Hero shell and visible stage are exactly one viewport; remove extra slide runway and scrub/snap ScrollTrigger.
+- [x] Hero wheel changes one slide per gesture with fixed-duration mask animation; first/last boundaries hand off to normal page scroll.
+- [x] Products/Gallery change one item per wheel gesture; mask animation runs independently of scroll distance.
+- [x] Support reverse wheel gestures and direct dot/thumbnail/product navigation.
+- [x] Update regression scenarios and work log.
+- [ ] Run frontend TypeScript/build and browser verification; not run in this environment.
+- No PR or merge.
