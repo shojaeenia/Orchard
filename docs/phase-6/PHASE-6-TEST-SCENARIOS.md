@@ -169,3 +169,15 @@
 7. Confirm Hero retains its own one-step directional snap/dwell, while Products/Gallery have no ScrollTrigger snap and no shell-level scroll snap.
 8. Confirm the first-to-second-section arrow remains absent. Test keyboard, touch, RTL/LTR, mobile, and prefers-reduced-motion.
 9. Run frontend TypeScript validation and production build; browser verification remains Not Run until actually performed.
+
+
+## AC. P6-026 — Discrete scroll commands and independent transition animation
+1. Confirm Hero shell and visible stage are exactly 100svh; no slide-count-based extra height or blank scroll runway.
+2. Each Hero wheel gesture changes exactly one slide and plays a fixed-duration reveal independent of wheel distance. At first/last slide, scrolling out remains natural.
+3. Hero dots change the requested slide directly without scrolling to a phantom position.
+4. In Products, each wheel gesture advances exactly one product and consumes one viewport of the sequence section; the sticky stage stays fixed and the reveal completes independently of scroll distance.
+5. In Gallery, each wheel gesture advances exactly one image with independent animation.
+6. Reverse gestures return to the previous item; no mask edge tracks wheel distance.
+7. At first/last item, scrolling naturally exits the sequence. Product gauge and gallery thumbnails target the correct index.
+8. Verify touch, keyboard, reduced motion, RTL/LTR, and fast repeated wheel input.
+9. Run TypeScript, production build, and browser visual tests before declaring runtime success.
