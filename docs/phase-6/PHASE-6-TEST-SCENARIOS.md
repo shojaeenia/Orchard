@@ -144,3 +144,15 @@
 10. **Data and actions:** verify all products and Gallery images remain in Orchard-provided order. Product detail links, specifications, cart quantity controls, Gallery thumbnails, and fullscreen lightbox continue to work and retain their original CMS IDs/media.
 11. **Accessibility and responsive:** test keyboard focus/activation, touch scrolling, 320px/375px/430px/768px/1024px/desktop, fa-IR RTL and en-US LTR. Under prefers-reduced-motion, page snapping and scrub transitions must be disabled, all scene content must remain reachable, and Hero dots must remain usable.
 12. Run frontend typecheck and production build, then perform browser verification. Mark each as passed only after the actual command/browser check is run.
+
+
+## AA. P6-024 — Hero runway, scroll lag, and arrow removal
+
+1. **Hero height:** verify the visible Hero stage remains exactly one viewport high. With N slides, the scroll runway should be one viewport plus 72svh for each additional slide, not N full viewports.
+2. **Hero dots:** click every slide dot from the first, middle, and final slide. Confirm each click lands on the matching slide using the active ScrollTrigger coordinates, without landing in a blank/white region. Verify forward and backward scrolling and the final handoff to the next section.
+3. **Hero reveal coverage:** test all three reveal types at desktop and mobile. Circle reveals must cover all four viewport corners; no white page should appear around the incoming slide.
+4. **Products and Gallery responsiveness:** scroll slowly and with normal/high-delta wheel or trackpad gestures. Confirm mask progress tracks the scroll directly without a delayed catch-up or noticeable slowdown in the middle. Confirm snap only settles after the gesture and reverse scrolling reverses the mask.
+5. **Circle mask coverage:** verify center-origin masks on products and gallery fully cover the stage corners at all aspect ratios.
+6. **Next-section arrow:** confirm no arrow/chevron control appears at the bottom of the Hero.
+7. **Reduced motion:** verify the Hero becomes normal-flow/non-sticky and the shell uses a single viewport; product/gallery scenes remain reachable without scrub animation.
+8. Test fa-IR RTL, en-US LTR, and mobile widths. Run frontend typecheck and production build before marking this scenario complete.
