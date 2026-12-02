@@ -891,3 +891,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Kept Products/Gallery section height at one viewport per scene and sticky stage at 100svh, including mobile overrides. Removed old ScrollTrigger import, registration, scrub timelines, Hero runway formula, and trigger-based Hero navigation.
 - Source audit only. Not run: TypeScript validation, production build, browser/device/touch testing, or live CMS behavior.
 - No PR or merge.
+
+- Added touch-swipe stepping to Hero, Products, and Gallery using non-passive touchmove listeners. A swipe crossing the gesture threshold is consumed only when another slide/item exists; boundary gestures remain native page scrolling. Reduced-motion mode still permits discrete item navigation but removes geometric reveals and hides inactive stacked scenes.
