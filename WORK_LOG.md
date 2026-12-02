@@ -745,3 +745,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit passed: product collection binding, bounded snap and inertia=false, snap-completion state, image-only timeline, no repeated caption, stage-level counter, CSS visibility override, and balanced CSS braces. Updated tracker and regression scenarios.
 - TypeScript validation, frontend production build, and browser/device verification have not been executed in this environment. Runtime behavior, especially rapid wheel gestures and the exact product list returned by `/api/site/home`, must still be confirmed in the owner's checkout/browser.
 - No backend/API/OrchardCore/content-schema/localization/data-contract changes. No PR or merge.
+
+
+### P6-021 — Navigation, homepage product feed, and Gallery media recovery — Started — 2026-12-02
+- Owner reported that header/menu anchor navigation, the fixed section rail, and Hero slide navigation are broken after the GSAP ScrollTrigger migration; Gallery renders a black image stage; and the homepage product section receives only one product while the catalog endpoint returns the full product list.
+- Source audit found anchor navigation still sums raw `.home-section-shell` heights, which does not account for ScrollTrigger pin spacers. Update both homepage section-rail/CTA navigation and SiteChrome header/footer anchor navigation to target actual document coordinates after pin layout.
+- Inspect the server homepage product picker response and catalog endpoint contract. Keep the homepage section's explicit product selection semantics; do not silently replace it with every catalog item unless the server contract demonstrates that is intended. If the homepage API is missing linked items due to a server resolver defect, document the server-side dependency rather than masking it with unrelated catalog records.
+- Inspect Gallery media-field shape and image-layer sizing/stacking. Add robust source normalization and an explicit image load/error fallback so a failed path is diagnosable and the stage does not remain an unexplained black rectangle.
+- Preserve GSAP Pin+Scrub+Snap, server culture/order, product IDs, cart/detail links, and reduced-motion behavior. No PR or merge.
