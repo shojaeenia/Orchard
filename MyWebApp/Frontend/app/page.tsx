@@ -48,7 +48,7 @@ export default function HomePage() {
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
-const [productActiveIndex, setProductActiveIndex] = useState(0);
+  const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
 
@@ -125,13 +125,11 @@ const [productActiveIndex, setProductActiveIndex] = useState(0);
     return uiResources[key] || field(site[name]) || fallback;
   };
   const rtl = direction === "rtl";
-  const slides = payload?.sections.find(x => x.contentType === "HeroSection")?.items || [];
   const go = (id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
     setActiveSection(id);
-    // ScrollTrigger inserts pin spacers into document flow. Resolve the live
-    // document coordinate instead of summing shell heights (which omits them).
+    // Use the real document position; the homepage no longer inserts pinned scroll spacers.
     const shell = target.closest<HTMLElement>(".home-section-shell");
     const destination = shell || target;
     const top = Math.max(0, window.scrollY + destination.getBoundingClientRect().top);
