@@ -588,3 +588,18 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Browser verification: Hero scroll/dots/final handoff, one/two pause behavior, section shadows, all mask directions and reverse scroll, vertical gauge label/progress/markers, mobile, RTL/LTR, and reduced motion.
 - CI not triggered: the active branch is excluded from workflow push triggers and the available connector has no workflow-dispatch action.
 - No PR or merge.
+
+
+## P6-024 — Hero scroll runway, direct scrub, and navigation cleanup — In Progress
+
+- [x] Align Hero slide-dot navigation with live ScrollTrigger start/end coordinates.
+- [x] Shorten Hero slide dwell to 72svh per transition while retaining a fixed 100svh sticky Hero stage; match the shell runway and ScrollTrigger end.
+- [x] Expand center-origin circle masks to 150% to cover viewport corners across Hero, Products, and Gallery.
+- [x] Remove numeric scrub smoothing from Hero, Products, and Gallery; use direct scrub and shorter snap settling.
+- [x] Remove the next-section arrow button and obsolete adjacent-section variables.
+- [x] Preserve reduced-motion layout by releasing the sticky Hero stage and reducing the shell to one viewport.
+- [x] Source audit passed for trigger-coordinate navigation, matched runway, masks, direct scrub, arrow removal, and CSS balance.
+- [ ] Frontend TypeScript validation and Next.js production build.
+- [ ] Browser verification: Hero height and dot targets, no blank viewport after slides, smooth product/gallery mask tracking, arrow absence, mobile, RTL/LTR, and reduced motion.
+- CI not triggered; browser/build checks remain pending.
+- No PR or merge.
