@@ -786,3 +786,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The explicit lambda calls `Find` with its default `retainSourceAsFallback: false`, so About ContentBlocks retain their prior strict culture-resolution behavior. The opt-in source fallback remains limited to product selections and product Specifications.
 - Source audit confirms no remaining `.Select(Find)` method-group occurrences in `SiteContentEndpoints.cs`.
 - .NET build was not run in this environment; the owner should rerun the Server build to confirm compiler resolution. No PR or merge.
+
+
+### P6-022 — Restore natural scrolling and redesign Products/Gallery image reveals — Started — 2026-12-02
+- Owner approved the proposed direction: normal document scrolling and reliable navigation take priority; only Products and Gallery retain scroll-scrubbed cinematic reveals. Remove ScrollTrigger pinning/snapping and Hero scroll capture, so the document remains the source of truth for navigation and section positions.
+- Products: replace scene zoom/fade/translate transitions with an irregular small side-origin polygon mask that expands to full viewport. Keep each product scene full-screen and reverse the mask naturally on upward scroll.
+- Gallery: replace image zoom/clip-on-image with a top-left-origin diagonal polygon wipe that expands toward bottom-right to cover the prior image. No zoom or fade; reverse scroll reverses the wipe.
+- Gallery black-frame investigation found a concrete data-flow mismatch: a normalized `galleryImages` collection is already derived from multiple Orchard MediaField shapes, but the Gallery renderer re-reads only `f.Images.Paths` and ignores the normalized collection. Bind the renderer to the normalized sources, add an empty-state, and retain visible image-load failure diagnostics.
+- Review all section navigation and direct sequence controls after removing pin spacers; update regression scenarios. Do not claim build/browser verification unless run.
