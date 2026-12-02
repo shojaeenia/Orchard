@@ -3976,3 +3976,18 @@ html body .site.home-site .home-section-shell:first-child > section.hero {
   scroll-snap-align:none !important;
   scroll-snap-stop:normal !important;
 }
+
+
+/* P6-026 — fixed viewport Hero and sticky, discrete cinema scenes. */
+html body .site.home-site .home-section-shell:first-child {height:100svh !important;min-height:100svh !important;max-height:100svh !important;}
+html body .site.home-site .home-section-shell:first-child > section.hero {position:relative !important;height:100svh !important;min-height:100svh !important;max-height:100svh !important;}
+html body .site.home-site .home-section-shell > section.products-cinema-section,
+html body .site.home-site .home-section-shell > section.gallery-cinema-section {min-height:calc(var(--sequence-count,1) * 100svh) !important;height:auto !important;}
+.site.home-site .products-cinema-stage,.site.home-site .gallery-cinema-stage {position:sticky !important;top:0 !important;height:100svh !important;min-height:100svh !important;overflow:hidden !important;}
+.site.home-site .product-cinema-scene,.site.home-site .gallery-cinema-scene {will-change:clip-path;}
+@media(max-width:700px){
+ .site.home-site .products-cinema-stage,.site.home-site .gallery-cinema-stage {position:sticky !important;top:0 !important;height:100svh !important;min-height:100svh !important;overflow:hidden !important;}
+ .site.home-site .products-cinema-scenes,.site.home-site .gallery-cinema-scenes {position:absolute !important;inset:0 !important;overflow:hidden !important;}
+ .site.home-site .product-cinema-scene,.site.home-site .gallery-cinema-scene {position:absolute !important;inset:0 !important;min-height:0 !important;}
+}
+@media(prefers-reduced-motion:reduce){.site.home-site .product-cinema-scene,.site.home-site .gallery-cinema-scene,.site.home-site .hero-slide{clip-path:none !important;}}
