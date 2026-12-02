@@ -149,8 +149,9 @@ export default function HomePage() {
   useEffect(() => {
     if (!payload) return;
     gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add("gsap-home-scroll");
     const root = document.querySelector<HTMLElement>(".home-content");
-    if (!root) return;
+    if (!root) { document.documentElement.classList.remove("gsap-home-scroll"); return; }
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
       media.add({ reduceMotion: "(prefers-reduced-motion: reduce)", motionOK: "(prefers-reduced-motion: no-preference)" }, match => {
@@ -213,7 +214,7 @@ export default function HomePage() {
             tl.to(scenes[i-1],{autoAlpha:0,scale:.94,yPercent:-1,duration:.86,ease:"none"},i-1);
             tl.fromTo(scenes[i],{autoAlpha:0,scale:1.09,yPercent:2},{autoAlpha:1,scale:1,yPercent:0,duration:1,ease:"none"},i-1+.04);
             if(kind==="products"){const arc=scenes[i].querySelector<SVGPathElement>(".product-gauge-progress");if(arc)tl.fromTo(arc,{strokeDashoffset:290},{strokeDashoffset:0,duration:.9,ease:"none"},i-1+.08);}
-            if(kind==="gallery"){const img=scenes[i].querySelector<HTMLElement>(".gallery-cinema-image");if(img)tl.fromTo(img,{clipPath:"inset(0 0 0 100%)",scale:1.16},{clipPath:"inset(0 0 0 0%)",scale:1,duration:1,ease:"none"},i-1);}
+            if(kind==="gallery"){const img=scenes[i].querySelector<HTMLElement>(".gallery-cinema-image");if(img)tl.fromTo(img,{clipPath:direction==="rtl"?"inset(0 0 0 100%)":"inset(0 100% 0 0)",scale:1.16},{clipPath:"inset(0 0 0 0%)",scale:1,duration:1,ease:"none"},i-1);}
           }
         });
         const reveal=".about-visual,.about-copy,.feature-list > div,.service-card,.editorial-card,.testimonial-card,.kpi-card,.branch-card,.faq-item,.contact-grid > *,.contact-form,.cta-inner > *";
@@ -237,8 +238,8 @@ export default function HomePage() {
       });
       return ()=>media.revert();
     },root);
-    return ()=>{context.revert();ScrollTrigger.getAll().forEach(t=>{if(["home-hero-scroll","sequence-products","sequence-gallery"].includes(String(t.vars.id||"")))t.kill();});};
-  },[payload,culture]);
+    return ()=>{context.revert();document.documentElement.classList.remove("gsap-home-scroll");ScrollTrigger.getAll().forEach(t=>{if(["home-hero-scroll","sequence-products","sequence-gallery"].includes(String(t.vars.id||"")))t.kill();});};
+  },[payload,culture,direction]);
 
 
 
