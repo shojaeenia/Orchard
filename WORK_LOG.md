@@ -893,3 +893,18 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No PR or merge.
 
 - Added touch-swipe stepping to Hero, Products, and Gallery using non-passive touchmove listeners. A swipe crossing the gesture threshold is consumed only when another slide/item exists; boundary gestures remain native page scrolling. Reduced-motion mode still permits discrete item navigation but removes geometric reveals and hides inactive stacked scenes.
+
+
+### P6-027 — Homepage scroll architecture audit and navigation regression record — Audit only — 2026-12-02
+- Owner reported that the homepage became worse after the recent scroll changes and explicitly requested no code changes until a careful review was completed.
+- Re-read the active branch source at HEAD `38c440d53068a0210b073ca2641212c718530339`, including `Frontend/app/page.tsx`, `Frontend/app/globals.css`, `components/SiteChrome.tsx`, the tracker, and prior scroll work-log entries. No application source was modified in this audit.
+- Recorded source-level risks:
+  1. Hero wheel listener is attached to the Hero element only; scrolling while the pointer is over the sticky header/menu may bypass slide stepping because that event does not bubble through the Hero element.
+  2. Hero, Product, and Gallery wheel handlers apply a 650ms throttle before deciding whether a gesture is at a sequence boundary. A rapid boundary gesture can be prevented instead of handing off to native document scrolling.
+  3. Hero CMS effect classes still have CSS animations that can animate `clip-path`/transform/filter while GSAP independently animates the incoming slide mask, creating competing animation owners.
+  4. `globals.css` contains overlapping, successively appended rules from P6-019 through P6-026 (including older ScrollTrigger/scrub/snap/sticky/runway overrides). Later declarations currently override some earlier declarations, but the cascade is difficult to reason about and is a regression risk.
+  5. Product/Gallery wheel handlers both update active scene state and programmatically move document scroll by a stage height. This couples scene selection to document positioning and can desynchronize with trackpad momentum, touch, direct navigation, or boundary handoff.
+  6. The current implementation is not a site-wide ScrollTrigger architecture: the active P6-026 page code removed ScrollTrigger and uses local wheel/touch interception for Hero and the Product/Gallery stages.
+- Important verification limit: this is a static source audit, not a browser reproduction. These are concrete implementation risks; the exact visible failure modes and their frequency still need browser testing.
+- Decision: do not patch application code in P6-027. First agree on a single scroll/navigation architecture, then implement it as a controlled replacement rather than appending another layer of overrides.
+- No frontend typecheck, production build, or browser/device test was run. No PR or merge.
