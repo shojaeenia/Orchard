@@ -168,7 +168,13 @@ export default function HomePage() {
         slides.forEach((slide,i)=>gsap.set(slide,{clipPath:i===heroSnapIndexRef.current?full:heroMask(i).from,zIndex:i+1}));
         let last=0;
         const wheel=(e:WheelEvent)=>{if(Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const previous=heroSnapIndexRef.current;const next=previous+(e.deltaY>0?1:-1);if(next<0||next>=slides.length)return;e.preventDefault();last=now;heroSnapIndexRef.current=next;setActiveSlide(next);gsap.set(slides[previous],{zIndex:slides.length+1});if(reducedMotion){gsap.set(slides[next],{zIndex:slides.length+2,clipPath:full});return;}gsap.set(slides[next],{zIndex:slides.length+2,clipPath:heroMask(next).from});gsap.to(slides[next],{clipPath:heroMask(next).to,duration:.72,ease:"power3.inOut",overwrite:true});};
-        hero.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>hero.removeEventListener("wheel",wheel));
+        let touchY=0;
+        const touchStart=(event:TouchEvent)=>{touchY=event.touches[0]?.clientY??0;};
+        const touchMove=(event:TouchEvent)=>{const y=event.touches[0]?.clientY??touchY;const delta=touchY-y;if(Math.abs(delta)<40)return;const next=heroSnapIndexRef.current+(delta>0?1:-1);if(next<0||next>=slides.length)return;event.preventDefault();touchY=y;wheel({deltaY:delta,preventDefault:()=>{}} as WheelEvent);};
+        hero.addEventListener("wheel",wheel,{passive:false});
+        hero.addEventListener("touchstart",touchStart,{passive:true});
+        hero.addEventListener("touchmove",touchMove,{passive:false});
+        cleanup.push(()=>{hero.removeEventListener("wheel",wheel);hero.removeEventListener("touchstart",touchStart);hero.removeEventListener("touchmove",touchMove);});
       }
       const sequences=gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root);
       sequences.forEach(section=>{
@@ -181,7 +187,13 @@ export default function HomePage() {
         scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===index?full:mask(i).from,zIndex:i===index?scenes.length+1:i+1}));
         let last=0;
         const wheel=(e:WheelEvent)=>{if(Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;gsap.set(scenes[currentIndex],{zIndex:scenes.length+1});index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});if(reducedMotion){gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:full});return;}gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index).from});gsap.to(scenes[index],{clipPath:mask(index).to,duration:.72,ease:"power3.inOut",overwrite:true});};
-        stage.addEventListener("wheel",wheel,{passive:false});cleanup.push(()=>stage.removeEventListener("wheel",wheel));
+        let touchY=0;
+        const touchStart=(event:TouchEvent)=>{touchY=event.touches[0]?.clientY??0;};
+        const touchMove=(event:TouchEvent)=>{const y=event.touches[0]?.clientY??touchY;const delta=touchY-y;if(Math.abs(delta)<40)return;const current=Number(section.dataset.activeIndex??index);const next=current+(delta>0?1:-1);if(next<0||next>=scenes.length)return;event.preventDefault();touchY=y;wheel({deltaY:delta,preventDefault:()=>{}} as WheelEvent);};
+        stage.addEventListener("wheel",wheel,{passive:false});
+        stage.addEventListener("touchstart",touchStart,{passive:true});
+        stage.addEventListener("touchmove",touchMove,{passive:false});
+        cleanup.push(()=>{stage.removeEventListener("wheel",wheel);stage.removeEventListener("touchstart",touchStart);stage.removeEventListener("touchmove",touchMove);});
       });
       const pendingImages=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(image=>!image.complete);
       const refreshOnImageLoad=()=>{};
