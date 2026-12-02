@@ -3741,3 +3741,195 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
     clip-path:none !important;
   }
 }
+
+/* P6-023 — soft section seams, reversible mask variety, and controlled scroll dwell. */
+html:has(.site.home-site) {
+  scroll-snap-type:y proximity;
+  scroll-padding-top:0;
+}
+.site.home-site .home-section-shell {
+  position:relative;
+  isolation:isolate;
+  scroll-snap-align:start;
+  scroll-snap-stop:normal;
+}
+.site.home-site .home-section-shell::before {
+  content:"";
+  position:absolute;
+  z-index:30;
+  inset-inline:clamp(22px,5vw,76px);
+  top:0;
+  height:24px;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,18,30,.12),rgba(8,18,30,0));
+  filter:drop-shadow(0 5px 8px rgba(8,18,30,.12));
+}
+.site.home-site .home-section-shell::after {
+  content:"";
+  position:absolute;
+  z-index:30;
+  inset-inline:clamp(22px,5vw,76px);
+  bottom:0;
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(75,88,108,.2) 16%,rgba(75,88,108,.28) 50%,rgba(75,88,108,.2) 84%,transparent);
+  box-shadow:0 9px 22px rgba(9,18,32,.16),0 2px 5px rgba(9,18,32,.1);
+}
+html body .site.home-site .home-section-shell:first-child {
+  height:auto !important;
+  min-height:calc(var(--hero-slide-count,1) * 100svh) !important;
+}
+html body .site.home-site .home-section-shell:first-child > section.hero {
+  position:sticky !important;
+  top:0;
+  height:100svh !important;
+  min-height:100svh !important;
+  max-height:100svh !important;
+  overflow:hidden;
+}
+.site.home-site .hero-slide {
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+  transition:none !important;
+  will-change:clip-path;
+}
+.site.home-site .hero-slide:not(.visible) { pointer-events:none; }
+.site.home-site .hero-content { z-index:5; }
+.site.home-site .hero-bottom { z-index:8; }
+.site.home-site .products-cinema-nav {
+  position:absolute;
+  z-index:14;
+  inset-inline-start:clamp(16px,4.2vw,66px);
+  inset-inline-end:auto;
+  top:50%;
+  width:clamp(116px,13vw,168px);
+  height:clamp(280px,48svh,410px);
+  transform:translateY(-50%);
+  display:block;
+  pointer-events:none;
+}
+.site.home-site .products-cinema-gauge-svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.site.home-site .products-gauge-track,
+.site.home-site .products-gauge-progress {
+  fill:none;
+  stroke-linecap:round;
+}
+.site.home-site .products-gauge-track {
+  stroke:#ffffff48;
+  stroke-width:1.6;
+  stroke-dasharray:2 4;
+}
+.site.home-site .products-gauge-progress {
+  stroke:var(--primary);
+  stroke-width:3.2;
+  stroke-dasharray:100;
+  filter:drop-shadow(0 0 7px color-mix(in srgb,var(--primary) 75%,transparent));
+  transition:stroke-dashoffset .55s cubic-bezier(.2,.7,.2,1);
+}
+.site.home-site .products-cinema-nav-label {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:88%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  text-align:center;
+  color:#fff;
+  text-shadow:0 2px 16px #000;
+}
+.site.home-site .products-cinema-nav-label small {
+  color:#ffffffa8;
+  font-size:8px;
+  letter-spacing:2px;
+}
+.site.home-site .products-cinema-nav-label strong {
+  max-width:100%;
+  font-size:clamp(12px,1.15vw,16px);
+  line-height:1.65;
+  font-weight:700;
+}
+.site.home-site .products-cinema-nav-label span {
+  color:#ffffffa8;
+  font-size:10px;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:1.5px;
+}
+.site.home-site .products-cinema-nav-stops {
+  position:absolute;
+  inset:0;
+}
+.site.home-site .products-cinema-nav-stops button {
+  position:absolute;
+  left:50%;
+  width:31px;
+  height:27px;
+  padding:0;
+  transform:translate(-50%,-50%);
+  border:1px solid #ffffff60;
+  border-radius:50%;
+  background:#101725bd;
+  color:#ffffffa8;
+  font-size:8px;
+  text-align:center;
+  pointer-events:auto;
+  backdrop-filter:blur(8px);
+  transition:background .25s,border-color .25s,color .25s,box-shadow .25s;
+}
+.site.home-site .products-cinema-nav-stops button.active {
+  border-color:var(--primary);
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--primary) 24%,transparent),0 0 22px color-mix(in srgb,var(--primary) 60%,transparent);
+}
+.site.home-site .products-cinema-nav-stops button span { display:block;line-height:25px; }
+.site.home-site .product-cinema-backdrop img,
+.site.home-site .gallery-cinema-image {
+  transform:none !important;
+  transition:none !important;
+  will-change:clip-path;
+}
+@media(max-width:900px) {
+  .site.home-site .products-cinema-nav {
+    inset-inline-start:12px;
+    width:112px;
+    height:280px;
+  }
+}
+@media(max-width:700px) {
+  .site.home-site .products-cinema-nav {
+    inset-inline-start:8px;
+    top:48%;
+    width:88px;
+    height:210px;
+  }
+  .site.home-site .products-cinema-nav-label { width:92%;gap:4px; }
+  .site.home-site .products-cinema-nav-label small { font-size:6px; }
+  .site.home-site .products-cinema-nav-label strong { font-size:10px; }
+  .site.home-site .products-cinema-nav-label span { font-size:8px; }
+  .site.home-site .products-cinema-nav-stops button { width:25px;height:23px;font-size:7px; }
+  .site.home-site .products-cinema-nav-stops button span { line-height:21px; }
+  .site.home-site .product-cinema-copy { inset-inline-end:14px;inset-inline-start:94px;width:auto; }
+  .site.home-site .product-cinema-index { inset-inline-start:104px; }
+  .site.home-site .home-section-shell::before { inset-inline:12px;height:17px; }
+  .site.home-site .home-section-shell::after { inset-inline:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(.site.home-site) { scroll-snap-type:none; }
+  html body .site.home-site .home-section-shell:first-child { min-height:100svh !important; }
+  html body .site.home-site .home-section-shell:first-child > section.hero {
+    position:relative !important;
+    top:auto;
+  }
+  .site.home-site .hero-slide:not(.visible) { opacity:0 !important;visibility:hidden !important; }
+  .site.home-site .products-cinema-nav { position:relative;inset:auto;top:auto;transform:none;width:100%;height:130px;margin:12px auto; }
+}
