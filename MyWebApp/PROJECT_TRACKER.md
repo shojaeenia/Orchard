@@ -507,3 +507,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] TypeScript validation, static frontend build, and full .NET CI passed on run 46629537586 for the implementation before the final bounded Hero-stage CSS refinement.
 - [ ] Re-run CI for the final Hero-stage CSS; browser visual verification remains pending.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+## P6-019 — Full-viewport sections, circular products, and masked gallery — In Progress
+- [x] Create isolated branch `phase-6/immersive-sections` from `phase-6/site-experience`; preserve previous Hero/navigation/reveal/counter work.
+- [x] Restore a 100vh/100svh minimum-height baseline to every homepage section except Hero; allow content to expand naturally beyond one viewport.
+- [x] Replace the homepage product card grid with an Orchard-data-driven circular product selector, animated active product presentation, circular item navigation, product detail links, and existing cart quantity actions.
+- [x] Replace the Gallery grid/thumbnail row with a masked image reveal, vertically aligned thumbnail rail, previous/next navigation, active thumbnail state, and retained lightbox.
+- [x] Add mobile/RTL/LTR and reduced-motion CSS treatments; keep controls keyboard-operable and preserve existing CMS media/product data.
+- [ ] Source audit, TypeScript/static build, and full CI on this branch.
+- [ ] Owner browser verification for circular layout, mask transition, section heights, mobile/RTL/LTR, and keyboard/touch behavior.
+- No backend/API/OrchardCore content/schema/localization/data-contract changes. No PR or merge.
