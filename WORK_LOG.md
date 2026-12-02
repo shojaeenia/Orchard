@@ -662,3 +662,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Redesign Gallery as a full-viewport masked image presentation inspired by `section-mask-scroll`: selected image transitions with a directional mask/clip reveal, compact vertically aligned thumbnails beside the navigation with deliberate spacing, active thumbnail state, and accessible previous/next/keyboard controls. Preserve the existing CMS MediaField paths and lightbox behavior.
 - Respect RTL/LTR, mobile layouts, reduced-motion preferences, and long-content reachability. Keep section rail/header navigation and scroll flow functional.
 - Update regression scenarios, tracker, and this log. Run source audits and CI; explicitly distinguish CI/source checks from browser visual verification. No backend, API, OrchardCore schema/content, localization, or data-contract changes. No PR or merge.
+
+
+### P6-019 — Implementation checkpoint — 2026-12-02
+- Created `phase-6/immersive-sections` from `phase-6/site-experience`; all edits are isolated from the prior work branch.
+- Restored the viewport-height baseline for every homepage section except Hero, using 100svh with a 100vh fallback and natural growth for content that exceeds the viewport.
+- Replaced the homepage ProductShowcaseSection card grid with a circular product selector. The active product is featured in the center; surrounding product thumbnails and previous/next controls switch the selection. Existing Orchard-provided item order, media, summary/specifications, product detail URL, and local order-cart actions are preserved.
+- Replaced the Gallery's horizontal thumbnail layout with a masked directional image reveal and a vertical thumbnail/navigation rail. Added previous/next navigation, active-thumbnail feedback, responsive horizontal mobile rail, and reduced-motion fallback. The existing fullscreen lightbox remains available.
+- Added regression scenarios for section heights, product selection/cart/detail navigation, gallery mask/thumbnail/navigation/lightbox, RTL/LTR, responsive, keyboard/touch, and reduced motion.
+- GitHub source edits only at this checkpoint. CI/typecheck/build and owner browser verification are pending; no browser test is claimed.
+- No backend, API, OrchardCore content/schema, localization, or data-contract changes. No PR or merge.
