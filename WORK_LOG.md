@@ -863,3 +863,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Remove post-gesture snap settling from Products/Gallery: the owner wants direct, uniform scrub progress with no mid-transition slow-down or delayed catch-up. Keep the same reversible mask timelines and direct item navigation.
 - Preserve Hero's per-slide scroll progression and navigation, remove any competing shell snap from Hero, and keep the already-removed next-section arrow absent.
 - Update regression scenarios and tracking. No build/browser success will be claimed unless actually executed.
+
+
+### P6-025 — Correct Hero runway and remove Products/Gallery snap catch-up — Implemented in source — 2026-12-02
+- Reduced the Hero scroll runway from 72svh to 42svh per additional slide. The visible Hero remains a sticky 100svh stage; the shell only provides the smaller document-scroll distance needed to advance each slide. The ScrollTrigger end and inline CSS runway now use the same 42% step ratio.
+- Removed ScrollTrigger snap configuration from Products and Gallery. Their mask timelines now use direct scrub:true only, with no snap delay, settle duration, or post-gesture catch-up. Reverse scrolling remains timeline-driven and direct thumbnail/product navigation still targets the scene document position.
+- Removed obsolete Product/Gallery settled-index refs and their assignments. Hero keeps its own directional per-slide snap/dwell, and the Hero shell is explicitly excluded from shell-level scroll snap. The next-section arrow remains absent.
+- Updated regression scenarios for compact Hero runway, Hero dot targets, direct uniform Products/Gallery scrub, and navigation after snap removal.
+- Source audit: verified no Products/Gallery snap block or obsolete settled-index refs remain; Hero end and shell runway both use 42%; Hero visible stage remains 100svh; no next-section arrow was reintroduced.
+- Not run: frontend TypeScript validation, Next.js production build, browser/device testing, or live CMS behavior. Do not treat source audit as runtime verification.
+- No PR or merge.
