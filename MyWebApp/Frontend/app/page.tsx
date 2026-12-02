@@ -150,8 +150,8 @@ export default function HomePage() {
     const trigger = ScrollTrigger.getById(timelineId);
 
     if (trigger) {
-      // Direct selectors must not compete with an in-flight directional snap.
-      ScrollTrigger.getTween(true)?.kill();
+      // Jump immediately to the exact label; smooth interpolation can be
+      // mistaken for a directional scrub and land on an adjacent snap label.
       window.scrollTo({ top: trigger.labelToScroll(label), behavior: "auto" });
       ScrollTrigger.update();
       return;
