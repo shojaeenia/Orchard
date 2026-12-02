@@ -618,7 +618,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ## P6-025 — Hero height/runway and Products/Gallery scrub latency — Implemented in source
 - [x] Reduce Hero per-slide scroll runway to 42svh while keeping the visible stage fixed at 100svh; align shell runway and ScrollTrigger end to the same 42% step.
 - [x] Remove Products/Gallery ScrollTrigger snap settling so mask progress follows scroll directly without post-scroll catch-up.
-- [x] Keep Hero slide navigation mapped to the exact trigger range; exclude Hero from shell-level proximity snap; retain natural final handoff.
+- [x] Keep Hero slide navigation mapped to the exact trigger range; add a 14svh final-slide dwell after trigger end so the last dot does not land on the sticky release boundary; exclude Hero from shell-level proximity snap and retain natural final handoff.
 - [x] Keep the first-to-second-section arrow removed.
 - [x] Update regression scenarios and source-audit relevant timelines/selectors.
 - [ ] Run frontend TypeScript/build and browser verification; not run in this environment.
