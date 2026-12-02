@@ -194,3 +194,19 @@
 7. Verify Product/Gallery scene index and document scroll position remain synchronized during wheel, touch, reverse navigation, direct product selection, Gallery thumbnail selection, header navigation, and vertical rail navigation.
 8. Architecture acceptance: one scroll coordinator and one active-location model; all four navigation surfaces use the same navigation functions and actual section/scene positions; no duplicate wheel interception or independent scrollTo offsets.
 9. Run TypeScript, production build, and desktop/mobile browser tests (RTL/LTR, reduced motion, keyboard, touch, trackpad) before marking implementation complete.
+
+
+## AE. P6-028 — Unified ScrollTrigger coordinator and hybrid homepage motion
+1. Verify the homepage has one central ScrollTrigger setup and no local wheel/touch event interception. Confirm no 650ms gesture throttle or manually incremented viewport offsets remain.
+2. Hero: verify the section pins at the viewport top, one slide maps to each timeline label, scrubbed mask transitions are continuous, directional snap settles on the nearest intended slide, and the final slide releases naturally to the next section.
+3. Products: verify one pinned viewport per product, reversible scrubbed masks, directional snap, product progress gauge/group label synchronization, and product selector buttons navigate to exact timeline labels.
+4. Gallery: verify one pinned viewport per image, reversible mask transitions, thumbnail/previous/next controls navigate to exact labels, counter stays synchronized, and lightbox remains functional.
+5. Navigation integration: test every CMS header anchor and footer anchor, every vertical section-rail item, Hero dots, Product selector stops, and Gallery thumbnail/arrow controls. Each must use the shared coordinator; no blank landing area or duplicate scene advancement.
+6. Verify ordinary sections (About, Services, Approach, News, Events, Testimonials, Statistics, Branches, FAQ, Contact, CTA) retain natural document flow and do not become pinned. Confirm active rail/menu state updates while scrolling forward and backward.
+7. Verify Approach parallax and reveal/count-up effects run only on their own targets and do not animate Hero/Product/Gallery masks or interfere with pinned timelines.
+8. Confirm `ScrollTrigger.refresh()` recalculates geometry after CMS images load, page load, font readiness, viewport resize, and responsive layout changes. Test multiple Hero slides, zero/one/many products, and zero/one/many Gallery images.
+9. Test desktop/tablet/mobile, RTL/LTR, mouse wheel, high-momentum trackpad, touch swipe, keyboard scrolling, direct navigation during/after pinning, reverse scrolling, and first/last scene boundary handoff.
+10. With prefers-reduced-motion enabled, verify pinned timelines are disabled, scenes remain readable in normal flow, and navigation still selects the correct item without geometric reveal motion.
+11. Run `npm run typecheck` and `npm run build`. Browser/runtime verification remains Not Run until actually performed.
+
+> P6-026 discrete-wheel scenarios are retained as historical regression context and are superseded by this P6-028 pinned ScrollTrigger model.
