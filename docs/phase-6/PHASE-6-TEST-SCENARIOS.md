@@ -181,3 +181,16 @@
 7. At first/last item, scrolling naturally exits the sequence. Product gauge and gallery thumbnails target the correct index.
 8. Verify touch, keyboard, reduced motion, RTL/LTR, and fast repeated wheel input.
 9. Run TypeScript, production build, and browser visual tests before declaring runtime success.
+
+
+## AD. P6-027 — Homepage scroll architecture audit (no code changes)
+
+1. Confirm the active branch HEAD and verify whether ScrollTrigger is imported/registered or used. Current P6-026 source should have no active ScrollTrigger; document the actual result rather than assuming an older phase is still current.
+2. With the pointer over the sticky header/menu, scroll while Hero has multiple slides. Hero slide progression must not be bypassed.
+3. At the first and final Hero slide, issue rapid repeated wheel gestures. Boundary gestures must hand off to the next/previous document section and must not be swallowed by a throttle lock.
+4. Repeat rapid boundary gestures at the first/final Product and Gallery scenes, including trackpad momentum and touch.
+5. Inspect computed animation ownership for every Hero effect class. Only one system may own the incoming slide's clip-path/transform at a time; CMS effects must not compete with GSAP.
+6. Audit the final computed CSS for Hero shell/stage height, sticky behavior, Product/Gallery sequence height, overflow, scroll snapping, and reduced-motion. Retired P6-019–P6-026 overrides must be removed during the agreed refactor rather than counteracted with more overrides.
+7. Verify Product/Gallery scene index and document scroll position remain synchronized during wheel, touch, reverse navigation, direct product selection, Gallery thumbnail selection, header navigation, and vertical rail navigation.
+8. Architecture acceptance: one scroll coordinator and one active-location model; all four navigation surfaces use the same navigation functions and actual section/scene positions; no duplicate wheel interception or independent scrollTo offsets.
+9. Run TypeScript, production build, and desktop/mobile browser tests (RTL/LTR, reduced motion, keyboard, touch, trackpad) before marking implementation complete.
