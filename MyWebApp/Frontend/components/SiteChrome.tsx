@@ -103,10 +103,12 @@ export default function SiteChrome({
     const target = document.getElementById(url.slice(1));
     if (!target) return;
     event.preventDefault();
-    const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-content > .home-section-shell"));
-    const section = target.closest<HTMLElement>(".home-section-shell");
-    const index = section ? shells.indexOf(section) : -1;
-    const top = index >= 0 ? shells.slice(0, index).reduce((total, item) => total + item.offsetHeight, 0) : Math.max(0, window.scrollY + target.getBoundingClientRect().top);
+    // Pin spacing is added by ScrollTrigger after the page is laid out.
+    // The target's live bounding box includes those spacers; shell-height
+    // accumulation does not.
+    const shell = target.closest<HTMLElement>(".home-section-shell");
+    const destination = shell || target;
+    const top = Math.max(0, window.scrollY + destination.getBoundingClientRect().top);
     window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const navClass = (url: string) => activeSection && url.startsWith("#") && url.slice(1) === activeSection ? "nav-active" : "";
