@@ -672,3 +672,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added regression scenarios for section heights, product selection/cart/detail navigation, gallery mask/thumbnail/navigation/lightbox, RTL/LTR, responsive, keyboard/touch, and reduced motion.
 - GitHub source edits only at this checkpoint. CI/typecheck/build and owner browser verification are pending; no browser test is claimed.
 - No backend, API, OrchardCore content/schema, localization, or data-contract changes. No PR or merge.
+
+
+### P6-019 — Source-audit checkpoint — 2026-12-02
+- Source audit passed: the final CSS cascade applies 100svh/100vh min-height to every homepage section except `.hero`; the bounded Hero sticky selector remains present. Long content is not constrained by a fixed section height.
+- Product showcase audit passed: active product and circular selectors are derived only from the CMS item array; image media uses the shared Orchard media URL resolver; existing static product-detail links and local cart quantity controls remain wired to the selected Orchard item ID.
+- Gallery audit passed: CMS MediaField paths use the shared media resolver; thumbnail selection changes the keyed main image and directional mask class; previous/next controls wrap; existing lightbox markup and keyboard controls remain in place; reduced-motion disables the reveal animation.
+- CSS brace count is balanced. Test scenarios and tracker include desktop/mobile, RTL/LTR, keyboard/touch, and reduced-motion checks.
+- The repository CI workflow's push trigger is restricted to `main` and `phase-6/site-experience`; no CI run was triggered for this isolated branch. The workflow was left unchanged. TypeScript/static build and full CI remain unverified until a PR is requested or the branch is otherwise included in CI triggers. Browser visual verification remains pending.
