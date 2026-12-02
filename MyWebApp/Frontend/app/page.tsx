@@ -1,5 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -43,11 +45,6 @@ export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
-  const activeSlideRef = useRef(0);
-  const heroWheelLockRef = useRef(false);
-  const heroWheelAccumulatorRef = useRef(0);
-  const heroExitStepsRef = useRef(0);
-  const heroGateReleasedRef = useRef(false);
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
@@ -144,183 +141,92 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY >= 50);
-      const ids = (payload?.sections || [])
-        .map(section => sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "")
-        .filter(Boolean);
-      const current = ids.reduce((selected, id) => {
-        const element = document.getElementById(id);
-        return element && element.getBoundingClientRect().top <= window.innerHeight * .45 ? id : selected;
-      }, ids[0] || "home");
-      setActiveSection(current);
-    };
+    const onScroll = () => setScrolled(window.scrollY >= 50);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [payload?.sections]);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!payload) return;
-    const syncScrollSequences = () => {
-      const viewport = Math.max(1, window.innerHeight);
-      document.querySelectorAll<HTMLElement>("[data-scroll-sequence][data-sequence-count]").forEach(section => {
-        const count = Number(section.dataset.sequenceCount) || 0;
-        if (count < 1) return;
-        const rawIndex = Math.floor((-section.getBoundingClientRect().top + viewport * 0.5) / viewport);
-        const index = Math.max(0, Math.min(count - 1, rawIndex));
-        if (section.dataset.scrollSequence === "products") {
-          setProductActiveIndex(current => current === index ? current : index);
-        } else if (section.dataset.scrollSequence === "gallery" && index !== galleryActiveIndex) {
-          setGalleryTransitionDirection(index > galleryActiveIndex ? "next" : "prev");
-          setGalleryActiveIndex(index);
-        }
-      });
-    };
-    syncScrollSequences();
-    window.addEventListener("scroll", syncScrollSequences, { passive: true });
-    window.addEventListener("resize", syncScrollSequences);
-    return () => {
-      window.removeEventListener("scroll", syncScrollSequences);
-      window.removeEventListener("resize", syncScrollSequences);
-    };
-  }, [payload, galleryActiveIndex]);
-
-  useEffect(() => {
-    if (!payload || typeof IntersectionObserver === "undefined") return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.documentElement.classList.add("home-reveal-ready");
-    const counters = new WeakSet<Element>();
-    const revealTargets = ".about-visual, .about-copy, .feature-list > div, .service-card, .product-card, .editorial-card, .testimonial-card, .kpi-card, .branch-card, .faq-item, .gallery-grid > *, .contact-grid > *, .contact-form, .cta-inner > *";
-    const motionModels = ["rise", "slide-left", "slide-right", "scale", "blur"];
-    const numberFormat = new Intl.NumberFormat(culture || undefined, { maximumFractionDigits: 2 });
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const shell = entry.target as HTMLElement;
-        const isHero = shell.querySelector(":scope > section.hero");
-        const isApproach = shell.querySelector(":scope > section.parallax-band");
-        if (!isHero && !isApproach) {
-          shell.querySelectorAll<HTMLElement>(revealTargets).forEach((element, index) => {
-            if (element.classList.contains("home-motion-item")) return;
-            const model = motionModels[Math.floor(Math.random() * motionModels.length)];
-            element.classList.add("home-motion-item", "motion-" + model);
-            element.style.setProperty("--motion-delay", Math.min(index * 65, 390) + "ms");
-          });
-          const entranceDirections = ["from-top", "from-bottom", "from-left", "from-right"];
-          shell.querySelectorAll<HTMLElement>(".eyebrow, h2").forEach((heading, index) => {
-            if (heading.closest(".hero, .parallax-band") || heading.classList.contains("section-enter")) return;
-            heading.classList.add("section-enter", entranceDirections[Math.floor(Math.random() * entranceDirections.length)]);
-            heading.style.setProperty("--section-enter-delay", Math.min(index * 65, 260) + "ms");
-          });
-          window.requestAnimationFrame(() => shell.classList.add("is-visible"));
-        } else {
-          shell.classList.add("is-visible");
-        }
-        shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
-          if (counters.has(element)) return;
-          counters.add(element);
-          const target = Number(element.dataset.counter);
-          if (!Number.isFinite(target)) return;
-          const suffix = element.dataset.counterSuffix || "";
-          if (reducedMotion) { element.textContent = numberFormat.format(target) + suffix; return; }
-          const duration = 1500;
-          const started = performance.now();
-          const tick = (now: number) => {
-            const progress = Math.min(1, (now - started) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = numberFormat.format(target * eased) + suffix;
-            if (progress < 1) window.requestAnimationFrame(tick);
-          };
-          window.requestAnimationFrame(tick);
+    gsap.registerPlugin(ScrollTrigger);
+    const root = document.querySelector<HTMLElement>(".home-content");
+    if (!root) return;
+    const context = gsap.context(() => {
+      const media = gsap.matchMedia();
+      media.add({ reduceMotion: "(prefers-reduced-motion: reduce)", motionOK: "(prefers-reduced-motion: no-preference)" }, match => {
+        const shells = gsap.utils.toArray<HTMLElement>(".home-section-shell", root);
+        shells.forEach(shell => {
+          const section = shell.querySelector<HTMLElement>(":scope > section");
+          if (!section) return;
+          const id = section.id || "";
+          ScrollTrigger.create({ trigger: shell, start: "top center", end: "bottom center",
+            onEnter: () => id && setActiveSection(id), onEnterBack: () => id && setActiveSection(id) });
         });
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-section-shell"));
-    shells.forEach((shell, index) => {
-      if (index === 0) {
-        shell.classList.add("is-visible");
-        shell.querySelectorAll<HTMLElement>("[data-counter]").forEach(element => {
-          const target = Number(element.dataset.counter);
-          if (Number.isFinite(target)) element.textContent = numberFormat.format(target) + (element.dataset.counterSuffix || "");
-        });
-      } else observer.observe(shell);
-    });
-    return () => { observer.disconnect(); document.documentElement.classList.remove("home-reveal-ready"); };
-  }, [payload, culture]);
-
-  useEffect(() => {
-    activeSlideRef.current = activeSlide;
-    heroExitStepsRef.current = 0;
-    heroWheelAccumulatorRef.current = 0;
-    if (activeSlide === 0) heroGateReleasedRef.current = false;
-  }, [activeSlide]);
-
-  useEffect(() => {
-    if (slides.length < 2) return;
-    const onWheel = (event: WheelEvent) => {
-      const hero = document.getElementById("home");
-      if (!hero) return;
-      const rect = hero.getBoundingClientRect();
-      if (rect.top > 2 || rect.bottom < window.innerHeight * 0.7) return;
-      if (event.deltaY === 0) return;
-      const direction = Math.sign(event.deltaY);
-      if (heroWheelLockRef.current) {
-        event.preventDefault();
-        return;
-      }
-      const current = activeSlideRef.current;
-      if (direction < 0 && current === 0) {
-        if (window.scrollY <= hero.offsetTop + 2) heroGateReleasedRef.current = false;
-        return;
-      }
-      if (direction > 0 && current === slides.length - 1 && heroGateReleasedRef.current) return;
-
-      heroWheelAccumulatorRef.current += event.deltaY;
-      if (Math.abs(heroWheelAccumulatorRef.current) < 82) {
-        if (direction > 0 || current > 0) event.preventDefault();
-        return;
-      }
-
-      if (direction > 0 && current < slides.length - 1) {
-        event.preventDefault();
-        activeSlideRef.current = current + 1;
-        setActiveSlide(current + 1);
-        heroExitStepsRef.current = 0;
-        heroWheelAccumulatorRef.current = 0;
-        heroWheelLockRef.current = true;
-        window.setTimeout(() => { heroWheelLockRef.current = false; }, 620);
-        return;
-      }
-
-      if (direction < 0 && current > 0) {
-        event.preventDefault();
-        activeSlideRef.current = current - 1;
-        setActiveSlide(current - 1);
-        heroExitStepsRef.current = 0;
-        heroWheelAccumulatorRef.current = 0;
-        heroWheelLockRef.current = true;
-        window.setTimeout(() => { heroWheelLockRef.current = false; }, 620);
-        return;
-      }
-
-      if (direction > 0 && current === slides.length - 1) {
-        heroExitStepsRef.current += 1;
-        heroWheelAccumulatorRef.current = 0;
-        if (heroExitStepsRef.current < 3) {
-          event.preventDefault();
+        if (match.conditions?.reduceMotion) {
+          root.querySelectorAll<HTMLElement>(".product-cinema-scene,.gallery-cinema-scene").forEach(scene => gsap.set(scene,{clearProps:"all"}));
           return;
         }
-        heroGateReleasedRef.current = true;
-      }
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => window.removeEventListener("wheel", onWheel);
-  }, [slides.length]);
+        const heroShell = root.querySelector<HTMLElement>(".home-section-shell[data-section-index='0']");
+        const hero = heroShell?.querySelector<HTMLElement>("[data-gsap-hero]");
+        const heroSlides = hero ? gsap.utils.toArray<HTMLElement>(".hero-slide",hero) : [];
+        if (hero && heroShell && heroSlides.length > 1) {
+          gsap.set(heroSlides,{autoAlpha:0,scale:1.08}); gsap.set(heroSlides[0],{autoAlpha:1,scale:1});
+          const tl=gsap.timeline({scrollTrigger:{
+            id:"home-hero-scroll",trigger:heroShell,start:"top top",
+            end:()=>"+="+((heroSlides.length-1)*window.innerHeight),pin:hero,pinSpacing:false,scrub:.85,
+            anticipatePin:1,invalidateOnRefresh:true,
+            snap:{snapTo:1/(heroSlides.length-1),duration:{min:.18,max:.55},delay:.04,ease:"power2.inOut",directional:true},
+            onUpdate:self=>{const n=Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))));setActiveSlide(v=>v===n?v:n);}
+          }});
+          for(let i=1;i<heroSlides.length;i++){
+            tl.to(heroSlides[i-1],{autoAlpha:0,scale:.96,duration:.9,ease:"none"},i-1);
+            tl.fromTo(heroSlides[i],{autoAlpha:0,scale:1.08},{autoAlpha:1,scale:1,duration:1,ease:"none"},i-1+.06);
+          }
+        }
+        gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root).forEach(section=>{
+          const count=Math.max(1,Number(section.dataset.sequenceCount)||1),kind=section.dataset.gsapSequence;
+          const stage=section.querySelector<HTMLElement>(kind==="products"?".products-cinema-stage":".gallery-cinema-stage");
+          const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
+          if(!stage||!scenes.length)return;
+          gsap.set(scenes,{autoAlpha:0,scale:1.035,yPercent:1});gsap.set(scenes[0],{autoAlpha:1,scale:1,yPercent:0});
+          const tl=gsap.timeline({scrollTrigger:{
+            id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+((count-1)*window.innerHeight),
+            pin:count>1?stage:false,pinSpacing:false,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
+            snap:count>1?{snapTo:1/(count-1),duration:{min:.18,max:.58},delay:.045,ease:"power2.inOut",directional:true}:false,
+            onUpdate:self=>{const n=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));
+              if(kind==="products")setProductActiveIndex(v=>v===n?v:n);
+              if(kind==="gallery")setGalleryActiveIndex(v=>{if(v!==n)setGalleryTransitionDirection(n>v?"next":"prev");return v===n?v:n;});
+            }
+          }});
+          for(let i=1;i<scenes.length;i++){
+            tl.to(scenes[i-1],{autoAlpha:0,scale:.94,yPercent:-1,duration:.86,ease:"none"},i-1);
+            tl.fromTo(scenes[i],{autoAlpha:0,scale:1.09,yPercent:2},{autoAlpha:1,scale:1,yPercent:0,duration:1,ease:"none"},i-1+.04);
+            if(kind==="products"){const arc=scenes[i].querySelector<SVGPathElement>(".product-gauge-progress");if(arc)tl.fromTo(arc,{strokeDashoffset:290},{strokeDashoffset:0,duration:.9,ease:"none"},i-1+.08);}
+            if(kind==="gallery"){const img=scenes[i].querySelector<HTMLElement>(".gallery-cinema-image");if(img)tl.fromTo(img,{clipPath:"inset(0 0 0 100%)",scale:1.16},{clipPath:"inset(0 0 0 0%)",scale:1,duration:1,ease:"none"},i-1);}
+          }
+        });
+        const reveal=".about-visual,.about-copy,.feature-list > div,.service-card,.editorial-card,.testimonial-card,.kpi-card,.branch-card,.faq-item,.contact-grid > *,.contact-form,.cta-inner > *";
+        shells.forEach(shell=>{
+          const section=shell.querySelector<HTMLElement>(":scope > section");
+          if(!section||section.classList.contains("hero")||section.classList.contains("products-cinema-section")||section.classList.contains("gallery-cinema-section"))return;
+          const targets=gsap.utils.toArray<HTMLElement>(reveal,shell);
+          if(targets.length)gsap.fromTo(targets,{autoAlpha:0,y:34,filter:"blur(7px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:.9,stagger:.075,ease:"power3.out",scrollTrigger:{trigger:shell,start:"top 76%",once:true}});
+        });
+        const numberFormat=new Intl.NumberFormat(culture||undefined,{maximumFractionDigits:2});
+        gsap.utils.toArray<HTMLElement>("[data-counter]",root).forEach(el=>{
+          const target=Number(el.dataset.counter);if(!Number.isFinite(target))return;
+          const counter={value:0},suffix=el.dataset.counterSuffix||"";
+          gsap.to(counter,{value:target,duration:1.35,ease:"power2.out",onUpdate:()=>{el.textContent=numberFormat.format(counter.value)+suffix;},scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+        });
+        requestAnimationFrame(()=>ScrollTrigger.refresh());
+      });
+      return ()=>media.revert();
+    },root);
+    return ()=>{context.revert();ScrollTrigger.getAll().forEach(t=>{if(["home-hero-scroll","sequence-products","sequence-gallery"].includes(String(t.vars.id||"")))t.kill();});};
+  },[payload,culture]);
+
+
 
   async function refreshContactCaptcha() {
     try { const response = await fetch("/api/captcha", { cache: "no-store" }); if (response.ok) { setContactCaptcha(await response.json()); setContactCaptchaAnswer(""); } } catch { /* keep the current challenge visible */ }
@@ -352,10 +258,16 @@ export default function HomePage() {
   const gallerySection = payload?.sections.find(section => section.contentType === "GallerySection");
   const galleryImages: string[] = (gallerySection?.fields?.Images?.Paths || []).map((path: string) => media(path));
   const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
-    const target = window.scrollY + section.getBoundingClientRect().top + Math.max(0, index) * window.innerHeight;
-    window.scrollTo({ top: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const section=document.getElementById(sectionId);if(!section)return;
+    const trigger=ScrollTrigger.getById("sequence-"+sectionId);
+    const top=(trigger?.start??(window.scrollY+section.getBoundingClientRect().top))+Math.max(0,index)*window.innerHeight;
+    window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  };
+  const jumpToHeroSlide=(index:number)=>{
+    const shell=document.querySelector<HTMLElement>(".home-section-shell[data-section-index='0']");
+    const trigger=ScrollTrigger.getById("home-hero-scroll");if(!shell)return;
+    const top=(trigger?.start??(window.scrollY+shell.getBoundingClientRect().top))+Math.max(0,index)*window.innerHeight;
+    window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
@@ -390,7 +302,7 @@ export default function HomePage() {
     if (section.contentType === "HeroSection") {
       const slide = items[activeSlide] || items[0];
       const sf = slide?.fields || {};
-      return <section id="home" className="hero" key={section.id}>
+      return <section id="home" className="hero" data-gsap-hero="" key={section.id}>
         {items.map((item, index) => {
           const x = item.fields || {};
           const image = media(x.Media);
@@ -417,7 +329,7 @@ export default function HomePage() {
           </div>
         </div>}
         <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
-          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => setActiveSlide(index)}/>)}</div>
+          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => jumpToHeroSlide(index)}/>)}</div>
         </div>
       </section>;
     }
@@ -505,84 +417,45 @@ export default function HomePage() {
       </div></section>;
     }
     if (section.contentType === "ProductShowcaseSection") {
-      const activeProduct = items[productActiveIndex] || items[0];
-      const orbitCount = Math.min(items.length, 7);
-      const orbitIndices = Array.from({ length: orbitCount }, (_, offset) =>
-        (productActiveIndex + offset - Math.floor(orbitCount / 2) + items.length) % items.length
-      );
-      return <section id="products" className="section products-section" key={section.id}
-        data-scroll-sequence="products" data-sequence-count={Math.max(1, items.length)}
-        style={{ "--sequence-count": Math.max(1, items.length) } as CSSProperties}>
-        <div className="container products-circle-container">
-          <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></div>
-          {activeProduct ? <div className="products-circle-screen" dir={direction}>
-            <div className="products-orbit" aria-label={rtl ? "نمایش مرحله‌ای محصولات" : "Scroll through products"}>
-              {orbitIndices.map(index => {
-                const product = items[index];
-                const angle = ((index - productActiveIndex + items.length) % items.length) * (360 / Math.max(orbitCount, 1));
-                return <button type="button" key={product.id} className={"products-orbit-item " + (index === productActiveIndex ? "active" : "")}
-                  style={{ "--orbit-angle": angle + "deg" } as CSSProperties}
-                  onClick={() => jumpToSequence("products", index)} aria-pressed={index === productActiveIndex}
-                  aria-label={(rtl ? "رفتن به محصول " : "Go to product ") + (product.displayText || index + 1)}>
-                  {media(product.fields?.PrimaryImage) ? <img src={media(product.fields?.PrimaryImage)} alt="" loading="lazy"/> : <span>◈</span>}
-                </button>;
-              })}
-              <span className="products-orbit-track" aria-hidden="true"/>
-              <article className="products-circle-feature" key={activeProduct.id}>
-                <a className="products-circle-image" href={"/products/detail/?id=" + encodeURIComponent(activeProduct.id)} aria-label={activeProduct.displayText || ""}>
-                  {media(activeProduct.fields?.PrimaryImage) ? <img src={media(activeProduct.fields?.PrimaryImage)} alt={activeProduct.displayText || ""}/> : <span>◈</span>}
-                </a>
-                <div className="products-circle-copy">
-                  <span className="eyebrow">{field(activeProduct.fields?.Badge) || String(productActiveIndex + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0")}</span>
-                  <h3>{activeProduct.displayText || field(activeProduct.fields?.Title)}</h3>
-                  <p>{field(activeProduct.fields?.Summary) || field(activeProduct.fields?.Description)}</p>
-                  {Array.isArray(activeProduct.specifications) && activeProduct.specifications.length > 0 && <div className="product-feature-chips">{activeProduct.specifications.slice(0, 3).map((feature: any) => <span key={feature.id}>{feature.label}: {feature.value} {feature.unit}</span>)}</div>}
-                  <div className="products-circle-actions">
-                    <a className="btn btn-primary" href={"/products/detail/?id=" + encodeURIComponent(activeProduct.id)}>{read("ProductDetailsLabel", rtl ? "مشاهده محصول" : "View product")} <span>↗</span></a>
-                    <div className="catalog-cart-actions" aria-label="Product order quantity">
-                      {(orderCart[activeProduct.id] || 0) > 0 ? <>
-                        <button type="button" aria-label="Decrease quantity" onClick={() => updateOrderCart(activeProduct.id, (orderCart[activeProduct.id] || 0) - 1)}>−</button>
-                        <output aria-live="polite">{orderCart[activeProduct.id]}</output>
-                        <button type="button" aria-label="Increase quantity" onClick={() => updateOrderCart(activeProduct.id, (orderCart[activeProduct.id] || 0) + 1)}>+</button>
-                        <button type="button" className="cart-remove" aria-label="Remove from cart" onClick={() => updateOrderCart(activeProduct.id, 0)}>×</button>
-                      </> : <button type="button" className="cart-add" onClick={() => updateOrderCart(activeProduct.id, 1)}>{read("catalogOrderButton", "افزودن به سفارش")}</button>}
-                    </div>
-                  </div>
+      const count=items.length;
+      return <section id="products" className="section products-cinema-section" key={section.id} data-gsap-sequence="products" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
+        <div className="products-cinema-stage">
+          <header className="products-cinema-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></header>
+          {count>0?<div className="products-cinema-scenes">{items.map((product,index)=>{
+            const pf=product.fields||{},image=media(pf.PrimaryImage||pf.Image||pf.FeaturedImage);
+            const group=field(pf.ProductGroup)||field(pf.GroupName)||field(pf.CategoryName)||field(pf.Category)||field(pf.Group)||read("Products",rtl?"محصولات":"Products");
+            const title=product.displayText||field(pf.Title);
+            return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} aria-hidden={index!==productActiveIndex}>
+              <div className="product-cinema-backdrop">{image?<img src={image} alt="" loading={index<2?"eager":"lazy"}/>:<div className="product-cinema-placeholder"/>}</div><div className="product-cinema-shade"/>
+              <div className="product-cinema-topline"><span>{String(index+1).padStart(2,"0")} <i/> {String(count).padStart(2,"0")}</span><span>{rtl?"مجموعه محصولات":"PRODUCT COLLECTION"}</span></div>
+              <div className="product-cinema-gauge" aria-label={(rtl?"گروه محصول: ":"Product group: ")+group}>
+                <svg viewBox="0 0 240 142" aria-hidden="true"><path className="product-gauge-track" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-progress" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-tick" d="M 34 82 L 43 86 M 56 39 L 64 48 M 120 17 L 120 29 M 184 39 L 176 48 M 206 82 L 197 86"/></svg>
+                <div className="product-gauge-label"><small>{rtl?"گروه محصول":"COLLECTION"}</small><strong>{group}</strong></div>
+              </div>
+              <div className="product-cinema-copy"><span className="eyebrow light">{field(pf.Badge)||(rtl?"محصول منتخب":"FEATURED PRODUCT")}</span><h3>{title}</h3><p>{field(pf.Summary)||field(pf.Description)}</p>
+                {Array.isArray(product.specifications)&&product.specifications.length>0&&<div className="product-cinema-specs">{product.specifications.slice(0,3).map((feature:any)=><span key={feature.id}><b>{feature.label}</b>{feature.value} {feature.unit}</span>)}</div>}
+                <div className="product-cinema-actions"><a className="btn btn-primary" href={"/products/detail/?id="+encodeURIComponent(product.id)}>{read("ProductDetailsLabel",rtl?"مشاهده محصول":"View product")} <span>↗</span></a>
+                  <div className="catalog-cart-actions" aria-label="Product order quantity">{(orderCart[product.id]||0)>0?<><button type="button" aria-label="Decrease quantity" onClick={()=>updateOrderCart(product.id,(orderCart[product.id]||0)-1)}>−</button><output aria-live="polite">{orderCart[product.id]}</output><button type="button" aria-label="Increase quantity" onClick={()=>updateOrderCart(product.id,(orderCart[product.id]||0)+1)}>+</button><button type="button" className="cart-remove" aria-label="Remove from cart" onClick={()=>updateOrderCart(product.id,0)}>×</button></>:<button type="button" className="cart-add" onClick={()=>updateOrderCart(product.id,1)}>{read("catalogOrderButton","افزودن به سفارش")}</button>}</div>
                 </div>
-              </article>
-            </div>
-            {items.length > 1 && <div className="products-circle-navigation">
-              <button type="button" onClick={() => jumpToSequence("products", Math.max(0, productActiveIndex - 1))} aria-label={rtl ? "محصول قبلی" : "Previous product"}>‹</button>
-              <span>{String(productActiveIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")} <small>{rtl ? "با اسکرول جابه‌جا شوید" : "Scroll to explore"}</small></span>
-              <button type="button" onClick={() => jumpToSequence("products", Math.min(items.length - 1, productActiveIndex + 1))} aria-label={rtl ? "محصول بعدی" : "Next product"}>›</button>
-            </div>}
-          </div> : <p className="empty-state">{read("ProductsEmpty")}</p>}
+              </div><div className="product-cinema-index"><b>{String(index+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>
+            </article>;
+          })}</div>:<p className="empty-state">{read("ProductsEmpty")}</p>}
+          {count>1&&<nav className="products-cinema-nav" aria-label={rtl?"انتخاب محصول":"Product sequence"}>{items.map((product,index)=><button type="button" key={product.id} className={index===productActiveIndex?"active":""} onClick={()=>jumpToSequence("products",index)} aria-label={(rtl?"رفتن به محصول ":"Go to product ")+(index+1)} aria-current={index===productActiveIndex?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span></button>)}</nav>}
         </div>
       </section>;
     }
     if (section.contentType === "GallerySection") {
-      const images: string[] = (f.Images?.Paths || []).map((path: string) => media(path));
-      const activeImage = images[galleryActiveIndex] || images[0];
-      return <section id="gallery" className="section gallery-section" key={section.id}
-        data-scroll-sequence="gallery" data-sequence-count={Math.max(1, images.length)}
-        style={{ "--sequence-count": Math.max(1, images.length) } as CSSProperties}>
-        <div className="container gallery-container">
-          <div className="section-heading"><div><span className="eyebrow">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-          {images.length > 0 && <div className="gallery-mask-layout" dir={direction}>
-            <button type="button" className="gallery-mask-frame" onClick={() => setLightboxIndex(galleryActiveIndex)} aria-label={rtl ? "نمایش تمام‌صفحه تصویر منتخب" : "Open selected image fullscreen"}>
-              <img key={galleryActiveIndex} className={"gallery-mask-image " + galleryTransitionDirection} src={activeImage} alt={field(f.Title) + " " + (galleryActiveIndex + 1)} />
-              <span className="gallery-counter">{String(galleryActiveIndex + 1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</span>
-            </button>
-            <nav className="gallery-side-navigation" aria-label={rtl ? "ناوبری گالری" : "Gallery navigation"}>
-              <button type="button" className="gallery-nav-button" onClick={() => navigateGallery(-1)} aria-label={rtl ? "تصویر قبلی" : "Previous image"}>↑</button>
-              <div className="gallery-thumbnails" role="list" aria-label={rtl ? "تصاویر گالری" : "Gallery thumbnails"}>
-                {images.map((src: string, index: number) => <button type="button" role="listitem" key={src + index} className={"gallery-thumbnail " + (index === galleryActiveIndex ? "active" : "")} onClick={() => selectGalleryImage(index)} aria-pressed={index === galleryActiveIndex} aria-label={(rtl ? "انتخاب تصویر " : "Select image ") + (index + 1)}>
-                  <img src={src} alt="" loading="lazy"/><span>{String(index + 1).padStart(2,"0")}</span>
-                </button>)}
-              </div>
-              <button type="button" className="gallery-nav-button" onClick={() => navigateGallery(1)} aria-label={rtl ? "تصویر بعدی" : "Next image"}>↓</button>
-            </nav>
-          </div>}
+      const images:string[]=(f.Images?.Paths||[]).map((path:string)=>media(path)),count=images.length;
+      return <section id="gallery" className="section gallery-cinema-section" key={section.id} data-gsap-sequence="gallery" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
+        <div className="gallery-cinema-stage" dir={direction}>
+          <div className="gallery-cinema-heading"><span className="eyebrow light">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
+          {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=><article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} aria-hidden={index!==galleryActiveIndex}>
+            <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"}/></button>
+            <div className="gallery-cinema-vignette"/><div className="gallery-cinema-caption"><span>{String(index+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><strong>{field(f.Title)}</strong></div>
+          </article>)}</div>}
+          {count>1&&<nav className="gallery-cinema-rail" aria-label={rtl?"ناوبری گالری":"Gallery navigation"}><button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.max(0,galleryActiveIndex-1))} aria-label={rtl?"تصویر قبلی":"Previous image"}>↑</button>
+            <div className="gallery-cinema-thumbnails">{images.map((src,index)=><button type="button" key={src+index} className={index===galleryActiveIndex?"active":""} onClick={()=>selectGalleryImage(index)} aria-pressed={index===galleryActiveIndex} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)}><img src={src} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
+            <button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.min(count-1,galleryActiveIndex+1))} aria-label={rtl?"تصویر بعدی":"Next image"}>↓</button></nav>}
         </div>
       </section>;
     }
@@ -641,7 +514,7 @@ export default function HomePage() {
           const next = payload.sections[index + 1];
           const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
           const nextLabel = next?.displayText || nextId;
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2 } : undefined}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(" + Math.max(1,slides.length) + " * 100svh)" } : undefined}>
             {renderSection(section)}
             {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
           </div>;
