@@ -672,3 +672,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Run frontend TypeScript validation and Next.js production build.
 - [ ] Browser-test desktop/mobile, RTL/LTR, keyboard, touch, trackpad, reduced motion, CMS slide/product/image counts, direct navigation, reverse scrolling, and pin-boundary handoff.
 - TypeScript/production build and browser verification remain pending. The current CI push filter excludes `phase-6/immersive-sections`; the visible run is from the pre-P6-028 commit, not this implementation. Static source audit only. No PR or merge.
+
+
+### P6-028 hotfix — duplicate navigation declaration — Fixed in source
+- [x] Remove duplicate `jumpToSequence`, `jumpToHeroSlide`, and `selectGalleryImage` declarations causing Next.js/Webpack module parse failure.
+- [x] Static audit confirms exactly one declaration for each navigation helper and no duplicate top-level const declarations.
+- [ ] Re-run frontend TypeScript validation and production build; runtime/browser validation remains pending.
