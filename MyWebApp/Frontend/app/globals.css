@@ -3941,10 +3941,11 @@ html body .site.home-site .home-section-shell:first-child > section.hero {
   scroll-snap-align:none;
 }
 
-/* P6-024 — keep the Hero viewport fixed while shortening each slide's scroll dwell. */
+/* P6-024/P6-025 — keep the Hero viewport fixed with a compact per-slide scroll runway. */
 html body .site.home-site .home-section-shell:first-child {
   min-height:var(--hero-scroll-height,100svh) !important;
   height:auto !important;
+  scroll-snap-align:none !important;
 }
 html body .site.home-site .home-section-shell:first-child > section.hero {
   position:sticky !important;
@@ -3966,4 +3967,12 @@ html body .site.home-site .home-section-shell:first-child > section.hero {
     position:relative !important;
     top:auto !important;
   }
+}
+
+
+/* P6-025 — cinematic sequences follow the scroll directly; no post-gesture snap catch-up. */
+.site.home-site .home-section-shell:has(> section.products-cinema-section),
+.site.home-site .home-section-shell:has(> section.gallery-cinema-section) {
+  scroll-snap-align:none !important;
+  scroll-snap-stop:normal !important;
 }
