@@ -3076,8 +3076,8 @@ html body .site.home-site .home-section-shell > section.gallery-section {
 html body .site.home-site .home-section-shell > section.products-section,
 html body .site.home-site .home-section-shell > section.gallery-section {
   display:block;
-  min-height:calc(var(--sequence-count,1) * 100vh);
-  min-height:calc(var(--sequence-count,1) * 100svh);
+  min-height:100vh;
+  min-height:100svh;
   height:auto;
   padding:0;
   overflow:visible;
@@ -3522,7 +3522,7 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
 }
 @media(max-width:700px) {
   html body .site.home-site .home-section-shell > section.products-cinema-section,
-  html body .site.home-site .home-section-shell > section.gallery-cinema-section { min-height:calc(var(--sequence-count,1) * 100svh); }
+  html body .site.home-site .home-section-shell > section.gallery-cinema-section { min-height:100svh; }
   .site.home-site .products-cinema-stage,.site.home-site .gallery-cinema-stage { height:100svh;min-height:100svh; }
   .site.home-site .products-cinema-heading { inset:16px 16px auto; }
   .site.home-site .products-cinema-heading h2 { font-size:19px; }
