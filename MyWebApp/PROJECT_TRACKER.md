@@ -512,9 +512,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ## P6-019 — Full-viewport sections, circular products, and masked gallery — In Progress
 - [x] Create isolated branch `phase-6/immersive-sections` from `phase-6/site-experience`; preserve previous Hero/navigation/reveal/counter work.
 - [x] Restore a 100vh/100svh minimum-height baseline to every homepage section except Hero; allow content to expand naturally beyond one viewport.
-- [x] Replace the homepage product card grid with an Orchard-data-driven circular product selector, animated active product presentation, circular item navigation, product detail links, and existing cart quantity actions.
-- [x] Replace the Gallery grid/thumbnail row with a masked image reveal, vertically aligned thumbnail rail, previous/next navigation, active thumbnail state, and retained lightbox.
-- [x] Add mobile/RTL/LTR and reduced-motion CSS treatments; keep controls keyboard-operable and preserve existing CMS media/product data.
+- [x] Replace the homepage product card grid with an Orchard-data-driven circular showcase that advances one product per native page-scroll step; retain direct orbit-marker navigation, product detail links, and existing cart quantity actions.
+- [x] Replace the Gallery grid with a masked image sequence that advances one image per native page-scroll step; add numbered, synchronized thumbnails, direct thumbnail navigation, previous/next controls, and retain the lightbox.
+- [x] Pin each showcase viewport while its scroll runway is active; reverse scrolling restores earlier items and the next section receives natural scroll handoff after the final item.
+- [x] Add mobile/RTL/LTR and reduced-motion treatments; preserve keyboard-operable controls and existing CMS media/product data.
 - [x] Source audit: confirmed all non-Hero section min-heights, circular product selector, media mapping, detail/cart actions, masked gallery, lightbox retention, reduced-motion fallback, and balanced CSS braces.
 - [ ] TypeScript/static build and full CI on this branch (no push run is configured for this branch; PR validation remains available when a PR is requested).
 - [ ] Owner browser verification for circular layout, mask transition, section heights, mobile/RTL/LTR, and keyboard/touch behavior.
