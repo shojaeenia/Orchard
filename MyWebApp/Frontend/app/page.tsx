@@ -167,7 +167,8 @@ const [productActiveIndex, setProductActiveIndex] = useState(0);
         const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
         if(!scenes.length)return;
         const isGallery=kind==="gallery";
-        const fullFrame="polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
+        const galleryFullFrame="polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
+        const productFullFrame="polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)";
         const productOrigin=(index:number)=>index%2===0
           ?"polygon(0% 46%, 1.5% 43%, 3.5% 47%, 2.8% 52%, 1.2% 56%, 0% 53%, 0.8% 50%, 0% 46%)"
           :"polygon(100% 44%, 98.5% 42%, 96.5% 47%, 97.2% 52%, 98.8% 56%, 100% 54%, 99.2% 50%, 100% 44%)";
@@ -183,7 +184,7 @@ const [productActiveIndex, setProductActiveIndex] = useState(0);
         }
         scenes.forEach((scene,index)=>{
           gsap.set(scene,{autoAlpha:1,scale:1,xPercent:0,yPercent:0,zIndex:index+1,
-            clipPath:index===0?fullFrame:(isGallery?galleryOrigin:productOrigin(index))});
+            clipPath:index===0?(isGallery?galleryFullFrame:productFullFrame):(isGallery?galleryOrigin:productOrigin(index))});
           const image=scene.querySelector<HTMLElement>(isGallery?".gallery-cinema-image":".product-cinema-backdrop img");
           if(image)gsap.set(image,{scale:1,x:0,y:0,clearProps:"transform"});
         });
@@ -199,7 +200,7 @@ const [productActiveIndex, setProductActiveIndex] = useState(0);
           }
         }});
         for(let index=1;index<scenes.length;index++){
-          timeline.to(scenes[index],{clipPath:fullFrame,duration:1,ease:"none"},index-1);
+          timeline.to(scenes[index],{clipPath:isGallery?galleryFullFrame:productFullFrame,duration:1,ease:"none"},index-1);
         }
       });
       const refreshOnImageLoad=()=>ScrollTrigger.refresh();
