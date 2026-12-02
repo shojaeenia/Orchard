@@ -202,7 +202,7 @@ export default function HomePage() {
           const firstArc=scenes[0].querySelector<SVGPathElement>(".product-gauge-progress");if(firstArc)gsap.set(firstArc,{strokeDashoffset:0});
           const tl=gsap.timeline({scrollTrigger:{
             id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+(Math.max(1,count-1)*window.innerHeight),
-            pin:count>1?stage:false,pinSpacing:false,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
+            pin:count>1?stage:false,pinSpacing:true,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
             snap:count>1?{snapTo:1/(count-1),duration:{min:.18,max:.58},delay:.045,ease:"power2.inOut",directional:true}:false,
             onUpdate:self=>{const n=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));
               if(kind==="products")setProductActiveIndex(v=>v===n?v:n);
