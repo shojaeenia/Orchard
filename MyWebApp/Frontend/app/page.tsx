@@ -494,7 +494,7 @@ export default function HomePage() {
               <path className="products-gauge-progress" d="M 112 18 C 24 74 24 246 112 302" pathLength="100" style={{strokeDashoffset:100-(productActiveIndex/(count-1))*100}}/>
             </svg>
             <div className="products-cinema-nav-label"><small>{rtl?"گروه کالا":"COLLECTION"}</small><strong>{activeGroup}</strong><span>{String(productActiveIndex+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span></div>
-            <div className="products-cinema-nav-stops">{items.map((product,index)=><button type="button" key={product.id} style={{top:((index/(count-1))*100)+"%"}} className={index===productActiveIndex?"active":""} onClick={()=>jumpToSequence("products",index)} aria-label={(rtl?"رفتن به محصول ":"Go to product ")+(index+1)} aria-current={index===productActiveIndex?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
+            <div className="products-cinema-nav-stops">{items.map((product,index)=><button type="button" key={product.id} style={{top:((index/(count-1))*100)+"%",left:(75-59*(1-Math.cos(2*Math.PI*index/(count-1)))/2)+"%"}} className={index===productActiveIndex?"active":""} onClick={()=>jumpToSequence("products",index)} aria-label={(rtl?"رفتن به محصول ":"Go to product ")+(index+1)} aria-current={index===productActiveIndex?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
           </nav>}
         </div>
       </section>;
