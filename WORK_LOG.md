@@ -916,3 +916,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Consolidate the accumulated P6-019–P6-026 CSS overrides into one canonical homepage motion/layout block, preserving unrelated public/account/admin styles and current CMS presentation.
 - Preserve Orchard-driven content, existing API calls, order-cart behavior, routes, localization, and server contracts. Update Work Log, tracker, and regression scenarios. Validate TypeScript/build if executable; never claim browser testing without an actual browser run.
 - No PR or merge is authorized.
+
+
+### P6-028 implementation checkpoint — 2026-12-02
+- Reworked the homepage scroll layer into a single ScrollTrigger coordinator. Removed per-element wheel/touch interception, the 650ms gesture locks, and product/gallery code that manually shifted document scroll by a viewport.
+- Hero, Products, and Gallery now each use a pinned GSAP timeline with labeled scene positions, scrubbed mask transitions, directional label snapping, and `ScrollTrigger.labelToScroll`-based direct navigation. Every timeline uses the same scene-label convention (`item-0`, `item-1`, …`).
+- Header menu and footer anchor links delegate to the homepage coordinator through the new optional `SiteChrome.onHomeNavigate` callback. The vertical section rail, Hero dots, Product selector, and Gallery thumbnail/arrow controls use the same section/scene navigation path.
+- Other sections remain in normal document flow. ScrollTrigger now handles active-section tracking, once-only reveal transitions, Approach background parallax, and count-up statistics. Scroll geometry refreshes after pending images, page load, and font readiness.
+- Consolidated the P6-019–P6-026 accumulated cinema/scroll CSS into a single P6-028 scene-style block. Removed the retired circular product-orbit styles, old sticky Hero declaration, obsolete scrub/runway/snap overrides, and duplicate reduced-motion rules. Kept unrelated account/admin/public styling and existing design tokens.
+- Kept the existing Orchard homepage/culture/content requests, contact/CAPTCHA flow, product detail links, gallery media normalization, order-cart persistence, and order payload behavior unchanged.
+- Source audit confirms: ScrollTrigger is imported/registered; Hero/Products/Gallery use `pin`, `scrub`, and directional label `snap`; no homepage wheel/touch handlers or per-scene `stepHeight`/manual scroll offsets remain; all four navigation surfaces use the shared coordinator; retired P6-019–P6-026 CSS blocks and orbit selectors are absent.
+- Verification boundary: no local frontend runtime/package installation or browser session is available in this GitHub source-edit workflow. TypeScript check, Next.js production build, desktop/mobile visual testing, touch/trackpad, keyboard, RTL/LTR, and reduced-motion runtime checks remain pending. Static source audit only; no runtime success is claimed.
+- No PR or merge.
