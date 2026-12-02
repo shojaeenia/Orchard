@@ -165,12 +165,12 @@ export default function HomePage() {
         const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
         if(!scenes.length)return;
         const isGallery=kind==="gallery";
-        const galleryFullFrame="polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
+        const galleryFullFrame="inset(0% 0% 0% 0%)";
         const productFullFrame="polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)";
         const productOrigin=(index:number)=>index%2===0
           ?"polygon(0% 46%, 1.5% 43%, 3.5% 47%, 2.8% 52%, 1.2% 56%, 0% 53%, 0.8% 50%, 0% 46%)"
           :"polygon(100% 44%, 98.5% 42%, 96.5% 47%, 97.2% 52%, 98.8% 56%, 100% 54%, 99.2% 50%, 100% 44%)";
-        const galleryOrigin="polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%)";
+        const galleryOrigin="inset(0% 100% 100% 0%)";
         if(reducedMotion){
           scenes.forEach(scene=>gsap.set(scene,{clearProps:"all"}));
           scenes.forEach((scene,index)=>ScrollTrigger.create({
