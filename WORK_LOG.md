@@ -687,3 +687,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Replace the previous click-driven selection as the primary interaction with native document-scroll sequences using a pinned viewport stage and a scroll runway sized to the CMS item count. Reverse scrolling restores earlier items; the next section receives control naturally after the last item.
 - Product orbit markers and gallery thumbnails/previous-next controls remain accessible shortcuts that scroll to the corresponding step. Preserve Orchard product/media data, product detail/cart actions, gallery lightbox, RTL/LTR, responsive layout, and reduced-motion behavior.
 - No wheel interception, body scroll lock, mock data, backend/API/OrchardCore changes, PR, or merge.
+
+
+### P6-019 — Scroll-sequence source audit — 2026-12-02
+- Confirmed both CMS sections expose sequence markers/counts and derive the active item from document scroll position; the sticky viewport runway scales with the server-provided product/image count.
+- Confirmed orbit markers, numbered gallery thumbnails, and previous/next controls navigate to the corresponding document-scroll step. Product detail/cart actions, CMS media resolution, and gallery lightbox remain wired.
+- Confirmed reverse scroll recalculates the prior item, the sections do not install their own wheel handlers or call preventDefault, and reduced-motion overrides remove the reveal animation.
+- CSS brace counts are balanced. This is source-level validation only. A local Git clone/build could not be run because the execution environment could not resolve github.com; GitHub Actions was not triggered for this branch because its push trigger excludes it. TypeScript/build and browser visual verification remain pending.
