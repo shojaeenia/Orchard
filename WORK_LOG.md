@@ -815,3 +815,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - CI was not triggered for this branch. A local clone/build attempt was blocked because the execution environment could not resolve github.com; do not treat source audit as a passing TypeScript/build/browser test.
 
 - Follow-up Gallery hardening also accepts a MediaField serialized directly as a string or array, in addition to object-shaped Paths/Url/Path/Value fields. Commit: f7ec8f937e07734417ee185673c85cdae78f82f0.
+
+
+### P6-023 — Section boundaries, varied cinematic masks, vertical product gauge, and scroll-driven Hero — Started — 2026-12-02
+- Owner approved the proposed visual/interaction direction after review.
+- Add a restrained layered shadow/separation treatment between homepage section shells without introducing prohibited dot-grid, halftone, or point textures.
+- Vary Products and Gallery scene reveal masks between diagonal/angled wipes, center-origin circular reveals, and side-origin wipes. Keep mask animation scroll-scrubbed and reversible; avoid image zoom/fade.
+- Restore Hero's scroll-driven slide progression. Use a bounded sticky viewport stage and a Hero-only ScrollTrigger timeline with controlled per-slide dwell/snap; keep slide dots as direct navigation and release naturally after the final slide. Do not pin the whole page or intercept wheel input.
+- Replace the horizontal product arc/gauge with a vertical instrument-style navigation: vertical curved track, center-aligned current product-group label, active product marker, progress indication, and direct product selection. Keep the product-group label synchronized with the active product; align the transition origin with the gauge's central position.
+- Introduce one natural snap/dwell point per full-screen sequence scene and section-start proximity alignment where appropriate, avoiding global mandatory scroll locking. Preserve long-section readability, anchor navigation, RTL/LTR, responsive layout, and reduced-motion behavior.
+- Preserve CMS section/product/gallery order, IDs, media, product detail/cart actions, and all existing API/data contracts. Update the tracker and owner regression scenarios.
+- Validation must distinguish source audit from actual TypeScript/build/browser testing; do not claim runtime verification unless performed.
