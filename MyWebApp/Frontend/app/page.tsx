@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useEffect, useState, type CSSProperties } from "react";
+import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as LucideIcons from "lucide-react";
@@ -48,6 +48,7 @@ export default function HomePage() {
   const [orderCart, setOrderCart] = useState<OrderCart>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
+  const gallerySnapIndexRef = useRef(0);
   const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
@@ -194,25 +195,44 @@ export default function HomePage() {
             tl.fromTo(heroSlides[i],{autoAlpha:0,scale:1.08},{autoAlpha:1,scale:1,duration:1,ease:"none"},i-1+.06);
           }
         }
+        gallerySnapIndexRef.current = 0;
         gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root).forEach(section=>{
           const count=Math.max(1,Number(section.dataset.sequenceCount)||1),kind=section.dataset.gsapSequence;
           const stage=section.querySelector<HTMLElement>(kind==="products"?".products-cinema-stage":".gallery-cinema-stage");
           const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
           if(!stage||!scenes.length)return;
-          gsap.set(scenes,{autoAlpha:0,scale:1.035,yPercent:1});gsap.set(scenes[0],{autoAlpha:1,scale:1,yPercent:0});
+          const isGallery=kind==="gallery";
+          const step=1/Math.max(1,count-1);
+          if(isGallery){
+            scenes.forEach((scene,index)=>{
+              gsap.set(scene,{autoAlpha:1,scale:1,yPercent:0});
+              const image=scene.querySelector<HTMLElement>(".gallery-cinema-image");
+              if(image)gsap.set(image,{clipPath:index===0?"inset(0 0 0 0)":direction==="rtl"?"inset(0 0 0 100%)":"inset(0 100% 0 0)",scale:index===0?1:1.14});
+            });
+          }else{
+            gsap.set(scenes,{autoAlpha:0,scale:1.035,yPercent:1});gsap.set(scenes[0],{autoAlpha:1,scale:1,yPercent:0});
+          }
           const tl=gsap.timeline({scrollTrigger:{
             id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+(Math.max(1,count-1)*window.innerHeight),
             pin:count>1?stage:false,pinSpacing:true,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
-            snap:count>1?{snapTo:1/(count-1),duration:{min:.18,max:.58},delay:.045,ease:"power2.inOut",directional:true}:undefined,
-            onUpdate:self=>{const n=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));
+            snap:count>1?{snapTo:isGallery?(value:number)=>{const projected=Math.round(value/step);const bounded=gsap.utils.clamp(gallerySnapIndexRef.current-1,gallerySnapIndexRef.current+1,projected);return gsap.utils.clamp(0,1,bounded*step);}:step,duration:{min:.22,max:.48},delay:.06,ease:"power2.inOut",directional:true,inertia:false}:undefined,
+            onUpdate:self=>{let n=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));
+              if(isGallery)n=gsap.utils.clamp(gallerySnapIndexRef.current-1,gallerySnapIndexRef.current+1,n);
               if(kind==="products")setProductActiveIndex(v=>v===n?v:n);
-              if(kind==="gallery")setGalleryActiveIndex(v=>v===n?v:n);
-            }
+              if(isGallery)setGalleryActiveIndex(v=>v===n?v:n);
+            },
+            onSnapComplete:self=>{if(isGallery){gallerySnapIndexRef.current=Math.max(0,Math.min(count-1,Math.round(self.progress*(count-1))));setGalleryActiveIndex(gallerySnapIndexRef.current);}}
           }});
           for(let i=1;i<scenes.length;i++){
-            tl.to(scenes[i-1],{autoAlpha:0,scale:.94,yPercent:-1,duration:.86,ease:"none"},i-1);
-            tl.fromTo(scenes[i],{autoAlpha:0,scale:1.09,yPercent:2},{autoAlpha:1,scale:1,yPercent:0,duration:1,ease:"none"},i-1+.04);
-            if(kind==="gallery"){const img=scenes[i].querySelector<HTMLElement>(".gallery-cinema-image");if(img)tl.fromTo(img,{clipPath:direction==="rtl"?"inset(0 0 0 100%)":"inset(0 100% 0 0)",scale:1.16},{clipPath:"inset(0 0 0 0%)",scale:1,duration:1,ease:"none"},i-1);}
+            if(isGallery){
+              const previousImage=scenes[i-1].querySelector<HTMLElement>(".gallery-cinema-image");
+              const nextImage=scenes[i].querySelector<HTMLElement>(".gallery-cinema-image");
+              if(previousImage)tl.to(previousImage,{clipPath:direction==="rtl"?"inset(0 0 0 100%)":"inset(0 100% 0 0)",scale:1.08,duration:1,ease:"none"},i-1);
+              if(nextImage)tl.to(nextImage,{clipPath:"inset(0 0 0 0)",scale:1,duration:1,ease:"none"},i-1);
+            }else{
+              tl.to(scenes[i-1],{autoAlpha:0,scale:.94,yPercent:-1,duration:.86,ease:"none"},i-1);
+              tl.fromTo(scenes[i],{autoAlpha:0,scale:1.09,yPercent:2},{autoAlpha:1,scale:1,yPercent:0,duration:1,ease:"none"},i-1+.04);
+            }
           }
           if(kind==="products"){
             const arc=section.querySelector<SVGPathElement>(".product-gauge-progress");
@@ -288,6 +308,7 @@ export default function HomePage() {
   };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
+    gallerySnapIndexRef.current = index;
     jumpToSequence("gallery", index);
   };
 
@@ -308,7 +329,7 @@ export default function HomePage() {
 
   function renderSection(section: CmsItem) {
     const f = section.fields || {};
-    const items = section.items || [];
+    const items = section.contentType === "ProductShowcaseSection" && payload?.products?.length ? payload.products : section.items || [];
     const id = sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "section";
     if (section.contentType === "HeroSection") {
       const slide = items[activeSlide] || items[0];
@@ -464,8 +485,9 @@ export default function HomePage() {
           <div className="gallery-cinema-heading"><span className="eyebrow light">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
           {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=><article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} data-scene-index={index} aria-hidden={index!==galleryActiveIndex}>
             <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"}/></button>
-            <div className="gallery-cinema-vignette"/><div className="gallery-cinema-caption"><span>{String(index+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><strong>{field(f.Title)}</strong></div>
+            <div className="gallery-cinema-vignette"/>
           </article>)}</div>}
+          {count>0&&<div className="gallery-cinema-counter" aria-live="polite"><b>{String(galleryActiveIndex+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>}
           {count>1&&<nav className="gallery-cinema-rail" aria-label={rtl?"ناوبری گالری":"Gallery navigation"}><button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.max(0,galleryActiveIndex-1))} aria-label={rtl?"تصویر قبلی":"Previous image"}>↑</button>
             <div className="gallery-cinema-thumbnails">{images.map((src,index)=><button type="button" key={src+index} className={index===galleryActiveIndex?"active":""} onClick={()=>selectGalleryImage(index)} aria-pressed={index===galleryActiveIndex} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)}><img src={src} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
             <button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.min(count-1,galleryActiveIndex+1))} aria-label={rtl?"تصویر بعدی":"Next image"}>↓</button></nav>}
