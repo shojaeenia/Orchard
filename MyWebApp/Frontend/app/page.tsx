@@ -52,8 +52,6 @@ export default function HomePage() {
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
   const heroSnapIndexRef = useRef(0);
-  const productSnapIndexRef = useRef(0);
-  const gallerySnapIndexRef = useRef(0);
 
   useEffect(() => {
     setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
@@ -178,7 +176,7 @@ export default function HomePage() {
         });
         const heroTimeline=gsap.timeline({scrollTrigger:{
           id:"sequence-hero",trigger:hero,start:"top top",
-          end:()=>"+="+((heroSlides.length-1)*window.innerHeight*0.72),
+          end:()=>"+="+((heroSlides.length-1)*window.innerHeight*0.42),
           scrub:true,invalidateOnRefresh:true,
           snap:{
             snapTo:(value:number)=>{
@@ -230,27 +228,15 @@ export default function HomePage() {
           if(image)gsap.set(image,{scale:1,x:0,y:0,clearProps:"transform"});
         });
         if(scenes.length<2)return;
-        const settledRef=isGallery?gallerySnapIndexRef:productSnapIndexRef;
-        settledRef.current=0;
         const timeline=gsap.timeline({scrollTrigger:{
           id:"sequence-"+kind,trigger:section,start:"top top",
           end:()=>"+="+((scenes.length-1)*window.innerHeight),
           scrub:true,invalidateOnRefresh:true,
-          snap:{
-            snapTo:(value:number)=>{
-              const last=scenes.length-1;
-              const target=Math.round(value*last);
-              const bounded=Math.max(settledRef.current-1,Math.min(settledRef.current+1,target));
-              return Math.max(0,Math.min(last,bounded))/last;
-            },
-            duration:{min:0.1,max:0.22},delay:0.025,ease:"power2.out",directional:true,inertia:false
-          },
           onUpdate:self=>{
             const index=Math.max(0,Math.min(scenes.length-1,Math.round(self.progress*(scenes.length-1))));
             if(isGallery)setGalleryActiveIndex(value=>value===index?value:index);
             else setProductActiveIndex(value=>value===index?value:index);
           },
-          onSnapComplete:self=>{settledRef.current=Math.max(0,Math.min(scenes.length-1,Math.round(self.progress*(scenes.length-1))));}
         }});
         for(let index=1;index<scenes.length;index++){
           const mask=revealMask(index);
@@ -309,8 +295,6 @@ export default function HomePage() {
   const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
-    if(sectionId==="products")productSnapIndexRef.current=index;
-    else gallerySnapIndexRef.current=index;
     const top = window.scrollY + section.getBoundingClientRect().top + Math.max(0,index)*window.innerHeight;
     window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   };
@@ -573,7 +557,7 @@ export default function HomePage() {
     >
       <main className="home-content" aria-busy={!payload}>
         {payload ? payload.sections.map((section, index) => {
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 72 + "svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1), "--hero-scroll-height": "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 72 + "svh)" } as CSSProperties : undefined}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 42 + "svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1), "--hero-scroll-height": "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 42 + "svh)" } as CSSProperties : undefined}>
             {renderSection(section)}
 
           </div>;
