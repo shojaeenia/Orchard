@@ -3232,7 +3232,7 @@ html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
 .site.home-site .products-cinema-stage,
 .site.home-site .gallery-cinema-stage { position: relative; width: 100%; height: 100%; min-height: 100%; overflow: hidden; isolation: isolate; }
 .site.home-site .products-cinema-scenes,
-.site.home-site .gallery-cinema-scenes { position: absolute; inset: 0; overflow: hidden; }
+.site.home-site .gallery-cinema-scenes { position: absolute; z-index: 1; inset: 0; overflow: hidden; }
 .site.home-site .product-cinema-scene,
 .site.home-site .gallery-cinema-scene { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0% 0% 0% 0%); will-change: clip-path; }
 .site.home-site .product-cinema-scene { color: #fff; isolation: isolate; pointer-events: none; }
