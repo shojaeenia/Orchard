@@ -809,3 +809,7 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit: no pin:, snap:, Hero ScrollTrigger, old sequence-start navigation, or gallery snap ref remains in the homepage component; product polygon endpoints use matching vertex counts; Gallery uses the normalized media list.
 - Not run: frontend TypeScript/build, .NET build, browser/device verification, live Gallery media URL/network verification. The source identifies and fixes the rendering data-flow mismatch, but actual media URL reachability still needs runtime confirmation.
 - No PR or merge.
+
+
+- P6-022 code commits: homepage logic and normalized Gallery rendering d9544392c839d373ef59b379c8d65463b340b0ab, 23db5866b9468e70420a00a94c722d1e093c23cd, dff067197389c587e826a5e288f6a6269320fb41, 45b19accf670ac6d39c5a8b6fe1e05024d80b941, and 85d4c77703996d353dbbfb2fe4b0e4fc883ffa94; natural-scroll CSS d8d32b872b4c3f92695ad52a6b257d2a676c9708; SiteChrome navigation comment f159ad2a701d07eb74fe6ca8b00082a53a73953a. Documentation is updated through branch HEAD 8c31b5800079303927bed5a84bbfda7241318eca.
+- CI was not triggered for this branch. A local clone/build attempt was blocked because the execution environment could not resolve github.com; do not treat source audit as a passing TypeScript/build/browser test.
