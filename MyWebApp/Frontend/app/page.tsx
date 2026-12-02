@@ -258,7 +258,7 @@ const [productActiveIndex, setProductActiveIndex] = useState(0);
   const jumpToHeroSlide = (index: number) => setActiveSlide(index);
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
-    gallerySnapIndexRef.current = index;
+
     jumpToSequence("gallery", index);
   };
 
