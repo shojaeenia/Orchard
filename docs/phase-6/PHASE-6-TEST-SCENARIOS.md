@@ -216,3 +216,14 @@
 - Confirm `page.tsx` contains exactly one top-level declaration each for `jumpToSequence`, `jumpToHeroSlide`, and `selectGalleryImage`.
 - Run frontend TypeScript validation and Next.js production build to ensure Webpack no longer reports duplicate identifier declarations.
 - Re-test Hero dots, Product selector, and Gallery thumbnail/arrow navigation after the build succeeds.
+
+
+## AF. P6-029 — Single-owner pin spacing and accessible inactive scenes
+1. For Products and Gallery with zero/one scene, verify no multi-scene pin timeline is created and the section remains one normal viewport (empty state included).
+2. For two or more Products, inspect the pinned section target: its computed height/min-height/max-height must each be 100svh; it must not include a sequence-count-based min-height. ScrollTrigger's pin spacer alone must contribute the extra scroll runway. After the last scene, the next CMS section must begin immediately without an extra blank viewport.
+3. Repeat for Gallery with two or more images. Verify each scene occupies one timeline label and the section releases after the final image without duplicated sequence spacing.
+4. With normal motion enabled, inspect the accessibility tree and keyboard Tab order: only the active Product scene's links/cart buttons and only the active Gallery scene's open-image button may be focusable. Inactive scenes must be both aria-hidden and inert. Changing scenes forward/backward and using direct selectors must update this state.
+5. With prefers-reduced-motion enabled, verify pin/scrub is disabled, all Product/Gallery scenes stack in normal flow, all scenes are visible and accessible (not inert/aria-hidden), and no max-height/overflow clipping remains.
+6. Toggle the operating-system reduced-motion preference while the page is open. The coordinator must clean up/rebuild and update scene accessibility without duplicate ScrollTriggers.
+7. Test desktop/mobile, RTL/LTR, wheel, trackpad, keyboard, touch, direct header/rail/thumbnail navigation, and the first/last scene handoff.
+8. Run frontend `npm run typecheck` and `npm run build`; record CI result. Browser verification remains Not Run until actually performed.
