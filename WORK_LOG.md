@@ -716,3 +716,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit passed: GSAP dependency/import/registration, Hero and sequence Pin+Scrub+Snap configuration, full-screen product/gallery markup, removal of orbit UI/wheel handlers/IntersectionObserver/manual sequence polling, preservation of Orchard product IDs/media/detail/cart/lightbox behavior, reduced-motion handling, RTL/LTR marker, no forbidden dot/halftone textures, and balanced CSS braces.
 - TypeScript validation, frontend production build, and browser visual testing have not been run. The workflow .github/workflows/mywebapp.yml only pushes on main and phase-6/site-experience; this branch is excluded, and no PR was created. Browser appearance/interaction remains unverified.
 - No backend/API/OrchardCore/content-schema/localization/data-contract changes. No PR or merge.
+
+
+### P6-019 — ScrollTrigger snap type correction — Started — 2026-12-02
+- Owner reported frontend production build failure: the conditional `snap` expression inferred a union of `false | SnapVars`, which is not assignable to GSAP's declared `ScrollTrigger` snap type.
+- Correct the disabled branch to use `undefined` (an allowed optional value) rather than `false`, preserving the existing SnapVars configuration and the one-item no-snap behavior.
+- Re-run source-level checks and the frontend TypeScript/build validation if a runnable checkout is available. Do not claim build success without an actual run.
