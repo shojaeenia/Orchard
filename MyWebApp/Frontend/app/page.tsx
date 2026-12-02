@@ -150,7 +150,10 @@ export default function HomePage() {
     const trigger = ScrollTrigger.getById(timelineId);
 
     if (trigger) {
-      scrollToPosition(trigger.labelToScroll(label));
+      // Direct selectors must not compete with an in-flight directional snap.
+      ScrollTrigger.getTween(true)?.kill();
+      window.scrollTo({ top: trigger.labelToScroll(label), behavior: "auto" });
+      ScrollTrigger.update();
       return;
     }
 
@@ -211,31 +214,27 @@ export default function HomePage() {
         index: number,
         kind: "hero" | "products" | "gallery"
       ) => {
-        if (index % 3 === 0) {
-          const origin = kind === "products"
-            ? (isRtl ? "88% 50%" : "12% 50%")
-            : "50% 50%";
+        if (kind === "hero") {
+          // A predictable edge wipe avoids the collapsed center-polygon seam.
+          return {
+            from: isRtl ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)",
+            to: fullMask
+          };
+        }
 
+        if (kind === "products") {
+          // Product scenes bloom from alternating side origins.
+          const origin = (index % 2 === 0) === isRtl ? "88% 50%" : "12% 50%";
           return {
             from: "circle(0% at " + origin + ")",
             to: "circle(150% at " + origin + ")"
           };
         }
 
-        if (index % 3 === 1) {
-          return {
-            from: "polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",
-            to: "polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"
-          };
-        }
-
+        // Gallery images enter diagonally from the upper corner.
         return {
-          from: kind === "gallery"
-            ? "inset(0% 0% 100% 0%)"
-            : isRtl
-              ? "inset(0% 0% 0% 100%)"
-              : "inset(0% 100% 0% 0%)",
-          to: fullMask
+          from: isRtl ? "circle(0% at 100% 0%)" : "circle(0% at 0% 0%)",
+          to: isRtl ? "circle(155% at 100% 0%)" : "circle(155% at 0% 0%)"
         };
       };
 
@@ -267,7 +266,10 @@ export default function HomePage() {
 
           gsap.set(scene, {
             clipPath: index === 0 ? fullMask : mask.from,
-            zIndex: index + 1
+            // Resting order puts earlier scenes above future scenes. The
+            // timeline raises each incoming scene and reverses that change.
+            zIndex: -index,
+            visibility: "visible"
           });
         });
 
@@ -306,9 +308,13 @@ export default function HomePage() {
           const index = offset + 1;
           const position = index - 1;
 
+          timeline.set(scene, {
+            zIndex: scenes.length + index
+          }, position);
           timeline.to(scene, {
             clipPath: fullMask,
-            duration: 1
+            duration: 1,
+            ease: "none"
           }, position);
           timeline.addLabel("item-" + index, position + 1);
         });
