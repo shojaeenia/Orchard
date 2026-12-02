@@ -3574,7 +3574,7 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
 
 
 /* ScrollTrigger owns document motion; do not combine it with CSS root smooth-scroll. */
-html { scroll-behavior:auto !important; }
+html.gsap-home-scroll { scroll-behavior:auto !important; }
 html body .site.home-site .home-section-shell:first-child { min-height:100svh !important; }
 .site.home-site .product-cinema-scene:not(.is-current),
 .site.home-site .gallery-cinema-scene:not(.is-current) { opacity:0;visibility:hidden; }
