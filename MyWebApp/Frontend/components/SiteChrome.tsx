@@ -103,9 +103,7 @@ export default function SiteChrome({
     const target = document.getElementById(url.slice(1));
     if (!target) return;
     event.preventDefault();
-    // Pin spacing is added by ScrollTrigger after the page is laid out.
-    // The target's live bounding box includes those spacers; shell-height
-    // accumulation does not.
+    // Homepage sections now use normal document flow; navigate to the actual section position.
     const shell = target.closest<HTMLElement>(".home-section-shell");
     const destination = shell || target;
     const top = Math.max(0, window.scrollY + destination.getBoundingClientRect().top);
