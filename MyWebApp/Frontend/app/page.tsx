@@ -142,13 +142,15 @@ export default function HomePage() {
 
     if (trigger) {
       scrollToPosition(trigger.labelToScroll(label));
-    } else {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        scrollToPosition(window.scrollY + target.getBoundingClientRect().top);
-      }
+      return;
     }
 
+    const target = document.getElementById(sectionId);
+    if (target) {
+      scrollToPosition(window.scrollY + target.getBoundingClientRect().top);
+    }
+
+    // Without a pinned timeline (single scene or reduced motion), keep controls usable.
     if (timelineId === "cinema-hero") setActiveSlide(index);
     if (timelineId === "cinema-products") setProductActiveIndex(index);
     if (timelineId === "cinema-gallery") setGalleryActiveIndex(index);
