@@ -698,6 +698,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Give Products and Gallery valid, distinct reveal masks (side-origin radial reveal for Products; upper-corner radial/diagonal reveal for Gallery).
 - [x] Make Hero dots, Product stops, Gallery thumbnails/arrows land on the exact scene label; cancel an active snap tween and avoid competing smooth-scroll interpolation.
 - [x] Add regression scenarios for forward/reverse layering, adjacent/non-adjacent direct selection, and no skipped thumbnails.
-- [ ] TypeScript validation and Next.js production build via GitHub Actions.
+- [x] TypeScript validation and Next.js production build via GitHub Actions (run #46863654731 passed).
 - [ ] Real-browser visual testing of Hero, Product/Gallery forward and reverse transitions, direct thumbnail selection, and pin-boundary handoff.
+- Frontend typecheck/production build passed in run #46863654731; .NET restore/build/publish passed. EF migration-script generation and publish-output verification were still running at last check.
 - Browser verification is not claimed until performed. No PR or merge.
