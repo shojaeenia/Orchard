@@ -842,3 +842,16 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - No PR or merge.
 
 - Final gauge polish: product stop markers now follow the vertical arc geometry instead of sitting on a straight center line; the centered group label is narrowed to remain clear of markers on desktop and mobile. Commits: marker placement ec7e1156ce8e64fce958ef3bffabb62f43012397; desktop label 48dc76b06472a5a2f85f10589cbd95541b39fb97; mobile label fit ff7f4ce1dd555523154695367f399f184e348d72.
+
+
+### P6-024 — Hero runway, scroll-scrub latency, and next-section affordance — 2026-12-02
+- Fixed Hero dot navigation to use the live sequence-hero ScrollTrigger start/end coordinates rather than estimating with window.innerHeight. This keeps direct navigation aligned with the actual trigger range.
+- Shortened Hero dwell distance from 100svh to 72svh per slide transition while retaining a fixed 100svh sticky viewport. The first Hero shell now derives its exact total runway from --hero-scroll-height; the ScrollTrigger end uses the matching 72svh-per-transition distance. This removes the oversized scroll runway and avoids a mismatched blank tail.
+- Increased center-circle reveal radius from 76% to 150% for Hero, Products, and Gallery so the mask fully covers the viewport corners and cannot expose the white page beneath.
+- Changed Hero, Products, and Gallery ScrollTrigger scrub from smoothed numeric scrub values to direct scrub:true, so mask progress tracks actual scroll without the mid-transition catch-up lag. Shortened snap settling durations to keep pauses controlled and responsive.
+- Removed the first-to-second-section arrow control from homepage markup and removed its now-unused adjacent-section variables.
+- Added a final reduced-motion override so the shorter Hero runway does not force sticky positioning when reduced motion is enabled.
+- Source audit: verified trigger-coordinate Hero dots, matched 72svh Hero end/runway, 150% circle masks, direct scrub on both sequences, reduced-motion CSS override, no arrow markup, no obsolete adjacent-section variables, and balanced CSS braces.
+- Commits: Hero/sequence navigation and mask changes d0db4b2b1bfebe1861a0e8c12b471227784702fd; shorter Hero runway a5735f1d439a46a470539a1e49cd3a2b62bd3bb2; Hero viewport CSS 7112edc2747378ec43ac4bc367122d6783462e3b; reduced-motion correction e12680286da861e93f70958db068b1376f2bbd34.
+- Not run: frontend TypeScript check, Next.js production build, browser/device visual and interaction tests. The live appearance and scroll feel still require browser verification.
+- No PR or merge.
