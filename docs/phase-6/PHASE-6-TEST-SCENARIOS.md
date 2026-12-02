@@ -70,3 +70,16 @@
 7. Test fa-IR RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Check no horizontal overflow, clipped orbit controls, overlap, or inaccessible thumbnails.
 8. Under prefers-reduced-motion, confirm the product selector remains usable and gallery images switch without mask animation. Confirm all sections remain reachable and the section rail/header/back-to-top still work.
 9. Run TypeScript validation, static frontend build, full .NET CI, and source audits. Browser/device validation remains Not Run until actually performed.
+
+
+## V. P6-019 refinement — Native scroll-driven product and gallery sequences
+
+1. Scroll into Products and verify its viewport stage pins while the document continues through one viewport-sized step per Orchard product. Each step must feature exactly the corresponding product in original server order; the circular product markers and 01/N counter must stay synchronized.
+2. Continue past the final product and verify the next CMS section enters naturally. Scroll upward through Products and verify the prior products return in reverse order without wheel interception or scroll trapping.
+3. Activate each circular product marker and previous/next control. Verify the page scrolls to the matching product step, including first/last boundary behavior. Product detail links and cart quantity controls must continue to work.
+4. Scroll into Gallery and verify one CMS image per viewport-sized step, with the gallery stage pinned and a directional mask reveal between images. The active thumbnail, visible numeric index, and main image must remain synchronized.
+5. Scroll beyond the final image and verify natural handoff to the next section; scroll upward to restore prior images. Activate each numbered thumbnail and previous/next control and verify document scroll moves to the corresponding image step.
+6. Verify desktop thumbnails are vertically aligned with consistent spacing and visible numbering; mobile thumbnails form a horizontally scrollable strip that still shows image count and active state. The existing fullscreen lightbox and Escape/arrow-key controls remain available.
+7. Test fa-IR RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Verify the pinned stage does not cover the header, section rail, or back-to-top controls and no content is clipped.
+8. Under prefers-reduced-motion, all steps remain reachable, mask/reveal transitions are removed, and native scrolling/navigation remains functional.
+9. Run TypeScript validation, static frontend build, full .NET CI, and source audit. Browser/device validation remains Not Run until actually performed.
