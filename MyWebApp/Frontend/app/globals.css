@@ -3594,3 +3594,8 @@ html body .site.home-site .home-section-shell:first-child { min-height:100svh !i
   .site.home-site .product-cinema-scene:not(.is-current),
   .site.home-site .gallery-cinema-scene:not(.is-current) { opacity:1 !important;visibility:visible !important; }
 }
+
+
+.site.home-site .products-cinema-heading h2 { color:#fff; }
+.site.home-site .products-cinema-heading p { color:#ffffffbd; }
+.site.home-site .products-cinema-heading .text-link { color:#fff; }
