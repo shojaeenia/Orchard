@@ -883,3 +883,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Replace Products/Gallery scrub timelines with discrete scene stepping. Each wheel/touch/keyboard step advances exactly one item and consumes one viewport of the existing sequence section; animate the incoming scene's mask for a fixed duration independent of scroll distance. At the sequence boundaries, allow natural page scrolling.
 - Remove old scrub timelines, Hero runway calculations, and stale navigation calculations. Preserve direct product/galleries controls and reverse navigation.
 - Update tests/docs; do not claim build or browser verification unless executed.
+
+
+### P6-026 — Discrete scroll transitions and single-viewport Hero — Source implementation — 2026-12-02
+- Replaced Hero ScrollTrigger scrub/snap and multi-slide shell runway with a 100svh shell/stage. A wheel gesture advances/reverses one slide; the incoming slide uses a fixed-duration GSAP mask animation. Hero dots now change the slide directly. At the first/last slide, wheel scrolling is allowed to leave Hero naturally.
+- Replaced Products/Gallery scrub timelines with discrete wheel-step handling on sticky stages. Each accepted gesture advances one index, consumes one viewport of the existing sequence section, and starts a fixed-duration reveal. Animation progress is independent of wheel distance and continues after the gesture ends. Reverse wheel steps return to the previous item.
+- Kept Products/Gallery section height at one viewport per scene and sticky stage at 100svh, including mobile overrides. Removed old ScrollTrigger import, registration, scrub timelines, Hero runway formula, and trigger-based Hero navigation.
+- Source audit only. Not run: TypeScript validation, production build, browser/device/touch testing, or live CMS behavior.
+- No PR or merge.
