@@ -4001,3 +4001,7 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
   .site.home-site .gallery-cinema-scene.is-current {display:block !important;clip-path:none !important;}
   .site.home-site .hero-slide {transition:none !important;animation:none !important;}
 }
+
+
+/* Discrete cinema steps are positioned immediately; their visual reveal is the only transition. */
+html:has(.site.home-site) { scroll-behavior:auto !important; }
