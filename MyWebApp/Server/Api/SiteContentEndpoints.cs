@@ -127,9 +127,9 @@ public static class SiteContentEndpoints
             JsonArray? PickerIds(JsonObject? part, string field) =>
                 part?[field]?["ContentItemIds"] as JsonArray;
 
-            object[] ResolvePicker(JsonObject? part, string field) =>
+            object[] ResolvePicker(JsonObject? part, string field, bool retainSourceAsFallback = false) =>
                 (PickerIds(part, field)?.Select(x => x?.GetValue<string>()).Where(x => !string.IsNullOrWhiteSpace(x))
-                    .Select(Find).Where(x => x is not null).Cast<ContentItem>()
+                    .Select(id => Find(id, retainSourceAsFallback)).Where(x => x is not null).Cast<ContentItem>()
                     .Select(ToPublicItem).ToArray()) ?? [];
 
             var homePage = published.Where(x => x.ContentType == "HomePage")
@@ -182,7 +182,7 @@ public static class SiteContentEndpoints
                                 displayText = product.DisplayText,
                                 contentCulture = ReadCulture(productNode),
                                 fields = productPart?.DeepClone(),
-                                specifications = ResolvePicker(productPart, "Specifications")
+                                specifications = ResolvePicker(productPart, "Specifications", retainSourceAsFallback: true)
                             };
                         }).ToArray()) ?? [];
                     products.AddRange(sectionItems);
