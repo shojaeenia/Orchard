@@ -704,3 +704,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Use GSAP context cleanup and ScrollTrigger refresh after CMS content/media layout is ready. Respect reduced-motion by disabling pin/snap/scrub and leaving content reachable in normal flow.
 - Reference URL `https://snapa.sites.uprock.pro/` could not be fetched (cache miss); design implementation is based on the owner's written description, not a claim of visual inspection.
 - No backend/API/OrchardCore/content-schema/localization/data-contract changes. No PR or merge.
+
+
+### P6-019 — GSAP ScrollTrigger cinematic implementation checkpoint — 2026-12-02
+- Added GSAP ^3.13.0 to frontend dependencies and registered ScrollTrigger in the homepage client.
+- Replaced the Hero's custom wheel interception with a pinned, scrubbed slide timeline and directional snap points. Removed the manual wheel lock/accumulator/exit gate.
+- Replaced the former product orbit/circle with full-viewport product scenes driven by a single pinned ScrollTrigger timeline. Product imagery fills the scene; CMS name, summary, specifications, detail URL, and existing cart quantity actions remain available. A curved kinetic progress arc surrounds the product-group label at its center; it is a visual progress motif, not a speedometer or circular product selector.
+- Replaced the framed gallery with full-viewport image scenes, scroll-scrubbed mask/zoom transitions, numbered synchronized thumbnails, previous/next step navigation, and the existing fullscreen lightbox.
+- Migrated general homepage section reveals, statistic counters, and active-section tracking to ScrollTrigger. Removed homepage IntersectionObserver reveal orchestration, native scroll-index polling for Products/Gallery, and wheel interception. Native document scrolling remains the input mechanism.
+- Added gsap.context()/gsap.matchMedia() lifecycle cleanup, media-load refresh hooks, RTL/LTR layout, mobile layouts, and reduced-motion behavior. With reduced motion, pin/scrub/snap are not installed; product/gallery scenes remain in normal flow and can still be navigated.
+- Source audit passed: GSAP dependency/import/registration, Hero and sequence Pin+Scrub+Snap configuration, full-screen product/gallery markup, removal of orbit UI/wheel handlers/IntersectionObserver/manual sequence polling, preservation of Orchard product IDs/media/detail/cart/lightbox behavior, reduced-motion handling, RTL/LTR marker, no forbidden dot/halftone textures, and balanced CSS braces.
+- TypeScript validation, frontend production build, and browser visual testing have not been run. The workflow .github/workflows/mywebapp.yml only pushes on main and phase-6/site-experience; this branch is excluded, and no PR was created. Browser appearance/interaction remains unverified.
+- No backend/API/OrchardCore/content-schema/localization/data-contract changes. No PR or merge.
