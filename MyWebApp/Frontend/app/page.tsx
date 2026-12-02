@@ -295,11 +295,11 @@ export default function HomePage() {
           const index = offset + 1;
           const position = index - 1;
 
-          timeline.addLabel("item-" + index, position);
           timeline.to(scene, {
             clipPath: fullMask,
             duration: 1
           }, position);
+          timeline.addLabel("item-" + index, position + 1);
         });
 
         timeline.eventCallback("onUpdate", () => {
