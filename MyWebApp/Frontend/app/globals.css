@@ -3957,3 +3957,13 @@ html body .site.home-site .home-section-shell:first-child > section.hero {
   clip-path:inset(0% 0% 0% 0%);
   will-change:clip-path;
 }
+
+@media(prefers-reduced-motion:reduce) {
+  html body .site.home-site .home-section-shell:first-child {
+    min-height:100svh !important;
+  }
+  html body .site.home-site .home-section-shell:first-child > section.hero {
+    position:relative !important;
+    top:auto !important;
+  }
+}
