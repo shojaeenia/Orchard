@@ -680,3 +680,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Gallery audit passed: CMS MediaField paths use the shared media resolver; thumbnail selection changes the keyed main image and directional mask class; previous/next controls wrap; existing lightbox markup and keyboard controls remain in place; reduced-motion disables the reveal animation.
 - CSS brace count is balanced. Test scenarios and tracker include desktop/mobile, RTL/LTR, keyboard/touch, and reduced-motion checks.
 - The repository CI workflow's push trigger is restricted to `main` and `phase-6/site-experience`; no CI run was triggered for this isolated branch. The workflow was left unchanged. TypeScript/static build and full CI remain unverified until a PR is requested or the branch is otherwise included in CI triggers. Browser visual verification remains pending.
+
+
+### P6-019 — Native scroll-driven refinement — Started — 2026-12-02
+- Owner clarified and approved the intended behavior: Products and Gallery must progress one item at a time through page scrolling, inspired by the reference site's section-choose and section-mask-scroll patterns; Gallery must also expose numbered thumbnails so the total image count is apparent.
+- Replace the previous click-driven selection as the primary interaction with native document-scroll sequences using a pinned viewport stage and a scroll runway sized to the CMS item count. Reverse scrolling restores earlier items; the next section receives control naturally after the last item.
+- Product orbit markers and gallery thumbnails/previous-next controls remain accessible shortcuts that scroll to the corresponding step. Preserve Orchard product/media data, product detail/cart actions, gallery lightbox, RTL/LTR, responsive layout, and reduced-motion behavior.
+- No wheel interception, body scroll lock, mock data, backend/API/OrchardCore changes, PR, or merge.
