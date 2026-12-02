@@ -700,5 +700,5 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Add regression scenarios for forward/reverse layering, adjacent/non-adjacent direct selection, and no skipped thumbnails.
 - [x] TypeScript validation and Next.js production build via GitHub Actions (run #46863654731 passed).
 - [ ] Real-browser visual testing of Hero, Product/Gallery forward and reverse transitions, direct thumbnail selection, and pin-boundary handoff.
-- Frontend typecheck/production build passed in run #46863654731; .NET restore/build/publish passed. EF migration-script generation and publish-output verification were still running at last check.
+- [x] Full CI run #46863654731 passed: frontend typecheck/build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
 - Browser verification is not claimed until performed. No PR or merge.
