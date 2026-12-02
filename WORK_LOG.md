@@ -813,3 +813,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 - P6-022 code commits: homepage logic and normalized Gallery rendering d9544392c839d373ef59b379c8d65463b340b0ab, 23db5866b9468e70420a00a94c722d1e093c23cd, dff067197389c587e826a5e288f6a6269320fb41, 45b19accf670ac6d39c5a8b6fe1e05024d80b941, and 85d4c77703996d353dbbfb2fe4b0e4fc883ffa94; natural-scroll CSS d8d32b872b4c3f92695ad52a6b257d2a676c9708; SiteChrome navigation comment f159ad2a701d07eb74fe6ca8b00082a53a73953a. Documentation is updated through branch HEAD 8c31b5800079303927bed5a84bbfda7241318eca.
 - CI was not triggered for this branch. A local clone/build attempt was blocked because the execution environment could not resolve github.com; do not treat source audit as a passing TypeScript/build/browser test.
+
+- Follow-up Gallery hardening also accepts a MediaField serialized directly as a string or array, in addition to object-shaped Paths/Url/Path/Value fields. Commit: f7ec8f937e07734417ee185673c85cdae78f82f0.
