@@ -527,3 +527,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-019 snap typing correction — 2026-12-02
 - [x] Replace the one-item sequence `snap: false` branch with `snap: undefined`; this matches GSAP ScrollTrigger's optional snap type while keeping snap disabled when only one scene exists.
 - [ ] Re-run `npm run typecheck` and `npm run build` in the owner's checkout; remote source editing does not execute the frontend build.
+
+
+## P6-020 — Gallery snap pacing, product collection completeness, and static gallery counter — In Progress
+- [x] Prefer the homepage API's server-provided `products` collection for ProductShowcaseSection when populated, preserving server order and original product IDs; retain section item fallback.
+- [x] Bound Gallery snap targets to at most one image step from the last settled image; disable snap inertia and keep reverse scrolling symmetrical.
+- [x] Restrict Gallery scrub animation to image clip-path/scale only; keep scene wrappers and fixed heading static.
+- [x] Remove repeated lower gallery title; add a static stage-level image counter that updates without entering the image transition timeline.
+- [x] Preserve thumbnail/previous-next navigation, lightbox, product detail/cart actions, CMS media mapping, RTL/LTR, and reduced-motion behavior in source.
+- [ ] TypeScript validation and frontend production build.
+- [ ] Browser verification: rapid wheel/trackpad gestures, two-product display, static counter, image-only transitions, thumbnail jumps, reverse scroll, mobile and reduced-motion.
+- No backend/API/OrchardCore/data-contract changes. No PR or merge.
