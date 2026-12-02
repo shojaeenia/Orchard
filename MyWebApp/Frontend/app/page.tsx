@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useEffect, useState, type CSSProperties } from "react";
+import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as LucideIcons from "lucide-react";
@@ -51,6 +51,9 @@ export default function HomePage() {
   const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
+  const heroSnapIndexRef = useRef(0);
+  const productSnapIndexRef = useRef(0);
+  const gallerySnapIndexRef = useRef(0);
 
   useEffect(() => {
     setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
@@ -159,18 +162,58 @@ export default function HomePage() {
         if(section?.id)sectionObserver.observe(section);
       });
       const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hero=root.querySelector<HTMLElement>("[data-gsap-hero]");
+      const heroSlides=hero?gsap.utils.toArray<HTMLElement>(".hero-slide",hero):[];
+      if(heroSlides.length>1&&!reducedMotion){
+        heroSnapIndexRef.current=0;
+        const fullInset="inset(0% 0% 0% 0%)";
+        const heroReveal=(index:number)=>{
+          if(index%3===0)return {from:"circle(0% at 50% 50%)",to:"circle(76% at 50% 50%)"};
+          if(index%3===1)return {from:"polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)",to:"polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)"};
+          return {from:"inset(0% 100% 0% 0%)",to:fullInset};
+        };
+        heroSlides.forEach((slide,index)=>{
+          const mask=index===0?{from:fullInset,to:fullInset}:heroReveal(index);
+          gsap.set(slide,{autoAlpha:1,zIndex:index+1,clipPath:mask.from});
+        });
+        const heroTimeline=gsap.timeline({scrollTrigger:{
+          id:"sequence-hero",trigger:hero,start:"top top",
+          end:()=>"+="+((heroSlides.length-1)*window.innerHeight),
+          scrub:0.55,invalidateOnRefresh:true,
+          snap:{
+            snapTo:(value:number)=>{
+              const last=heroSlides.length-1;
+              const target=Math.round(value*last);
+              const bounded=Math.max(heroSnapIndexRef.current-1,Math.min(heroSnapIndexRef.current+1,target));
+              return Math.max(0,Math.min(last,bounded))/last;
+            },
+            duration:{min:0.16,max:0.42},delay:0.035,ease:"power2.out",directional:true,inertia:false
+          },
+          onUpdate:self=>setActiveSlide(Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))))),
+          onSnapComplete:self=>{heroSnapIndexRef.current=Math.max(0,Math.min(heroSlides.length-1,Math.round(self.progress*(heroSlides.length-1))));}
+        }});
+        for(let index=1;index<heroSlides.length;index++){
+          const mask=heroReveal(index);
+          heroTimeline.to(heroSlides[index],{clipPath:mask.to,duration:0.28,ease:"none"},index-1+0.72);
+        }
+      }
       const sequences=gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root);
       sequences.forEach(section=>{
         const kind=section.dataset.gsapSequence;
         const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
         if(!scenes.length)return;
         const isGallery=kind==="gallery";
-        const galleryFullFrame="inset(0% 0% 0% 0%)";
-        const productFullFrame="polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)";
-        const productOrigin=(index:number)=>index%2===0
-          ?"polygon(0% 46%, 1.5% 43%, 3.5% 47%, 2.8% 52%, 1.2% 56%, 0% 53%, 0.8% 50%, 0% 46%)"
-          :"polygon(100% 44%, 98.5% 42%, 96.5% 47%, 97.2% 52%, 98.8% 56%, 100% 54%, 99.2% 50%, 100% 44%)";
-        const galleryOrigin="inset(0% 100% 100% 0%)";
+        const fullPolygon="polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)";
+        const fullInset="inset(0% 0% 0% 0%)";
+        const gaugeX=document.documentElement.dir==="rtl"?"88%":"12%";
+        const revealMask=(index:number)=>{
+          if(index%3===0){
+            const origin=isGallery?"50% 50%":gaugeX;
+            return {from:"circle(0% at "+origin+")",to:"circle(76% at "+origin+")"};
+          }
+          if(index%3===1)return {from:"polygon(0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%)",to:fullPolygon};
+          return isGallery?{from:"inset(0% 0% 100% 0%)",to:fullInset}:{from:document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:fullInset};
+        };
         if(reducedMotion){
           scenes.forEach(scene=>gsap.set(scene,{clearProps:"all"}));
           scenes.forEach((scene,index)=>ScrollTrigger.create({
@@ -181,24 +224,37 @@ export default function HomePage() {
           return;
         }
         scenes.forEach((scene,index)=>{
-          gsap.set(scene,{autoAlpha:1,scale:1,xPercent:0,yPercent:0,zIndex:index+1,
-            clipPath:index===0?(isGallery?galleryFullFrame:productFullFrame):(isGallery?galleryOrigin:productOrigin(index))});
+          const mask=index===0?{from:fullInset,to:fullInset}:revealMask(index);
+          gsap.set(scene,{autoAlpha:1,scale:1,xPercent:0,yPercent:0,zIndex:index+1,clipPath:mask.from});
           const image=scene.querySelector<HTMLElement>(isGallery?".gallery-cinema-image":".product-cinema-backdrop img");
           if(image)gsap.set(image,{scale:1,x:0,y:0,clearProps:"transform"});
         });
         if(scenes.length<2)return;
+        const settledRef=isGallery?gallerySnapIndexRef:productSnapIndexRef;
+        settledRef.current=0;
         const timeline=gsap.timeline({scrollTrigger:{
           id:"sequence-"+kind,trigger:section,start:"top top",
           end:()=>"+="+((scenes.length-1)*window.innerHeight),
           scrub:0.65,invalidateOnRefresh:true,
+          snap:{
+            snapTo:(value:number)=>{
+              const last=scenes.length-1;
+              const target=Math.round(value*last);
+              const bounded=Math.max(settledRef.current-1,Math.min(settledRef.current+1,target));
+              return Math.max(0,Math.min(last,bounded))/last;
+            },
+            duration:{min:0.14,max:0.38},delay:0.04,ease:"power2.out",directional:true,inertia:false
+          },
           onUpdate:self=>{
             const index=Math.max(0,Math.min(scenes.length-1,Math.round(self.progress*(scenes.length-1))));
             if(isGallery)setGalleryActiveIndex(value=>value===index?value:index);
             else setProductActiveIndex(value=>value===index?value:index);
-          }
+          },
+          onSnapComplete:self=>{settledRef.current=Math.max(0,Math.min(scenes.length-1,Math.round(self.progress*(scenes.length-1))));}
         }});
         for(let index=1;index<scenes.length;index++){
-          timeline.to(scenes[index],{clipPath:isGallery?galleryFullFrame:productFullFrame,duration:1,ease:"none"},index-1);
+          const mask=revealMask(index);
+          timeline.to(scenes[index],{clipPath:mask.to,duration:1,ease:"none"},index-1);
         }
       });
       const refreshOnImageLoad=()=>ScrollTrigger.refresh();
@@ -253,10 +309,20 @@ export default function HomePage() {
   const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
+    if(sectionId==="products")productSnapIndexRef.current=index;
+    else gallerySnapIndexRef.current=index;
     const top = window.scrollY + section.getBoundingClientRect().top + Math.max(0,index)*window.innerHeight;
     window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   };
-  const jumpToHeroSlide = (index: number) => setActiveSlide(index);
+  const jumpToHeroSlide = (index: number) => {
+    const hero=document.querySelector<HTMLElement>("[data-gsap-hero]");
+    const shell=hero?.closest<HTMLElement>(".home-section-shell");
+    if(!hero||!shell){setActiveSlide(index);return;}
+    heroSnapIndexRef.current=index;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setActiveSlide(index);return;}
+    const top=window.scrollY+shell.getBoundingClientRect().top+Math.max(0,index)*window.innerHeight;
+    window.scrollTo({top,behavior:"smooth"});
+  };
   const selectGalleryImage = (index: number) => {
     if (index === galleryActiveIndex) return;
 
@@ -407,10 +473,7 @@ export default function HomePage() {
       return <section id="products" className="section products-cinema-section" key={section.id} data-gsap-sequence="products" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
         <div className="products-cinema-stage">
           <header className="products-cinema-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></header>
-          {count>0&&<div className="product-cinema-gauge" aria-label={(rtl?"گروه محصول: ":"Product group: ")+activeGroup}>
-            <svg viewBox="0 0 240 142" aria-hidden="true"><path className="product-gauge-track" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-progress" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-tick" d="M 34 82 L 43 86 M 56 39 L 64 48 M 120 17 L 120 29 M 184 39 L 176 48 M 206 82 L 197 86"/></svg>
-            <div className="product-gauge-label"><small>{rtl?"گروه محصول":"COLLECTION"}</small><strong>{activeGroup}</strong></div>
-          </div>}
+
           {count>0?<div className="products-cinema-scenes">{items.map((product,index)=>{
             const pf=product.fields||{},image=media(pf.PrimaryImage||pf.Image||pf.FeaturedImage);
             const title=product.displayText||field(pf.Title);
@@ -425,7 +488,14 @@ export default function HomePage() {
               </div><div className="product-cinema-index"><b>{String(index+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>
             </article>;
           })}</div>:<p className="empty-state">{read("ProductsEmpty")}</p>}
-          {count>1&&<nav className="products-cinema-nav" aria-label={rtl?"انتخاب محصول":"Product sequence"}>{items.map((product,index)=><button type="button" key={product.id} className={index===productActiveIndex?"active":""} onClick={()=>jumpToSequence("products",index)} aria-label={(rtl?"رفتن به محصول ":"Go to product ")+(index+1)} aria-current={index===productActiveIndex?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span></button>)}</nav>}
+          {count>1&&<nav className="products-cinema-nav" aria-label={rtl?"ناوبری عمودی محصولات":"Vertical product gauge"}>
+            <svg className="products-cinema-gauge-svg" viewBox="0 0 150 320" aria-hidden="true">
+              <path className="products-gauge-track" d="M 112 18 C 24 74 24 246 112 302" pathLength="100"/>
+              <path className="products-gauge-progress" d="M 112 18 C 24 74 24 246 112 302" pathLength="100" style={{strokeDashoffset:100-((productActiveIndex+1)/count)*100}}/>
+            </svg>
+            <div className="products-cinema-nav-label"><small>{rtl?"گروه کالا":"COLLECTION"}</small><strong>{activeGroup}</strong><span>{String(productActiveIndex+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span></div>
+            <div className="products-cinema-nav-stops">{items.map((product,index)=><button type="button" key={product.id} style={{top:((index/(count-1))*100)+"%"}} className={index===productActiveIndex?"active":""} onClick={()=>jumpToSequence("products",index)} aria-label={(rtl?"رفتن به محصول ":"Go to product ")+(index+1)} aria-current={index===productActiveIndex?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
+          </nav>}
         </div>
       </section>;
     }
@@ -501,7 +571,7 @@ export default function HomePage() {
           const next = payload.sections[index + 1];
           const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
           const nextLabel = next?.displayText || nextId;
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "100svh" } : undefined}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(" + Math.max(1, section.items?.length || 1) + " * 100svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1) } as CSSProperties : undefined}>
             {renderSection(section)}
             {index === 0 && nextId && <button type="button" className="home-next-section" aria-label={"Next section: " + nextLabel} title={nextLabel} onClick={() => go(nextId)}><span aria-hidden="true" className="chevrons-down"><i/><i/></span></button>}
           </div>;
