@@ -690,3 +690,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Full CI run #46859313883 passed: frontend typecheck/build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
 - [ ] Browser verification for pin spacing, boundary handoff, keyboard focus, RTL/LTR, mobile, and reduced-motion.
 - No PR or merge.
+
+
+## P6-030 — Reversible cinema transitions and deterministic direct navigation
+- [x] Replace permanent ascending scene z-index values with timeline-owned stacking changes that reverse with the playhead.
+- [x] Replace Hero's degenerate center polygon/alternating masks with a deterministic direction-aware edge wipe.
+- [x] Give Products and Gallery valid, distinct reveal masks (side-origin radial reveal for Products; upper-corner radial/diagonal reveal for Gallery).
+- [x] Make Hero dots, Product stops, Gallery thumbnails/arrows land on the exact scene label; cancel an active snap tween and avoid competing smooth-scroll interpolation.
+- [x] Add regression scenarios for forward/reverse layering, adjacent/non-adjacent direct selection, and no skipped thumbnails.
+- [ ] TypeScript validation and Next.js production build via GitHub Actions.
+- [ ] Real-browser visual testing of Hero, Product/Gallery forward and reverse transitions, direct thumbnail selection, and pin-boundary handoff.
+- Browser verification is not claimed until performed. No PR or merge.
