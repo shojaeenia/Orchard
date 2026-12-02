@@ -138,7 +138,7 @@ export default function HomePage() {
     if(timelineId==="cinema-gallery")setGalleryActiveIndex(index);
   };
   const go = (id:string) => {
-    const timelineId=id==="home"?"cinema-home":id==="products"?"cinema-products":id==="gallery"?"cinema-gallery":"";
+    const timelineId=id==="home"?"cinema-hero":id==="products"?"cinema-products":id==="gallery"?"cinema-gallery":"";
     if(timelineId){navigateToTimelineLabel(timelineId,"item-0",id,0);return;}
     const target=document.getElementById(id);if(!target)return;
     const shell=target.closest<HTMLElement>(".home-section-shell");
