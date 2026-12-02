@@ -186,7 +186,7 @@ export default function HomePage() {
         const mask=(i:number)=>i%3===0?{from:"circle(0% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")",to:"circle(150% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")"}:i%3===1?{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"}:gallery?{from:"inset(0% 0% 100% 0%)",to:full}:{from:document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:full};
         scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===index?full:mask(i).from,zIndex:i===index?scenes.length+1:i+1}));
         let last=0;
-        const wheel=(e:WheelEvent)=>{if(Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;gsap.set(scenes[currentIndex],{zIndex:scenes.length+1});index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?window.innerHeight:-window.innerHeight)),behavior:"auto"});if(reducedMotion){gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:full});return;}gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index).from});gsap.to(scenes[index],{clipPath:mask(index).to,duration:.72,ease:"power3.inOut",overwrite:true});};
+        const wheel=(e:WheelEvent)=>{if(Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;gsap.set(scenes[currentIndex],{zIndex:scenes.length+1});index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);const stepHeight=stage.getBoundingClientRect().height||window.innerHeight;window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?stepHeight:-stepHeight)),behavior:"auto"});if(reducedMotion){gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:full});return;}gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index).from});gsap.to(scenes[index],{clipPath:mask(index).to,duration:.72,ease:"power3.inOut",overwrite:true});};
         let touchY=0;
         const touchStart=(event:TouchEvent)=>{touchY=event.touches[0]?.clientY??0;};
         const touchMove=(event:TouchEvent)=>{const y=event.touches[0]?.clientY??touchY;const delta=touchY-y;if(Math.abs(delta)<40)return;const current=Number(section.dataset.activeIndex??index);const next=current+(delta>0?1:-1);if(next<0||next>=scenes.length)return;event.preventDefault();touchY=y;wheel({deltaY:delta,preventDefault:()=>{}} as WheelEvent);};
@@ -246,7 +246,9 @@ export default function HomePage() {
   const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
-    const top = window.scrollY + section.getBoundingClientRect().top + Math.max(0,index)*window.innerHeight;
+    const stage=section.querySelector<HTMLElement>(sectionId==="products"?".products-cinema-stage":".gallery-cinema-stage");
+    const stepHeight=stage?.getBoundingClientRect().height||window.innerHeight;
+    const top = window.scrollY + section.getBoundingClientRect().top + Math.max(0,index)*stepHeight;
     const scenes=Array.from(section.querySelectorAll<HTMLElement>(sectionId==="products"?".product-cinema-scene":".gallery-cinema-scene"));
     const previous=Number(section.dataset.activeIndex||0);
     if(sectionId==="products")setProductActiveIndex(index);else setGalleryActiveIndex(index);
@@ -265,6 +267,7 @@ export default function HomePage() {
     const hero=document.querySelector<HTMLElement>("[data-gsap-hero]");
     const slides=hero?Array.from(hero.querySelectorAll<HTMLElement>(".hero-slide")):[];
     const previous=heroSnapIndexRef.current;
+    if(index===previous)return;
     heroSnapIndexRef.current=index;
     setActiveSlide(index);
     if(!slides[index]||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
