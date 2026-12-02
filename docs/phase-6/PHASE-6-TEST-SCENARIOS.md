@@ -75,3 +75,14 @@
 
 ### P6-019 snap type regression check
 - Build/typecheck must accept the conditional ScrollTrigger snap configuration. For sequences with more than one scene, verify snap lands on each step; for a single scene, verify snap is omitted (`undefined`) and the scene remains normally reachable without a snap point.
+
+
+## V. P6-020 — Gallery snap pacing, full product collection, and static counter
+
+1. Configure two or more products in the homepage ProductShowcaseSection while the section relation contains fewer items than the homepage `products` collection. Confirm all intended products render in the API-provided order, with their original IDs, images, detail links, specifications, and cart actions. If the section relation already contains multiple products, confirm its order is retained.
+2. In Gallery, use a deliberate wheel/trackpad gesture and a high-delta/fast gesture. After each completed snap, the active image must advance or reverse by at most one image; inertia must not fling across multiple images. Repeat from middle and final images.
+3. Confirm Gallery's upper heading remains fixed. No repeated title/caption appears at the bottom. The image counter is outside the scene timeline, updates immediately with the active image, and has no opacity/scale/position animation.
+4. Confirm only the full-screen image media receives clip-path/scale scrub transitions. Scene wrappers, vignette, upper heading, thumbnails, and counter remain stationary. The active image remains the only clickable lightbox target.
+5. Click each thumbnail and previous/next control, including non-adjacent thumbnails. Verify navigation lands on the requested image even though ordinary scroll gestures are limited to one image per snap. Verify reverse scrolling and RTL reveal direction.
+6. Confirm reduced-motion keeps every image reachable in normal flow, removes image transitions, preserves the static counter and lightbox, and does not apply snap/pin.
+7. Run frontend TypeScript validation and production build. Browser verification remains Not Run until actually performed.
