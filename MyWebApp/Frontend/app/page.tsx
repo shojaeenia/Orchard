@@ -512,12 +512,7 @@ export default function HomePage() {
   const galleryImages: string[] = (Array.isArray(galleryRawPaths) ? galleryRawPaths : [galleryRawPaths])
     .map((entry: unknown) => media(entry))
     .filter((src: string) => Boolean(src));
-  const jumpToSequence=(sectionId:"products"|"gallery",index:number)=>{
-    const timelineId=sectionId==="products"?"cinema-products":"cinema-gallery";
-    navigateToTimelineLabel(timelineId,"item-"+index,sectionId,index);
-  };
-  const jumpToHeroSlide=(index:number)=>navigateToTimelineLabel("cinema-hero","item-"+index,"home",index);
-  const selectGalleryImage=(index:number)=>jumpToSequence("gallery",index);
+
 
   useEffect(() => {
     if (lightboxIndex === null) return;
