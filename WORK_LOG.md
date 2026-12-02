@@ -956,3 +956,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Enabled the existing CI workflow for `phase-6/immersive-sections` so this branch is covered by future pushes; no application workflow steps or build commands were changed.
 - Browser visual/device testing was not available in this session. Pin-boundary behavior, layout, touch/trackpad, RTL/LTR, keyboard interaction in a real browser, and reduced-motion rendering still require browser verification.
 - No PR or merge.
+
+
+## P6-030 — Fix directional scene layering, Hero reveal, and direct Gallery navigation — Started — 2026-12-02
+- Owner reproduced three runtime issues: Hero transitions occasionally expose a center-origin divider; Product scenes appear without a visible reveal; Gallery transitions can skip to an adjacent image, including when a thumbnail is clicked.
+- Source diagnosis: all scene elements currently receive a permanent ascending z-index. Reversible timeline transitions do not restore a coherent top-scene order when scrubbing backward, so previously revealed scenes can cover the intended scene. The Hero also alternates degenerate polygon/edge/circle masks, which can create an abrupt center-origin seam. Gallery thumbnail navigation currently uses smooth document scrolling while ScrollTrigger directional snapping is active, allowing the snap tween to compete with the requested thumbnail target.
+- Planned correction: assign the incoming scene's stacking priority inside the GSAP timeline so z-index changes reverse with the playhead; use a deterministic edge-origin reveal for Hero and retain distinct, valid masks for Product/Gallery; make direct scene selection jump to the exact ScrollTrigger label without competing smooth-scroll interpolation; add guardrails for empty/single-scene timelines and refresh after image readiness.
+- Preserve the central ScrollTrigger architecture, pin spacing, CMS data, reduced-motion behavior, navigation surfaces, cart/lightbox, Orchard APIs, and current branch. Update regression scenarios and tracker after implementation.
+- Verification must include source assertions and GitHub Actions typecheck/build. A real browser test is not available in this session; do not claim visual verification.
+- No PR or merge.
