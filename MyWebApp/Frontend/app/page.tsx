@@ -1,6 +1,9 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
@@ -50,7 +53,7 @@ export default function HomePage() {
   const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
-  const heroSnapIndexRef = useRef(0);
+  const scrollTimelinesRef = useRef<Record<string, gsap.core.Timeline>>({});
 
   useEffect(() => {
     setHeroEntryDirections(Array.from({ length: 6 }, () => ["from-top", "from-bottom", "from-left", "from-right"][Math.floor(Math.random() * 4)]));
@@ -125,84 +128,97 @@ export default function HomePage() {
     return uiResources[key] || field(site[name]) || fallback;
   };
   const rtl = direction === "rtl";
-  const go = (id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    setActiveSection(id);
-    // Use the real document position; the homepage no longer inserts pinned scroll spacers.
-    const shell = target.closest<HTMLElement>(".home-section-shell");
-    const destination = shell || target;
-    const top = Math.max(0, window.scrollY + destination.getBoundingClientRect().top);
-    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const scrollToPosition = (top: number) => window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  const navigateToTimelineLabel = (timelineId:string,label:string,sectionId:string,index:number) => {
+    const trigger=scrollTimelinesRef.current[timelineId]?.scrollTrigger;
+    if(trigger) scrollToPosition(trigger.labelToScroll(label));
+    else { const target=document.getElementById(sectionId); if(target)scrollToPosition(window.scrollY+target.getBoundingClientRect().top); }
+    if(timelineId==="cinema-home")setActiveSlide(index);
+    if(timelineId==="cinema-products")setProductActiveIndex(index);
+    if(timelineId==="cinema-gallery")setGalleryActiveIndex(index);
+  };
+  const go = (id:string) => {
+    const timelineId=id==="home"?"cinema-home":id==="products"?"cinema-products":id==="gallery"?"cinema-gallery":"";
+    if(timelineId){navigateToTimelineLabel(timelineId,"item-0",id,0);return;}
+    const target=document.getElementById(id);if(!target)return;
+    const shell=target.closest<HTMLElement>(".home-section-shell");
+    scrollToPosition(window.scrollY+(shell||target).getBoundingClientRect().top);setActiveSection(id);
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY >= 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const onScroll=()=>setScrolled(window.scrollY>=50);
+    onScroll();window.addEventListener("scroll",onScroll,{passive:true});
+    return()=>window.removeEventListener("scroll",onScroll);
+  },[]);
 
   useEffect(() => {
-    if (!payload) return;
-    const root = document.querySelector<HTMLElement>(".home-content");
-    if (!root) return;
-    const context = gsap.context(() => {
-      const cleanup:Array<()=>void>=[];
-      const sectionObserver = new IntersectionObserver(entries => {
-        const current = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
-        const id = (current?.target as HTMLElement | undefined)?.id;
-        if (id) setActiveSection(value => value === id ? value : id);
-      }, { rootMargin: "-42% 0px -42% 0px", threshold: [0,0.1,0.25,0.5] });
-      gsap.utils.toArray<HTMLElement>(".home-section-shell",root).forEach(shell => {
-        const section=shell.querySelector<HTMLElement>(":scope > section");
-        if(section?.id)sectionObserver.observe(section);
-      });
-      const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const full="inset(0% 0% 0% 0%)";
+    if(!payload)return;
+    const root=document.querySelector<HTMLElement>(".home-content");if(!root)return;
+    const context=gsap.context(()=>{
+      const timelines:Record<string,gsap.core.Timeline>={};
+      const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const full="inset(0% 0% 0% 0%)",rtl=document.documentElement.dir==="rtl";
+      const maskFor=(i:number,kind:"hero"|"products"|"gallery")=>{
+        if(i%3===0){const origin=kind==="products"?(rtl?"88% 50%":"12% 50%"):"50% 50%";return{from:"circle(0% at "+origin+")",to:"circle(150% at "+origin+")"};}
+        if(i%3===1)return{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"};
+        return{from:kind==="gallery"?"inset(0% 0% 100% 0%)":rtl?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:full};
+      };
+      const setActive=(kind:"hero"|"products"|"gallery",index:number)=>{
+        const id=kind==="hero"?"home":kind;setActiveSection(v=>v===id?v:id);
+        if(kind==="hero")setActiveSlide(v=>v===index?v:index);
+        if(kind==="products")setProductActiveIndex(v=>v===index?v:index);
+        if(kind==="gallery")setGalleryActiveIndex(v=>v===index?v:index);
+      };
+      const createTimeline=(kind:"hero"|"products"|"gallery",section:HTMLElement,scenes:HTMLElement[])=>{
+        if(!scenes.length)return;
+        const id="cinema-"+kind;
+        scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===0?full:maskFor(i,kind).from,zIndex:i+1}));
+        if(scenes.length<2||reduced){setActive(kind,0);return;}
+        const timeline=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{
+          id,trigger:section,pin:section,pinSpacing:true,start:"top top",
+          end:() => "+="+(scenes.length-1)*window.innerHeight,
+          scrub:0.7,anticipatePin:1,invalidateOnRefresh:true,
+          snap:{snapTo:"labelsDirectional",duration:{min:0.18,max:0.46},delay:0.06,ease:"power1.inOut"},
+          onEnter:()=>setActiveSection(kind==="hero"?"home":kind),
+          onEnterBack:()=>setActiveSection(kind==="hero"?"home":kind)
+        }});
+        timeline.addLabel("item-0",0);
+        scenes.slice(1).forEach((scene,offset)=>{const i=offset+1;timeline.addLabel("item-"+i,i-1);timeline.to(scene,{clipPath:full,duration:1},i-1);});
+        timeline.eventCallback("onUpdate",()=>setActive(kind,Math.max(0,Math.min(scenes.length-1,Math.round(timeline.progress()*(scenes.length-1))))));
+        timelines[id]=timeline;
+      };
       const hero=root.querySelector<HTMLElement>("[data-gsap-hero]");
-      const slides=hero?gsap.utils.toArray<HTMLElement>(".hero-slide",hero):[];
-      const heroMask=(i:number)=>i%3===0?{from:"circle(0% at 50% 50%)",to:"circle(150% at 50% 50%)"}:i%3===1?{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"}:{from:"inset(0% 100% 0% 0%)",to:full};
-      if(hero&&slides.length){
-        heroSnapIndexRef.current=Math.min(activeSlide,slides.length-1);
-        slides.forEach((slide,i)=>gsap.set(slide,{clipPath:i===heroSnapIndexRef.current?full:heroMask(i).from,zIndex:i+1}));
-        let last=0;
-        const wheel=(e:WheelEvent)=>{if(Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const previous=heroSnapIndexRef.current;const next=previous+(e.deltaY>0?1:-1);if(next<0||next>=slides.length)return;e.preventDefault();last=now;heroSnapIndexRef.current=next;setActiveSlide(next);gsap.set(slides[previous],{zIndex:slides.length+1});if(reducedMotion){gsap.set(slides[next],{zIndex:slides.length+2,clipPath:full});return;}gsap.set(slides[next],{zIndex:slides.length+2,clipPath:heroMask(next).from});gsap.to(slides[next],{clipPath:heroMask(next).to,duration:.72,ease:"power3.inOut",overwrite:true});};
-        let touchY=0;
-        const touchStart=(event:TouchEvent)=>{touchY=event.touches[0]?.clientY??0;};
-        const touchMove=(event:TouchEvent)=>{const y=event.touches[0]?.clientY??touchY;const delta=touchY-y;if(Math.abs(delta)<40)return;const next=heroSnapIndexRef.current+(delta>0?1:-1);if(next<0||next>=slides.length)return;event.preventDefault();touchY=y;wheel({deltaY:delta,preventDefault:()=>{}} as WheelEvent);};
-        hero.addEventListener("wheel",wheel,{passive:false});
-        hero.addEventListener("touchstart",touchStart,{passive:true});
-        hero.addEventListener("touchmove",touchMove,{passive:false});
-        cleanup.push(()=>{hero.removeEventListener("wheel",wheel);hero.removeEventListener("touchstart",touchStart);hero.removeEventListener("touchmove",touchMove);});
-      }
-      const sequences=gsap.utils.toArray<HTMLElement>("[data-gsap-sequence][data-sequence-count]",root);
-      sequences.forEach(section=>{
-        const gallery=section.dataset.gsapSequence==="gallery";
-        const scenes=gsap.utils.toArray<HTMLElement>(gallery?".gallery-cinema-scene":".product-cinema-scene",section);
-        const stage=section.querySelector<HTMLElement>(gallery?".gallery-cinema-stage":".products-cinema-stage");
-        if(!stage||!scenes.length)return;
-        let index=Math.max(0,Math.min(scenes.length-1,Number(section.dataset.activeIndex)||0));
-        const mask=(i:number)=>i%3===0?{from:"circle(0% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")",to:"circle(150% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")"}:i%3===1?{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"}:gallery?{from:"inset(0% 0% 100% 0%)",to:full}:{from:document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:full};
-        scenes.forEach((scene,i)=>gsap.set(scene,{clipPath:i===index?full:mask(i).from,zIndex:i===index?scenes.length+1:i+1}));
-        let last=0;
-        const wheel=(e:WheelEvent)=>{if(Math.abs(e.deltaY)<12)return;const now=Date.now();if(now-last<650){e.preventDefault();return;}const currentIndex=Number(section.dataset.activeIndex??index);const next=currentIndex+(e.deltaY>0?1:-1);if(next<0||next>=scenes.length)return;e.preventDefault();last=now;gsap.set(scenes[currentIndex],{zIndex:scenes.length+1});index=next;section.dataset.activeIndex=String(index);if(gallery)setGalleryActiveIndex(index);else setProductActiveIndex(index);const stepHeight=stage.getBoundingClientRect().height||window.innerHeight;window.scrollTo({top:Math.max(0,window.scrollY+(e.deltaY>0?stepHeight:-stepHeight)),behavior:"auto"});if(reducedMotion){gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:full});return;}gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask(index).from});gsap.to(scenes[index],{clipPath:mask(index).to,duration:.72,ease:"power3.inOut",overwrite:true});};
-        let touchY=0;
-        const touchStart=(event:TouchEvent)=>{touchY=event.touches[0]?.clientY??0;};
-        const touchMove=(event:TouchEvent)=>{const y=event.touches[0]?.clientY??touchY;const delta=touchY-y;if(Math.abs(delta)<40)return;const current=Number(section.dataset.activeIndex??index);const next=current+(delta>0?1:-1);if(next<0||next>=scenes.length)return;event.preventDefault();touchY=y;wheel({deltaY:delta,preventDefault:()=>{}} as WheelEvent);};
-        stage.addEventListener("wheel",wheel,{passive:false});
-        stage.addEventListener("touchstart",touchStart,{passive:true});
-        stage.addEventListener("touchmove",touchMove,{passive:false});
-        cleanup.push(()=>{stage.removeEventListener("wheel",wheel);stage.removeEventListener("touchstart",touchStart);stage.removeEventListener("touchmove",touchMove);});
-      });
-      const pendingImages=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(image=>!image.complete);
-      const refreshOnImageLoad=()=>{};
-      pendingImages.forEach(image=>image.addEventListener("load",refreshOnImageLoad,{once:true}));
-      return ()=>{sectionObserver.disconnect();cleanup.forEach(dispose=>dispose());pendingImages.forEach(image=>image.removeEventListener("load",refreshOnImageLoad));};
-    },root);
-    return ()=>{context.revert();};
-  },[payload,culture,direction]);
+      if(hero)createTimeline("hero",hero,gsap.utils.toArray<HTMLElement>(".hero-slide",hero));
+      const products=root.querySelector<HTMLElement>('[data-gsap-sequence="products"]');
+      if(products)createTimeline("products",products,gsap.utils.toArray<HTMLElement>(".product-cinema-scene",products));
+      const gallery=root.querySelector<HTMLElement>('[data-gsap-sequence="gallery"]');
+      if(gallery)createTimeline("gallery",gallery,gsap.utils.toArray<HTMLElement>(".gallery-cinema-scene",gallery));
 
+      gsap.utils.toArray<HTMLElement>(".home-section-shell > section",root).forEach(section=>{
+        const id=section.id;if(!id||["home","products","gallery"].includes(id))return;
+        ScrollTrigger.create({trigger:section,start:"top 55%",end:"bottom 45%",onEnter:()=>setActiveSection(id),onEnterBack:()=>setActiveSection(id)});
+      });
+      if(!reduced){
+        const targets=gsap.utils.toArray<HTMLElement>(".about-visual,.about-copy,.feature-list > div,.service-card,.editorial-card,.testimonial-card,.kpi-card,.branch-card,.faq-item,.contact-grid > *,.contact-form,.cta-inner > *",root);
+        targets.forEach((element,i)=>gsap.fromTo(element,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:0.78,delay:(i%5)*0.055,ease:"power2.out",scrollTrigger:{trigger:element,start:"top 88%",once:true}}));
+        gsap.utils.toArray<HTMLElement>(".parallax-band .parallax-bg",root).forEach(bg=>gsap.to(bg,{yPercent:16,ease:"none",scrollTrigger:{trigger:bg.parentElement,start:"top bottom",end:"bottom top",scrub:true}}));
+        gsap.utils.toArray<HTMLElement>("[data-counter]",root).forEach(counter=>{
+          const raw=counter.dataset.counter||"",normalized=raw.replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+          const match=normalized.match(/[-+]?\d[\d,]*(?:\.\d+)?/);if(!match)return;
+          const target=Number(match[0].replace(/,/g,""));if(!Number.isFinite(target))return;
+          const suffix=normalized.replace(match[0],"").trim(),state={value:0};
+          gsap.to(state,{value:target,duration:1.35,ease:"power2.out",scrollTrigger:{trigger:counter,start:"top 88%",once:true},onUpdate:()=>{counter.textContent=Math.round(state.value).toLocaleString(culture||undefined)+(suffix?" "+suffix:"");}});
+        });
+      }
+      scrollTimelinesRef.current=timelines;
+      const refresh=()=>ScrollTrigger.refresh();
+      const images=Array.from(root.querySelectorAll<HTMLImageElement>("img")).filter(img=>!img.complete);
+      images.forEach(img=>{img.addEventListener("load",refresh,{once:true});img.addEventListener("error",refresh,{once:true});});
+      window.addEventListener("load",refresh,{once:true});document.fonts?.ready.then(refresh).catch(()=>undefined);requestAnimationFrame(refresh);
+      return()=>{images.forEach(img=>{img.removeEventListener("load",refresh);img.removeEventListener("error",refresh);});window.removeEventListener("load",refresh);scrollTimelinesRef.current={};};
+    },root);
+    return()=>{context.revert();scrollTimelinesRef.current={};};
+  },[payload,culture,direction]);
 
   async function refreshContactCaptcha() {
     try { const response = await fetch("/api/captcha", { cache: "no-store" }); if (response.ok) { setContactCaptcha(await response.json()); setContactCaptchaAnswer(""); } } catch { /* keep the current challenge visible */ }
@@ -243,46 +259,12 @@ export default function HomePage() {
   const galleryImages: string[] = (Array.isArray(galleryRawPaths) ? galleryRawPaths : [galleryRawPaths])
     .map((entry: unknown) => media(entry))
     .filter((src: string) => Boolean(src));
-  const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
-    const stage=section.querySelector<HTMLElement>(sectionId==="products"?".products-cinema-stage":".gallery-cinema-stage");
-    const stepHeight=stage?.getBoundingClientRect().height||window.innerHeight;
-    const top = window.scrollY + section.getBoundingClientRect().top + Math.max(0,index)*stepHeight;
-    const scenes=Array.from(section.querySelectorAll<HTMLElement>(sectionId==="products"?".product-cinema-scene":".gallery-cinema-scene"));
-    const previous=Number(section.dataset.activeIndex||0);
-    if(sectionId==="products")setProductActiveIndex(index);else setGalleryActiveIndex(index);
-    section.dataset.activeIndex=String(index);
-    if(scenes[index]&&index!==previous){
-      const full="inset(0% 0% 0% 0%)";
-      const gallery=sectionId==="gallery";
-      const mask=index%3===0?{from:"circle(0% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")",to:"circle(150% at "+(gallery?"50% 50%":(document.documentElement.dir==="rtl"?"88% 50%":"12% 50%"))+")"}:index%3===1?{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"}:gallery?{from:"inset(0% 0% 100% 0%)",to:full}:{from:document.documentElement.dir==="rtl"?"inset(0% 0% 0% 100%)":"inset(0% 100% 0% 0%)",to:full};
-      if(scenes[previous])gsap.set(scenes[previous],{zIndex:scenes.length+1});
-      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:full});
-      else {gsap.set(scenes[index],{zIndex:scenes.length+2,clipPath:mask.from});gsap.to(scenes[index],{clipPath:mask.to,duration:.72,ease:"power3.inOut",overwrite:true});}
-    }
-    window.scrollTo({top,behavior:"auto"});
+  const jumpToSequence=(sectionId:"products"|"gallery",index:number)=>{
+    const timelineId=sectionId==="products"?"cinema-products":"cinema-gallery";
+    navigateToTimelineLabel(timelineId,"item-"+index,sectionId,index);
   };
-  const jumpToHeroSlide = (index: number) => {
-    const hero=document.querySelector<HTMLElement>("[data-gsap-hero]");
-    const slides=hero?Array.from(hero.querySelectorAll<HTMLElement>(".hero-slide")):[];
-    const previous=heroSnapIndexRef.current;
-    if(index===previous)return;
-    heroSnapIndexRef.current=index;
-    setActiveSlide(index);
-    if(!slides[index]||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const full="inset(0% 0% 0% 0%)";
-    const mask=index%3===0?{from:"circle(0% at 50% 50%)",to:"circle(150% at 50% 50%)"}:index%3===1?{from:"polygon(0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%,0% 0%)",to:"polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)"}:{from:"inset(0% 100% 0% 0%)",to:full};
-    if(slides[previous])gsap.set(slides[previous],{zIndex:slides.length+1});
-    gsap.set(slides[index],{zIndex:slides.length+2,clipPath:mask.from});
-    gsap.to(slides[index],{clipPath:mask.to,duration:.72,ease:"power3.inOut",overwrite:true});
-  };
-  const selectGalleryImage = (index: number) => {
-    if (index === galleryActiveIndex) return;
-
-    jumpToSequence("gallery", index);
-  };
-
+  const jumpToHeroSlide=(index:number)=>navigateToTimelineLabel("cinema-home","item-"+index,"home",index);
+  const selectGalleryImage=(index:number)=>jumpToSequence("gallery",index);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -332,7 +314,7 @@ export default function HomePage() {
           </div>
         </div>}
         <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
-          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? setActiveSlide(index) : jumpToHeroSlide(index)}/>)}</div>
+          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => jumpToHeroSlide(index)}/>)}</div>
         </div>
       </section>;
     }
@@ -465,7 +447,7 @@ export default function HomePage() {
           {count===0&&<p className="gallery-cinema-empty">{read("GalleryEmpty","تصویری برای نمایش در گالری ثبت نشده است.")}</p>}
           {count>0&&<div className="gallery-cinema-counter" aria-live="polite"><b>{String(galleryActiveIndex+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>}
           {count>1&&<nav className="gallery-cinema-rail" aria-label={rtl?"ناوبری گالری":"Gallery navigation"}><button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.max(0,galleryActiveIndex-1))} aria-label={rtl?"تصویر قبلی":"Previous image"}>↑</button>
-            <div className="gallery-cinema-thumbnails">{images.map((src,index)=><button type="button" key={src+index} className={index===galleryActiveIndex?"active":""} onClick={()=>selectGalleryImage(index)} aria-pressed={index===galleryActiveIndex} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)}><img src={src} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
+            <div className="gallery-cinema-thumbnails">{images.map((src,index)=><button type="button" key={src+index} className={index===galleryActiveIndex?"active":""} onClick={() => selectGalleryImage(index)} aria-pressed={index===galleryActiveIndex} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)}><img src={src} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
             <button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.min(count-1,galleryActiveIndex+1))} aria-label={rtl?"تصویر بعدی":"Next image"}>↓</button></nav>}
         </div>
       </section>;
@@ -514,6 +496,7 @@ export default function HomePage() {
       content={null}
       homePayload={payload}
       activeSection={activeSection}
+      onHomeNavigate={go}
       homeOverlay
       topControls={topControls}
       direction={direction}
