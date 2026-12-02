@@ -3933,3 +3933,10 @@ html body .site.home-site .home-section-shell:first-child > section.hero {
   .site.home-site .hero-slide:not(.visible) { opacity:0 !important;visibility:hidden !important; }
   .site.home-site .products-cinema-nav { position:relative;inset:auto;top:auto;transform:none;width:100%;height:130px;margin:12px auto; }
 }
+
+/* Keep GSAP-owned scene dwell points from competing with shell-level proximity snapping. */
+.site.home-site .home-section-shell:first-child,
+.site.home-site .home-section-shell:has(> section.products-cinema-section),
+.site.home-site .home-section-shell:has(> section.gallery-cinema-section) {
+  scroll-snap-align:none;
+}
