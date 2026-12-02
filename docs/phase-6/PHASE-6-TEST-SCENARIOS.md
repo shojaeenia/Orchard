@@ -94,7 +94,7 @@
 3. Click every Hero slide dot. Confirm the selected dot and slide remain synchronized and reverse navigation works; repeat with reduced motion enabled.
 4. Verify Gallery Images MediaField data with both a single Paths entry and multiple entries. Every image should load edge-to-edge; thumbnails and the lightbox must use the same normalized source.
 5. Simulate a missing Gallery image URL. Confirm a visible fallback appears and the failed URL is reported in the browser console rather than showing an unexplained black frame.
-6. In Orchard, select two published products in ProductShowcaseSection.Products. Verify /api/site/home returns both selected IDs in picker order for the active culture, including items without a localized sibling; verify /api/products remains the full catalog. The current server culture resolver drops some unmatched picker references and is not changed in P6-021.
+6. In Orchard, select two published products in ProductShowcaseSection.Products. Verify /api/site/home returns both selected IDs in picker order for the active culture, including items without a localized sibling; verify /api/products remains the full catalog. The P6-021 server resolver fallback is implemented; verify the active-culture/default-culture/source-item priority and picker order against live Orchard data.
 7. Verify Products still preserves the selected product IDs, images, specification list, details links, and cart quantities after the server picker fix.
 8. Test desktop/mobile, fa-IR RTL and en-US LTR, and prefers-reduced-motion. Run frontend typecheck/build and browser verification; do not mark as passed until actually run.
 
@@ -113,3 +113,18 @@
 ### P6-021 server resolver compile regression
 - Build the Server project after adding optional parameters to local resolver functions. LINQ method-group selectors must remain compatible with the expected delegate signature; use an explicit lambda such as `.Select(id => Find(id))` when the resolver has additional optional parameters.
 - Confirm AboutSection.ContentBlocks still uses strict culture resolution (no source fallback), while ProductShowcaseSection.Products and product Specifications retain their explicitly enabled source fallback.
+
+
+
+## Y. P6-022 — Natural scrolling, navigation, and mask-only image transitions
+1. Confirm the homepage has natural document scrolling from Hero through Footer. No ScrollTrigger pin spacers, snap behavior, wheel interception, forced section lock, or Hero scroll-driven slide sequence is present.
+2. From the top, middle, and bottom of the homepage, test every header hash link, section rail item, CTA/next-section link, footer link, and Back to Top. Each must land on the requested section with no offset caused by animation pinning.
+3. Click every Hero slide dot. It must change the active slide without changing document scroll position. Confirm the Hero remains one normal viewport section.
+4. Products: scroll down through each selected product. The incoming full-screen scene must start as a small irregular mask on a side edge (alternating sides) and expand to cover the prior scene. Product image and text are revealed together. Confirm no zoom, scale, fade, opacity, or translate animation. Scroll upward and confirm the exact reverse mask.
+5. Gallery: scroll down through each image. The incoming scene must begin at the upper-left and reveal along a diagonal leading edge toward the lower-right until it covers the prior image. Confirm the image itself does not zoom or fade; only the scene clip-path changes. Reverse scrolling must reverse the wipe.
+6. Confirm product and gallery stages remain visually full-screen while their sections preserve normal document height. Verify no final blank viewport or premature handoff between the last scene and the next section.
+7. Test product navigation numbers, gallery thumbnails, previous/next arrows, and lightbox. Direct selection must scroll to the intended scene using ordinary document coordinates and update the active state.
+8. Test Gallery MediaField shapes including Paths, paths, MediaPaths, Url, Path, and Value. Confirm the renderer uses the normalized media list. For missing/invalid URLs, show the explicit error treatment; for an empty list, show the empty state rather than a black stage.
+9. Verify all images and product IDs/order still come from Orchard; no hard-coded media or mock products.
+10. Test desktop/mobile, fa-IR RTL and en-US LTR, and prefers-reduced-motion. Reduced-motion mode must disable scrub transitions, restore all scenes to normal document flow, and keep all navigation and lightbox controls usable.
+11. Run frontend typecheck and production build, then perform browser verification. Do not mark as passed until actually run.
