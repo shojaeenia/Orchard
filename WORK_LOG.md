@@ -936,3 +936,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Static audit after the fix: exactly one declaration remains for `jumpToSequence`, `jumpToHeroSlide`, and `selectGalleryImage`; no duplicate top-level const declarations were found in the page component.
 - Build/typecheck and browser checks have not been run from this source-edit session. The user-reported Webpack error is addressed at source level; a successful build is not claimed.
 - No PR or merge.
+
+
+## P6-029 — Pinned sequence geometry and inactive-scene accessibility — Started — 2026-12-02
+- Owner requested correction of the homepage issues identified in the latest source audit and asked for code tests in the available environment.
+- Re-inspection confirmed the Products/Gallery sequence sections still have a higher-specificity legacy rule setting `min-height: calc(var(--sequence-count) * 100svh)`. ScrollTrigger also adds pin spacing for each scene transition, so the sequence height is counted twice. Correct the pinned section to one viewport; let the ScrollTrigger pin spacer provide the additional scroll distance. Keep reduced-motion mode in normal flow with an unrestricted height.
+- Product and Gallery inactive scene articles currently use `aria-hidden` and `pointer-events: none`, but their links/buttons remain in the keyboard tab order. Add the native `inert` attribute in sync with the active scene; release it for all scenes when reduced motion stacks them in normal flow.
+- Preserve GSAP timelines, snap labels, CMS data, navigation, product cart, Gallery lightbox, API contracts, and unrelated styles. Update regression scenarios and tracking.
+- Verification plan: run source-level structural assertions in this session. A local package install/build and real browser session may be unavailable because the execution container cannot resolve GitHub/network hosts; do not claim those tests unless they run successfully.
+- No PR or merge.
