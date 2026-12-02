@@ -928,3 +928,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Source audit confirms: ScrollTrigger is imported/registered; Hero/Products/Gallery use `pin`, `scrub`, and directional label `snap`; no homepage wheel/touch handlers or per-scene `stepHeight`/manual scroll offsets remain; all four navigation surfaces use the shared coordinator; retired P6-019–P6-026 CSS blocks and orbit selectors are absent.
 - Verification boundary: TypeScript and Next.js build have not been run on this P6-028 source. The current `.github/workflows/mywebapp.yml` push filter includes `main` and `phase-6/site-experience`, but not `phase-6/immersive-sections`; the workflow supports manual dispatch, but no dispatch action is available in this session. The only visible branch run (`46806942594`, commit `9eb00d6582a192a1b465c3ad9ed2b62d379e9491`) predates this refactor and is not validation of P6-028. Desktop/mobile visual testing, touch/trackpad, keyboard, RTL/LTR, and reduced-motion runtime checks also remain pending. Static source audit only; no runtime success is claimed.
 - No PR or merge.
+
+
+### P6-028 hotfix — duplicate scene-navigation declarations — 2026-12-02
+- Fixed the reported Next.js/Webpack compile error in `MyWebApp/Frontend/app/page.tsx`: the P6-028 coordinator had introduced a second top-level declaration of `jumpToSequence` (and duplicate companion declarations for Hero/Gallery navigation) while the earlier compact block remained below gallery media normalization.
+- Removed only the stale duplicate block. The coordinator declarations remain the single source used by Hero dots, Product selector, and Gallery controls.
+- Static audit after the fix: exactly one declaration remains for `jumpToSequence`, `jumpToHeroSlide`, and `selectGalleryImage`; no duplicate top-level const declarations were found in the page component.
+- Build/typecheck and browser checks have not been run from this source-edit session. The user-reported Webpack error is addressed at source level; a successful build is not claimed.
+- No PR or merge.
