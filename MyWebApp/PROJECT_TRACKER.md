@@ -521,6 +521,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] TypeScript validation and frontend production build.
 - [ ] Browser visual verification for desktop/mobile, RTL/LTR, Hero handoff, product scenes, gallery masks/thumbnails, and reduced-motion.
 - CI not triggered: .github/workflows/mywebapp.yml push branches currently exclude phase-6/immersive-sections; no PR was created.
+- Superseded by P6-022: homepage pin/snap sequences were removed in favor of natural document scrolling and mask-only Products/Gallery scrub.
 - No backend/API/OrchardCore content/schema/localization/data-contract changes. No PR or merge.
 
 
