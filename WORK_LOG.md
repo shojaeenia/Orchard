@@ -779,3 +779,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Owner reported CS0411 at `SiteContentEndpoints.cs` around the AboutSection ContentBlocks picker chain.
 - Root cause identified: `Find` now has an optional second parameter (`bool retainSourceAsFallback = false`), so the method group `.Select(Find)` is no longer convertible to the expected one-argument selector and generic type inference fails. Replace the method group with an explicit one-argument lambda `.Select(id => Find(id))`; this preserves the original strict resolver behavior for About ContentBlocks.
 - Recheck all remaining `Select(Find)` method-group usages, update regression notes, and report build status without claiming a .NET build unless it is actually run.
+
+
+### P6-021 — Server compile error correction — Implemented — 2026-12-02
+- Corrected the AboutSection ContentBlocks picker chain from the method group `.Select(Find)` to the explicit lambda `.Select(id => Find(id))`. Since `Find` now has an optional second parameter for the opt-in source fallback, the method group could not be converted to the one-parameter LINQ selector and caused CS0411.
+- The explicit lambda calls `Find` with its default `retainSourceAsFallback: false`, so About ContentBlocks retain their prior strict culture-resolution behavior. The opt-in source fallback remains limited to product selections and product Specifications.
+- Source audit confirms no remaining `.Select(Find)` method-group occurrences in `SiteContentEndpoints.cs`.
+- .NET build was not run in this environment; the owner should rerun the Server build to confirm compiler resolution. No PR or merge.
