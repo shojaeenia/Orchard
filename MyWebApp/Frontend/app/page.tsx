@@ -178,7 +178,7 @@ export default function HomePage() {
         });
         const heroTimeline=gsap.timeline({scrollTrigger:{
           id:"sequence-hero",trigger:hero,start:"top top",
-          end:()=>"+="+((heroSlides.length-1)*window.innerHeight),
+          end:()=>"+="+((heroSlides.length-1)*window.innerHeight*0.72),
           scrub:true,invalidateOnRefresh:true,
           snap:{
             snapTo:(value:number)=>{
@@ -573,10 +573,7 @@ export default function HomePage() {
     >
       <main className="home-content" aria-busy={!payload}>
         {payload ? payload.sections.map((section, index) => {
-          const next = payload.sections[index + 1];
-          const nextId = next ? (sectionId[next.contentType || ""] || next.contentType?.toLowerCase() || "") : "";
-          const nextLabel = next?.displayText || nextId;
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(" + Math.max(1, section.items?.length || 1) + " * 100svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1) } as CSSProperties : undefined}>
+          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 72 + "svh)", "--hero-slide-count": Math.max(1, section.items?.length || 1), "--hero-scroll-height": "calc(100svh + " + (Math.max(1, section.items?.length || 1) - 1) * 72 + "svh)" } as CSSProperties : undefined}>
             {renderSection(section)}
 
           </div>;
