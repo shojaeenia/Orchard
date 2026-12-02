@@ -108,3 +108,8 @@
 6. Confirm product Specifications use the same fallback policy, while unrelated picker fields retain their existing strict localization behavior.
 7. Confirm duplicate references that resolve to the same localized ContentItemId are emitted only once and that the first selected occurrence determines order.
 8. Verify /api/products catalog behavior remains unchanged.
+
+
+### P6-021 server resolver compile regression
+- Build the Server project after adding optional parameters to local resolver functions. LINQ method-group selectors must remain compatible with the expected delegate signature; use an explicit lambda such as `.Select(id => Find(id))` when the resolver has additional optional parameters.
+- Confirm AboutSection.ContentBlocks still uses strict culture resolution (no source fallback), while ProductShowcaseSection.Products and product Specifications retain their explicitly enabled source fallback.
