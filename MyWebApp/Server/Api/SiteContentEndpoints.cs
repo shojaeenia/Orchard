@@ -113,10 +113,13 @@ public static class SiteContentEndpoints
                            string.Equals(ReadCulture(nodes[candidate.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase));
             }
 
-            ContentItem? Find(string? id)
+            ContentItem? Find(string? id, bool retainSourceAsFallback = false)
             {
                 if (string.IsNullOrWhiteSpace(id) || !byId.TryGetValue(id, out var item)) return null;
-                return Resolve(item);
+                // Content Picker references are exact published item IDs. If a selected
+                // product has no translation/localization set, keep that published item
+                // after trying the active and default cultures instead of dropping it.
+                return Resolve(item) ?? (retainSourceAsFallback ? item : null);
             }
 
             JsonObject? Node(ContentItem? item) => item is null ? null : nodes[item.ContentItemId].DeepClone().AsObject();
@@ -163,8 +166,12 @@ public static class SiteContentEndpoints
                 else if (sectionItem.ContentType == "ProductShowcaseSection")
                 {
                     sectionItems = (PickerIds(part, "Products")?.Select(x => x?.GetValue<string>())
-                        .Where(x => !string.IsNullOrWhiteSpace(x)).Select(Find).Where(x => x is not null)
-                        .Cast<ContentItem>().Select(product =>
+                        .Where(x => !string.IsNullOrWhiteSpace(x))
+                        .Select(id => Find(id, retainSourceAsFallback: true))
+                        .Where(x => x is not null)
+                        .Cast<ContentItem>()
+                        .DistinctBy(product => product.ContentItemId, StringComparer.OrdinalIgnoreCase)
+                        .Select(product =>
                         {
                             var productNode = Node(product)!;
                             var productPart = productNode["Product"] as JsonObject;
