@@ -908,3 +908,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Important verification limit: this is a static source audit, not a browser reproduction. These are concrete implementation risks; the exact visible failure modes and their frequency still need browser testing.
 - Decision: do not patch application code in P6-027. First agree on a single scroll/navigation architecture, then implement it as a controlled replacement rather than appending another layer of overrides.
 - No frontend typecheck, production build, or browser/device test was run. No PR or merge.
+
+
+## P6-028 — Unified ScrollTrigger architecture and stylesheet consolidation — Started — 2026-12-02
+- Owner approved the recommended hybrid model: Hero, Products, and Gallery use GSAP ScrollTrigger with Pin + Scrub + Snap; all other sections remain in natural document flow and use non-blocking ScrollTrigger reveals/parallax/counters.
+- First refactor the homepage scroll code into readable, named helpers and a single coordinator; remove local wheel/touch interception and independent scene/document scroll offsets. Route header anchors, vertical section rail, Hero dots, Product selector, and Gallery thumbnails through the same coordinator and timeline labels.
+- Consolidate the accumulated P6-019–P6-026 CSS overrides into one canonical homepage motion/layout block, preserving unrelated public/account/admin styles and current CMS presentation.
+- Preserve Orchard-driven content, existing API calls, order-cart behavior, routes, localization, and server contracts. Update Work Log, tracker, and regression scenarios. Validate TypeScript/build if executable; never claim browser testing without an actual browser run.
+- No PR or merge is authorized.
