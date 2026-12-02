@@ -945,3 +945,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Preserve GSAP timelines, snap labels, CMS data, navigation, product cart, Gallery lightbox, API contracts, and unrelated styles. Update regression scenarios and tracking.
 - Verification plan: run source-level structural assertions in this session. A local package install/build and real browser session may be unavailable because the execution container cannot resolve GitHub/network hosts; do not claim those tests unless they run successfully.
 - No PR or merge.
+
+
+### P6-029 implementation and verification — Completed — 2026-12-02
+- Updated `MyWebApp/Frontend/app/globals.css`: removed the high-specificity Products/Gallery sequence-count min-height. Each pinned target is now exactly one viewport (100vh fallback + 100svh), while ScrollTrigger's `pinSpacing: true` spacer supplies the additional scroll distance. Reduced-motion overrides explicitly release height, max-height, and overflow constraints so stacked scenes cannot be clipped.
+- Updated `MyWebApp/Frontend/app/page.tsx`: Product and Gallery inactive scene articles now synchronize `aria-hidden` and native `inert`, keeping hidden links/buttons out of keyboard focus. A live `prefers-reduced-motion` media-query listener updates state and rebuilds the GSAP coordinator when the preference changes; in reduced-motion mode all stacked scenes remain accessible.
+- Added regression scenarios for zero/one/multiple scenes, no duplicated pin runway, keyboard focus isolation, reduced-motion stack accessibility, and runtime preference changes.
+- Static source assertions: 10/10 passed (one-viewport pinned targets, no sequence-count height, reduced-motion reset, Product/Gallery inert state, live preference listener/coordinator rebuild, central ScrollTrigger model, no legacy wheel/touch interception).
+- GitHub Actions run [#46859313883](https://github.com/shojaeenia/Orchard/actions/runs/46859313883) on tested commit `c4d4a0abbe67dca3c284b5dc1308008979948b7d`: **success**. Passed Orchard recipe validation, frontend dependency install, `npm run typecheck`, `npm run build`, static output staging, .NET restore/build/publish, EF CLI setup, idempotent migration-script generation, and publish-output verification.
+- Enabled the existing CI workflow for `phase-6/immersive-sections` so this branch is covered by future pushes; no application workflow steps or build commands were changed.
+- Browser visual/device testing was not available in this session. Pin-boundary behavior, layout, touch/trackpad, RTL/LTR, keyboard interaction in a real browser, and reduced-motion rendering still require browser verification.
+- No PR or merge.
