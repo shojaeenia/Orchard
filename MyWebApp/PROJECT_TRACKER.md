@@ -644,3 +644,17 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Update regression scenarios and work log.
 - [ ] Run frontend TypeScript/build and browser verification; not run in this environment.
 - No PR or merge.
+
+
+## P6-027 — Homepage scroll architecture audit and navigation regression record — Audit only
+
+- [x] Re-audit current branch HEAD and record the actual current implementation: P6-026 has removed ScrollTrigger from the homepage and uses local Wheel/Touch handlers.
+- [x] Record Hero header-pointer event bypass risk.
+- [x] Record throttle-before-boundary-check risk for Hero and sequence stages.
+- [x] Record competing CSS CMS-effect and GSAP mask animation ownership.
+- [x] Record accumulated/overlapping scroll CSS from P6-019 through P6-026.
+- [x] Record coupling between Product/Gallery scene state and programmatic document scroll.
+- [x] Keep this audit documentation-only; no application source changed.
+- [ ] Browser reproduction, frontend TypeScript validation, and production build remain pending.
+- Next design decision: define one site-wide ScrollTrigger coordinator with a single source of truth for active section/scene, and route all four navigation surfaces (header menu, vertical section rail, Hero dots, Product selector) through shared navigation APIs.
+- No PR or merge.
