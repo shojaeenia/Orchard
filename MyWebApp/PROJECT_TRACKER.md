@@ -678,3 +678,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Remove duplicate `jumpToSequence`, `jumpToHeroSlide`, and `selectGalleryImage` declarations causing Next.js/Webpack module parse failure.
 - [x] Static audit confirms exactly one declaration for each navigation helper and no duplicate top-level const declarations.
 - [ ] Re-run frontend TypeScript validation and production build; runtime/browser validation remains pending.
+
+
+## P6-029 — Pinned sequence geometry and inactive-scene accessibility
+- [x] Remove the sequence-count-based minimum height from the high-specificity Products/Gallery rules; each pinned scene target is exactly one viewport and ScrollTrigger pin spacing supplies the additional sequence runway.
+- [x] Reset height, min-height, max-height, and overflow in reduced-motion mode so all scenes remain in normal flow and visible.
+- [x] Synchronize `aria-hidden` and native `inert` on inactive Product/Gallery scenes; disable neither when reduced-motion mode presents all scenes as a readable stack.
+- [x] Rebuild the ScrollTrigger coordinator when the reduced-motion preference changes at runtime.
+- [x] Add regression coverage for one/multiple scenes, reduced motion, and keyboard focus.
+- [ ] TypeScript validation and Next.js production build via GitHub Actions.
+- [ ] Browser verification for pin spacing, boundary handoff, keyboard focus, RTL/LTR, mobile, and reduced-motion.
+- No PR or merge.
