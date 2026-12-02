@@ -201,7 +201,7 @@ public static class SiteContentEndpoints
                 else if (sectionItem.ContentType == "AboutSection")
                 {
                     sectionItems = (PickerIds(part, "ContentBlocks")?.Select(x => x?.GetValue<string>())
-                        .Where(x => !string.IsNullOrWhiteSpace(x)).Select(Find).Where(x => x is not null)
+                        .Where(x => !string.IsNullOrWhiteSpace(x)).Select(id => Find(id)).Where(x => x is not null)
                         .Cast<ContentItem>().Select(block =>
                         {
                             var blockNode = Node(block)!;
