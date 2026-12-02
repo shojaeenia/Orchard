@@ -131,12 +131,11 @@ export default function HomePage() {
     const target = document.getElementById(id);
     if (!target) return;
     setActiveSection(id);
+    // ScrollTrigger inserts pin spacers into document flow. Resolve the live
+    // document coordinate instead of summing shell heights (which omits them).
     const shell = target.closest<HTMLElement>(".home-section-shell");
-    const shells = Array.from(document.querySelectorAll<HTMLElement>(".home-content > .home-section-shell"));
-    const index = shell ? shells.indexOf(shell) : -1;
-    const top = index >= 0
-      ? shells.slice(0, index).reduce((total, item) => total + item.offsetHeight, 0)
-      : Math.max(0, window.scrollY + target.getBoundingClientRect().top);
+    const destination = shell || target;
+    const top = Math.max(0, window.scrollY + destination.getBoundingClientRect().top);
     window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
@@ -293,7 +292,15 @@ export default function HomePage() {
   }
 
   const gallerySection = payload?.sections.find(section => section.contentType === "GallerySection");
-  const galleryImages: string[] = (gallerySection?.fields?.Images?.Paths || []).map((path: string) => media(path));
+  const galleryMediaField = gallerySection?.fields?.Images;
+  const galleryRawPaths = galleryMediaField?.Paths ?? galleryMediaField?.paths ??
+    galleryMediaField?.MediaPaths ?? galleryMediaField?.mediaPaths ??
+    galleryMediaField?.Url ?? galleryMediaField?.url ??
+    galleryMediaField?.Path ?? galleryMediaField?.path ??
+    galleryMediaField?.Value ?? galleryMediaField?.value ?? [];
+  const galleryImages: string[] = (Array.isArray(galleryRawPaths) ? galleryRawPaths : [galleryRawPaths])
+    .map((entry: unknown) => media(entry))
+    .filter((src: string) => Boolean(src));
   const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
     const section=document.getElementById(sectionId);if(!section)return;
     const trigger=ScrollTrigger.getById("sequence-"+sectionId);
@@ -484,7 +491,7 @@ export default function HomePage() {
         <div className="gallery-cinema-stage" dir={direction}>
           <div className="gallery-cinema-heading"><span className="eyebrow light">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
           {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=><article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} data-scene-index={index} aria-hidden={index!==galleryActiveIndex}>
-            <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"}/></button>
+            <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"} decoding="async" onLoad={event=>event.currentTarget.parentElement?.removeAttribute("data-image-error")} onError={event=>{event.currentTarget.parentElement?.setAttribute("data-image-error","true");console.warn("Gallery media failed to load:",src);}}/></button>
             <div className="gallery-cinema-vignette"/>
           </article>)}</div>}
           {count>0&&<div className="gallery-cinema-counter" aria-live="polite"><b>{String(galleryActiveIndex+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>}
