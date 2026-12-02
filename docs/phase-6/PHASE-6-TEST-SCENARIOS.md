@@ -97,3 +97,14 @@
 6. In Orchard, select two published products in ProductShowcaseSection.Products. Verify /api/site/home returns both selected IDs in picker order for the active culture, including items without a localized sibling; verify /api/products remains the full catalog. The current server culture resolver drops some unmatched picker references and is not changed in P6-021.
 7. Verify Products still preserves the selected product IDs, images, specification list, details links, and cart quantities after the server picker fix.
 8. Test desktop/mobile, fa-IR RTL and en-US LTR, and prefers-reduced-motion. Run frontend typecheck/build and browser verification; do not mark as passed until actually run.
+
+
+## X. P6-021 — Server product picker culture fallback
+1. Select two published Product items in ProductShowcaseSection.Products, one in the active culture and one with no translation/LocalizationSet. Request /api/site/home in the active culture. Both selected products must be returned in the same order as the Content Picker.
+2. Select a product whose LocalizationSet has an active-culture translation and a default-culture translation. The API must return the active-culture item.
+3. Select a product whose LocalizationSet has no active-culture item but has a default-culture item. The API must return the default-culture item.
+4. Select a product whose LocalizationSet has neither active nor default culture. The API must return the exact published item selected in the picker rather than dropping it.
+5. Confirm the products collection is still only the curated ProductShowcaseSection.Products selection, not every published Product in the catalog.
+6. Confirm product Specifications use the same fallback policy, while unrelated picker fields retain their existing strict localization behavior.
+7. Confirm duplicate references that resolve to the same localized ContentItemId are emitted only once and that the first selected occurrence determines order.
+8. Verify /api/products catalog behavior remains unchanged.
