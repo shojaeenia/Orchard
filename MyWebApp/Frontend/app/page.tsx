@@ -200,7 +200,6 @@ export default function HomePage() {
           const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
           if(!stage||!scenes.length)return;
           gsap.set(scenes,{autoAlpha:0,scale:1.035,yPercent:1});gsap.set(scenes[0],{autoAlpha:1,scale:1,yPercent:0});
-          const firstArc=scenes[0].querySelector<SVGPathElement>(".product-gauge-progress");if(firstArc)gsap.set(firstArc,{strokeDashoffset:0});
           const tl=gsap.timeline({scrollTrigger:{
             id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+(Math.max(1,count-1)*window.innerHeight),
             pin:count>1?stage:false,pinSpacing:true,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
@@ -213,8 +212,11 @@ export default function HomePage() {
           for(let i=1;i<scenes.length;i++){
             tl.to(scenes[i-1],{autoAlpha:0,scale:.94,yPercent:-1,duration:.86,ease:"none"},i-1);
             tl.fromTo(scenes[i],{autoAlpha:0,scale:1.09,yPercent:2},{autoAlpha:1,scale:1,yPercent:0,duration:1,ease:"none"},i-1+.04);
-            if(kind==="products"){const arc=scenes[i].querySelector<SVGPathElement>(".product-gauge-progress");if(arc)tl.fromTo(arc,{strokeDashoffset:290},{strokeDashoffset:0,duration:.9,ease:"none"},i-1+.08);}
             if(kind==="gallery"){const img=scenes[i].querySelector<HTMLElement>(".gallery-cinema-image");if(img)tl.fromTo(img,{clipPath:direction==="rtl"?"inset(0 0 0 100%)":"inset(0 100% 0 0)",scale:1.16},{clipPath:"inset(0 0 0 0%)",scale:1,duration:1,ease:"none"},i-1);}
+          }
+          if(kind==="products"){
+            const arc=section.querySelector<SVGPathElement>(".product-gauge-progress");
+            if(arc){if(count>1)tl.fromTo(arc,{strokeDashoffset:290},{strokeDashoffset:0,duration:count-1,ease:"none"},0);else gsap.set(arc,{strokeDashoffset:0});}
           }
         });
         const reveal=".about-visual,.about-copy,.feature-list > div,.service-card,.editorial-card,.testimonial-card,.kpi-card,.branch-card,.faq-item,.contact-grid > *,.contact-form,.cta-inner > *";
@@ -427,20 +429,22 @@ export default function HomePage() {
     }
     if (section.contentType === "ProductShowcaseSection") {
       const count=items.length;
+      const activeProduct=items[productActiveIndex]||items[0];
+      const activeFields=activeProduct?.fields||{};
+      const activeGroup=field(activeFields.ProductGroup)||field(activeFields.GroupName)||field(activeFields.CategoryName)||field(activeFields.Category)||field(activeFields.Group)||read("Products",rtl?"محصولات":"Products");
       return <section id="products" className="section products-cinema-section" key={section.id} data-gsap-sequence="products" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
         <div className="products-cinema-stage">
           <header className="products-cinema-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></header>
+          {count>0&&<div className="product-cinema-gauge" aria-label={(rtl?"گروه محصول: ":"Product group: ")+activeGroup}>
+            <svg viewBox="0 0 240 142" aria-hidden="true"><path className="product-gauge-track" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-progress" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-tick" d="M 34 82 L 43 86 M 56 39 L 64 48 M 120 17 L 120 29 M 184 39 L 176 48 M 206 82 L 197 86"/></svg>
+            <div className="product-gauge-label"><small>{rtl?"گروه محصول":"COLLECTION"}</small><strong>{activeGroup}</strong></div>
+          </div>}
           {count>0?<div className="products-cinema-scenes">{items.map((product,index)=>{
             const pf=product.fields||{},image=media(pf.PrimaryImage||pf.Image||pf.FeaturedImage);
-            const group=field(pf.ProductGroup)||field(pf.GroupName)||field(pf.CategoryName)||field(pf.Category)||field(pf.Group)||read("Products",rtl?"محصولات":"Products");
             const title=product.displayText||field(pf.Title);
             return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} data-scene-index={index} aria-hidden={index!==productActiveIndex}>
               <div className="product-cinema-backdrop">{image?<img src={image} alt="" loading={index<2?"eager":"lazy"}/>:<div className="product-cinema-placeholder"/>}</div><div className="product-cinema-shade"/>
               <div className="product-cinema-topline"><span>{String(index+1).padStart(2,"0")} <i/> {String(count).padStart(2,"0")}</span><span>{rtl?"مجموعه محصولات":"PRODUCT COLLECTION"}</span></div>
-              <div className="product-cinema-gauge" aria-label={(rtl?"گروه محصول: ":"Product group: ")+group}>
-                <svg viewBox="0 0 240 142" aria-hidden="true"><path className="product-gauge-track" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-progress" d="M 24 118 A 96 96 0 0 1 216 118" pathLength="290"/><path className="product-gauge-tick" d="M 34 82 L 43 86 M 56 39 L 64 48 M 120 17 L 120 29 M 184 39 L 176 48 M 206 82 L 197 86"/></svg>
-                <div className="product-gauge-label"><small>{rtl?"گروه محصول":"COLLECTION"}</small><strong>{group}</strong></div>
-              </div>
               <div className="product-cinema-copy"><span className="eyebrow light">{field(pf.Badge)||(rtl?"محصول منتخب":"FEATURED PRODUCT")}</span><h3>{title}</h3><p>{field(pf.Summary)||field(pf.Description)}</p>
                 {Array.isArray(product.specifications)&&product.specifications.length>0&&<div className="product-cinema-specs">{product.specifications.slice(0,3).map((feature:any)=><span key={feature.id}><b>{feature.label}</b>{feature.value} {feature.unit}</span>)}</div>}
                 <div className="product-cinema-actions"><a className="btn btn-primary" href={"/products/detail/?id="+encodeURIComponent(product.id)}>{read("ProductDetailsLabel",rtl?"مشاهده محصول":"View product")} <span>↗</span></a>
