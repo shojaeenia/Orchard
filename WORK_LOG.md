@@ -794,3 +794,18 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Gallery: replace image zoom/clip-on-image with a top-left-origin diagonal polygon wipe that expands toward bottom-right to cover the prior image. No zoom or fade; reverse scroll reverses the wipe.
 - Gallery black-frame investigation found a concrete data-flow mismatch: a normalized `galleryImages` collection is already derived from multiple Orchard MediaField shapes, but the Gallery renderer re-reads only `f.Images.Paths` and ignores the normalized collection. Bind the renderer to the normalized sources, add an empty-state, and retain visible image-load failure diagnostics.
 - Review all section navigation and direct sequence controls after removing pin spacers; update regression scenarios. Do not claim build/browser verification unless run.
+
+
+
+### P6-022 — Natural scrolling and mask-based Products/Gallery reveals — Implemented in source — 2026-12-02
+- Removed all homepage ScrollTrigger pinning and snapping, including the Hero slide pin/snap. Hero dots now switch the selected slide directly; they no longer scroll-lock or consume document scroll.
+- Removed ScrollTrigger reveal animations and counter interpolation from the homepage. Active section tracking now uses a small IntersectionObserver that only updates navigation state; it does not animate content or alter layout.
+- Products and Gallery now use normal document section heights with a CSS sticky viewport stage. Their ScrollTriggers only scrub the mask timeline: no pin, pin spacing, snap, wheel interception, opacity/fade, scale/zoom, or translate transition.
+- Products: each incoming product scene expands from a small irregular polygon on an alternating side edge until it covers the full viewport. The entire scene (image and copy) is revealed together; upward scrolling reverses the same mask.
+- Gallery: each incoming image scene expands from the upper-left with a diagonal leading edge toward the lower-right. The scene mask alone is animated; the image itself has no zoom/scale/fade. Upward scrolling reverses the wipe.
+- Navigation now uses ordinary document coordinates. Product/Gallery sequence controls calculate section top plus item index times viewport height; Hero dots select the slide directly. No code references pin spacers or ScrollTrigger start positions for navigation.
+- Gallery black-frame cause found in source: the normalized MediaField source list was computed from Paths/paths/MediaPaths/Url/Path/Value but the renderer ignored it and re-read only Images.Paths. The renderer now consumes galleryImages, and an explicit empty-gallery state is shown when no media values exist. Existing image load/error diagnostics remain.
+- CSS makes both product and gallery scene layers visible while masks control their reveal; sticky stage is disabled under reduced motion and scenes return to normal document flow. Mobile section height now scales with item count instead of being forced to one viewport.
+- Source audit: no pin:, snap:, Hero ScrollTrigger, old sequence-start navigation, or gallery snap ref remains in the homepage component; product polygon endpoints use matching vertex counts; Gallery uses the normalized media list.
+- Not run: frontend TypeScript/build, .NET build, browser/device verification, live Gallery media URL/network verification. The source identifies and fixes the rendering data-flow mismatch, but actual media URL reachability still needs runtime confirmation.
+- No PR or merge.
