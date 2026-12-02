@@ -3571,3 +3571,20 @@ html body .site.home-site .home-section-shell > section.gallery-cinema-section {
   .site.home-site .products-cinema-nav { position:relative;inset:auto;transform:none;flex-direction:row;justify-content:center;padding:18px; }
   .site.home-site .gallery-cinema-rail { position:absolute; }
 }
+
+
+/* ScrollTrigger owns document motion; do not combine it with CSS root smooth-scroll. */
+html { scroll-behavior:auto !important; }
+html body .site.home-site .home-section-shell:first-child { min-height:100svh !important; }
+.site.home-site .product-cinema-scene:not(.is-current),
+.site.home-site .gallery-cinema-scene:not(.is-current) { opacity:0;visibility:hidden; }
+.site.home-site .product-cinema-scene.is-current,
+.site.home-site .gallery-cinema-scene.is-current { opacity:1;visibility:visible; }
+.site.home-site .products-cinema-heading { top:clamp(112px,14svh,160px); }
+.site.home-site .product-cinema-topline { top:clamp(122px,14svh,170px); }
+.site.home-site .gallery-cinema-heading { top:clamp(116px,14svh,165px); }
+@media(max-width:700px) {
+  .site.home-site .products-cinema-heading { top:106px; }
+  .site.home-site .product-cinema-topline { top:112px; }
+  .site.home-site .gallery-cinema-heading { top:112px; }
+}
