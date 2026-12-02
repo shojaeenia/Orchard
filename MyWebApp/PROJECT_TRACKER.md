@@ -603,3 +603,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Browser verification: Hero height and dot targets, no blank viewport after slides, smooth product/gallery mask tracking, arrow absence, mobile, RTL/LTR, and reduced motion.
 - CI not triggered; browser/build checks remain pending.
 - No PR or merge.
+
+
+## P6-025 — Hero height/runway and Products/Gallery scrub latency — In Progress
+- [ ] Reduce Hero's per-slide scroll runway while keeping the visible stage fixed at 100svh; align CSS runway and ScrollTrigger end using the same viewport measurement.
+- [ ] Remove Products/Gallery ScrollTrigger snap settling so mask progress follows scroll directly and uniformly without post-scroll catch-up.
+- [ ] Keep Hero slide navigation mapped to the exact trigger range; ensure no blank/white tail and no shell-level snap competition.
+- [ ] Keep the first-to-second-section arrow removed.
+- [ ] Update regression scenarios and source-audit the relevant selectors/timelines.
+- [ ] Run frontend TypeScript/build and browser verification; mark pending until actually run.
+- No PR or merge.
