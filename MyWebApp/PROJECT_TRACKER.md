@@ -671,4 +671,4 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Preserve existing API calls, Orchard content contracts, culture resolution, gallery media handling, and order cart behavior.
 - [ ] Run frontend TypeScript validation and Next.js production build.
 - [ ] Browser-test desktop/mobile, RTL/LTR, keyboard, touch, trackpad, reduced motion, CMS slide/product/image counts, direct navigation, reverse scrolling, and pin-boundary handoff.
-- Static source audit only; runtime verification remains pending. No PR or merge.
+- TypeScript/production build and browser verification remain pending. The current CI push filter excludes `phase-6/immersive-sections`; the visible run is from the pre-P6-028 commit, not this implementation. Static source audit only. No PR or merge.
