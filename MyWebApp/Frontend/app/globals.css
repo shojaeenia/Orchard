@@ -2629,7 +2629,7 @@ html body .site.home-site .home-section-shell > section {
   box-shadow:none;
 }
 html body .site.home-site .home-section-shell:first-child > section.hero {
-  position:sticky;
+  position:relative;
   top:0;
   height:100vh;
   height:100svh;
@@ -2745,7 +2745,7 @@ html.home-reveal-ready .site.home-site .home-section-shell.is-visible .home-moti
 }
 
 
-/* P6-019 — GSAP ScrollTrigger cinematic homepage system. */
+/* P6-028 — base full-viewport scene presentation. */
 html body .site.home-site .home-section-shell:first-child {
   height:auto !important;
   min-height:calc(var(--hero-slide-count,1) * 100svh);
@@ -2753,7 +2753,7 @@ html body .site.home-site .home-section-shell:first-child {
   top:auto !important;
 }
 html body .site.home-site .home-section-shell > section.hero {
-  position:relative !important;
+  position:relative;
   top:auto !important;
   height:100vh;
   height:100svh;
