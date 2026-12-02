@@ -3631,3 +3631,25 @@ html body .site.home-site .home-section-shell:first-child { min-height:100svh !i
 @media(prefers-reduced-motion:reduce) {
   .site.home-site .gallery-cinema-image { clip-path:none !important;transform:none !important; }
 }
+
+
+/* P6-021: make failed Gallery media explicit instead of leaving a silent black frame. */
+.site.home-site .gallery-cinema-open[data-image-error="true"] {
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(ellipse at 68% 32%,color-mix(in srgb,var(--primary) 22%,#18202b),transparent 58%),
+    linear-gradient(135deg,#111722,#05070c);
+}
+.site.home-site .gallery-cinema-open[data-image-error="true"]::after {
+  content:"تصویر گالری بارگذاری نشد";
+  position:relative;
+  z-index:1;
+  padding:12px 18px;
+  border:1px solid #ffffff35;
+  border-radius:999px;
+  color:#ffffffc9;
+  background:#080b1280;
+  font-size:13px;
+}
+.site.home-site .gallery-cinema-image { object-fit:cover; }
