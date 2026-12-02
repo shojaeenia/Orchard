@@ -3588,3 +3588,9 @@ html body .site.home-site .home-section-shell:first-child { min-height:100svh !i
   .site.home-site .product-cinema-topline { top:112px; }
   .site.home-site .gallery-cinema-heading { top:112px; }
 }
+
+
+@media(prefers-reduced-motion:reduce) {
+  .site.home-site .product-cinema-scene:not(.is-current),
+  .site.home-site .gallery-cinema-scene:not(.is-current) { opacity:1 !important;visibility:visible !important; }
+}
