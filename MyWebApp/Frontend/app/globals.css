@@ -3285,10 +3285,9 @@ html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
   .site.home-site .products-cinema-nav { inset-inline-start: 12px; width: 112px; height: 280px; }
 }
 @media (max-width: 700px) {
-  .site.home-site .products-cinema-heading { top: 106px; inset: 106px 16px auto; }
+  .site.home-site .products-cinema-heading { top: 106px; inset-inline: 16px; }
   .site.home-site .product-cinema-topline { top: 112px; }
   .site.home-site .gallery-cinema-heading { top: 112px; }
-  .site.home-site .products-cinema-heading { inset: 16px 16px auto; }
   .site.home-site .products-cinema-heading h2 { font-size: 19px; }
   .site.home-site .products-cinema-heading p { max-width: 260px; font-size: 9px; }
   .site.home-site .product-cinema-shade { background: linear-gradient(0deg,#05080fef 8%,#05080f9c 55%,#05080f50 100%); }
