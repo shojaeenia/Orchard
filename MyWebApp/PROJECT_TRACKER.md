@@ -538,3 +538,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] TypeScript validation and frontend production build.
 - [ ] Browser verification: rapid wheel/trackpad gestures, two-product display, static counter, image-only transitions, thumbnail jumps, reverse scroll, mobile and reduced-motion.
 - No backend/API/OrchardCore/data-contract changes. No PR or merge.
+
+
+## P6-021 — Navigation, homepage product picker, and Gallery media recovery — In Progress
+- [x] Replace raw section-height accumulation in homepage section-rail/CTA navigation with live target coordinates that include ScrollTrigger pin spacing.
+- [x] Apply the same pin-aware target calculation to header/footer hash navigation in SiteChrome.
+- [x] Normalize supported Orchard Gallery MediaField path/url shapes, filter empty media values, and add image load/error handling with an explicit fallback instead of a silent black frame.
+- [x] Audit homepage and catalog product APIs. Homepage uses selected ContentPicker IDs and shared culture resolution; catalog independently returns published products. Confirm the configured picker supports multiple products.
+- [ ] Correct the server-side homepage picker culture-resolution behavior so all selected published products are returned without replacing the curated selection with the full catalog. Requires authorization to modify server/API code outside the current UI-only scope.
+- [ ] Run frontend TypeScript validation, production build, and browser checks for menu, section rail, Hero dots, Gallery images, RTL/LTR, and reduced motion.
+- No PR or merge.
