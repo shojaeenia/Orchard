@@ -163,7 +163,17 @@ export default function HomePage() {
             onEnter: () => id && setActiveSection(id), onEnterBack: () => id && setActiveSection(id) });
         });
         if (match.conditions?.reduceMotion) {
-          root.querySelectorAll<HTMLElement>(".product-cinema-scene,.gallery-cinema-scene").forEach(scene => gsap.set(scene,{clearProps:"all"}));
+          root.querySelectorAll<HTMLElement>(".product-cinema-scene,.gallery-cinema-scene").forEach(scene => {
+            gsap.set(scene,{clearProps:"all"});
+            const index=Number(scene.dataset.sceneIndex)||0;
+            const isProduct=scene.classList.contains("product-cinema-scene");
+            ScrollTrigger.create({trigger:scene,start:"top center",end:"bottom center",onEnter:()=>isProduct?setProductActiveIndex(index):setGalleryActiveIndex(index),onEnterBack:()=>isProduct?setProductActiveIndex(index):setGalleryActiveIndex(index)});
+          });
+          const numberFormat=new Intl.NumberFormat(culture||undefined,{maximumFractionDigits:2});
+          root.querySelectorAll<HTMLElement>("[data-counter]").forEach(el=>{
+            const target=Number(el.dataset.counter);
+            if(Number.isFinite(target))el.textContent=numberFormat.format(target)+(el.dataset.counterSuffix||"");
+          });
           return;
         }
         const heroShell = root.querySelector<HTMLElement>(".home-section-shell[data-section-index='0']");
@@ -189,6 +199,7 @@ export default function HomePage() {
           const scenes=gsap.utils.toArray<HTMLElement>(kind==="products"?".product-cinema-scene":".gallery-cinema-scene",section);
           if(!stage||!scenes.length)return;
           gsap.set(scenes,{autoAlpha:0,scale:1.035,yPercent:1});gsap.set(scenes[0],{autoAlpha:1,scale:1,yPercent:0});
+          const firstArc=scenes[0].querySelector<SVGPathElement>(".product-gauge-progress");if(firstArc)gsap.set(firstArc,{strokeDashoffset:0});
           const tl=gsap.timeline({scrollTrigger:{
             id:"sequence-"+kind,trigger:section,start:"top top",end:()=>"+="+((count-1)*window.innerHeight),
             pin:count>1?stage:false,pinSpacing:false,scrub:.9,anticipatePin:1,invalidateOnRefresh:true,
