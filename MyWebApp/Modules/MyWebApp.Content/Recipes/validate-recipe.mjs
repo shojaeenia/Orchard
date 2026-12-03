@@ -272,6 +272,15 @@ const home = items.find(x => x.ContentType === "HomePage");
 assert(home, "fa-IR HomePage is missing");
 assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa-IR HomePage");
 
+const expectedSections = [
+  "HeroSection", "AboutSection", "StatisticsSection", "NewsSection", "EventsSection", "BranchesSection",
+  "ServicesSection", "ApproachSection", "ProductShowcaseSection", "GallerySection", "TestimonialsSection",
+  "FAQSection", "ContactSection", "CallToActionSection"
+];
+const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
+const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
+assert.deepEqual(actualSections, expectedSections, "HomePage.Sections must contain every managed section in the configured order");
+
 const displaySettingsType = definitions.ContentTypes.find(x => x.Name === "HomePageDisplaySettings");
 assert(displaySettingsType, "HomePageDisplaySettings Content Type is missing");
 assert.deepEqual(
@@ -317,15 +326,6 @@ for (const item of displayItems) {
     assert(expectedSections.includes(target.ContentType), `Display-settings picker references invalid section type: ${target.ContentType}`);
   }
 }
-
-const expectedSections = [
-  "HeroSection", "AboutSection", "StatisticsSection", "NewsSection", "EventsSection", "BranchesSection",
-  "ServicesSection", "ApproachSection", "ProductShowcaseSection", "GallerySection", "TestimonialsSection",
-  "FAQSection", "ContactSection", "CallToActionSection"
-];
-const sectionIds = home.HomePage?.Sections?.ContentItemIds ?? [];
-const actualSections = sectionIds.map(id => items.find(x => x.ContentItemId === id)?.ContentType);
-assert.deepEqual(actualSections, expectedSections, "HomePage.Sections must contain every managed section in the configured order");
 
 const heroSlides = items.filter(x => x.ContentType === "HeroSlide");
 assert.equal(heroSlides.length, 3, "Expected exactly three fa-IR HeroSlide items");
