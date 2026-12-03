@@ -1017,3 +1017,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The first CI attempt stopped at the repository's strict Recipe validator before frontend/.NET builds. Inspection showed the validator also enforces the supported Content Picker target-type list in the exact canonical homepage section order. The new `HomePageDisplaySettings` picker definitions were changed to use that canonical order.
 - The standalone localized recipe now uses the Orchard-safe shared LocalizationSet `home-display-settings` (21 characters, below the 26-character storage limit). The validator was extended to include the new Content Type and independently validate the three-item settings recipe, culture set, IDs, picker targets, current section order, and initially empty disabled lists.
 - The validator's new assertions were placed after the canonical section-order declaration to avoid JavaScript temporal-dead-zone access. Re-run the complete CI workflow before marking P6-031 build verification complete.
+
+
+### P6-031 exact-label navigation and coordinator lifecycle hardening — 2026-12-03
+- Changed pinned timeline snapping from directional label selection to nearest-label selection. This keeps scroll snapping while preventing high-velocity/directional snapping from carrying a middle Hero slide or direct scene selection to an adjacent label.
+- Explicitly reset the Hero pinned state whenever the central ScrollTrigger coordinator is rebuilt (including runtime reduced-motion preference or culture/content changes), preventing stale header state after the previous trigger set is reverted.

@@ -204,6 +204,8 @@ export default function HomePage() {
     const root = document.querySelector<HTMLElement>(".home-content");
     if (!root) return;
 
+    // Reset stale pin state when the coordinator is rebuilt (culture/content/motion preference).
+    setHeroPinned(false);
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
@@ -296,7 +298,7 @@ export default function HomePage() {
             anticipatePin: 1,
             invalidateOnRefresh: true,
             snap: {
-              snapTo: "labelsDirectional",
+              snapTo: "labels",
               duration: { min: 0.18, max: 0.46 },
               delay: 0.06,
               ease: "power1.inOut"

@@ -256,3 +256,9 @@
 8. Products and Gallery: on first entering each pinned section, the first product/image must remain fully visible for one complete viewport of scroll before the first transition begins. Verify label navigation and active index remain aligned after the added hold.
 9. Products: verify reveal begins at the alternating inline edge (not the center), and reverse scrolling restores the prior scene. Gallery: verify adjacent and non-adjacent thumbnail navigation and forward/reverse scene layering remain exact.
 10. Repeat for RTL/LTR, desktop/mobile, keyboard, touch/trackpad, and prefers-reduced-motion. Run frontend typecheck/build and .NET build/publish. Browser verification remains Not Run until an actual browser session is completed.
+
+
+### P6-031 exact scene-label and coordinator lifecycle checks
+- Verify Hero dots select the exact middle label in both scroll directions while snapping remains enabled; fast wheel/trackpad momentum must settle on the nearest label, not skip a middle slide due to directional snapping.
+- Verify direct Product selectors and Gallery thumbnails land on their exact requested labels with nearest-label snapping.
+- Toggle reduced-motion and change culture/content while Hero is pinned; the old coordinator must revert, the new coordinator must initialize with `heroPinned=false`, and the Header must not remain stuck in expanded/compact state.
