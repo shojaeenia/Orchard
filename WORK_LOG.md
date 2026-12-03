@@ -1022,3 +1022,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-031 exact-label navigation and coordinator lifecycle hardening — 2026-12-03
 - Changed pinned timeline snapping from directional label selection to nearest-label selection. This keeps scroll snapping while preventing high-velocity/directional snapping from carrying a middle Hero slide or direct scene selection to an adjacent label.
 - Explicitly reset the Hero pinned state whenever the central ScrollTrigger coordinator is rebuilt (including runtime reduced-motion preference or culture/content changes), preventing stale header state after the previous trigger set is reverted.
+
+
+### P6-031 final verification — 2026-12-03
+- Final source commit: `e73e08996b0fcc186ce3db449fbff108e9b9b19e` on `phase-6/immersive-sections`.
+- Recipe validation now covers the new Content Type/Content Part, both Content Picker definitions and allowed target types, all three culture-specific settings items, unique Orchard-safe IDs/LocalizationSet, exact 14-section order, empty disabled lists, and valid references to seeded section items.
+- GitHub Actions run [#47082203442](https://github.com/shojaeenia/Orchard/actions/runs/47082203442) on the final source commit completed **success**. Passed: Orchard recipe validation, frontend dependency install, TypeScript validation, Next.js static production build, static output staging, .NET restore/build, ASP.NET publish, EF CLI setup, idempotent migration-script generation, and publish-output verification.
+- The initial CI attempts stopped in the custom recipe validator; those checks exposed and led to correction of the validator's JavaScript assertion ordering and the exact canonical order of allowed Content Picker types. The corrected final run passed all steps.
+- Static source checks passed for per-culture settings selection, default/legacy fallback, disabled-section filtering, header/Hero pin state handoff, GSAP-only Hero background transitions, exact-label snapping, Product/Gallery initial viewport hold, and timeline/index alignment.
+- Recipe import order on a clean site: (1) `MyWebAppContentSettings.recipe.json`, (2) existing `MyWebAppTestData.fa.recipe.json`, (3) new `MyWebAppHomepageDisplaySettings.recipe.json`. The third recipe references the existing 14 section Content Items and should be imported after they exist.
+- No live Orchard admin import/runtime test or real-browser visual/device test was available in this session. CI confirms validation, compilation, build, and publish; it does not prove the rendered visual transitions or that an import was applied to the user's database. These remain deployment/browser acceptance checks.
+- No PR or merge.

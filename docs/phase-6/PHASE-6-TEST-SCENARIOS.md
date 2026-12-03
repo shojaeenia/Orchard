@@ -262,3 +262,10 @@
 - Verify Hero dots select the exact middle label in both scroll directions while snapping remains enabled; fast wheel/trackpad momentum must settle on the nearest label, not skip a middle slide due to directional snapping.
 - Verify direct Product selectors and Gallery thumbnails land on their exact requested labels with nearest-label snapping.
 - Toggle reduced-motion and change culture/content while Hero is pinned; the old coordinator must revert, the new coordinator must initialize with `heroPinned=false`, and the Header must not remain stuck in expanded/compact state.
+
+
+### P6-031 verification record
+- GitHub Actions run [#47082203442](https://github.com/shojaeenia/Orchard/actions/runs/47082203442) completed successfully on final source commit `e73e08996b0fcc186ce3db449fbff108e9b9b19e`. Recipe validation, TypeScript, Next.js build, .NET build/publish, EF migration script generation, and publish verification all passed.
+- Static checks confirmed all three culture settings items seed all 14 sections in the current order with no disabled sections; API culture/default/legacy fallback and disabled filtering are present; Hero/Header coordination and Products/Gallery initial hold are present.
+- Browser visual/device and live Orchard admin import tests: **Not Run**. Do not treat CI build success as visual acceptance.
+- Clean-install recipe order: `MyWebAppContentSettings.recipe.json` → `MyWebAppTestData.fa.recipe.json` → `MyWebAppHomepageDisplaySettings.recipe.json`.

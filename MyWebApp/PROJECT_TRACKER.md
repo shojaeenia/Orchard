@@ -712,7 +712,14 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Remove competing CMS/CSS effect classes from Hero slide scenes and make GSAP the single owner of Hero background transitions.
 - [x] Change Product radial reveal origins to exact alternating inline edges.
 - [x] Add a full-viewport initial hold to Products and Gallery before the first transition; adjust timeline end, labels, and active index mapping.
-- [ ] Run frontend TypeScript validation and Next.js production build.
-- [ ] Run .NET restore/build/publish and recipe validation via CI.
-- [ ] Browser-test per-culture ordering/disable behavior, Hero dots and header stability, Product/Gallery first-scene hold, reverse transitions, and direct navigation.
+- [x] Run frontend TypeScript validation and Next.js production build.
+- [x] Run .NET restore/build/publish and recipe validation via CI (run #47082203442 passed all steps).
+- [ ] Browser-test per-culture ordering/disable behavior, Hero dots and header stability, Product/Gallery first-scene hold, reverse transitions, and direct navigation. Not Run in this session; no browser automation/session was available.
+- No PR or merge.
+
+
+### P6-031 verification record
+- Final commit `e73e08996b0fcc186ce3db449fbff108e9b9b19e`; full GitHub Actions run [#47082203442](https://github.com/shojaeenia/Orchard/actions/runs/47082203442) passed recipe validation, TypeScript, Next.js production build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
+- Clean-install recipe order: content/settings definitions, existing fa test-data recipe, then `MyWebAppHomepageDisplaySettings.recipe.json`.
+- Browser/visual/device testing and live Orchard recipe import remain Not Run.
 - No PR or merge.
