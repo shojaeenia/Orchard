@@ -1041,3 +1041,15 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Preserve Orchard section order/content, per-culture display settings, APIs, routes, and existing interactions. Keep reduced-motion behavior and mobile viewport fallback (100vh followed by 100svh).
 - Validation plan: inspect the final CSS cascade and ScrollTrigger target sizing, run structural source assertions, and execute branch CI for TypeScript/Next.js build and .NET checks. Real-browser visual/device testing will only be claimed if available.
 - No PR or merge.
+
+
+### P6-032 implementation checkpoint — 2026-12-03
+- Updated `MyWebApp/Frontend/app/globals.css` with a final canonical viewport sizing block. Every homepage section shell now has `min-height:100vh` with `min-height:100svh` enhancement; ordinary CMS section elements receive the same minimum, `height:auto`, `max-height:none`, and visible overflow so long content can grow instead of being clipped.
+- Hero, Products, and Gallery remain excluded from the ordinary content rule. Their existing pinned scene targets remain exactly one viewport; ScrollTrigger `pinSpacing` continues to provide the extra sequence runway. No additional sequence-count height was introduced.
+- Approach/parallax is excluded from the ordinary section rule and keeps its own clipped background layer while its content can expand. Footer remains full-viewport through its existing shell rules.
+- Kept reduced-motion Products/Gallery stack overrides intact. An unnecessary later fixed-height override was removed so reduced-motion mode can continue to release the pin target and stack all scenes accessibly.
+- No homepage TypeScript, GSAP coordinator, API, CMS recipe, or data contract changes were needed; existing navigation, section-state triggers, reveals, counters, parallax, pin/scrub/snap, and direct scene selectors remain unchanged.
+- Static CSS/ScrollTrigger assertions: **10/10 passed**, including generic section minimums, content expansion, exact pinned target sizing, reduced-motion release, parallax clipping/specificity, active section tracking, navigation, and no legacy wheel/touch interception.
+- GitHub Actions run [#47094930401](https://github.com/shojaeenia/Orchard/actions/runs/47094930401) on source commit `695fa360cf02cd0d2ba213737f523b79ff054c02` is running. Recipe validation and dependency installation passed; TypeScript validation is in progress. Do not mark the full build green until the workflow completes.
+- Real-browser visual/device testing was not available in this session. Mobile viewport chrome, content-heavy sections, RTL/LTR, pin boundaries, touch/trackpad, and reduced-motion appearance still require browser verification.
+- No PR or merge.
