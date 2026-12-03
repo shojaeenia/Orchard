@@ -731,5 +731,6 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Keep Hero, Products, and Gallery pinned targets at exactly one viewport so GSAP ScrollTrigger `pinSpacing` remains the only extra sequence runway.
 - [x] Preserve Approach parallax clipping/background, normal section active-state triggers, reveal/counter effects, and header/rail/back-to-top navigation.
 - [x] Preserve reduced-motion sequence stacking by not adding a later high-specificity fixed-height override to Products/Gallery.
-- [ ] GitHub Actions TypeScript/Next.js/.NET workflow and real-browser visual/device verification; workflow is running, browser verification not available in this session.
+- [x] Static CSS/ScrollTrigger assertions: 10/10 passed, including reduced-motion sequence release and parallax clipping.
+- [ ] GitHub Actions TypeScript/Next.js/.NET workflow is running; real-browser visual/device verification is not available in this session.
 - No PR or merge.
