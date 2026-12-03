@@ -5,9 +5,11 @@ import { readFile } from "node:fs/promises";
 const base = new URL("./", import.meta.url);
 const settings = JSON.parse(await readFile(new URL("MyWebAppContentSettings.recipe.json", base), "utf8"));
 const testData = JSON.parse(await readFile(new URL("MyWebAppTestData.fa.recipe.json", base), "utf8"));
+const displaySettingsRecipe = JSON.parse(await readFile(new URL("MyWebAppHomepageDisplaySettings.recipe.json", base), "utf8"));
 
 assert.equal(settings.name, "MyWebAppContentSettings");
 assert.equal(testData.name, "MyWebAppTestDataFa");
+assert.equal(displaySettingsRecipe.name, "MyWebAppHomepageDisplaySettings");
 const settingsSteps = settings.steps ?? [];
 const localization = settingsSteps.find(x => x.name === "settings")?.LocalizationSettings;
 assert.equal(localization?.DefaultCulture, "fa-IR", "DefaultCulture must be fa-IR");
@@ -21,7 +23,7 @@ for (const feature of ["OrchardCore.Contents", "OrchardCore.ContentTypes", "Orch
 const definitions = settingsSteps.find(x => x.name === "ContentDefinition");
 assert(definitions, "ContentDefinition step is missing");
 const expectedTypes = [
-  "HomePage", "SiteConfiguration", "SiteMenuItem", "HeroSection", "HeroSlide", "AboutSection",
+  "HomePage", "HomePageDisplaySettings", "SiteConfiguration", "SiteMenuItem", "HeroSection", "HeroSlide", "AboutSection",
   "ProductShowcaseSection", "GallerySection", "TestimonialsSection", "ContactSection",
   "ProductCategory", "Product", "ProductSpecification", "ProductFaq", "Testimonial", "NewsArticle", "Event",
   "ServicesSection", "ServiceItem", "ApproachSection", "CallToActionSection",
@@ -200,7 +202,7 @@ for (const item of items) {
 }
 
 for (const typeName of typeNames) {
-  if (typeName === "ContactMessage") continue;
+  if (typeName === "ContactMessage" || typeName === "HomePageDisplaySettings") continue;
   assert(items.some(x => x.ContentType === typeName && x.LocalizationPart?.Culture === "fa-IR"), `No fa-IR test item for Content Type: ${typeName}`);
 }
 const resourceCultures = ["fa-IR", "en-US", "ar-SA"];
@@ -269,6 +271,52 @@ assert.equal(configs.length, 1, "Expected exactly one fa-IR SiteConfiguration");
 const home = items.find(x => x.ContentType === "HomePage");
 assert(home, "fa-IR HomePage is missing");
 assert.equal(settingsSteps.find(x => x.name === "settings")?.HomeRoute?.ContentItemId, home.ContentItemId, "HomeRoute must point to the fa-IR HomePage");
+
+const displaySettingsType = definitions.ContentTypes.find(x => x.Name === "HomePageDisplaySettings");
+assert(displaySettingsType, "HomePageDisplaySettings Content Type is missing");
+assert.deepEqual(
+  displaySettingsType.ContentTypePartDefinitionRecords.map(x => x.PartName),
+  ["HomePageDisplaySettings", "TitlePart", "LocalizationPart"],
+  "HomePageDisplaySettings must attach its custom part, TitlePart, and LocalizationPart"
+);
+const displaySettingsPart = definitions.ContentParts.find(x => x.Name === "HomePageDisplaySettings");
+assert(displaySettingsPart, "HomePageDisplaySettings Content Part definition is missing");
+assert.deepEqual(
+  displaySettingsPart.ContentPartFieldDefinitionRecords.map(x => [x.Name, x.FieldName]),
+  [["Sections", "ContentPickerField"], ["DisabledSections", "ContentPickerField"]],
+  "Homepage display settings must contain ordered Sections and DisabledSections Content Picker fields"
+);
+for (const field of displaySettingsPart.ContentPartFieldDefinitionRecords) {
+  assert.deepEqual(field.Settings?.ContentPickerFieldSettings?.DisplayedContentTypes, expectedSections,
+    `Unexpected allowed section types in HomePageDisplaySettings.${field.Name}`);
+  assert.equal(field.Settings?.ContentPickerFieldSettings?.Multiple, true,
+    `HomePageDisplaySettings.${field.Name} must allow multiple selections`);
+}
+const displayItems = displaySettingsRecipe.steps?.find(x => x.name === "content")?.Data ?? [];
+assert.equal(displayItems.length, 3, "Display-settings recipe must create exactly three localized items");
+assert.deepEqual(
+  displayItems.map(x => x.LocalizationPart?.Culture).sort(),
+  ["ar-SA", "en-US", "fa-IR"],
+  "Display-settings recipe must seed fa-IR, en-US, and ar-SA"
+);
+assert.equal(new Set(displayItems.map(x => x.ContentItemId)).size, 3, "Display-settings ContentItemIds must be unique");
+const displayLocalizationSets = new Set(displayItems.map(x => x.LocalizationPart?.LocalizationSet));
+assert.equal(displayLocalizationSets.size, 1, "Localized display settings must share one LocalizationSet");
+for (const item of displayItems) {
+  assert.equal(item.ContentType, "HomePageDisplaySettings");
+  assert(item.ContentItemId.length <= 26, `Display-settings ContentItemId exceeds 26 characters: ${item.ContentItemId}`);
+  assert.equal(item.LocalizationPart.LocalizationSet.length <= 26, true,
+    `Display-settings LocalizationSet exceeds Orchard/YesSQL index capacity (26): ${item.LocalizationPart.LocalizationSet}`);
+  assert.deepEqual(item.HomePageDisplaySettings?.Sections?.ContentItemIds, sectionIds,
+    `Display-settings order differs from HomePage.Sections for ${item.LocalizationPart.Culture}`);
+  assert.deepEqual(item.HomePageDisplaySettings?.DisabledSections?.ContentItemIds, [],
+    `All homepage sections must be enabled initially for ${item.LocalizationPart.Culture}`);
+  for (const id of item.HomePageDisplaySettings.Sections.ContentItemIds) {
+    const target = items.find(candidate => candidate.ContentItemId === id);
+    assert(target, `Display-settings picker references missing section: ${id}`);
+    assert(expectedSections.includes(target.ContentType), `Display-settings picker references invalid section type: ${target.ContentType}`);
+  }
+}
 
 const expectedSections = [
   "HeroSection", "AboutSection", "StatisticsSection", "NewsSection", "EventsSection", "BranchesSection",

@@ -35,7 +35,7 @@
             "Title": "تنظیمات نمایش صفحه اصلی"
           },
           "LocalizationPart": {
-            "LocalizationSet": "homepage-display-settings-main",
+            "LocalizationSet": "home-display-settings",
             "Culture": "fa-IR"
           },
           "HomePageDisplaySettings": {
@@ -78,7 +78,7 @@
             "Title": "Homepage display settings"
           },
           "LocalizationPart": {
-            "LocalizationSet": "homepage-display-settings-main",
+            "LocalizationSet": "home-display-settings",
             "Culture": "en-US"
           },
           "HomePageDisplaySettings": {
@@ -121,7 +121,7 @@
             "Title": "إعدادات عرض الصفحة الرئيسية"
           },
           "LocalizationPart": {
-            "LocalizationSet": "homepage-display-settings-main",
+            "LocalizationSet": "home-display-settings",
             "Culture": "ar-SA"
           },
           "HomePageDisplaySettings": {
