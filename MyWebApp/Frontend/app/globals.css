@@ -3363,7 +3363,7 @@ html body .site.home-site .home-section-shell {
   min-height:100vh;
   min-height:100svh;
 }
-html body .site.home-site .home-section-shell > section:not(.hero):not(.products-cinema-section):not(.gallery-cinema-section) {
+html body .site.home-site .home-section-shell > section:not(.hero):not(.products-cinema-section):not(.gallery-cinema-section):not(.parallax-band) {
   box-sizing:border-box;
   width:100%;
   height:auto;
