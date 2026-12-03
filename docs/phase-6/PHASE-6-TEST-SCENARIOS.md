@@ -269,3 +269,18 @@
 - Static checks confirmed all three culture settings items seed all 14 sections in the current order with no disabled sections; API culture/default/legacy fallback and disabled filtering are present; Hero/Header coordination and Products/Gallery initial hold are present.
 - Browser visual/device and live Orchard admin import tests: **Not Run**. Do not treat CI build success as visual acceptance.
 - Clean-install recipe order: `MyWebAppContentSettings.recipe.json` → `MyWebAppTestData.fa.recipe.json` → `MyWebAppHomepageDisplaySettings.recipe.json`.
+
+
+## AI. P6-032 — One-viewport homepage sections and scroll regression coverage
+1. Inspect every rendered `.home-section-shell` in the homepage: each shell must have at least `100vh` height, with `100svh` taking precedence on supporting browsers. The first Hero shell must remain one viewport rather than multiplying its height by slide count.
+2. For every normal-flow section (About, Services, Approach, News, Events, Testimonials, Statistics, Branches, FAQ, Contact, CTA, and any future CMS section), verify the section has a `100vh`/`100svh` minimum and grows beyond one viewport when its content requires it; no text, cards, form controls, or footer content may be clipped.
+3. Verify Hero, Products, and Gallery targets remain exactly one viewport in normal-motion mode. ScrollTrigger `pinSpacing` must provide the additional scene runway; no sequence-count-based shell height or duplicate spacer may appear.
+4. Verify Products and Gallery still scrub, snap to exact labels, reverse correctly, and hand off to the next section after the final scene. Hero dots and direct navigation must continue to work.
+5. Verify ordinary sections remain naturally scrollable when their content exceeds one viewport; active section state, section rail, header/footer anchors, and back-to-top remain aligned.
+6. Verify Approach parallax and section reveal/counter triggers still work. Parallax background remains clipped to its section while the section can grow if content requires it.
+7. Test desktop, tablet, mobile browser chrome/short viewport, RTL/LTR, keyboard, touch, trackpad, and prefers-reduced-motion. In reduced-motion mode, Products/Gallery scenes must remain stacked and readable; the new viewport minimum must not restore pinning or clip the stack.
+8. Run frontend TypeScript and Next.js production build plus the full repository CI. Browser verification remains Not Run until an actual browser session is completed.
+
+### P6-032 source verification
+- Static CSS/ScrollTrigger assertions: 9/9 passed. The assertions cover viewport minimums, content expansion, exact pinned target sizing, parallax, existing pin/scrub/snap, normal-section active-state triggers, navigation, and absence of legacy wheel/touch interception.
+- GitHub Actions run and browser verification are pending at the initial implementation checkpoint.
