@@ -1,0 +1,154 @@
+{
+  "name": "MyWebAppHomepageDisplaySettings",
+  "displayName": "تنظیمات نمایش صفحه اصلی برای زبان‌های پشتیبانی‌شده",
+  "description": "ایجاد تنظیمات مستقل نمایش صفحه اصلی برای فارسی، انگلیسی و عربی؛ همه سکشن‌ها در ترتیب فعلی فعال هستند.",
+  "author": "MyWebApp",
+  "website": "https://github.com/shojaeenia/Orchard",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "tags": [
+    "MyWebApp",
+    "Homepage",
+    "DisplaySettings",
+    "Localization",
+    "fa-IR",
+    "en-US",
+    "ar-SA"
+  ],
+  "steps": [
+    {
+      "name": "content",
+      "Data": [
+        {
+          "ContentItemId": "homedisplfa000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePageDisplaySettings",
+          "DisplayText": "تنظیمات نمایش صفحه اصلی",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-12-03T00:00:00Z",
+          "ModifiedUtc": "2026-12-03T00:00:00Z",
+          "PublishedUtc": "2026-12-03T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "تنظیمات نمایش صفحه اصلی"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "homepage-display-settings-main",
+            "Culture": "fa-IR"
+          },
+          "HomePageDisplaySettings": {
+            "Sections": {
+              "ContentItemIds": [
+                "herofa0000000000000001",
+                "aboutfa000000000000001",
+                "statssecfa000000000001",
+                "newssecfa000000000001",
+                "eventsecfa000000000001",
+                "branchsecfa000000000001",
+                "servicesfa00000000000001",
+                "approachfa00000000000001",
+                "prodsecfa00000000000001",
+                "galleryfa00000000000001",
+                "testimfa000000000000001",
+                "faqsecfa000000000001",
+                "contactfa00000000000001",
+                "ctafa0000000000000001"
+              ]
+            },
+            "DisabledSections": {
+              "ContentItemIds": []
+            }
+          }
+        },
+        {
+          "ContentItemId": "homedisplen000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePageDisplaySettings",
+          "DisplayText": "Homepage display settings",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-12-03T00:00:00Z",
+          "ModifiedUtc": "2026-12-03T00:00:00Z",
+          "PublishedUtc": "2026-12-03T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "Homepage display settings"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "homepage-display-settings-main",
+            "Culture": "en-US"
+          },
+          "HomePageDisplaySettings": {
+            "Sections": {
+              "ContentItemIds": [
+                "herofa0000000000000001",
+                "aboutfa000000000000001",
+                "statssecfa000000000001",
+                "newssecfa000000000001",
+                "eventsecfa000000000001",
+                "branchsecfa000000000001",
+                "servicesfa00000000000001",
+                "approachfa00000000000001",
+                "prodsecfa00000000000001",
+                "galleryfa00000000000001",
+                "testimfa000000000000001",
+                "faqsecfa000000000001",
+                "contactfa00000000000001",
+                "ctafa0000000000000001"
+              ]
+            },
+            "DisabledSections": {
+              "ContentItemIds": []
+            }
+          }
+        },
+        {
+          "ContentItemId": "homedisplar000000000000001",
+          "ContentItemVersionId": "[js:uuid()]",
+          "ContentType": "HomePageDisplaySettings",
+          "DisplayText": "إعدادات عرض الصفحة الرئيسية",
+          "Latest": true,
+          "Published": true,
+          "CreatedUtc": "2026-12-03T00:00:00Z",
+          "ModifiedUtc": "2026-12-03T00:00:00Z",
+          "PublishedUtc": "2026-12-03T00:00:00Z",
+          "Owner": null,
+          "Author": "admin",
+          "TitlePart": {
+            "Title": "إعدادات عرض الصفحة الرئيسية"
+          },
+          "LocalizationPart": {
+            "LocalizationSet": "homepage-display-settings-main",
+            "Culture": "ar-SA"
+          },
+          "HomePageDisplaySettings": {
+            "Sections": {
+              "ContentItemIds": [
+                "herofa0000000000000001",
+                "aboutfa000000000000001",
+                "statssecfa000000000001",
+                "newssecfa000000000001",
+                "eventsecfa000000000001",
+                "branchsecfa000000000001",
+                "servicesfa00000000000001",
+                "approachfa00000000000001",
+                "prodsecfa00000000000001",
+                "galleryfa00000000000001",
+                "testimfa000000000000001",
+                "faqsecfa000000000001",
+                "contactfa00000000000001",
+                "ctafa0000000000000001"
+              ]
+            },
+            "DisabledSections": {
+              "ContentItemIds": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

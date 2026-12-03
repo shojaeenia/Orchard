@@ -50,6 +50,7 @@ export default function HomePage() {
   const [galleryActiveIndex, setGalleryActiveIndex] = useState(0);
   const [productActiveIndex, setProductActiveIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [heroPinned, setHeroPinned] = useState(false);
   const [heroEntryDirections, setHeroEntryDirections] = useState(["from-left", "from-right", "from-top", "from-bottom", "from-left", "from-right"]);
   const [heroTextureVariant, setHeroTextureVariant] = useState(0);
 
@@ -224,7 +225,7 @@ export default function HomePage() {
 
         if (kind === "products") {
           // Product scenes bloom from alternating side origins.
-          const origin = (index % 2 === 0) === isRtl ? "88% 50%" : "12% 50%";
+          const origin = (index % 2 === 0) === isRtl ? "100% 50%" : "0% 50%";
           return {
             from: "circle(0% at " + origin + ")",
             to: "circle(150% at " + origin + ")"
@@ -279,6 +280,9 @@ export default function HomePage() {
         }
 
         const timelineId = "cinema-" + kind;
+        // Products and Gallery reserve one complete viewport for their first
+        // scene before the first transition can begin. Hero keeps its current pacing.
+        const initialHold = kind === "hero" ? 0 : 1;
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -287,7 +291,7 @@ export default function HomePage() {
             pin: section,
             pinSpacing: true,
             start: "top top",
-            end: () => "+=" + (scenes.length - 1) * window.innerHeight,
+            end: () => "+=" + (initialHold + scenes.length - 1) * window.innerHeight,
             scrub: 0.7,
             anticipatePin: 1,
             invalidateOnRefresh: true,
@@ -297,16 +301,38 @@ export default function HomePage() {
               delay: 0.06,
               ease: "power1.inOut"
             },
-            onEnter: () => setActiveSection(kind === "hero" ? "home" : kind),
-            onEnterBack: () => setActiveSection(kind === "hero" ? "home" : kind)
+            onEnter: () => {
+              setActiveSection(kind === "hero" ? "home" : kind);
+              if (kind === "hero") setHeroPinned(true);
+            },
+            onEnterBack: () => {
+              setActiveSection(kind === "hero" ? "home" : kind);
+              if (kind === "hero") setHeroPinned(true);
+            },
+            onLeave: () => {
+              if (kind !== "hero") return;
+              setHeroPinned(false);
+              const nextSection = section.closest<HTMLElement>(".home-section-shell")
+                ?.nextElementSibling?.querySelector<HTMLElement>("section[id]");
+              if (nextSection?.id) setActiveSection(nextSection.id);
+            },
+            onLeaveBack: () => {
+              if (kind === "hero") {
+                setHeroPinned(false);
+                setActiveSection("home");
+              }
+            }
           }
         });
 
         timeline.addLabel("item-0", 0);
+        if (initialHold > 0) {
+          timeline.to({ progress: 0 }, { progress: 1, duration: initialHold, ease: "none" }, 0);
+        }
 
         scenes.slice(1).forEach((scene, offset) => {
           const index = offset + 1;
-          const position = index - 1;
+          const position = initialHold + index - 1;
 
           timeline.set(scene, {
             zIndex: scenes.length + index
@@ -321,10 +347,11 @@ export default function HomePage() {
 
         timeline.eventCallback("onUpdate", () => {
           const lastIndex = scenes.length - 1;
-          const activeIndex = Math.max(
+          const sequenceProgress = Math.max(
             0,
-            Math.min(lastIndex, Math.round(timeline.progress() * lastIndex))
+            Math.min(1, (timeline.time() - initialHold) / Math.max(1, lastIndex))
           );
+          const activeIndex = Math.round(sequenceProgress * lastIndex);
 
           updateActiveScene(kind, activeIndex);
         });
@@ -556,12 +583,10 @@ export default function HomePage() {
           const image = media(x.Media);
           const mediaType = field(x.MediaType).trim().toLowerCase();
           const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
-          const animationDuration = Math.max(200, Math.min(10000, Number(field(x.AnimationDuration)) || 800));
           const slideStyle = {
-            ...(!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {}),
-            "--hero-animation-duration": animationDuration + "ms"
+            ...(!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {})
           } as CSSProperties;
-          return <div key={item.id} className={"hero-slide " + (index === activeSlide ? "visible " : "") + "effect-" + (field(x.Animation) || field(x.TransitionEffect) || "none")}
+          return <div key={item.id} className={"hero-slide" + (index === activeSlide ? " visible" : "")}
             style={slideStyle}>
             {isVideo && image && <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={media(x.Poster)} aria-hidden="true" tabIndex={-1}><source src={image}/></video>}
           </div>;
@@ -760,6 +785,7 @@ export default function HomePage() {
       content={null}
       homePayload={payload}
       activeSection={activeSection}
+      heroPinned={heroPinned}
       onHomeNavigate={go}
       homeOverlay
       topControls={topControls}

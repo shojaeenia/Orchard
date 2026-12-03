@@ -243,3 +243,16 @@
 5. Verify the timeline's scene z-index changes reverse with its playhead: incoming scene is topmost during its transition; after reversing, the previous scene is topmost. Check both RTL and LTR.
 6. Re-test first/last pin handoff, direct header/rail navigation, reduced-motion stacked scenes, keyboard focus/inert state, desktop/mobile, and browser console.
 7. Run frontend typecheck and production build. Keep browser verification marked Not Run unless an actual browser session is completed.
+
+
+## AH. P6-031 — Per-culture homepage display settings and cinematic sequence regressions
+1. Import `MyWebAppContentSettings.recipe.json` into a clean Orchard instance. Verify the `HomePageDisplaySettings` Content Type exists and contains ordered `Sections` and `DisabledSections` multi-select Content Picker fields restricted to the 14 homepage section types.
+2. Import `MyWebAppHomepageDisplaySettings.recipe.json` after the existing homepage content recipe. Verify three published settings items exist, share one LocalizationSet, and have cultures `fa-IR`, `en-US`, and `ar-SA`.
+3. Verify each settings item initially contains all 14 section IDs in the exact current HomePage order and an empty `DisabledSections` picker.
+4. In Orchard admin, reorder sections for one culture and disable one section. Request `/api/site/home` under that culture: the response must preserve the configured order and omit the disabled section. Verify the other two cultures remain unchanged.
+5. Create a translated section with the same LocalizationSet as its default-culture section. Verify the API resolves the translated section for the active culture while retaining the settings picker order.
+6. Remove/omit a culture-specific settings item and verify default-culture settings are used. Remove all display-settings items and verify the legacy `HomePage.Sections` order is returned.
+7. Hero: move through at least three slides forward/backward and click each dot, especially the middle slide. The requested dot, active counter, and visible scene must match exactly; no center seam or alternating adjacent-slide selection. The header/menu height and position must remain unchanged across all Hero slides, then resume compact mode after Hero exit.
+8. Products and Gallery: on first entering each pinned section, the first product/image must remain fully visible for one complete viewport of scroll before the first transition begins. Verify label navigation and active index remain aligned after the added hold.
+9. Products: verify reveal begins at the alternating inline edge (not the center), and reverse scrolling restores the prior scene. Gallery: verify adjacent and non-adjacent thumbnail navigation and forward/reverse scene layering remain exact.
+10. Repeat for RTL/LTR, desktop/mobile, keyboard, touch/trackpad, and prefers-reduced-motion. Run frontend typecheck/build and .NET build/publish. Browser verification remains Not Run until an actual browser session is completed.

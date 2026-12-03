@@ -15,6 +15,7 @@ type Props = {
   children: ReactNode;
   homePayload?: HomePayload | null;
   activeSection?: string;
+  heroPinned?: boolean;
   onHomeNavigate?: (id: string) => void;
   homeOverlay?: boolean;
   topControls?: ReactNode;
@@ -28,6 +29,7 @@ export default function SiteChrome({
   children,
   homePayload,
   activeSection,
+  heroPinned = false,
   onHomeNavigate,
   homeOverlay = false,
   topControls,
@@ -71,11 +73,14 @@ export default function SiteChrome({
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY >= 50);
+    const onScroll = () => {
+      const keepExpandedForHero = homeOverlay && (heroPinned || activeSection === "home");
+      setCompact(window.scrollY >= 50 && !keepExpandedForHero);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [homeOverlay, heroPinned, activeSection]);
 
   const site = home?.site?.fields || {};
   const read = (name: string, fallback = "") => {

@@ -145,14 +145,42 @@ public static class SiteContentEndpoints
             var headerMenu = ResolvePicker(sitePart, "HeaderMenu");
             var footerMenu = ResolvePicker(sitePart, "FooterLinks");
 
+            // Homepage display settings are localized independently from the homepage content.
+            // If a culture-specific settings item is missing, use the default-culture item;
+            // if no settings item exists at all, retain the legacy HomePage.Sections picker.
+            var displaySettingsItems = published.Where(x => x.ContentType == "HomePageDisplaySettings").ToArray();
+            var displaySettingsItem = displaySettingsItems.FirstOrDefault(item =>
+                    string.Equals(ReadCulture(nodes[item.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
+                ?? displaySettingsItems.FirstOrDefault(item =>
+                    string.Equals(ReadCulture(nodes[item.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase));
+            var displaySettingsNode = Node(displaySettingsItem);
+            var displaySettingsPart = displaySettingsNode?["HomePageDisplaySettings"] as JsonObject;
+            var configuredSectionIds = PickerIds(displaySettingsPart, "Sections") ?? PickerIds(homePart, "Sections");
+            var orderedSectionIds = configuredSectionIds?
+                .Select(x => x?.GetValue<string>())
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Cast<string>()
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                ?? Enumerable.Empty<string>();
+            var disabledSectionIds = (PickerIds(displaySettingsPart, "DisabledSections")?
+                .Select(x => x?.GetValue<string>())
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Cast<string>()
+                .Select(id => Find(id)?.ContentItemId ?? id)
+                ?? Enumerable.Empty<string>())
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
             var sections = new List<object>();
             var products = new List<object>();
             var testimonials = new List<object>();
 
-            foreach (var sectionId in PickerIds(homePart, "Sections")?.Select(x => x?.GetValue<string>()) ?? [])
+            foreach (var sectionId in orderedSectionIds)
             {
                 var sectionItem = Find(sectionId);
-                if (sectionItem is null || !HomepageSectionTypes.Contains(sectionItem.ContentType, StringComparer.Ordinal))
+                if (sectionItem is null
+                    || disabledSectionIds.Contains(sectionId)
+                    || disabledSectionIds.Contains(sectionItem.ContentItemId)
+                    || !HomepageSectionTypes.Contains(sectionItem.ContentType, StringComparer.Ordinal))
                     continue;
 
                 var sectionNode = Node(sectionItem)!;
@@ -276,6 +304,11 @@ public static class SiteContentEndpoints
                     contentCulture = ReadCulture(homeNode!),
                     seoTitle = ReadText(homePart, "SeoTitle"),
                     seoDescription = ReadText(homePart, "SeoDescription")
+                },
+                sectionDisplaySettings = displaySettingsItem is null ? null : new
+                {
+                    contentItemId = displaySettingsItem.ContentItemId,
+                    contentCulture = ReadCulture(displaySettingsNode!)
                 },
                 site = siteConfiguration is null ? null : new
                 {

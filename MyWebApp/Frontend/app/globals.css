@@ -3338,3 +3338,19 @@ html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
   .site.home-site .gallery-cinema-rail { position: relative; inset: auto; transform: none; }
   .site.home-site .home-section-shell::before,.site.home-site .home-section-shell::after { display: none; }
 }
+
+
+/* P6-031 — GSAP is the single transition owner for homepage Hero scenes. */
+.site.home-site .hero-slide,
+.site.home-site .hero-slide.visible {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: clip-path;
+}
+.site.home-site .hero-slide:not(.visible) { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .site.home-site .hero-slide:not(.visible) { display: none; }
+}

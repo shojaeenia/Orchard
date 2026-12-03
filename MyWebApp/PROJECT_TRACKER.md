@@ -702,3 +702,17 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Real-browser visual testing of Hero, Product/Gallery forward and reverse transitions, direct thumbnail selection, and pin-boundary handoff.
 - [x] Full CI run #46863654731 passed: frontend typecheck/build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
 - Browser verification is not claimed until performed. No PR or merge.
+
+
+## P6-031 — Localized homepage display settings and cinema behavior corrections
+- [x] Add `HomePageDisplaySettings` Content Part and Content Type with ordered `Sections` and multi-select `DisabledSections` Content Picker fields restricted to supported homepage section types.
+- [x] Add a separate importable recipe with one localized settings item for each supported culture (`fa-IR`, `en-US`, `ar-SA`); all 14 existing sections are enabled in their current order.
+- [x] Resolve display settings by request culture in `/api/site/home`; fall back to default-culture settings, then legacy `HomePage.Sections` if no settings are installed. Preserve order and filter disabled sections after culture resolution.
+- [x] Prevent Header compact-mode changes while the Hero is active/pinned; hand off active section state after Hero exit.
+- [x] Remove competing CMS/CSS effect classes from Hero slide scenes and make GSAP the single owner of Hero background transitions.
+- [x] Change Product radial reveal origins to exact alternating inline edges.
+- [x] Add a full-viewport initial hold to Products and Gallery before the first transition; adjust timeline end, labels, and active index mapping.
+- [ ] Run frontend TypeScript validation and Next.js production build.
+- [ ] Run .NET restore/build/publish and recipe validation via CI.
+- [ ] Browser-test per-culture ordering/disable behavior, Hero dots and header stability, Product/Gallery first-scene hold, reverse transitions, and direct navigation.
+- No PR or merge.
