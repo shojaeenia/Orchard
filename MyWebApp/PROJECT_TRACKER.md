@@ -723,3 +723,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - Clean-install recipe order: content/settings definitions, existing fa test-data recipe, then `MyWebAppHomepageDisplaySettings.recipe.json`.
 - Browser/visual/device testing and live Orchard recipe import remain Not Run.
 - No PR or merge.
+
+
+## P6-032 — Full-viewport homepage sections with preserved scroll behavior
+- [x] Apply `min-height: 100vh` with `100svh` enhancement to every homepage section shell.
+- [x] Apply the same minimum viewport height to normal-flow section content; allow long content to expand naturally without clipping.
+- [x] Keep Hero, Products, and Gallery pinned targets at exactly one viewport so GSAP ScrollTrigger `pinSpacing` remains the only extra sequence runway.
+- [x] Preserve Approach parallax clipping/background, normal section active-state triggers, reveal/counter effects, and header/rail/back-to-top navigation.
+- [x] Preserve reduced-motion sequence stacking by not adding a later high-specificity fixed-height override to Products/Gallery.
+- [ ] GitHub Actions TypeScript/Next.js/.NET workflow and real-browser visual/device verification; workflow is running, browser verification not available in this session.
+- No PR or merge.
