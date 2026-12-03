@@ -1033,3 +1033,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Recipe import order on a clean site: (1) `MyWebAppContentSettings.recipe.json`, (2) existing `MyWebAppTestData.fa.recipe.json`, (3) new `MyWebAppHomepageDisplaySettings.recipe.json`. The third recipe references the existing 14 section Content Items and should be imported after they exist.
 - No live Orchard admin import/runtime test or real-browser visual/device test was available in this session. CI confirms validation, compilation, build, and publish; it does not prove the rendered visual transitions or that an import was applied to the user's database. These remain deployment/browser acceptance checks.
 - No PR or merge.
+
+
+## P6-032 — Full-viewport homepage sections with preserved scroll behavior — Started — 2026-12-03
+- Owner requested all homepage sections to use a 100vh viewport-height layout while preserving existing scroll capabilities.
+- Scope: apply a minimum one-viewport height to every homepage section shell and its normal-flow section content, allowing content-heavy sections to grow rather than clip; retain exact one-viewport Hero/Product/Gallery pinned targets so ScrollTrigger pin spacing remains the sole sequence runway; retain the existing Approach parallax, section-state triggers, reveal/counter effects, and navigation.
+- Preserve Orchard section order/content, per-culture display settings, APIs, routes, and existing interactions. Keep reduced-motion behavior and mobile viewport fallback (100vh followed by 100svh).
+- Validation plan: inspect the final CSS cascade and ScrollTrigger target sizing, run structural source assertions, and execute branch CI for TypeScript/Next.js build and .NET checks. Real-browser visual/device testing will only be claimed if available.
+- No PR or merge.
