@@ -282,5 +282,5 @@
 8. Run frontend TypeScript and Next.js production build plus the full repository CI. Browser verification remains Not Run until an actual browser session is completed.
 
 ### P6-032 source verification
-- Static CSS/ScrollTrigger assertions: 9/9 passed. The assertions cover viewport minimums, content expansion, exact pinned target sizing, parallax, existing pin/scrub/snap, normal-section active-state triggers, navigation, and absence of legacy wheel/touch interception.
+- Static CSS/ScrollTrigger assertions: 10/10 passed. The assertions cover viewport minimums, content expansion, exact pinned target sizing, reduced-motion sequence release, parallax clipping/specificity, existing pin/scrub/snap, normal-section active-state triggers, navigation, and absence of legacy wheel/touch interception.
 - GitHub Actions run and browser verification are pending at the initial implementation checkpoint.
