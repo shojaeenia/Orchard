@@ -4027,18 +4027,18 @@
                   "DisplayedContentTypes": [
                     "HeroSection",
                     "AboutSection",
+                    "StatisticsSection",
+                    "NewsSection",
+                    "EventsSection",
+                    "BranchesSection",
                     "ServicesSection",
                     "ApproachSection",
                     "ProductShowcaseSection",
                     "GallerySection",
                     "TestimonialsSection",
-                    "ContactSection",
-                    "CallToActionSection",
-                    "NewsSection",
-                    "EventsSection",
                     "FAQSection",
-                    "StatisticsSection",
-                    "BranchesSection"
+                    "ContactSection",
+                    "CallToActionSection"
                   ]
                 }
               }
@@ -4056,18 +4056,18 @@
                   "DisplayedContentTypes": [
                     "HeroSection",
                     "AboutSection",
+                    "StatisticsSection",
+                    "NewsSection",
+                    "EventsSection",
+                    "BranchesSection",
                     "ServicesSection",
                     "ApproachSection",
                     "ProductShowcaseSection",
                     "GallerySection",
                     "TestimonialsSection",
-                    "ContactSection",
-                    "CallToActionSection",
-                    "NewsSection",
-                    "EventsSection",
                     "FAQSection",
-                    "StatisticsSection",
-                    "BranchesSection"
+                    "ContactSection",
+                    "CallToActionSection"
                   ]
                 }
               }
