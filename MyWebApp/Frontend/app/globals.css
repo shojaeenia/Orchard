@@ -3379,12 +3379,3 @@ html body .site.home-site .home-section-shell > section.parallax-band {
   min-height:100svh;
   overflow:hidden;
 }
-/* Hero and cinema targets stay exactly one viewport; ScrollTrigger owns extra pin spacing. */
-html body .site.home-site .home-section-shell > section.hero,
-html body .site.home-site .home-section-shell > section.products-cinema-section,
-html body .site.home-site .home-section-shell > section.gallery-cinema-section {
-  height:100vh;
-  height:100svh;
-  min-height:100vh;
-  min-height:100svh;
-}
