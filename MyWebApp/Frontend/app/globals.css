@@ -3354,3 +3354,37 @@ html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
 @media (prefers-reduced-motion: reduce) {
   .site.home-site .hero-slide:not(.visible) { display: none; }
 }
+
+/* P6-032 — every homepage content section gets at least one viewport of vertical space. */
+html body .site.home-site .home-section-shell {
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  min-height:100vh;
+  min-height:100svh;
+}
+html body .site.home-site .home-section-shell > section:not(.hero):not(.products-cinema-section):not(.gallery-cinema-section) {
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  min-height:100vh;
+  min-height:100svh;
+  max-height:none;
+  overflow:visible;
+}
+/* Keep the fixed parallax layer clipped while allowing its content to grow. */
+html body .site.home-site .home-section-shell > section.parallax-band {
+  height:auto;
+  min-height:100vh;
+  min-height:100svh;
+  overflow:hidden;
+}
+/* Hero and cinema targets stay exactly one viewport; ScrollTrigger owns extra pin spacing. */
+html body .site.home-site .home-section-shell > section.hero,
+html body .site.home-site .home-section-shell > section.products-cinema-section,
+html body .site.home-site .home-section-shell > section.gallery-cinema-section {
+  height:100vh;
+  height:100svh;
+  min-height:100vh;
+  min-height:100svh;
+}
