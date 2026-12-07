@@ -762,3 +762,11 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] GitHub Actions run #47766700752 passed recipe validation, TypeScript, Next.js static production build, .NET restore/build/publish, EF idempotent migration-script generation, and publish-output verification.
 - [ ] Browser-test every section-rail item, Hero dots, Product stops, Gallery thumbnails/arrows, reverse scrolling, pin handoffs, RTL/LTR, mobile, and reduced motion. Not Run until an actual browser is available.
 - No PR or merge.
+
+
+## P6-035 — Guard ScrollTrigger snap tween cancellation
+- [x] Treat the return value of `ScrollTrigger.getTween(true)` as unknown; call `kill()` only after verifying the value is an object with a callable `kill` member.
+- [x] Remove the unnecessary unguarded `getTween()?.progress(1)` call after direct navigation.
+- [x] Preserve label-to-scroll mapping, cross-trigger snap cancellation, and immediate direct navigation.
+- [ ] Run frontend and full CI; browser interaction test remains pending until an actual browser is available.
+- No PR or merge.
