@@ -344,3 +344,14 @@
 - Unified Nav Header implemented in `SiteChrome.tsx` and `globals.css`; OrchardCore menu data and existing route targets are preserved.
 - Static source assertions: **12/12 passed**, including server menu preservation, mega-menu grouping, search, Escape/outside-click, CTA, mobile account/orders, culture/theme controls, RTL/LTR, compact behavior, and reduced-motion/mobile styles.
 - Full CI pending. Browser visual/interaction testing remains **Not Run** and must be completed separately.
+
+
+## AL. P6-037 — Umbraco-style single-row Nav Header
+1. Confirm there is no separate top utility bar and no search icon, search field, search state, or search empty-state UI.
+2. On desktop, confirm one compact horizontal row: brand/logo, original OrchardCore navigation links, theme/culture controls integrated into the main navigation, and the existing CTA. No invented menu groups or fabricated child links.
+3. On the homepage at scroll position zero, confirm the header overlays the Hero with a transparent background and no opaque strip. On scroll, confirm the same header transitions to a lightly blurred solid surface without jumping or changing its document footprint.
+4. Confirm the header remains expanded while the pinned Hero is active, then enters compact/solid state after leaving the Hero. Confirm homepage anchor links still land at the correct section.
+5. Confirm theme and culture selectors are reachable in the desktop row and in the mobile navigation panel; changing either retains existing application behavior.
+6. Confirm mobile navigation opens/closes by toggle, Escape, outside click, and link selection; verify account/orders/CTA remain available.
+7. Test fa-IR/ar-SA RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Confirm no horizontal overflow or overlapping controls.
+8. Run TypeScript, Next.js production build, and full CI. Record browser visual/interaction testing separately from build success.
