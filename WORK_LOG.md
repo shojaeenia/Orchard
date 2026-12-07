@@ -1142,3 +1142,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added responsive, focus-visible, reduced-motion, and compact-header styling in `MyWebApp/Frontend/app/globals.css`.
 - Static source assertions: **12/12 passed**. One initial assertion exposed that the Escape/outside-click effect had not been inserted; it was added and the complete 12/12 assertion set passed on the updated source.
 - Latest source commit: `075ae587c25c1403b88f4e92ac4242544f78d0c3`. Full CI and browser/device verification are pending. No PR or merge.
+
+
+## P6-037 — Rework Nav Header to match the observed Umbraco.com pattern — Started — 2026-12-07
+- Owner rejected P6-036 because it was an invented search-led utility/mega-menu treatment rather than a faithful implementation of the reference. Explicit corrections: remove the top utility bar entirely; remove search; move theme and culture controls into the main navigation menu; match Umbraco's restrained horizontal navigation, transparent/overlay presentation, dropdown behavior, spacing, and scroll-state treatment rather than introducing a generic large menu.
+- Reference review: a current Umbraco homepage header screenshot shows a single compact horizontal row with brand at the left, evenly spaced top-level text links, and a restrained CTA at the far edge. The user explicitly overrides the reference search affordance and requests no search. Avoid adding unsupported invented columns, promotional blocks, or a separate utility strip.
+- Inspect and replace the P6-036 header markup/styles; preserve the existing OrchardCore headerMenu entries, their labels/URLs/targets, brand/logo, culture/theme selectors, account/orders links, CTA and homepage anchor behavior. Keep the implementation presentation-only; no server or content schema changes.
+- Target behavior: transparent header over the homepage Hero at initial load; compact, solid/lightly blurred header after scrolling; one-line desktop navigation with subtle hover/active states; dropdown panel attached to its trigger, containing only actual menu entries plus theme/culture controls; responsive mobile drawer/accordion with the same controls. Remove all search state, fields, buttons, and search-specific empty states.
+- Add source regression assertions, update Tracker and test scenarios, run frontend checks and CI. Browser visual verification remains distinct and will not be claimed without an actual browser session. No PR or merge.
+- Baseline branch HEAD: `d16df32ee7d6e65f0a12b71a59d5c680513313cd`.
