@@ -338,3 +338,9 @@
 5. Confirm compact-on-scroll and homepage Hero overlay behavior do not obscure pinned sections or change anchor navigation.
 6. Test mobile menu open/close, accordion groups, touch targets, and scroll dismissal. Test RTL fa-IR/ar-SA and LTR en-US at 320px, 375px, 430px, 768px, 1024px, and desktop.
 7. Run static source assertions, TypeScript, Next.js production build, and full CI. Browser visual/interaction testing must be reported separately and never inferred from build success.
+
+
+### P6-036 implementation/source checkpoint
+- Unified Nav Header implemented in `SiteChrome.tsx` and `globals.css`; OrchardCore menu data and existing route targets are preserved.
+- Static source assertions: **12/12 passed**, including server menu preservation, mega-menu grouping, search, Escape/outside-click, CTA, mobile account/orders, culture/theme controls, RTL/LTR, compact behavior, and reduced-motion/mobile styles.
+- Full CI pending. Browser visual/interaction testing remains **Not Run** and must be completed separately.
