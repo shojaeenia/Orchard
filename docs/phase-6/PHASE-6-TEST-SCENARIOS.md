@@ -355,3 +355,14 @@
 6. Confirm mobile navigation opens/closes by toggle, Escape, outside click, and link selection; verify account/orders/CTA remain available.
 7. Test fa-IR/ar-SA RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Confirm no horizontal overflow or overlapping controls.
 8. Run TypeScript, Next.js production build, and full CI. Record browser visual/interaction testing separately from build success.
+
+
+## AM. P6-038 — Floating capsule to edge-to-edge header transition
+1. Load the homepage at scroll position zero. Verify the header sits 16px below the viewport top, has visible left/right margins, fully rounded capsule ends, and a transparent/glass surface through which Hero content remains visible.
+2. Scroll/trackpad through every pinned Hero slide. Verify the Hero content changes while the header remains stationary in the same inset capsule state; it must not compact during the Hero pin.
+3. Continue until the next homepage section becomes active. Verify a smooth transition: top offset closes, width expands to both viewport edges, capsule ends become square, and the surface becomes the compact blurred/solid state.
+4. Reverse-scroll into the Hero. Verify the same transition reverses smoothly to the inset, top-offset, rounded capsule state.
+5. Confirm no jump in Hero/section geometry while the wrapper changes state and no header/section content is obscured.
+6. Verify logo image/text, every CMS menu link, theme selector, culture selector, and CTA do not overlap at 1181px, 1280px, 1440px, and 1920px. At 1180px and below, verify the mobile/tablet panel contains the same navigation and theme/culture controls.
+7. Test fa-IR/ar-SA RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Confirm no horizontal overflow, clipped menu labels, or controls painted over links.
+8. Verify `prefers-reduced-motion` reduces the state transition. Run TypeScript, Next.js production build and full CI; browser visual results must be recorded separately.
