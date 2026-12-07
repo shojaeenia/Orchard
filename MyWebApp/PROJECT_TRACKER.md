@@ -780,3 +780,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Add compact-on-scroll, keyboard/focus support, outside-click/Escape dismissal, and responsive mobile accordion/menu behavior.
 - [ ] Verify RTL/LTR, homepage overlay, non-home routes, and existing anchor navigation through source checks and CI; browser checks remain pending until run in a browser.
 - No PR or merge.
+
+### P6-036 implementation checkpoint
+- [x] Unified header replaces separate top strip and primary navigation.
+- [x] OrchardCore header menu entries and their original URLs/targets remain the source of all navigation links.
+- [x] Grouped mega menu, menu search, no-results state, Escape/outside-click dismissal, and contact CTA implemented.
+- [x] Compact-on-scroll, mobile menu, mobile account/orders/CTA, culture/theme controls, focus-visible and reduced-motion styles implemented.
+- [x] Static source assertions: 12/12 passed.
+- [ ] Full CI pending; browser/device visual and interaction checks remain Not Run.
+- No PR or merge.
