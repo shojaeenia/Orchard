@@ -327,6 +327,23 @@ for (const item of displayItems) {
   }
 }
 
+const sectionBackgroundPart = definitions.ContentParts.find(x => x.Name === "SectionBackground");
+assert(sectionBackgroundPart, "Shared SectionBackground Content Part is missing");
+assert.deepEqual(
+  sectionBackgroundPart.ContentPartFieldDefinitionRecords.map(x => [x.Name, x.FieldName]),
+  [["TextureImage", "MediaField"], ["GradientLayers", "TextField"]],
+  "SectionBackground must expose a selectable/uploadable image and a multi-line gradient field"
+);
+const textureField = sectionBackgroundPart.ContentPartFieldDefinitionRecords.find(x => x.Name === "TextureImage");
+assert.equal(textureField.Settings?.MediaFieldSettings?.Multiple, false, "SectionBackground.TextureImage must be a single image");
+assert.deepEqual(textureField.Settings?.MediaFieldSettings?.MediaTypes, ["Image"], "SectionBackground.TextureImage must accept images only");
+const gradientField = sectionBackgroundPart.ContentPartFieldDefinitionRecords.find(x => x.Name === "GradientLayers");
+assert.equal(gradientField.Settings?.TextFieldSettings?.Editor, "TextArea", "SectionBackground.GradientLayers must use a multiline editor");
+for (const sectionType of expectedSections) {
+  const definition = definitions.ContentTypes.find(x => x.Name === sectionType);
+  assert(definition?.ContentTypePartDefinitionRecords?.some(x => x.PartName === "SectionBackground"),
+    `${sectionType} must attach the shared SectionBackground part`);
+}
 const heroSlides = items.filter(x => x.ContentType === "HeroSlide");
 assert.equal(heroSlides.length, 3, "Expected exactly three fa-IR HeroSlide items");
 const heroSection = items.find(x => x.ContentType === "HeroSection");
