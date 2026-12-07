@@ -1151,3 +1151,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Target behavior: transparent header over the homepage Hero at initial load; compact, solid/lightly blurred header after scrolling; one-line desktop navigation with subtle hover/active states; dropdown panel attached to its trigger, containing only actual menu entries plus theme/culture controls; responsive mobile drawer/accordion with the same controls. Remove all search state, fields, buttons, and search-specific empty states.
 - Add source regression assertions, update Tracker and test scenarios, run frontend checks and CI. Browser visual verification remains distinct and will not be claimed without an actual browser session. No PR or merge.
 - Baseline branch HEAD: `d16df32ee7d6e65f0a12b71a59d5c680513313cd`.
+
+
+### P6-037 implementation checkpoint — 2026-12-07
+- Reworked `MyWebApp/Frontend/components/SiteChrome.tsx`: removed the utility bar markup, search and search state, fabricated grouping heuristics, mega-menu/search panel, and search-specific empty states. Desktop navigation now renders the existing OrchardCore header-menu entries directly in a restrained single horizontal row.
+- Moved the existing ThemeSelector and CultureSelector into the desktop navigation row and responsive mobile navigation panel. Preserved original menu labels/URLs/targets, brand/logo, account/orders access, CTA, culture-aware route prefixes, homepage anchor navigation, and footer/social/contact content.
+- Reworked the header presentation in `MyWebApp/Frontend/app/globals.css`: one sticky header footprint, transparent homepage overlay over the Hero, subtle blurred surface after scroll, restrained link hover/active underline, compact CTA, and responsive mobile panel. No search UI remains.
+- Added safe dismissal of the mobile panel on Escape and outside click. Existing reduced-motion support is retained.
+- Static source assertions: **13/13 passed**. Checked no search/utility-bar markup, original CMS navigation source, desktop/mobile theme and culture controls, transparent/compact header states, sticky footprint, CTA/anchor behavior, keyboard dismissal, and reduced motion.
+- TypeScript/Next.js build and full CI have not yet been run. Browser visual/device verification is not available in this session; the actual opacity, color contrast over the live Hero image, sticky transition, and responsive layout must still be visually checked after deployment.
+- No PR or merge.
