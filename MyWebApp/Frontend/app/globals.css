@@ -3391,8 +3391,16 @@ html body .site.home-site .home-section-shell > section.parallax-band {
 .site.home-site .footer {
   background-image:none !important;
 }
-.site.home-site .cta-band,
+.site.home-site .cta-band {
+  background-image:none !important;
+  background-color:var(--home-surface-alt) !important;
+  color:var(--home-ink) !important;
+}
 .site.home-site .experience-card {
+  background-image:none !important;
+  background-color:var(--primary) !important;
+}
+.site.home-site .about-photo:not([style]) {
   background-image:none !important;
 }
 .site.home-site .parallax-shade {
