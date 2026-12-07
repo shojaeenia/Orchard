@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import CultureSelector from "./CultureSelector";
 import ThemeSelector from "./ThemeSelector";
 import type { SiteContent } from "../lib/site-content";
@@ -41,7 +41,11 @@ export default function SiteChrome({
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
   const [compact, setCompact] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [pathname, setPathname] = useState("/");
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (homePayload !== undefined) {
@@ -93,6 +97,18 @@ export default function SiteChrome({
     url: value(item.fields?.Url),
     target: value(item.fields?.Target)
   })).filter(item => item.label && item.url);
+  const filteredNavigation = navigation.filter(item => !searchQuery.trim() || (item.label + " " + item.url).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()));
+  const productNavigation = filteredNavigation.filter(item => /product|service|محصول|خدمت|سرویس/i.test(item.label + " " + item.url));
+  const companyNavigation = filteredNavigation.filter(item => /about|contact|news|event|درباره|تماس|خبر|رویداد/i.test(item.label + " " + item.url));
+  const groupedIds = new Set([...productNavigation, ...companyNavigation].map(item => item.id));
+  const otherNavigation = filteredNavigation.filter(item => !groupedIds.has(item.id));
+  const navigationGroups = navigation.length < 4
+    ? [{ title: read("navQuickLinks", "دسترسی سریع"), items: filteredNavigation }]
+    : [
+        { title: read("navProductsGroup", "محصولات و خدمات"), items: productNavigation },
+        { title: read("navCompanyGroup", "درباره شرکت"), items: companyNavigation },
+        { title: read("navResourcesGroup", "دسترسی‌ها"), items: otherNavigation }
+      ].filter(group => group.items.length > 0);
   const footerLinks = (home?.site?.footerMenu || []).map((item, index) => ({
     id: item.id || String(index),
     label: value(item.fields?.Label),
@@ -135,35 +151,75 @@ export default function SiteChrome({
   return (
     <div className={["site", "public-site", className, homeOverlay ? "home-site" : ""].filter(Boolean).join(" ")} dir={direction || content?.direction || "rtl"}>
       <div className={"site-header-stack" + (homeOverlay ? " home-overlay" : "")}>
-        <div className="top-strip">
-          <div className="container strip-inner">
-            <span className="strip-contact">✉ {read("Email")}</span>
-            <span className="strip-contact">☎ {read("Phone")}</span>
-            <span className="strip-social">{social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}&nbsp;&nbsp;</a>)}</span>
-            <div className="strip-controls">
-              {topControls || <>
-                <ThemeSelector />
-                {content && <CultureSelector cultureTag={content.cultureTag} supportedCultures={content.supportedCultures} label={content.authLanguageLabel} />}
-              </>}
+        <header ref={headerRef} className={"main-header nav-header" + (compact ? " compact" : "")}>
+          <div className="nav-utility">
+            <div className="container nav-utility-inner">
+              <div className="nav-utility-contact">
+                {read("Email") && <a href={"mailto:" + read("Email")}>{read("Email")}</a>}
+                {read("Phone") && <a href={"tel:" + read("Phone")}>{read("Phone")}</a>}
+              </div>
+              <div className="nav-utility-social" aria-label={read("SocialLinksLabel", "شبکه‌های اجتماعی")}>
+                {social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label}>{label}</a>)}
+              </div>
+              <div className="nav-utility-controls">
+                {topControls || <>
+                  <ThemeSelector />
+                  {content && <CultureSelector cultureTag={content.cultureTag} supportedCultures={content.supportedCultures} label={content.authLanguageLabel} />}
+                </>}
+              </div>
             </div>
           </div>
-        </div>
-        <header className={"main-header"}>
           <div className="container nav-inner">
-            <a className="brand" href="/">
+            <a className="brand" href={culturePrefix ? culturePrefix + "/" : "/"}>
               {logo ? <img className="brand-logo" src={logo} alt={read("BrandName")} /> : <span className="brand-mark">N</span>}
               <span>{read("BrandName", content?.brandName || "NewCms")}</span>
             </a>
-            <nav className={mobileMenu ? "mobile-open" : ""} aria-label={read("MainNavigationLabel", "Main navigation")}>
-              {navigation.map(item => <a key={item.id} className={navClass(item.url)} href={resolveNavUrl(item.url)} target={item.target || "_self"} onClick={event => { navigateHomeAnchor(event, item.url); setMobileMenu(false); }}>{item.label}</a>)}
-            </nav>
+            <div className="nav-desktop-actions">
+              <button type="button" className={"mega-menu-trigger" + (megaMenuOpen ? " is-open" : "")} aria-expanded={megaMenuOpen} aria-controls="nav-mega-menu" onClick={() => { setMegaMenuOpen(open => !open); setSearchOpen(false); }}>
+                <span>{read("MenuLabel", "فهرست")}</span><span className="nav-trigger-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <button type="button" className={"nav-search-trigger" + (searchOpen ? " is-open" : "")} aria-label={read("SearchLabel", "جستجو در منو")} aria-expanded={searchOpen} onClick={() => { setSearchOpen(open => !open); setMegaMenuOpen(false); }}>
+                <span aria-hidden="true">⌕</span>
+              </button>
+            </div>
             <div className="nav-actions">
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
               <a className="orders-link" href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <button type="button" className="menu-toggle" aria-label={read("MenuLabel", "Open menu")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(value => !value)}>☰</button>
+              <a className="nav-primary-cta" href={read("HeaderCtaUrl", "/contact/")}>{read("HeaderCtaLabel", "درخواست مشاوره")}<span aria-hidden="true">↗</span></a>
+              <button type="button" className="menu-toggle" aria-label={read("MenuLabel", "باز کردن منو")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(open => !open)}>☰</button>
             </div>
           </div>
+          {(megaMenuOpen || searchOpen) && <div id="nav-mega-menu" className="nav-mega-panel">
+            <div className="container nav-mega-content">
+              <div className="nav-mega-heading">
+                <div><span className="nav-mega-eyebrow">{read("NavigationEyebrow", "EXPLORE")}</span><h2>{searchOpen ? read("SearchLabel", "جستجو") : read("NavigationTitle", "چه چیزی را می‌خواهید پیدا کنید؟")}</h2></div>
+                <button type="button" className="nav-panel-close" onClick={() => { setMegaMenuOpen(false); setSearchOpen(false); }} aria-label={read("CloseLabel", "بستن")}>×</button>
+              </div>
+              <label className="nav-search-field">
+                <span aria-hidden="true">⌕</span>
+                <input autoFocus={searchOpen} value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder={read("SearchPlaceholder", "جستجو در بخش‌های سایت...")} aria-label={read("SearchPlaceholder", "جستجو در بخش‌های سایت")} />
+                {searchQuery && <button type="button" onClick={() => setSearchQuery("")} aria-label={read("ClearSearchLabel", "پاک کردن جستجو")}>×</button>}
+              </label>
+              <div className="nav-mega-groups">
+                {navigationGroups.map(group => <section className="nav-mega-group" key={group.title}>
+                  <h3>{group.title}</h3>
+                  {group.items.map(item => <a key={item.id} href={resolveNavUrl(item.url)} target={item.target || "_self"} className={navClass(item.url)} onClick={event => { navigateHomeAnchor(event, item.url); setMegaMenuOpen(false); setSearchOpen(false); setMobileMenu(false); }}>
+                    <span>{item.label}</span><span aria-hidden="true">↗</span>
+                  </a>)}
+                </section>)}
+                {!filteredNavigation.length && <p className="nav-search-empty" role="status">{read("NoSearchResults", "نتیجه‌ای برای جستجوی شما پیدا نشد.")}</p>}
+              </div>
+            </div>
+          </div>}
+          {mobileMenu && <div className="nav-mobile-panel">
+            <div className="nav-mobile-search"><input value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder={read("SearchPlaceholder", "جستجو در منو...")} aria-label={read("SearchPlaceholder", "جستجو در منو")} /></div>
+            <div className="nav-mobile-links">
+              {filteredNavigation.map(item => <a key={item.id} href={resolveNavUrl(item.url)} target={item.target || "_self"} className={navClass(item.url)} onClick={event => { navigateHomeAnchor(event, item.url); setMobileMenu(false); }}>{item.label}<span aria-hidden="true">↗</span></a>)}
+              {!filteredNavigation.length && <p role="status">{read("NoSearchResults", "نتیجه‌ای پیدا نشد.")}</p>}
+            </div>
+            <div className="nav-mobile-utility">{topControls || <>{content && <CultureSelector cultureTag={content.cultureTag} supportedCultures={content.supportedCultures} label={content.authLanguageLabel} />}<ThemeSelector /></>}</div>
+          </div>}
         </header>
       </div>
       {!isHomePath && <nav className="site-breadcrumb" aria-label={read("BreadcrumbLabel", "مسیر صفحه")}>
