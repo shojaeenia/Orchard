@@ -758,6 +758,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Make single-scene and reduced-motion sequence controls navigate to their containing shell and update the requested scene state.
 - [x] Remove Hero slide/video dimming pseudo-layers and the translucent Hero content panel across desktop and mobile.
 - [x] Remove Product backdrop matte and hide the Product shade layer; preserve media and the no-image placeholder.
-- [ ] Run source assertions, TypeScript/Next.js build, and full .NET/recipe CI; record exact result after workflow completion.
+- [x] Static source assertions: 12/12 passed.
+- [x] GitHub Actions run #47766700752 passed recipe validation, TypeScript, Next.js static production build, .NET restore/build/publish, EF idempotent migration-script generation, and publish-output verification.
 - [ ] Browser-test every section-rail item, Hero dots, Product stops, Gallery thumbnails/arrows, reverse scrolling, pin handoffs, RTL/LTR, mobile, and reduced motion. Not Run until an actual browser is available.
 - No PR or merge.
