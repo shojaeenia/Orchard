@@ -315,3 +315,9 @@
 7. Verify reduced-motion and single-scene sequences still allow rail/dot/stop/thumbnail controls to navigate and update the requested scene state.
 8. Verify Hero desktop/mobile has no dark pseudo-element overlay or translucent content panel. Verify Product scenes show their source images without a full-frame matte/shade overlay; the no-image placeholder remains visible when media is absent.
 9. Repeat navigation and appearance checks in RTL/LTR, desktop/mobile, and keyboard/touch use. Run frontend typecheck/production build and full repository CI. Record visual/browser checks only after performing them.
+
+
+### P6-034 source/CI verification
+- Static source assertions: **12/12 passed**.
+- GitHub Actions run [#47766700752](https://github.com/shojaeenia/Orchard/actions/runs/47766700752) completed success on source commit `09c88035b9e0c76f2d9dd26571c1f2134b56d001`; recipe validation, TypeScript, Next.js build, .NET restore/build/publish, EF idempotent migration script, and publish verification passed.
+- Browser visual/interaction checks remain **Not Run** until an actual browser session is available.
