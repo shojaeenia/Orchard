@@ -176,10 +176,20 @@ export default function HomePage() {
   const rtl = direction === "rtl";
   const cancelPendingSnapTweens = () => {
     ScrollTrigger.getAll().forEach(item => {
+      // ScrollTrigger's getTween(true) is not guaranteed to return a GSAP
+      // Tween in every state/version. Treat it as an unknown runtime value.
       const controller = item as unknown as {
-        getTween?: (snap?: boolean) => gsap.core.Tween | null;
+        getTween?: (snap?: boolean) => unknown;
       };
-      controller.getTween?.(true)?.kill();
+      const snapTween = controller.getTween?.(true);
+      if (
+        snapTween &&
+        typeof snapTween === "object" &&
+        "kill" in snapTween &&
+        typeof (snapTween as { kill?: unknown }).kill === "function"
+      ) {
+        (snapTween as { kill: () => void }).kill();
+      }
     });
   };
 
@@ -208,7 +218,6 @@ export default function HomePage() {
         cancelPendingSnapTweens();
         const controller = trigger as unknown as {
           labelToScroll?: (targetLabel: string) => number;
-          getTween?: (snap?: boolean) => gsap.core.Tween | null;
         };
         const progress = Math.max(0, Math.min(1, labelTime / duration));
         const mapped = controller.labelToScroll?.(label);
@@ -218,7 +227,6 @@ export default function HomePage() {
 
         window.scrollTo({ top: Math.max(0, destination), behavior: "auto" });
         trigger.update();
-        controller.getTween?.()?.progress(1);
         ScrollTrigger.update();
         return;
       }
