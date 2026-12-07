@@ -152,7 +152,7 @@ export default function SiteChrome({
 
   return (
     <div className={["site", "public-site", className, homeOverlay ? "home-site" : ""].filter(Boolean).join(" ")} dir={direction || content?.direction || "rtl"}>
-      <div className={"site-header-stack" + (homeOverlay ? " home-overlay" : "")}>
+      <div className={"site-header-stack" + (homeOverlay ? " home-overlay" : "") + (compact ? " is-compact" : "")}>
         <header ref={headerRef} className={"main-header nav-header" + (compact ? " compact" : "")}>
           <div className="container nav-inner">
             <a className="brand" href={culturePrefix ? culturePrefix + "/" : "/"}>
