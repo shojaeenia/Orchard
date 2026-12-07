@@ -673,8 +673,12 @@ export default function HomePage() {
     }
     if (section.contentType === "ApproachSection") {
       const background = media(f.BackgroundImage);
+      const sectionBackground = sectionBackgroundStyle(f);
+      const parallaxStyle = sectionBackground.backgroundImage
+        ? sectionBackground
+        : background ? { backgroundImage: 'url("' + background + '")' } : undefined;
       return <section id="approach" className="parallax-band" key={section.id}>
-        <div className="parallax-bg" style={background ? { backgroundImage: 'url("' + background + '")' } : undefined}/>
+        <div className="parallax-bg" style={parallaxStyle}/>
         <div className="container parallax-content"><span className="eyebrow light">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Body)}</p></div>
       </section>;
     }
