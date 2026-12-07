@@ -1120,3 +1120,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Fix by feature/type-guarding the returned object and calling `kill` only when it is actually a function; remove the unnecessary unguarded progress call. Preserve exact label mapping and direct navigation.
 - Add source regression assertions and run frontend/CI verification. Browser test remains distinct from build verification. No PR or merge.
 - Baseline branch HEAD: `996cfa0fa24342dddd0ac998c9076a1112b8945b`.
+
+
+### P6-035 implementation checkpoint — 2026-12-07
+- Updated `MyWebApp/Frontend/app/page.tsx`: the snap-tween cancellation helper now treats `getTween(true)` as an unknown value and checks for a callable `kill` member before invoking it. Removed the unnecessary `getTween()?.progress(1)` call.
+- Preserved ScrollTrigger label mapping, cross-trigger snap cancellation, and immediate direct navigation.
+- Static source regression assertions: **9/9 passed**, including both unsafe calls absent and guarded kill invocation present.
+- GitHub Actions run [#47768289835](https://github.com/shojaeenia/Orchard/actions/runs/47768289835) started for source commit `2b7af06ae4ce3b3e38b065ef9ccd235fd7ac68df`; recipe validation, frontend dependency install, and TypeScript validation passed at this checkpoint; Next.js production build was running.
+- Browser runtime test not run in this session. No PR or merge.
