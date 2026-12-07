@@ -745,5 +745,6 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Add shared OrchardCore `SectionBackground` part to all 14 homepage section Content Types: one image-only MediaField and one multiline gradient TextField.
 - [x] Expose the shared background fields in `/api/site/home` while preserving existing section fields; validate gradient function allowlist before applying CSS.
 - [x] Extend recipe validator for the shared part, field settings, and all 14 attachments.
-- [ ] Corrected structural assertions, GitHub Actions recipe/TypeScript/Next.js/.NET CI, and browser/admin upload verification; CI pending, browser/admin test not available in this session.
+- [x] Corrected structural source assertions: **14/14 passed**.
+- [ ] GitHub Actions recipe/TypeScript/Next.js/.NET CI; browser/admin upload verification is not available in this session.
 - No PR or merge.
