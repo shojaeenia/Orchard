@@ -51,7 +51,8 @@ const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSPro
       }
       return depth === 0;
     });
-  const safeTexture = texture && (texture.startsWith("/") || texture.startsWith("https://"))
+  const safeTexture = texture
+    && ((texture.startsWith("/") && !texture.startsWith("//")) || texture.startsWith("https://"))
     && !/["'()\\\n\r]/.test(texture) ? texture : "";
   const layers = [...gradients, ...(safeTexture ? [`url(${JSON.stringify(safeTexture)})`] : [])];
   if (!layers.length) return {};
