@@ -1091,3 +1091,16 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Remove Hero slide dimming and the translucent Hero content panel, plus the Product scene shade/backdrop matte. Preserve actual media, content, and placeholder fallback.
 - Update regression scenarios, Work Log, and Project Tracker. Run source assertions and full CI. Browser interaction/visual testing will only be claimed if an actual browser is available. No PR or merge.
 - Baseline branch HEAD: `c93d53eaa1445b73ba0854478161627695d8c997`.
+
+
+### P6-034 implementation checkpoint — 2026-12-07
+- Reworked homepage navigation in `MyWebApp/Frontend/app/page.tsx`:
+  - Direct Hero/Product/Gallery selection now uses ScrollTrigger's `labelToScroll(label)` mapping (with a bounded range fallback) rather than manually interpolating the label time. This uses the trigger's refreshed pin range and accounts for Product/Gallery initial holds.
+  - Before any direct navigation, pending snap tweens are cancelled across all ScrollTriggers, preventing another pinned sequence from reclaiming the scroll position.
+  - After a direct scene jump, the trigger and scrub tween are synchronized immediately; ordinary wheel/trackpad snapping remains configured and unchanged.
+  - Normal section-rail clicks now jump immediately to the exact top of the containing `.home-section-shell`, then update the active section. Single-scene and reduced-motion controls use the same shell fallback and update their requested active scene state.
+- Added final P6-034 overrides to `MyWebApp/Frontend/app/globals.css`: removed Hero slide/video pseudo-element dimming and the translucent Hero content panel at all breakpoints; made Product backdrops transparent and removed the Product shade layer. Actual media and the empty-image placeholder remain intact.
+- Updated `MyWebApp/PROJECT_TRACKER.md` and `docs/phase-6/PHASE-6-TEST-SCENARIOS.md` with P6-034 implementation and navigation/appearance regression coverage.
+- Static source assertions: **12/12 passed** (label mapping, cross-trigger snap cancellation, exact shell navigation, reduced-motion fallback, Hero overlay/panel removal, Product shade/backdrop removal, and placeholder preservation).
+- GitHub Actions run [#47766700752](https://github.com/shojaeenia/Orchard/actions/runs/47766700752) on source commit `09c88035b9e0c76f2d9dd26571c1f2134b56d001`: recipe validation, frontend dependency install, TypeScript validation, Next.js static build, staging, .NET restore/build, ASP.NET publish, and EF CLI installation have passed; idempotent migration-script generation is still running at this checkpoint.
+- Browser visual/interaction tests are not available in this session. No browser success is claimed. No PR or merge.
