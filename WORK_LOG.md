@@ -1128,3 +1128,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Static source regression assertions: **9/9 passed**, including both unsafe calls absent and guarded kill invocation present.
 - GitHub Actions run [#47768289835](https://github.com/shojaeenia/Orchard/actions/runs/47768289835) started for source commit `2b7af06ae4ce3b3e38b065ef9ccd235fd7ac68df`; recipe validation, frontend dependency install, and TypeScript validation passed at this checkpoint; Next.js production build was running.
 - Browser runtime test not run in this session. No PR or merge.
+
+
+## P6-036 — Unified Umbraco-inspired Nav Header — Started — 2026-12-07
+- User requested replacing the current top utility strip and primary navigation with a unified navigation header inspired by Umbraco.com, including a grouped mega menu, prominent CTA, search, sticky compact-on-scroll behavior, and responsive mobile navigation.
+- Preserve OrchardCore-driven header menu items, brand/logo, culture selector, theme selector, account/orders links, social/contact information, homepage anchor navigation, RTL/LTR direction, and existing route behavior. Do not invent CMS menu children or alter server contracts.
+- Inspect the existing SiteChrome and header styles; implement presentation-level grouping and search over the existing menu records only. Record source assertions and CI; browser visual verification remains separate. No PR or merge.
