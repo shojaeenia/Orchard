@@ -29,11 +29,11 @@ const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSPro
   const background = fields?.SectionBackground || {};
   const texture = media(background.TextureImage);
   const gradients = field(background.GradientLayers)
-    .split(/\\r?\\n/)
+    .split(/\r?\n/)
     .map((line: string) => line.trim())
     .filter((line: string) => {
-      if (!/^(linear|radial|conic)-gradient\\([\\s\\S]*\\)$/i.test(line)) return false;
-      if (/[;{}]|url\\s*\\(|var\\s*\\(|expression\\s*\\(|javascript:/i.test(line)) return false;
+      if (!/^(linear|radial|conic)-gradient\([\s\S]*\)$/i.test(line)) return false;
+      if (/[;{}]|url\s*\(|var\s*\(|expression\s*\(|javascript:/i.test(line)) return false;
       let depth = 0;
       for (const char of line) {
         if (char === "(") depth++;
@@ -43,7 +43,7 @@ const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSPro
       return depth === 0;
     });
   const safeTexture = texture && (texture.startsWith("/") || texture.startsWith("https://"))
-    && !/["'()\\\\\\n\\r]/.test(texture) ? texture : "";
+    && !/["'()\\\n\r]/.test(texture) ? texture : "";
   const layers = [...gradients, ...(safeTexture ? [`url(${JSON.stringify(safeTexture)})`] : [])];
   if (!layers.length) return {};
   return {
