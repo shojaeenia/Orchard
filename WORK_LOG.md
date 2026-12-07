@@ -1171,3 +1171,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Implementation scope: `SiteChrome.tsx` wrapper state class and `globals.css` only. Preserve CMS links, CTA, theme/culture controls, navigation, and reduced-motion behavior.
 - Add static assertions, update Tracker and test scenarios, run CI. No browser visual verification unless a real browser is available. No PR or merge.
 - Baseline branch HEAD: `fecd1c59f110c95e895005d5825100ceadfb6ab8`.
+
+
+### P6-038 implementation checkpoint — 2026-12-07
+- `SiteChrome.tsx`: added the wrapper's `is-compact` state class while retaining the existing state rule that keeps the header expanded when the Hero is pinned or `activeSection === "home"`. The wrapper remains sticky so Hero slide scrubbing does not move the header.
+- `globals.css`: initial state now has a 16px top offset, inset width, 60px height, fully rounded ends, transparent glass background and blur. Compact state animates to 0px top offset, 100% viewport width, 76px height, square corners and a lightly blurred surface. CSS transitions animate geometry and appearance in both directions.
+- Resolved reported overlap using explicit non-wrapping flex layout, constrained brand text and theme/culture selector widths. At 1180px and below, desktop links and inline controls move into the responsive panel rather than competing for the same horizontal space.
+- Kept theme and culture controls, CMS menu entries, CTA, mobile panel, no-search/no-top-strip behavior, and reduced-motion support.
+- Static source assertions: **17/17 passed**, including Hero pin/active-section state, both header geometries, transparent glass, animated reverse transition, flex sizing, responsive panel, theme/culture controls, reduced motion, and absence of search/top utility UI.
+- TypeScript/Next.js build and full CI pending. No real-browser visual verification performed; the capsule silhouette, real Hero contrast, and transition smoothness must still be inspected in browser.
+- No PR or merge.
