@@ -24,6 +24,35 @@ const media = (value: any): string => {
   if (path.startsWith("/")) return path;
   return path.startsWith("media/") ? "/" + path : "/media/" + path;
 };
+
+const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSProperties => {
+  const background = fields?.SectionBackground || {};
+  const texture = media(background.TextureImage);
+  const gradients = field(background.GradientLayers)
+    .split(/\\r?\\n/)
+    .map((line: string) => line.trim())
+    .filter((line: string) => {
+      if (!/^(linear|radial|conic)-gradient\\([\\s\\S]*\\)$/i.test(line)) return false;
+      if (/[;{}]|url\\s*\\(|var\\s*\\(|expression\\s*\\(|javascript:/i.test(line)) return false;
+      let depth = 0;
+      for (const char of line) {
+        if (char === "(") depth++;
+        if (char === ")") depth--;
+        if (depth < 0) return false;
+      }
+      return depth === 0;
+    });
+  const safeTexture = texture && (texture.startsWith("/") || texture.startsWith("https://"))
+    && !/["'()\\\\\\n\\r]/.test(texture) ? texture : "";
+  const layers = [...gradients, ...(safeTexture ? [`url(${JSON.stringify(safeTexture)})`] : [])];
+  if (!layers.length) return {};
+  return {
+    backgroundImage: layers.join(", "),
+    backgroundRepeat: [...gradients.map(() => "no-repeat"), ...(safeTexture ? ["repeat"] : [])].join(", "),
+    backgroundSize: [...gradients.map(() => "cover"), ...(safeTexture ? ["auto"] : [])].join(", "),
+    backgroundPosition: "center"
+  };
+};
 const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
   GallerySection: "gallery", TestimonialsSection: "testimonials", ContactSection: "contact",
@@ -151,11 +180,24 @@ export default function HomePage() {
     const trigger = ScrollTrigger.getById(timelineId);
 
     if (trigger) {
-      // Jump immediately to the exact label; smooth interpolation can be
-      // mistaken for a directional scrub and land on an adjacent snap label.
-      window.scrollTo({ top: trigger.labelToScroll(label), behavior: "auto" });
-      ScrollTrigger.update();
-      return;
+      const timeline = trigger.animation as gsap.core.Timeline;
+      const labelTime = timeline.labels?.[label];
+      const duration = timeline.duration();
+      if (typeof labelTime === "number" && duration > 0) {
+        // A pending snap tween can otherwise pull a direct middle-item selection
+        // toward the previous/next label. Resolve the exact label against the
+        // pinned trigger's current scroll range, then update ScrollTrigger once.
+        const snapController = trigger as unknown as {
+          getTween?: (snap?: boolean) => gsap.core.Tween | null;
+        };
+        snapController.getTween?.(true)?.kill();
+        const progress = Math.max(0, Math.min(1, labelTime / duration));
+        const destination = trigger.start + progress * (trigger.end - trigger.start);
+        window.scrollTo({ top: Math.max(0, destination), behavior: "auto" });
+        trigger.update();
+        ScrollTrigger.update();
+        return;
+      }
     }
 
     const target = document.getElementById(sectionId);
@@ -386,14 +428,18 @@ export default function HomePage() {
         );
       }
 
-      gsap.utils.toArray<HTMLElement>(".home-section-shell > section", root).forEach(section => {
-        const id = section.id;
-        if (!id || ["home", "products", "gallery"].includes(id)) return;
+      // The shell is the single source of truth for the vertical section rail.
+      // This remains aligned even when section content grows or a pinned sequence
+      // inserts its own ScrollTrigger spacer.
+      gsap.utils.toArray<HTMLElement>(".home-section-shell", root).forEach(shell => {
+        const section = shell.querySelector<HTMLElement>("section[id]");
+        const id = section?.id;
+        if (!id) return;
 
         ScrollTrigger.create({
-          trigger: section,
-          start: "top 55%",
-          end: "bottom 45%",
+          trigger: shell,
+          start: "top center",
+          end: "bottom center",
           onEnter: () => setActiveSection(id),
           onEnterBack: () => setActiveSection(id)
         });
@@ -586,7 +632,7 @@ export default function HomePage() {
           const mediaType = field(x.MediaType).trim().toLowerCase();
           const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
           const slideStyle = {
-            ...(!isVideo && image ? { backgroundImage: 'linear-gradient(90deg, var(--hero-overlay-start), var(--hero-overlay-end)), url("' + image + '")' } : {})
+            ...(!isVideo && image ? { backgroundImage: 'url("' + image + '")' } : {})
           } as CSSProperties;
           return <div key={item.id} className={"hero-slide" + (index === activeSlide ? " visible" : "")}
             style={slideStyle}>
@@ -797,9 +843,21 @@ export default function HomePage() {
     >
       <main className="home-content" aria-busy={!payload}>
         {payload ? payload.sections.map((section, index) => {
-          return <div className="home-section-shell" key={section.id} data-section-index={index} style={index === 0 ? { zIndex: 2, minHeight: "100svh", height: "100svh" } as CSSProperties : undefined}>
+          const backgroundStyle = sectionBackgroundStyle(section.fields);
+          const hasCustomBackground = Boolean(backgroundStyle.backgroundImage);
+          const sectionKey = sectionId[section.contentType || ""] || "";
+          return <div
+            className="home-section-shell"
+            key={section.id}
+            data-section-index={index}
+            data-section-id={sectionKey}
+            data-has-section-background={hasCustomBackground ? "true" : undefined}
+            style={{
+              ...(index === 0 ? { zIndex: 2, minHeight: "100svh", height: "100svh" } : {}),
+              ...backgroundStyle
+            } as CSSProperties}
+          >
             {renderSection(section)}
-
           </div>;
         }) : (
           <div className="home-skeleton-content" aria-label="Loading homepage content">
