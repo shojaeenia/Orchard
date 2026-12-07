@@ -1161,3 +1161,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Static source assertions: **13/13 passed**. Checked no search/utility-bar markup, original CMS navigation source, desktop/mobile theme and culture controls, transparent/compact header states, sticky footprint, CTA/anchor behavior, keyboard dismissal, and reduced motion.
 - TypeScript/Next.js build and full CI have not yet been run. Browser visual/device verification is not available in this session; the actual opacity, color contrast over the live Hero image, sticky transition, and responsive layout must still be visually checked after deployment.
 - No PR or merge.
+
+
+## P6-038 — Animated floating-pill to edge-to-edge header transition — Started — 2026-12-07
+- User clarified the desired two-state interaction: on initial homepage load, the entire navigation is a floating, horizontally inset capsule with fully rounded ends, a visible transparent/glass background, and a top offset. It must remain in this state while wheel/trackpad scrolling advances the pinned Hero slides; the header itself must not scroll with individual Hero slides.
+- Only when the Hero/home section is exited and the next section becomes active, animate the same header upward into a full-bleed edge-to-edge top bar: remove side margins, top gap, and capsule corner radius. Reverse the same animation when returning to the Hero. Keep the header stationary throughout Hero pin/scrub.
+- User also reports current logo/brand text, theme and culture controls overlap navigation links. Fix the layout explicitly with non-overlapping flex sizing and responsive breakpoints; ensure the logo and controls never paint over menu links. Theme/culture stay in the nav and mobile panel, no search and no top utility strip.
+- Existing state contract: homepage `activeSection` initializes to `home`; pinned Hero reports `heroPinned=true`; next section sets `activeSection` to its section id. Header `compact` state already keys off scroll position while preserving expanded state for `heroPinned || activeSection === "home"`. Retain this contract and make the transition animate on both forward and reverse changes.
+- Implementation scope: `SiteChrome.tsx` wrapper state class and `globals.css` only. Preserve CMS links, CTA, theme/culture controls, navigation, and reduced-motion behavior.
+- Add static assertions, update Tracker and test scenarios, run CI. No browser visual verification unless a real browser is available. No PR or merge.
+- Baseline branch HEAD: `fecd1c59f110c95e895005d5825100ceadfb6ab8`.
