@@ -770,3 +770,13 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Preserve label-to-scroll mapping, cross-trigger snap cancellation, and immediate direct navigation.
 - [ ] Run frontend and full CI; browser interaction test remains pending until an actual browser is available.
 - No PR or merge.
+
+
+## P6-036 — Unified Umbraco-inspired Nav Header
+- [ ] Replace the separate top utility strip and primary nav with one unified sticky Nav Header.
+- [ ] Add grouped multi-column mega menu using existing OrchardCore header menu entries only; preserve every existing destination and target.
+- [ ] Add header search over existing navigation labels/URLs and a clear no-results state.
+- [ ] Keep brand, culture/theme controls, social/contact access, account/orders actions, and CTA reachable without duplicating header bars.
+- [ ] Add compact-on-scroll, keyboard/focus support, outside-click/Escape dismissal, and responsive mobile accordion/menu behavior.
+- [ ] Verify RTL/LTR, homepage overlay, non-home routes, and existing anchor navigation through source checks and CI; browser checks remain pending until run in a browser.
+- No PR or merge.
