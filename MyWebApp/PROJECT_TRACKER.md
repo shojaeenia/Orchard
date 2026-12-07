@@ -749,3 +749,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] GitHub Actions run #47761207278 passed recipe validation, TypeScript, Next.js production build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
 - [ ] Real-browser visual/device tests and live Orchard media upload verification remain pending.
 - No PR or merge.
+
+
+## P6-034 — Homepage navigation repair and Hero/Product matte removal
+- [x] Cancel pending snap tweens across active ScrollTriggers before direct section or scene navigation; retain normal wheel/trackpad scrub and snap behavior.
+- [x] Resolve Hero/Product/Gallery destinations through ScrollTrigger's `labelToScroll` mapping, which respects refreshed pin geometry and initial holds; retain a bounded timeline-range fallback.
+- [x] Make normal section-rail navigation jump to the exact top of its `.home-section-shell`, avoiding smooth-scroll/snap competition; update active state immediately.
+- [x] Make single-scene and reduced-motion sequence controls navigate to their containing shell and update the requested scene state.
+- [x] Remove Hero slide/video dimming pseudo-layers and the translucent Hero content panel across desktop and mobile.
+- [x] Remove Product backdrop matte and hide the Product shade layer; preserve media and the no-image placeholder.
+- [ ] Run source assertions, TypeScript/Next.js build, and full .NET/recipe CI; record exact result after workflow completion.
+- [ ] Browser-test every section-rail item, Hero dots, Product stops, Gallery thumbnails/arrows, reverse scrolling, pin handoffs, RTL/LTR, mobile, and reduced motion. Not Run until an actual browser is available.
+- No PR or merge.
