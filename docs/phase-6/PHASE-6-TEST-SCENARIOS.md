@@ -328,3 +328,13 @@
 2. Confirm that non-Tween values returned by `getTween(true)` are ignored safely; actual tween values with callable `kill` are cancelled.
 3. Confirm direct label selection and normal wheel/trackpad snap continue to work after the guard.
 4. Run TypeScript and production build. Browser test status must be recorded separately from CI.
+
+
+## AK. P6-036 — Unified Umbraco-inspired Nav Header
+1. Confirm the former top utility strip and primary navigation are presented as one cohesive Nav Header, with no doubled vertical header bars or layout jump on scroll.
+2. Confirm brand/logo, theme selector, culture selector, contact/social details, account/orders links, and all OrchardCore header menu destinations remain available.
+3. Open each mega-menu group using pointer and keyboard. Confirm grouped columns contain only existing server-provided menu entries; no URL or label is fabricated. Escape and outside click close the panel; focus remains visible.
+4. Search by a partial menu label and URL. Confirm results filter accurately, empty results are announced, and selecting a result navigates to the original destination.
+5. Confirm compact-on-scroll and homepage Hero overlay behavior do not obscure pinned sections or change anchor navigation.
+6. Test mobile menu open/close, accordion groups, touch targets, and scroll dismissal. Test RTL fa-IR/ar-SA and LTR en-US at 320px, 375px, 430px, 768px, 1024px, and desktop.
+7. Run static source assertions, TypeScript, Next.js production build, and full CI. Browser visual/interaction testing must be reported separately and never inferred from build success.
