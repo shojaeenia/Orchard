@@ -1082,3 +1082,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Existing Orchard installations must import the updated `MyWebApp/Modules/MyWebApp.Content/Recipes/MyWebAppContentSettings.recipe.json` once so the shared `SectionBackground` part and its fields are attached to the 14 section Content Types. The image field then uses the Orchard media picker/upload interface; no test content items need to be seeded.
 - No real browser visual/device test, live Orchard recipe import, or media upload test was available. Verify the actual rendered texture/gradient and middle Hero/Gallery clicks after recipe import and deployment.
 - No PR or merge.
+
+
+## P6-034 — Repair homepage navigation and remove Hero/Product matte overlays — Started — 2026-12-07
+- User reports that homepage section navigation and the Hero, Gallery, and Product scene selectors do not work reliably; also requests removal of the translucent/matte background on Hero slides and the matte overlay on Product scenes.
+- Audit the existing GSAP ScrollTrigger coordinator, timeline label mapping, navigation callers, and CSS stacking/overlay rules before editing.
+- Make direct navigation use ScrollTrigger's own label-to-scroll mapping, cancel competing snap tweens, and make normal-section rail navigation land at the exact shell start without an active pinned-sequence snap pulling it away. Preserve wheel/trackpad scrub and snap behavior.
+- Remove Hero slide dimming and the translucent Hero content panel, plus the Product scene shade/backdrop matte. Preserve actual media, content, and placeholder fallback.
+- Update regression scenarios, Work Log, and Project Tracker. Run source assertions and full CI. Browser interaction/visual testing will only be claimed if an actual browser is available. No PR or merge.
+- Baseline branch HEAD: `c93d53eaa1445b73ba0854478161627695d8c997`.
