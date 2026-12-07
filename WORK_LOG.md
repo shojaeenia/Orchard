@@ -1112,3 +1112,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Static source assertions: **12/12 passed**.
 - Browser visual/interaction verification remains Not Run because no browser session was available. Owner acceptance is still required for section-rail clicks, Hero/Product/Gallery direct selection, pin handoffs, RTL/LTR, mobile, and reduced-motion behavior.
 - No PR or merge.
+
+
+## P6-035 — Guard ScrollTrigger snap tween cancellation — Started — 2026-12-07
+- User reported runtime exception on homepage navigation: `Uncaught TypeError: t.kill is not a function`.
+- Root cause in P6-034 coordinator: it assumed `ScrollTrigger.getTween(true)` always returns a GSAP Tween and unconditionally called `.kill()`; it also attempted to force progress on an unverified `getTween()` result.
+- Fix by feature/type-guarding the returned object and calling `kill` only when it is actually a function; remove the unnecessary unguarded progress call. Preserve exact label mapping and direct navigation.
+- Add source regression assertions and run frontend/CI verification. Browser test remains distinct from build verification. No PR or merge.
+- Baseline branch HEAD: `996cfa0fa24342dddd0ac998c9076a1112b8945b`.
