@@ -1134,3 +1134,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - User requested replacing the current top utility strip and primary navigation with a unified navigation header inspired by Umbraco.com, including a grouped mega menu, prominent CTA, search, sticky compact-on-scroll behavior, and responsive mobile navigation.
 - Preserve OrchardCore-driven header menu items, brand/logo, culture selector, theme selector, account/orders links, social/contact information, homepage anchor navigation, RTL/LTR direction, and existing route behavior. Do not invent CMS menu children or alter server contracts.
 - Inspect the existing SiteChrome and header styles; implement presentation-level grouping and search over the existing menu records only. Record source assertions and CI; browser visual verification remains separate. No PR or merge.
+
+### P6-036 implementation checkpoint — 2026-12-07
+- Replaced the separate top utility strip and simple link row in `MyWebApp/Frontend/components/SiteChrome.tsx` with one unified sticky Nav Header. Existing OrchardCore `headerMenu` items remain the only source of navigation links; their labels, URLs, and targets are preserved.
+- Added a click/keyboard-operable multi-column mega menu, client-side search over existing menu labels/URLs, empty state, Escape/outside-click dismissal, compact-on-scroll utility collapse, and responsive mobile navigation.
+- Kept the brand/logo, culture and theme selectors, contact/social details, account/orders links, RTL/LTR direction, homepage anchor navigation, and added a contact-section CTA. Mobile view retains account/orders/CTA and theme/culture controls.
+- Added responsive, focus-visible, reduced-motion, and compact-header styling in `MyWebApp/Frontend/app/globals.css`.
+- Static source assertions: **12/12 passed**. One initial assertion exposed that the Escape/outside-click effect had not been inserted; it was added and the complete 12/12 assertion set passed on the updated source.
+- Latest source commit: `075ae587c25c1403b88f4e92ac4242544f78d0c3`. Full CI and browser/device verification are pending. No PR or merge.
