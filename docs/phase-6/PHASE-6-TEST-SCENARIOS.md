@@ -321,3 +321,10 @@
 - Static source assertions: **12/12 passed**.
 - GitHub Actions run [#47766700752](https://github.com/shojaeenia/Orchard/actions/runs/47766700752) completed success on source commit `09c88035b9e0c76f2d9dd26571c1f2134b56d001`; recipe validation, TypeScript, Next.js build, .NET restore/build/publish, EF idempotent migration script, and publish verification passed.
 - Browser visual/interaction checks remain **Not Run** until an actual browser session is available.
+
+
+## AJ. P6-035 — ScrollTrigger snap tween runtime guard
+1. Click every side-rail item and Hero/Product/Gallery direct selector repeatedly while scrolling and immediately after a snap. No `kill is not a function` or other runtime exception may occur.
+2. Confirm that non-Tween values returned by `getTween(true)` are ignored safely; actual tween values with callable `kill` are cancelled.
+3. Confirm direct label selection and normal wheel/trackpad snap continue to work after the guard.
+4. Run TypeScript and production build. Browser test status must be recorded separately from CI.
