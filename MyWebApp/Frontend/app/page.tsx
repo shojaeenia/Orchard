@@ -38,8 +38,11 @@ const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSPro
         "--primary", "--primary-dark", "--accent", "--hero-highlight", "--hero-bg",
         "--surface", "--surface-alt", "--home-surface", "--home-surface-alt", "--footer-bg"
       ]);
-      const variables = Array.from(line.matchAll(/var\s*\(([^)]*)\)/gi));
-      if (variables.some(match => !allowedVariables.has(match[1].trim()))) return false;
+      const variablePattern = /var\s*\(([^)]*)\)/gi;
+      let variableMatch: RegExpExecArray | null;
+      while ((variableMatch = variablePattern.exec(line)) !== null) {
+        if (!allowedVariables.has(variableMatch[1].trim())) return false;
+      }
       let depth = 0;
       for (const char of line) {
         if (char === "(") depth++;
