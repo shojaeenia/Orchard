@@ -1104,3 +1104,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Static source assertions: **12/12 passed** (label mapping, cross-trigger snap cancellation, exact shell navigation, reduced-motion fallback, Hero overlay/panel removal, Product shade/backdrop removal, and placeholder preservation).
 - GitHub Actions run [#47766700752](https://github.com/shojaeenia/Orchard/actions/runs/47766700752) on source commit `09c88035b9e0c76f2d9dd26571c1f2134b56d001`: recipe validation, frontend dependency install, TypeScript validation, Next.js static build, staging, .NET restore/build, ASP.NET publish, and EF CLI installation have passed; idempotent migration-script generation is still running at this checkpoint.
 - Browser visual/interaction tests are not available in this session. No browser success is claimed. No PR or merge.
+
+
+### P6-034 final verification — 2026-12-07
+- GitHub Actions run [#47766700752](https://github.com/shojaeenia/Orchard/actions/runs/47766700752) completed **success** on source commit `09c88035b9e0c76f2d9dd26571c1f2134b56d001`.
+- Passed: Orchard recipe validation, frontend dependency install, TypeScript validation, Next.js static production build, static output staging, .NET restore/build, ASP.NET publish, EF CLI setup, idempotent migration-script generation, and publish-output verification.
+- Static source assertions: **12/12 passed**.
+- Browser visual/interaction verification remains Not Run because no browser session was available. Owner acceptance is still required for section-rail clicks, Hero/Product/Gallery direct selection, pin handoffs, RTL/LTR, mobile, and reduced-motion behavior.
+- No PR or merge.
