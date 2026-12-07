@@ -33,7 +33,13 @@ const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSPro
     .map((line: string) => line.trim())
     .filter((line: string) => {
       if (!/^(linear|radial|conic)-gradient\([\s\S]*\)$/i.test(line)) return false;
-      if (/[;{}]|url\s*\(|var\s*\(|expression\s*\(|javascript:/i.test(line)) return false;
+      if (/[;{}]|url\s*\(|expression\s*\(|javascript:/i.test(line)) return false;
+      const allowedVariables = new Set([
+        "--primary", "--primary-dark", "--accent", "--hero-highlight", "--hero-bg",
+        "--surface", "--surface-alt", "--home-surface", "--home-surface-alt", "--footer-bg"
+      ]);
+      const variables = Array.from(line.matchAll(/var\s*\(([^)]*)\)/gi));
+      if (variables.some(match => !allowedVariables.has(match[1].trim()))) return false;
       let depth = 0;
       for (const char of line) {
         if (char === "(") depth++;
