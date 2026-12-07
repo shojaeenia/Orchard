@@ -3495,3 +3495,27 @@ html body .site.home-site .home-section-shell[data-has-section-background="true"
     min-height:100svh;
   }
 }
+
+
+/* P6-034 — direct navigation wins over pending sequence snaps; keep user-driven snap. */
+.site.home-site .hero-slide::after,
+.site.home-site .hero-slide:has(.hero-video)::after {
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+.site.home-site .hero-content {
+  background:transparent !important;
+  background-image:none !important;
+  background-color:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+}
+.site.home-site .product-cinema-backdrop {
+  background:transparent !important;
+}
+.site.home-site .product-cinema-shade {
+  display:none !important;
+  background:none !important;
+}
