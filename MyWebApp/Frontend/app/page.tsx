@@ -174,11 +174,18 @@ export default function HomePage() {
     return uiResources[key] || field(site[name]) || fallback;
   };
   const rtl = direction === "rtl";
-  const scrollToPosition = (top: number) => {
-    window.scrollTo({
-      top: Math.max(0, top),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  const cancelPendingSnapTweens = () => {
+    ScrollTrigger.getAll().forEach(item => {
+      const controller = item as unknown as {
+        getTween?: (snap?: boolean) => gsap.core.Tween | null;
+      };
+      controller.getTween?.(true)?.kill();
     });
+  };
+
+  const scrollToPosition = (top: number) => {
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    ScrollTrigger.update();
   };
 
   const navigateToTimelineLabel = (
@@ -194,28 +201,40 @@ export default function HomePage() {
       const labelTime = timeline.labels?.[label];
       const duration = timeline.duration();
       if (typeof labelTime === "number" && duration > 0) {
-        // A pending snap tween can otherwise pull a direct middle-item selection
-        // toward the previous/next label. Resolve the exact label against the
-        // pinned trigger's current scroll range, then update ScrollTrigger once.
-        const snapController = trigger as unknown as {
+        // Use ScrollTrigger's label mapping so the destination follows its
+        // refreshed pin range (including the Product/Gallery initial hold).
+        // Cancel every pending snap first: a different pinned scene may still
+        // own a delayed snap tween while the user selects a section or scene.
+        cancelPendingSnapTweens();
+        const controller = trigger as unknown as {
+          labelToScroll?: (targetLabel: string) => number;
           getTween?: (snap?: boolean) => gsap.core.Tween | null;
         };
-        snapController.getTween?.(true)?.kill();
         const progress = Math.max(0, Math.min(1, labelTime / duration));
-        const destination = trigger.start + progress * (trigger.end - trigger.start);
+        const mapped = controller.labelToScroll?.(label);
+        const destination = typeof mapped === "number" && Number.isFinite(mapped)
+          ? mapped
+          : trigger.start + progress * (trigger.end - trigger.start);
+
         window.scrollTo({ top: Math.max(0, destination), behavior: "auto" });
         trigger.update();
+        controller.getTween?.()?.progress(1);
         ScrollTrigger.update();
         return;
       }
     }
 
+    // Single-scene and reduced-motion sequences have no pinned timeline.
+    // Navigate to the containing shell rather than the inner section element.
+    cancelPendingSnapTweens();
     const target = document.getElementById(sectionId);
-    if (target) {
-      scrollToPosition(window.scrollY + target.getBoundingClientRect().top);
+    const shell = target?.closest<HTMLElement>(".home-section-shell");
+    const destination = shell || target;
+    if (destination) {
+      scrollToPosition(window.scrollY + destination.getBoundingClientRect().top);
+      setActiveSection(sectionId);
     }
 
-    // Without a pinned timeline (single scene or reduced motion), keep controls usable.
     if (timelineId === "cinema-hero") setActiveSlide(index);
     if (timelineId === "cinema-products") setProductActiveIndex(index);
     if (timelineId === "cinema-gallery") setGalleryActiveIndex(index);
@@ -237,6 +256,9 @@ export default function HomePage() {
 
     const shell = target.closest<HTMLElement>(".home-section-shell");
     const destination = shell || target;
+    // A direct section click must not be animated into a pinned scene's
+    // pending snap. Use an exact shell-top jump; wheel/trackpad snap is untouched.
+    cancelPendingSnapTweens();
     scrollToPosition(window.scrollY + destination.getBoundingClientRect().top);
     setActiveSection(id);
   };
