@@ -3419,6 +3419,19 @@ html body .site.home-site .home-section-shell > section.parallax-band {
 .site.home-site .gallery-cinema-vignette {
   background:transparent !important;
 }
+.site.home-site .hero::after,
+.site.home-site .home-section-shell > section::before,
+.site.home-site .home-section-shell > section::after {
+  background-image:none !important;
+}
+.site.home-site .hero-content {
+  background-image:none !important;
+  background-color:rgba(8,18,30,.34) !important;
+}
+.site.home-site .product-cinema-placeholder {
+  background-image:none !important;
+  background-color:rgba(9,13,22,.92) !important;
+}
 /* Only the Header retains the approved texture/gradient treatment. */
 
 /* P6-033 — viewport-filling sections: one screen when content fits, natural growth otherwise. */
