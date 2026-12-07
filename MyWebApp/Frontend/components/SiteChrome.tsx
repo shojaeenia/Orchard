@@ -77,6 +77,28 @@ export default function SiteChrome({
   }, []);
 
   useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setMegaMenuOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMegaMenuOpen(false);
+        setSearchOpen(false);
+        setMobileMenu(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
       const keepExpandedForHero = homeOverlay && (heroPinned || activeSection === "home");
       setCompact(window.scrollY >= 50 && !keepExpandedForHero);
