@@ -3438,21 +3438,21 @@ html body .site.home-site .home-section-shell > section.parallax-band {
 html body .site.home-site .home-section-shell {
   box-sizing:border-box;
   width:100%;
-  height:fit-content;
+  height:auto;
   min-height:100vh;
   min-height:100svh;
 }
 html body .site.home-site .home-section-shell > section:not(.hero):not(.products-cinema-section):not(.gallery-cinema-section) {
   box-sizing:border-box;
   width:100%;
-  height:fit-content;
+  height:auto;
   min-height:100vh;
   min-height:100svh;
   max-height:none;
   overflow:visible;
 }
 html body .site.home-site .home-section-shell > section.parallax-band {
-  height:fit-content;
+  height:auto;
   min-height:100vh;
   min-height:100svh;
   overflow:hidden;
