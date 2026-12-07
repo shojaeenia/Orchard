@@ -1053,3 +1053,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - GitHub Actions run [#47094930401](https://github.com/shojaeenia/Orchard/actions/runs/47094930401) on source commit `695fa360cf02cd0d2ba213737f523b79ff054c02` is running. Recipe validation and dependency installation passed; TypeScript validation is in progress. Do not mark the full build green until the workflow completes.
 - Real-browser visual/device testing was not available in this session. Mobile viewport chrome, content-heavy sections, RTL/LTR, pin boundaries, touch/trackpad, and reduced-motion appearance still require browser verification.
 - No PR or merge.
+
+
+## P6-033 — Clean section surfaces, shell navigation, exact scene selection, and CMS background controls — Started — 2026-12-07
+- User requests: remove decorative texture/gradient effects from all homepage sections and Footer while retaining the Header treatment; make every homepage section viewport-height; repair section-rail active state and ensure rail clicks align the corresponding `.home-section-shell` to the top; repair direct selection of middle Hero slides and Gallery images; add per-section OrchardCore background fields for an uploaded texture image and multi-line gradient definitions.
+- Scope: preserve actual content photography/video and functional image readability; remove decorative surface textures/gradients (not media itself); implement viewport-filling section geometry without clipping content; use one shell-based active-section source of truth; route exact Hero/Gallery scene selection to timeline labels without snap tween interference; add optional shared background settings to all 14 homepage section Content Types and expose them through `/api/site/home`.
+- Orchard fields: optional single-image MediaField for a selectable/uploadable texture, plus a multi-line TextField for one safe CSS gradient layer per line. Validate gradient syntax before using it as CSS; do not allow arbitrary CSS declarations, URLs, or expressions.
+- Preserve the existing branch, API behavior outside homepage section fields, localization, product/gallery media, ScrollTrigger pin/scrub/snap, Approach parallax, reduced-motion, and navigation. Update Work Log, Tracker, and test scenarios. No PR or merge.
+- Baseline branch HEAD at task start: `f721c74457d38b7f2e1a91a526127e3a97459ec4`.
