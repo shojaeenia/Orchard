@@ -789,3 +789,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Static source assertions: 12/12 passed.
 - [ ] Full CI pending; browser/device visual and interaction checks remain Not Run.
 - No PR or merge.
+
+
+## P6-037 — Umbraco header fidelity correction
+- [x] Remove the separate utility/top bar and all navigation search state, controls, fields, and empty states.
+- [x] Replace the invented search-led mega-menu trigger with a restrained single-row navigation using only the existing OrchardCore header menu entries and original destinations.
+- [x] Move theme and culture selectors into the main desktop navigation row and the responsive mobile menu.
+- [x] Make the homepage header transparent over the Hero and switch to a lightly blurred, solid surface on scroll; preserve the pinned-Hero expanded state and existing sticky footprint.
+- [x] Keep CTA, brand, route/account links, homepage anchor navigation, RTL/LTR, Escape/outside-click dismissal, and reduced-motion behavior.
+- [x] Static source assertions: 13/13 passed.
+- [ ] TypeScript, Next.js production build, and full CI.
+- [ ] Real-browser visual/interaction review of transparency, sticky transition, dropdown/mobile panel, RTL/LTR, and theme/culture controls.
+- No PR or merge.
