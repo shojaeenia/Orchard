@@ -801,3 +801,16 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] TypeScript, Next.js production build, and full CI.
 - [ ] Real-browser visual/interaction review of transparency, sticky transition, dropdown/mobile panel, RTL/LTR, and theme/culture controls.
 - No PR or merge.
+
+
+## P6-038 — Animated floating capsule to full-bleed header
+- [x] Initial homepage header is inset from both sides, offset 16px from the top, capsule-shaped with fully rounded ends, and uses a transparent glass background.
+- [x] Header wrapper remains sticky and stationary while Hero slides scrub/pin; Hero `activeSection=home` or `heroPinned=true` keeps the floating state.
+- [x] When the Hero exits and the next section becomes active, transition the header to top-edge, full-width, square-corner state; reverse the same transition when returning to Hero.
+- [x] Animate top offset, width, height, capsule radius, background and shadow with matching easing in both directions.
+- [x] Fix overlap by explicit non-overlapping flex sizing, constrained logo text and controls, and move desktop nav/theme/culture into mobile panel at tablet breakpoint.
+- [x] Preserve CMS links, CTA, theme/culture controls, no-search/no-top-strip requirement, and reduced-motion behavior.
+- [x] Static source assertions: 17/17 passed.
+- [ ] TypeScript, Next.js production build, and full CI.
+- [ ] Browser visual verification of the pill geometry, transparent background, Hero pin stability, full-bleed transition, reverse transition, and responsive overflow.
+- No PR or merge.
