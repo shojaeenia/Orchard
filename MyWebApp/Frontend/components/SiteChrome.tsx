@@ -75,8 +75,7 @@ export default function SiteChrome({
 
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
-      }
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setMobileMenu(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
