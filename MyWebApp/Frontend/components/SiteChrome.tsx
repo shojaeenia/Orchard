@@ -186,7 +186,7 @@ export default function SiteChrome({
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
               <a className="orders-link" href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <a className="nav-primary-cta" href={read("HeaderCtaUrl", "/contact/")}>{read("HeaderCtaLabel", "درخواست مشاوره")}<span aria-hidden="true">↗</span></a>
+              <a className="nav-primary-cta" href={isHomePath ? "#contact" : resolveNavUrl("#contact")} onClick={event => navigateHomeAnchor(event, "#contact")}>{read("HeaderCtaLabel", "درخواست مشاوره")}<span aria-hidden="true">↗</span></a>
               <button type="button" className="menu-toggle" aria-label={read("MenuLabel", "باز کردن منو")} aria-expanded={mobileMenu} onClick={() => setMobileMenu(open => !open)}>☰</button>
             </div>
           </div>
@@ -218,6 +218,7 @@ export default function SiteChrome({
               {filteredNavigation.map(item => <a key={item.id} href={resolveNavUrl(item.url)} target={item.target || "_self"} className={navClass(item.url)} onClick={event => { navigateHomeAnchor(event, item.url); setMobileMenu(false); }}>{item.label}<span aria-hidden="true">↗</span></a>)}
               {!filteredNavigation.length && <p role="status">{read("NoSearchResults", "نتیجه‌ای پیدا نشد.")}</p>}
             </div>
+            <div className="nav-mobile-actions"><a className="nav-primary-cta" href={isHomePath ? "#contact" : resolveNavUrl("#contact")} onClick={event => { navigateHomeAnchor(event, "#contact"); setMobileMenu(false); }}>{read("HeaderCtaLabel", "درخواست مشاوره")}<span aria-hidden="true">↗</span></a><a href={accountUrl}>{accountLabel}</a><a href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a></div>
             <div className="nav-mobile-utility">{topControls || <>{content && <CultureSelector cultureTag={content.cultureTag} supportedCultures={content.supportedCultures} label={content.authLanguageLabel} />}<ThemeSelector /></>}</div>
           </div>}
         </header>
