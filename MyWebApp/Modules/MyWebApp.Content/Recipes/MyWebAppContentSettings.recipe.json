@@ -254,6 +254,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -338,6 +347,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -378,6 +396,15 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "2"
+                }
+              }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
@@ -422,6 +449,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -464,6 +500,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -504,6 +549,15 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "2"
+                }
+              }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
@@ -795,6 +849,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -879,6 +942,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -919,6 +991,15 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "2"
+                }
+              }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
@@ -1210,6 +1291,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -1294,6 +1384,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -1334,6 +1433,15 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "2"
+                }
+              }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
@@ -1378,6 +1486,15 @@
                   "Position": "2"
                 }
               }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
             }
           ]
         },
@@ -1418,6 +1535,15 @@
               "Settings": {
                 "ContentTypePartSettings": {
                   "Position": "2"
+                }
+              }
+            },
+            {
+              "Name": "SectionBackground",
+              "PartName": "SectionBackground",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
                 }
               }
             }
@@ -4069,6 +4195,44 @@
                     "ContactSection",
                     "CallToActionSection"
                   ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SectionBackground",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "Name": "TextureImage",
+              "FieldName": "MediaField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "تصویر تکسچر پس‌زمینه",
+                  "Position": "0"
+                },
+                "MediaFieldSettings": {
+                  "Required": false,
+                  "Multiple": false,
+                  "Editor": "Standard",
+                  "MediaTypes": [
+                    "Image"
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "GradientLayers",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "لایه‌های گرادیانت (هر خط یک لایه)",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {
+                  "Editor": "TextArea",
+                  "Hint": "در هر خط یک تابع مجاز بنویسید؛ مانند linear-gradient(120deg, #123456, transparent) یا radial-gradient(circle at center, rgba(0,0,0,.2), transparent)."
                 }
               }
             }
