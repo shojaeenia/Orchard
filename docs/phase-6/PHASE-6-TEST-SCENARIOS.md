@@ -299,5 +299,6 @@
 10. Verify reduced-motion behavior, mobile viewport chrome, touch/trackpad, keyboard focus, and content-heavy sections. Record browser/admin upload tests only after performing them.
 
 ### P6-033 static verification
-- Recipe structure confirms `SectionBackground` is attached to all 14 managed section types; API/frontend source paths expose and render its two optional fields. Corrected structural checks and CI are pending at the initial docs checkpoint.
+- Static structural assertions: **14/14 passed**. Recipe structure confirms `SectionBackground` is attached to all 14 managed section types; API/frontend source paths expose and render its two optional fields. Full CI is pending.
+
 - Browser visual checks and live Orchard media upload remain Not Run until an actual browser/admin session is completed.
