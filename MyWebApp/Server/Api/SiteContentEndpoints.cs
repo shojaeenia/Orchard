@@ -608,13 +608,21 @@ public static class SiteContentEndpoints
     private static object ToPublicItem(ContentItem item)
     {
         var node = ToNode(item);
+        var fields = (node["Feature"] ?? node[item.ContentType])?.DeepClone() as JsonObject
+            ?? new JsonObject();
+
+        // Homepage sections share optional background controls. Keep the existing
+        // section-specific field shape intact and expose the shared part alongside it.
+        if (node["SectionBackground"] is JsonObject sectionBackground)
+            fields["SectionBackground"] = sectionBackground.DeepClone();
+
         return new
         {
             id = item.ContentItemId,
             contentType = item.ContentType,
             displayText = item.DisplayText,
             contentCulture = ReadCulture(node),
-            fields = (node["Feature"] ?? node[item.ContentType])?.DeepClone()
+            fields
         };
     }
 
