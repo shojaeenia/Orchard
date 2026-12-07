@@ -303,3 +303,15 @@
 - GitHub Actions run [#47761207278](https://github.com/shojaeenia/Orchard/actions/runs/47761207278) completed success for recipe validation, TypeScript, Next.js production build, .NET restore/build/publish, EF idempotent migration script, and publish-output verification.
 
 - Browser visual checks and live Orchard media upload remain Not Run until an actual browser/admin session is completed.
+
+
+## AI. P6-034 — Homepage navigation reliability and matte-free Hero/Product scenes
+1. Click every side-rail item from the top, from the middle of a pinned sequence, and from a distant section. Each click must land at the exact top of its own `.home-section-shell`; the active rail item must match the destination.
+2. While a Hero/Product/Gallery snap tween is pending, click a different side-rail item. The old snap must not pull the page back into the previous pinned section.
+3. With at least three Hero slides, click first, middle, and last dots repeatedly from different scroll positions. The visible slide, counter, and selected dot must agree exactly.
+4. With at least three Products, click first, middle, and last product stops, including immediately after entering/leaving Gallery or Hero. The selected product, title, counter, and navigation stop must agree.
+5. With at least three Gallery images, click first, middle, last, and non-adjacent thumbnails and both arrows in either direction. The selected image and counter must agree; no snap may redirect the selection.
+6. Verify ordinary wheel/trackpad scrub and nearest-label snap still work after direct navigation; verify reverse scene transitions and pin-to-next-section handoffs.
+7. Verify reduced-motion and single-scene sequences still allow rail/dot/stop/thumbnail controls to navigate and update the requested scene state.
+8. Verify Hero desktop/mobile has no dark pseudo-element overlay or translucent content panel. Verify Product scenes show their source images without a full-frame matte/shade overlay; the no-image placeholder remains visible when media is absent.
+9. Repeat navigation and appearance checks in RTL/LTR, desktop/mobile, and keyboard/touch use. Run frontend typecheck/production build and full repository CI. Record visual/browser checks only after performing them.
