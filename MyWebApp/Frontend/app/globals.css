@@ -3465,6 +3465,16 @@ html body .site.home-site .home-section-shell[data-has-section-background="true"
   background-color:var(--home-surface, #fff);
   background-attachment:scroll;
 }
+.site.home-site .home-section-shell[data-has-section-background="true"] .products-cinema-stage,
+.site.home-site .home-section-shell[data-has-section-background="true"] .gallery-cinema-stage {
+  background:transparent !important;
+}
+.site.home-site .home-section-shell[data-has-section-background="true"] .product-cinema-backdrop {
+  background:transparent !important;
+}
+.site.home-site .home-section-shell[data-has-section-background="true"] .product-cinema-shade {
+  background:rgba(5,8,15,.34) !important;
+}
 .site.home-site .section-rail button.active {
   width:11px;
   height:11px;
