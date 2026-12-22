@@ -20,6 +20,8 @@ void Check(string name, bool expected, string? origin, string? referer, string s
 }
 
 Check("same origin", true, "https://example.com", null);
+Check("origin path rejected", false, "https://example.com/path", null);
+Check("origin query rejected", false, "https://example.com?x=1", null);
 Check("explicit default HTTPS port", true, "https://example.com:443", null);
 Check("explicit default HTTP port", true, "http://example.com:80", null, "http");
 Check("matching non-default port", true, "https://example.com:8443", null, "https", "example.com:8443");
