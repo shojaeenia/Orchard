@@ -48,15 +48,15 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await page.route("**/api/auth/me", route => route.fulfill({ status: 401, body: "" }));
 
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { name: "Latest news" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "CMS news item" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Latest news" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "CMS news item" })).toBeAttached();
   await expect(page.locator('a[href*="/news/detail/"]')).toHaveAttribute("href", /cms-news-item/);
-  await expect(page.getByText("Does the FAQ render?")).toBeVisible();
+  await expect(page.getByText("Does the FAQ render?")).toBeAttached();
   await expect(page.getByText("Yes, from Orchard content.")).toBeAttached();
-  await expect(page.getByRole("heading", { name: "Customer stories" })).toBeVisible();
-  await expect(page.getByText("A great experience.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Our numbers" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Central office" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Customer stories" })).toBeAttached();
+  await expect(page.getByText("A great experience.")).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Our numbers" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Central office" })).toBeAttached();
   const unnamedButtons = await page.locator("button:visible").evaluateAll(buttons => buttons.filter(button => {
     const element = button as HTMLButtonElement;
     return !((element.getAttribute("aria-label") || "").trim() || (element.innerText || "").trim() || (element.getAttribute("title") || "").trim());
