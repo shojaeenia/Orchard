@@ -1324,3 +1324,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Additional Origin grammar hardening: when the source is the Origin header, require its URL to contain only the origin (optional root slash) with no path, query, or fragment. Referer fallback continues to permit path/query/fragment. Added explicit path/query rejection cases to the .NET harness.
 
 - Origin precedence refinement: distinguish an absent Origin header from a present-but-empty one. A present empty Origin is rejected rather than falling back to a valid Referer; added a regression case.
+
+
+### P6-039 Stage 6 — Origin validator regression coverage — 2026-12-22
+- Extracted the same-origin decision into `MyWebApp/Server/Security/SameOriginRequestValidator.cs`; Program.cs middleware now delegates to this shared validator.
+- Added a dependency-free .NET console harness under `MyWebApp/Tests/SameOriginRequest.Tests` and wired it into `mywebapp.yml` after solution restore. It exercises 17 cases: exact origin, HTTP/HTTPS default ports, explicit default ports, matching non-default port, cross-port/scheme/host, malformed and `null` Origin, credential-bearing URI, Origin path/query rejection, Referer fallback with path/query/fragment, cross-origin Referer, missing source, Origin precedence, and present-empty Origin rejection.
+- The harness passed in CI run #50998265167. TypeScript, static build, Playwright, and the API guard test have all passed in that run; .NET publish and EF migration script steps are still running at this checkpoint.
+- Production reverse-proxy/TLS forwarded-header configuration and any supported non-browser integrations still need deployment-environment verification.
