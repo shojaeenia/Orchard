@@ -22,7 +22,7 @@
 - Baseline Playwright + full .NET pipeline: [run #50991953079](https://github.com/shojaeenia/Orchard/actions/runs/50991953079) — success.
 - Homepage helper extraction path correction: [run #50992670431](https://github.com/shojaeenia/Orchard/actions/runs/50992670431) — success.
 - OrchardCore query narrowing: [run #50994689208](https://github.com/shojaeenia/Orchard/actions/runs/50994689208) — success.
-- Scroll geometry regression: [run #50995072196](https://github.com/shojaeenia/Orchard/actions/runs/50995072196) — success. Contact accessibility regression: [run #50994984989](https://github.com/shojaeenia/Orchard/actions/runs/50994984989) — success. Same-origin normalized-port hardening: [run #50995458131](https://github.com/shojaeenia/Orchard/actions/runs/50995458131) — success. Extracted homepage renderer and visible-button accessible-name tests passed in [run #50996989232](https://github.com/shojaeenia/Orchard/actions/runs/50996989232) — full pipeline success.
+- Scroll geometry regression: [run #50995072196](https://github.com/shojaeenia/Orchard/actions/runs/50995072196) — success. Contact accessibility regression: [run #50994984989](https://github.com/shojaeenia/Orchard/actions/runs/50994984989) — success. Same-origin normalized-port hardening: [run #50995458131](https://github.com/shojaeenia/Orchard/actions/runs/50995458131) — success. Extracted homepage renderer and visible-button accessible-name tests passed in [run #50996989232](https://github.com/shojaeenia/Orchard/actions/runs/50996989232) — full pipeline success. The 17-case .NET Origin/Referer validator harness and complete pipeline passed in [run #50998265167](https://github.com/shojaeenia/Orchard/actions/runs/50998265167).
 
 ## Validation boundaries
 
