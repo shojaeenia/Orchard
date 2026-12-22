@@ -1230,3 +1230,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - `app/page.tsx` now imports these types/helpers; the extracted declarations account for approximately 3,871 characters. This is an initial decomposition only; ScrollTrigger lifecycle and JSX section rendering remain in place to avoid changing runtime behavior prematurely.
 - CI run #50992488766 was queued/in progress at this checkpoint. TypeScript/build/browser status for this extraction is pending; no runtime parity claim is made.
 - No PR or merge.
+
+
+### P6-039 Stage 3 — CI path correction — 2026-12-22
+- First TypeScript run #50992488766 exposed that the two extracted modules were initially placed under `Frontend/app/lib` while the existing shared-library import convention resolves from `Frontend/lib`. This was a file-placement error, not a type/logic error; the typecheck also reported downstream implicit-any errors because the module imports could not resolve.
+- Corrected the module locations to `Frontend/lib/homepage-types.ts` and `Frontend/lib/homepage-content.ts`, retained the page imports (`../lib/...`), and deleted the two misplaced copies. A new CI run is required to confirm the correction.
