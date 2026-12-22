@@ -1181,3 +1181,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Static source assertions: **17/17 passed**, including Hero pin/active-section state, both header geometries, transparent glass, animated reverse transition, flex sizing, responsive panel, theme/culture controls, reduced motion, and absence of search/top utility UI.
 - TypeScript/Next.js build and full CI pending. No real-browser visual verification performed; the capsule silhouette, real Hero contrast, and transition smoothness must still be inspected in browser.
 - No PR or merge.
+
+
+## P6-039 — Approved project quality and maintainability program — Started — 2026-12-22
+- User approved all eight review recommendations for staged implementation on the existing active branch; no PR or merge without explicit request.
+- Scope: (1) browser automation and regression coverage, (2) CSS consolidation, (3) homepage component/module decomposition, (4) OrchardCore content API query/cache efficiency, (5) separation of viewport section geometry from pinned scroll runway, (6) stronger Origin/CSRF controls, (7) form/control accessibility, and (8) documentation/status cleanup.
+- Execution order: establish test harness and baseline first; then perform each subsystem in isolated, reviewable changes with static tests, TypeScript/build and full CI. Do not change public API contracts or content ownership without necessity. Preserve visual and interaction behavior; browser tests must be genuinely executed before being marked passed.
+- Baseline branch: `phase-6/immersive-sections`, HEAD `09f67c8e7fffff650a4ad601062df5fa99782510`.
+- Initial audit: frontend has TypeScript and production build scripts but no Playwright/Cypress/Vitest/Jest configuration or test suite. `globals.css` is 4,281 lines / ~230 KB with 81 media-query blocks and many repeated selectors; `page.tsx` is 925 lines. These are measured findings, not assumed runtime failures.
+- Baseline latest P6-038 CI run #47785378179 completed success. Browser visual/interaction verification has not been performed.
+- No PR or merge.
