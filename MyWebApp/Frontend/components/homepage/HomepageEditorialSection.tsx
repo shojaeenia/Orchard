@@ -1,6 +1,6 @@
-import type { CmsItem } from "../lib/homepage-types";
-import { field } from "../lib/homepage-content";
-import { formatPersianDate } from "../lib/date-format";
+import type { CmsItem } from "../../lib/homepage-types";
+import { field } from "../../lib/homepage-content";
+import { formatPersianDate } from "../../lib/date-format";
 
 type Props = {
   section: CmsItem;
