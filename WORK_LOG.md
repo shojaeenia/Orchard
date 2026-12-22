@@ -1310,3 +1310,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Full pipeline passed in [run #50996934359](https://github.com/shojaeenia/Orchard/actions/runs/50996934359): recipe validation, TypeScript, Next static build, Playwright desktop/mobile (including CMS-mocked section renderer and accessible-name checks), .NET restore/build/publish, EF Core CLI, idempotent migration script generation, and publish output verification.
 - This successful run is on commit `afb13b1da2b0def6fc283008b2fab4bd00bd4d98`. A later test-only adjustment now asserts the Branches section heading rather than assuming a specific branch card entity label; its dedicated run #50996989232 is still in progress. Documentation-only commits are also running through CI.
 - Extracted presentational renderers now cover Hero, Services, About, Approach, CTA, News/Events, FAQ, Testimonials, Statistics, Branches, and loading skeleton. Products/Gallery and interaction coordinators remain stateful in page.tsx intentionally.
+
+
+### P6-039 latest homepage test and full-pipeline confirmation — 2026-12-22
+- The final Branches-section heading assertion passed in [run #50996989232](https://github.com/shojaeenia/Orchard/actions/runs/50996989232). The complete pipeline succeeded: recipe validation, TypeScript, static frontend build, desktop/mobile Playwright, .NET restore/build/publish, EF Core CLI, idempotent migration script generation, and publish-output verification.
+- Homepage renderer extraction is now validated by mocked CMS browser tests. This does not claim live Orchard tenant visual parity or assistive-technology manual testing.
