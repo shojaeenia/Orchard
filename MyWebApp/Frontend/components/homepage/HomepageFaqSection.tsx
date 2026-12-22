@@ -1,5 +1,5 @@
-import type { CmsItem } from "../lib/homepage-types";
-import { field } from "../lib/homepage-content";
+import type { CmsItem } from "../../lib/homepage-types";
+import { field } from "../../lib/homepage-content";
 
 type Props = {
   section: CmsItem;
