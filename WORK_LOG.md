@@ -1320,3 +1320,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ## P6-039 Stage 6 continuation — Origin validator unit tests — Started — 2026-12-22
 - The current origin guard is inline in Program.cs and has only been covered by build/publish CI. Add a small reusable request-origin validator and a dependency-free .NET console test harness using DefaultHttpContext, linked to the same source file.
 - Cover exact same-origin, omitted/explicit default ports, cross-port, cross-scheme, cross-host, malformed/null Origin, credential-bearing URLs, Referer fallback, missing source, and Origin precedence. Wire the harness into CI so this security rule has executable regression coverage without requiring a live database or Orchard host.
+
+- Additional Origin grammar hardening: when the source is the Origin header, require its URL to contain only the origin (optional root slash) with no path, query, or fragment. Referer fallback continues to permit path/query/fragment. Added explicit path/query rejection cases to the .NET harness.
