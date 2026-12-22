@@ -7,6 +7,9 @@ import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
 import HomepageEditorialSection from "../components/homepage/HomepageEditorialSection";
 import HomepageFaqSection from "../components/homepage/HomepageFaqSection";
+import HomepageTestimonialsSection from "../components/homepage/HomepageTestimonialsSection";
+import HomepageStatisticsSection from "../components/homepage/HomepageStatisticsSection";
+import HomepageBranchesSection from "../components/homepage/HomepageBranchesSection";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -682,30 +685,10 @@ export default function HomePage() {
       return <HomepageEditorialSection section={section} items={items} read={read}/>;
     }
     if (section.contentType === "StatisticsSection") {
-      return <section id="statistics" className="section statistics-section" key={section.id}><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        <div className="kpi-grid">{items.map(item => {
-          const sf=item.fields||{}, raw=field(sf.Icon).trim(), rawValue=field(sf.Value).trim();
-          const iconName=raw.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().split("-").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join("");
-          const Icon=(LucideIcons as unknown as Record<string,any>)[iconName]||LucideIcons.BarChart3;
-          const normalizedValue=rawValue.replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-          const numericMatch=normalizedValue.match(/[-+]?\d[\d,]*(?:\.\d+)?/);
-          const numericValue=numericMatch ? Number(numericMatch[0].replace(/,/g,"")) : Number.NaN;
-          const hasNumericValue=rawValue.length>0 && Number.isFinite(numericValue);
-          const suffix=hasNumericValue && numericMatch ? normalizedValue.replace(numericMatch[0],"").trim() : "";
-          return <article className="kpi-card" key={item.id}><span className="kpi-icon"><Icon size={25}/></span><strong><span className="kpi-number" data-counter={hasNumericValue ? numericValue : undefined} data-counter-suffix={suffix}>{hasNumericValue ? "0" : rawValue}</span><small>{field(sf.Unit)}</small></strong><h3>{item.displayText}</h3><p>{field(sf.Description)}</p></article>;
-        })}</div>
-      </div></section>;
+      return <HomepageStatisticsSection section={section} items={items}/>;
     }
     if (section.contentType === "BranchesSection") {
-      return <section id="branches" className="section branches-section" key={section.id}><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        <div className="branches-grid">{items.map(item => {const bf=item.fields||{}, legal=field(bf.EntityType).toLowerCase()==="legal";return <article className="branch-card" key={item.id}>
-          <span className="branch-kind">{legal?(rtl?"حقوقی":"Organization"):(rtl?"حقیقی":"Individual")}</span><h3>{legal?(field(bf.OrganizationName)||item.displayText):[field(bf.FirstName),field(bf.LastName)].filter(Boolean).join(" ")}</h3>
-          <div className="branch-contact">{field(bf.Landline)&&<a href={"tel:"+field(bf.Landline)}>☎ {field(bf.Landline)}</a>}{field(bf.Mobile)&&<a href={"tel:"+field(bf.Mobile)}>◉ {field(bf.Mobile)}</a>}</div>
-          {field(bf.Address)&&<p className="branch-address">⌖ {field(bf.Address)}</p>}
-        </article>;})}</div>
-      </div></section>;
+      return <HomepageBranchesSection section={section} items={items} rtl={rtl}/>;
     }
     if (section.contentType === "FAQSection") {
       return <HomepageFaqSection section={section} items={items}/>;
@@ -763,13 +746,7 @@ export default function HomePage() {
       </section>;
     }
     if (section.contentType === "TestimonialsSection") {
-      return <section id="testimonials" className="section testimonials-section" key={section.id}><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow) || field(f.Title)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div></div>
-        {items.length ? <div className="testimonial-grid">{items.map(item => <article className="testimonial-card" key={item.id}>
-          <div className="testimonial-stars">{"★".repeat(Math.max(0, Math.min(5, Number(field(item.fields?.Rating)) || 0)))}</div>
-          <blockquote>{field(item.fields?.Quote)}</blockquote><b>{field(item.fields?.CustomerName) || item.displayText}</b><small>{field(item.fields?.Role)}</small>
-        </article>)}</div> : <p className="empty-state">{read("TestimonialsEmpty")}</p>}
-      </div></section>;
+      return <HomepageTestimonialsSection section={section} items={items} read={read}/>;
     }
     if (section.contentType === "ContactSection") {
       return <section id="contact" className="section contact-section" key={section.id}><div className="container contact-grid">
