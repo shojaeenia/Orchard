@@ -1304,3 +1304,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Kept stateful Products/Gallery renderers, ScrollTrigger lifecycle, navigation coordinator, cart, lightbox, and contact submission in page.tsx because moving them without dedicated behavior tests would increase regression risk.
 - Added mocked CMS Playwright coverage for extracted sections and visible-button accessible names. The first run exposed a test assertion that expected off-screen/closed FAQ content to be visible; this was corrected to assert DOM attachment. A later fixture assertion for branch-card display was too strict for the current test payload and was changed to assert the branch section heading. A Hero prop type mismatch (numeric texture variant) was also corrected from CI feedback.
 - Current full CI for the latest component extraction and updated tests is pending; do not mark this continuation complete until the newest branch-head run passes.
+
+
+### P6-039 homepage renderer extraction — CI checkpoint — 2026-12-22
+- Full pipeline passed in [run #50996934359](https://github.com/shojaeenia/Orchard/actions/runs/50996934359): recipe validation, TypeScript, Next static build, Playwright desktop/mobile (including CMS-mocked section renderer and accessible-name checks), .NET restore/build/publish, EF Core CLI, idempotent migration script generation, and publish output verification.
+- This successful run is on commit `afb13b1da2b0def6fc283008b2fab4bd00bd4d98`. A later test-only adjustment now asserts the Branches section heading rather than assuming a specific branch card entity label; its dedicated run #50996989232 is still in progress. Documentation-only commits are also running through CI.
+- Extracted presentational renderers now cover Hero, Services, About, Approach, CTA, News/Events, FAQ, Testimonials, Statistics, Branches, and loading skeleton. Products/Gallery and interaction coordinators remain stateful in page.tsx intentionally.
