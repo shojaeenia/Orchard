@@ -791,18 +791,18 @@ export default function HomePage() {
           <div className="contact-detail"><span>☎</span><div><b>{read("PhoneLabel")}</b><small>{field(f.Phone) || read("Phone")}</small></div></div>
           <div className="contact-detail"><span>✉</span><div><b>{read("EmailLabel")}</b><small>{field(f.Email) || read("Email")}</small></div></div>
         </div>
-        <form className="contact-form" onSubmit={sendContact}><div className="form-row">
-          <input required placeholder={read("NamePlaceholder")} value={contact.name} onChange={e => setContact({ ...contact, name: e.target.value })}/>
-          <input required type="email" placeholder={read("EmailPlaceholder")} value={contact.email} onChange={e => setContact({ ...contact, email: e.target.value })}/>
-        </div><input placeholder={read("PhonePlaceholder")} value={contact.phone} onChange={e => setContact({ ...contact, phone: e.target.value })}/>
-          <input placeholder={read("SubjectPlaceholder")} value={contact.subject} onChange={e => setContact({ ...contact, subject: e.target.value })}/>
-          <textarea required rows={5} placeholder={read("MessagePlaceholder")} value={contact.message} onChange={e => setContact({ ...contact, message: e.target.value })}/>
+        <form className="contact-form" aria-label={read("ContactFormLabel", "فرم تماس")} onSubmit={sendContact}><div className="form-row">
+          <input required autoComplete="name" aria-label={read("NamePlaceholder", "نام و نام خانوادگی")} placeholder={read("NamePlaceholder")} value={contact.name} onChange={e => setContact({ ...contact, name: e.target.value })}/>
+          <input required type="email" autoComplete="email" aria-label={read("EmailPlaceholder", "ایمیل")} placeholder={read("EmailPlaceholder")} value={contact.email} onChange={e => setContact({ ...contact, email: e.target.value })}/>
+        </div><input type="tel" autoComplete="tel" aria-label={read("PhonePlaceholder", "شماره تماس")} placeholder={read("PhonePlaceholder")} value={contact.phone} onChange={e => setContact({ ...contact, phone: e.target.value })}/>
+          <input aria-label={read("SubjectPlaceholder", "موضوع پیام")} placeholder={read("SubjectPlaceholder")} value={contact.subject} onChange={e => setContact({ ...contact, subject: e.target.value })}/>
+          <textarea required rows={5} aria-label={read("MessagePlaceholder", "متن پیام")} placeholder={read("MessagePlaceholder")} value={contact.message} onChange={e => setContact({ ...contact, message: e.target.value })}/>
           <div className="captcha-row contact-captcha"><div><b>{contactCaptcha.question || read("ordersCaptchaHint", "برای ارسال پیام، پاسخ کپچا را وارد کنید.")}</b><small>{read("ordersCaptchaHint", "پاسخ پرسش امنیتی را وارد کنید.")}</small></div>
             <input inputMode="numeric" aria-label={read("ordersCaptchaAnswerPlaceholder", "پاسخ کپچا")} placeholder={read("ordersCaptchaAnswerPlaceholder", "پاسخ")} value={contactCaptchaAnswer} onChange={e => setContactCaptchaAnswer(e.target.value)}/>
             <button type="button" className="btn-quiet" onClick={refreshContactCaptcha}>{read("ordersCaptchaRefresh", "کپچای تازه")}</button>
           </div>
           <button className="btn btn-primary" type="submit" disabled={contactBusy || !contactCaptcha.token}>{contactBusy ? "..." : read("Send")} <span>←</span></button>
-          {contactMessage && <small className="form-hint">{contactMessage}</small>}
+          {contactMessage && <small className="form-hint" role="status" aria-live="polite" aria-atomic="true">{contactMessage}</small>}
         </form>
       </div></section>;
     }
