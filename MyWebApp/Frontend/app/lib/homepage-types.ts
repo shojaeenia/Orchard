@@ -1,3 +1,0 @@
-export type CmsFeature = { id: string; label?: string; description?: string; icon?: string; value?: string; valueType?: string; displayType?: string; unit?: string };
-export type CmsItem = { id: string; contentType?: string; displayText?: string; title?: string; slug?: string; summary?: string; body?: string; featuredImageUrl?: string; publishDate?: string; startDateTime?: string; fields?: Record<string, any>; items?: CmsItem[]; specifications?: CmsFeature[]; contentCulture?: string };
-export type HomePayload = { culture: string; page?: { seoTitle?: string; seoDescription?: string }; site?: { fields: Record<string, any>; headerMenu?: CmsItem[]; footerMenu?: CmsItem[] }; sections: CmsItem[]; products: CmsItem[]; testimonials: CmsItem[] };
