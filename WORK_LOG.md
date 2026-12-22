@@ -1249,3 +1249,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Narrowed `/api/site/news-events` to published NewsArticle/Event items and `/api/site/news-events/detail` to the requested published content type. UI resources were already filtered by SiteResource and were left unchanged.
 - No response caching was added because publish/unpublish invalidation and tenant/culture cache isolation have not been proven. No real Orchard SQL/YesSQL execution plan, live tenant payload parity test, or production benchmark was available; the expected reduction in materialized records and repeated CPU scans is structural, not a measured performance claim.
 - CI for commit 04ef9865 is pending. No PR or merge.
+
+
+## P6-039 Stage 6 — Same-origin request protection — Started — 2026-12-22
+- Existing middleware checked only Origin hostname when the header happened to exist. It accepted requests with no Origin/Referer and did not compare scheme or port, leaving browser state-changing requests with incomplete CSRF-origin validation.
+- Strengthen the guard for /api POST/PUT/PATCH/DELETE: require Origin or Referer, parse it as an absolute URI, and compare the complete authority (host plus port) and effective request scheme. Keep GET/HEAD unaffected and do not add permissive CORS.
+- Review proxy/TLS termination assumptions and add explicit test scenarios. Do not claim full CSRF protection for non-browser clients; cookie-authenticated state-changing API requests are the focus.
