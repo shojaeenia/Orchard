@@ -855,3 +855,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] News/events list query is restricted to published NewsArticle and Event records; detail query is restricted to the requested published editorial content type.
 - [x] UI resource query was already restricted to published SiteResource items; no unbounded content query or unsafe cache was added there.
 - [ ] CI and Orchard integration/runtime query behavior must pass before stage completion; no SQL/YesSQL execution plan or production tenant benchmark is available in this repository-only workflow.
+
+
+### P6-039 Stages 5–7 checkpoint — 2026-12-22
+- [x] Added a mocked CMS-backed Playwright scenario for Hero, Products and Gallery to verify visible sequence sections remain viewport-height while GSAP pin spacers reserve additional scroll runway.
+- [x] State-changing /api requests now require a valid Origin or Referer whose scheme and full authority (including port) match the request; missing, malformed, cross-origin and cross-port sources are rejected. Read-only requests are unchanged.
+- [x] Homepage contact form fields now have accessible names, relevant autocomplete tokens, a named form landmark, and a polite status announcement for submission feedback.
+- [ ] CI for the new geometry, accessibility, and request-origin changes is pending. Proxy/TLS termination and real Orchard interactions still need environment-specific verification.
