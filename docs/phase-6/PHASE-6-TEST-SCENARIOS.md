@@ -384,3 +384,12 @@
 4. Compare homepage Hero, pinned Products/Gallery, floating Nav Header, footer, public editorial pages, account/auth, and Orchard management screens in RTL/LTR and responsive widths before consolidating any repeated selector blocks.
 5. Merge repeated declarations only when selector, cascade scope, breakpoint, theme context, and computed behavior are proven equivalent. Preserve reduced-motion, high-specificity overrides, and the Header-only texture exception; do not add dot/halftone textures.
 6. Report visual parity as Not Run unless screenshots or real browser observations are actually captured; a successful static build alone is not visual verification.
+
+
+## AP. P6-039 — Homepage module decomposition and behavior preservation
+1. Confirm CMS view-model types remain structurally identical after moving to `lib/homepage-types.ts`; no OrchardCore response or API contract changes are allowed.
+2. Confirm `field`, `media`, `sectionBackgroundStyle`, and `sectionId` retain their prior normalization, URL safety, gradient allowlist, and section mapping behavior after moving to `lib/homepage-content.ts`.
+3. Confirm the homepage still requests culture, home content, and UI resources using the existing same-origin routes and preserves server-owned culture/direction behavior.
+4. Run TypeScript, static production build, and desktop/mobile Playwright smoke tests. Confirm no new uncaught runtime exception or mobile horizontal overflow.
+5. Confirm GSAP registration, ScrollTrigger creation/cleanup, pin/scrub/snap configuration, active-section updates, direct scene navigation, contact submission, cart, and Gallery lightbox behavior are unchanged.
+6. Do not mark visual/interaction parity as passed until real browser checks cover the pinned sequences and CMS-backed sections.
