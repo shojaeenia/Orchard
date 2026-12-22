@@ -1369,3 +1369,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-039 Stage 5 — Direct scene navigation synchronization — 2026-12-22
 - The new Products/Gallery interaction regression intermittently showed that selecting a scene with an existing ScrollTrigger relied entirely on the timeline update to refresh the active scene. Updated `navigateToTimelineLabel` to synchronize the selected Hero/Product/Gallery index immediately, then continue the mapped ScrollTrigger scroll/scrub to that label. This preserves the cinematic timeline while making explicit navigation deterministic and responsive.
 - Re-run desktop/mobile interaction and full pipeline CI after this change; no browser success is claimed until that run passes.
+
+
+### P6-039 Stage 7 — Contact keyboard focus fix — Full CI confirmation — 2026-12-22
+- Added an explicit focus-visible outline for homepage contact inputs and textarea. The base `.contact-form` control rule used `outline:none`; its specificity prevented the generic focus-visible rule from winning. The targeted selector now supplies a 3px visible outline with offset.
+- Playwright verifies visible homepage button names, contact accessible names, Tab order from name to email, and the visible focus outline in desktop Chromium and Pixel 7 emulation.
+- Full CI passed in [run #51002245947](https://github.com/shojaeenia/Orchard/actions/runs/51002245947): TypeScript, static build, Playwright, 17-case same-origin validator harness, .NET build/publish, EF migration generation and publish-output verification.
+- FAQ summary keyboard activation was not claimed as automated because the mocked section shell is inactive/offscreen in the test fixture; retain it for manual keyboard/screen-reader audit on a real content-backed page.
