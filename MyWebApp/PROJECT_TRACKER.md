@@ -881,3 +881,5 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-039 Stage 6 — Automated Origin validation — 2026-12-22
 - [x] Extracted request-origin validation into a reusable server class and added a dependency-free .NET regression harness with 17 Origin/Referer cases.
 - [x] The harness passed in CI run [#50998265167](https://github.com/shojaeenia/Orchard/actions/runs/50998265167). Deployment reverse-proxy/TLS and external-client compatibility checks remain outstanding.
+
+- [x] Final 17-case Origin/Referer test harness and complete CI pipeline passed in [run #50998265167](https://github.com/shojaeenia/Orchard/actions/runs/50998265167), including Playwright, .NET publish, and EF migration script verification.
