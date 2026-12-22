@@ -1343,3 +1343,7 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Moved ContactSection's presentation into `components/homepage/HomepageContactSection.tsx`, with typed contact/captcha props and the existing accessible form labels, autocomplete, CAPTCHA controls, submit status live region, and endpoint callback.
 - Kept network submission, CAPTCHA refresh, form state and validation in the page coordinator; the extracted component is presentational only.
 - `app/page.tsx` reduced from 41,180 to 38,638 bytes (approximately 27% below the 52,826-byte starting point). CI #50998920553 has passed TypeScript, static build and desktop/mobile Playwright; .NET restore/build/publish is still running.
+
+
+## P6-039 Stage 3 continuation — Stateful Products/Gallery renderer extraction — Started — 2026-12-22
+- Extract Products and Gallery JSX into presentational components while retaining their state, ScrollTrigger timeline, cart, lightbox, and navigation orchestration in HomePage. Add interaction assertions to the mocked browser scenario before considering the extraction complete.
