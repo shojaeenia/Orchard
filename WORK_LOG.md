@@ -1347,3 +1347,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 ## P6-039 Stage 3 continuation — Stateful Products/Gallery renderer extraction — Started — 2026-12-22
 - Extract Products and Gallery JSX into presentational components while retaining their state, ScrollTrigger timeline, cart, lightbox, and navigation orchestration in HomePage. Add interaction assertions to the mocked browser scenario before considering the extraction complete.
+
+
+### P6-039 Stage 3 continuation — Products/Gallery renderers extracted — 2026-12-22
+- Moved the Products cinema JSX into `HomepageProductsSection` and Gallery cinema JSX into `HomepageGallerySection`. Product cart, selected indices, ScrollTrigger timeline navigation, Gallery lightbox state, keyboard handling and selection callbacks remain in the HomePage coordinator.
+- Added browser regression assertions that select the second product stop and second gallery thumbnail and verify the active scene changes, in addition to the existing visual viewport/pin-spacer runway assertions.
+- `app/page.tsx` is now 31,725 bytes / 774 lines, down from 52,826 bytes (approximately 40% smaller). TypeScript and static build passed; browser tests for the extraction passed in run #50999728345, and the new direct Products/Gallery navigation assertions passed in run #50999814100. The full .NET/EF steps in #50999814100 are still running.
