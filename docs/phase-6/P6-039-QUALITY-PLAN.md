@@ -1,0 +1,33 @@
+# P6-039 — Approved quality and maintainability program
+
+**Branch:** `phase-6/immersive-sections`  
+**Started:** 2026-12-22  
+**Policy:** Work is committed directly to the active branch. No PR or merge without explicit user instruction.
+
+## Workstream status
+
+| # | Workstream | Status | Delivered / remaining |
+|---|---|---|---|
+| 1 | Browser regression automation | Implemented; CI baseline passed | Playwright desktop Chromium and Pixel 7 Chromium emulation, static-export server, homepage smoke checks. CMS-mocked geometry and accessibility tests are now added; their CI run is pending. |
+| 2 | CSS consolidation | Partial | The global stylesheet was split into ordered foundation, themes, editorial and homepage modules with byte-for-byte rule-body preservation. Selector deduplication is deferred because repeated selectors occur in different responsive/theme/cascade contexts and no full visual baseline is available. |
+| 3 | Homepage module decomposition | Partial | CMS view-model types and pure field/media/background/section helpers moved to `Frontend/lib`. ScrollTrigger coordinator and JSX section renderers remain in `app/page.tsx`; further extraction needs interaction-level regression coverage. |
+| 4 | OrchardCore query optimization | Implemented structurally; runtime benchmark pending | Homepage query narrowed to 32 content types; LocalizationSet groups pre-indexed; editorial list/detail queries restricted to required content types. No unsafe cache added. Live tenant payload parity, query plan and before/after timings remain unmeasured. |
+| 5 | Viewport geometry vs pin runway | Regression added; geometry refactor deferred | Mocked-content browser test verifies Hero/Products/Gallery visual height and separate GSAP pin-spacer runway. Existing 108svh sticky overlap is intentionally unchanged pending real Orchard visual comparison. |
+| 6 | Same-origin / CSRF hardening | Implemented; deployment verification pending | State-changing `/api` requests require matching Origin or Referer including scheme and port. Reverse-proxy/TLS behavior and supported non-browser clients must be verified in the deployment environment. |
+| 7 | Accessibility | Partial implementation | Homepage contact form has accessible names, autocomplete, named form landmark and live status announcement. Auth forms already had aria-label/autocomplete; profile forms use Field labels. Keyboard and screen-reader manual audit remains. |
+| 8 | Documentation and status reconciliation | In progress | Work Log, Project Tracker, test scenarios and this status document are updated per checkpoint. Historical phase records remain intact. |
+
+## CI evidence
+
+- Baseline Playwright + full .NET pipeline: [run #50991953079](https://github.com/shojaeenia/Orchard/actions/runs/50991953079) — success.
+- Homepage helper extraction path correction: [run #50992670431](https://github.com/shojaeenia/Orchard/actions/runs/50992670431) — success.
+- OrchardCore query narrowing: [run #50994689208](https://github.com/shojaeenia/Orchard/actions/runs/50994689208) — success.
+- New scroll geometry, accessibility, and same-origin changes: CI runs are pending at this checkpoint. Update this section only after the final run results are known.
+
+## Validation boundaries
+
+- Static export and mocked CMS payloads do not prove live OrchardCore integration, SQL/YesSQL query performance, real content payload parity, or the behavior of production reverse proxies.
+- A passing Playwright smoke suite does not replace full keyboard, assistive-technology, RTL/LTR, reduced-motion, and visual regression testing on a representative live tenant.
+- CSS rule merging and ScrollTrigger geometry changes remain conservative until their before/after behavior can be observed in a real browser with real CMS data.
+- OrchardCore remains the source of truth for content and localization. The Next.js frontend remains a presentation layer.
+- No dot/halftone textures are introduced. Existing Header-only texture behavior remains governed by the current project rules.
