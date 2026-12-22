@@ -67,9 +67,9 @@ app.Use(async (context, next) =>
         (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method) ||
          HttpMethods.IsPatch(context.Request.Method) || HttpMethods.IsDelete(context.Request.Method)))
     {
-        var origin = context.Request.Headers.Origin.ToString();
+        var origin = context.Request.Headers["Origin"].ToString();
         var source = string.IsNullOrWhiteSpace(origin)
-            ? context.Request.Headers.Referer.ToString()
+            ? context.Request.Headers["Referer"].ToString()
             : origin;
         var expected = $"{context.Request.Scheme}://{context.Request.Host.Value}";
 
