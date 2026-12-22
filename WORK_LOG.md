@@ -1337,3 +1337,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 
 ## P6-039 Stage 3 continuation — Contact renderer extraction — Started — 2026-12-22
 - Extract the stateless contact-section JSX into a dedicated component while keeping submission/network/captcha state and callbacks in the page coordinator. Preserve accessible names, autocomplete, status live region, and current endpoint behavior.
+
+
+### P6-039 Stage 3 continuation — Contact form renderer extracted — 2026-12-22
+- Moved ContactSection's presentation into `components/homepage/HomepageContactSection.tsx`, with typed contact/captcha props and the existing accessible form labels, autocomplete, CAPTCHA controls, submit status live region, and endpoint callback.
+- Kept network submission, CAPTCHA refresh, form state and validation in the page coordinator; the extracted component is presentational only.
+- `app/page.tsx` reduced from 41,180 to 38,638 bytes (approximately 27% below the 52,826-byte starting point). CI #50998920553 has passed TypeScript, static build and desktop/mobile Playwright; .NET restore/build/publish is still running.
