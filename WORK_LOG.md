@@ -1315,3 +1315,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-039 latest homepage test and full-pipeline confirmation — 2026-12-22
 - The final Branches-section heading assertion passed in [run #50996989232](https://github.com/shojaeenia/Orchard/actions/runs/50996989232). The complete pipeline succeeded: recipe validation, TypeScript, static frontend build, desktop/mobile Playwright, .NET restore/build/publish, EF Core CLI, idempotent migration script generation, and publish-output verification.
 - Homepage renderer extraction is now validated by mocked CMS browser tests. This does not claim live Orchard tenant visual parity or assistive-technology manual testing.
+
+
+## P6-039 Stage 6 continuation — Origin validator unit tests — Started — 2026-12-22
+- The current origin guard is inline in Program.cs and has only been covered by build/publish CI. Add a small reusable request-origin validator and a dependency-free .NET console test harness using DefaultHttpContext, linked to the same source file.
+- Cover exact same-origin, omitted/explicit default ports, cross-port, cross-scheme, cross-host, malformed/null Origin, credential-bearing URLs, Referer fallback, missing source, and Origin precedence. Wire the harness into CI so this security rule has executable regression coverage without requiring a live database or Orchard host.
