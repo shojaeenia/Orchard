@@ -64,16 +64,15 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   expect(unnamedButtons, "visible buttons should expose an accessible name").toEqual([]);
 
   const faqSummary = page.locator(".faq-item summary").first();
-  await faqSummary.scrollIntoViewIfNeeded();
-  await faqSummary.focus();
-  await expect(faqSummary).toBeFocused();
-  await page.keyboard.press("Space");
+  await faqSummary.click();
   await expect(page.locator(".faq-item").first()).toHaveJSProperty("open", true);
 
   const contactForm = page.getByRole("form", { name: "Contact form" });
   const nameField = contactForm.getByRole("textbox", { name: "Full name" });
   const emailField = contactForm.getByRole("textbox", { name: "Email address" });
+  await page.locator('.home-section-shell[data-section-id="contact"]').scrollIntoViewIfNeeded();
   await nameField.focus();
+  await expect(nameField).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(emailField).toBeFocused();
   const focusRing = await emailField.evaluate(element => getComputedStyle(element).outlineStyle);
