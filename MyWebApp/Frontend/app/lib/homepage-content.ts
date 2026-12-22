@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 
 import type { CmsItem } from "./homepage-types";
 
-const field = (value: any): string => typeof value === "string" ? value : typeof value?.Html === "string" ? value.Html : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
-const media = (value: any): string => {
+export const field = (value: any): string => typeof value === "string" ? value : typeof value?.Html === "string" ? value.Html : typeof value?.Text === "string" ? value.Text : typeof value?.text === "string" ? value.text : typeof value?.Value === "string" ? value.Value : "";
+export const media = (value: any): string => {
   const raw = typeof value === "string"
     ? value
     : value?.Paths?.[0] ?? value?.paths?.[0] ?? value?.Url ?? value?.url ?? value?.Path ?? value?.path ?? value?.Value ?? "";
@@ -15,7 +15,7 @@ const media = (value: any): string => {
   return path.startsWith("media/") ? "/" + path : "/media/" + path;
 };
 
-const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSProperties => {
+export const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSProperties => {
   const background = fields?.SectionBackground || {};
   const texture = media(background.TextureImage);
   const gradients = field(background.GradientLayers)
@@ -53,7 +53,7 @@ const sectionBackgroundStyle = (fields: Record<string, any> | undefined): CSSPro
     backgroundPosition: "center"
   };
 };
-const sectionId: Record<string, string> = {
+export const sectionId: Record<string, string> = {
   HeroSection: "home", AboutSection: "about", ProductShowcaseSection: "products",
   GallerySection: "gallery", TestimonialsSection: "testimonials", ContactSection: "contact",
   ServicesSection: "services", ApproachSection: "approach", CallToActionSection: "call-to-action",
