@@ -883,3 +883,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] The harness passed in CI run [#50998265167](https://github.com/shojaeenia/Orchard/actions/runs/50998265167). Deployment reverse-proxy/TLS and external-client compatibility checks remain outstanding.
 
 - [x] Final 17-case Origin/Referer test harness and complete CI pipeline passed in [run #50998265167](https://github.com/shojaeenia/Orchard/actions/runs/50998265167), including Playwright, .NET publish, and EF migration script verification.
+
+
+### P6-039 Stage 3 — Contact renderer checkpoint — 2026-12-22
+- [x] Extracted the homepage ContactSection presentation into `components/homepage/HomepageContactSection.tsx`; submission and CAPTCHA orchestration remain in page.tsx.
+- [x] TypeScript and desktop/mobile Playwright passed for commit `9ab04179b685cdfcb42e3529d712717e3e05640a`; the complete .NET/EF pipeline is still running in #50998920553.
