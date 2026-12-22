@@ -375,3 +375,12 @@
 4. Treat these smoke tests as a first baseline only; they do not prove GSAP pin/scrub/snap transitions, CMS data correctness, actual header animation, or production Orchard integration.
 5. Subsequent approved workstreams require separate regression coverage for CSS parity, homepage component decomposition, API query/cache behavior, section geometry/pin runway, CSRF/Origin enforcement, accessibility, and documentation state.
 6. Run the full CI after each isolated implementation checkpoint; report browser tests, build checks, and untested production/admin behavior separately.
+
+
+## AO. P6-039 — CSS module order and cascade parity
+1. Confirm `app/globals.css` remains the only global stylesheet entry point and imports the font, existing texture stylesheets, then foundation, themes, editorial, and homepage modules in that exact order.
+2. Confirm the four extracted stylesheets concatenate byte-for-byte to the original `globals.css` rule body (excluding the three preserved entry-point imports); no declarations, selector order, media queries, keyframes, or theme definitions are lost or reordered.
+3. Run the production Next.js build and Playwright desktop/mobile smoke suite after the stylesheet split; no CSS import resolution error, runtime exception, or mobile horizontal overflow may be introduced.
+4. Compare homepage Hero, pinned Products/Gallery, floating Nav Header, footer, public editorial pages, account/auth, and Orchard management screens in RTL/LTR and responsive widths before consolidating any repeated selector blocks.
+5. Merge repeated declarations only when selector, cascade scope, breakpoint, theme context, and computed behavior are proven equivalent. Preserve reduced-motion, high-specificity overrides, and the Header-only texture exception; do not add dot/halftone textures.
+6. Report visual parity as Not Run unless screenshots or real browser observations are actually captured; a successful static build alone is not visual verification.
