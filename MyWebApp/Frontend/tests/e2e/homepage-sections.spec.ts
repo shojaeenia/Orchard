@@ -57,4 +57,9 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await expect(page.getByText("A great experience.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Our numbers" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Central office" })).toBeVisible();
+  const unnamedButtons = await page.locator("button:visible").evaluateAll(buttons => buttons.filter(button => {
+    const element = button as HTMLButtonElement;
+    return !((element.getAttribute("aria-label") || "").trim() || (element.innerText || "").trim() || (element.getAttribute("title") || "").trim());
+  }).map(button => button.outerHTML.slice(0, 240)));
+  expect(unnamedButtons, "visible buttons should expose an accessible name").toEqual([]);
 });
