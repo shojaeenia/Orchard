@@ -894,3 +894,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Extracted Products and Gallery presentation into dedicated components; cart, lightbox and GSAP/navigation state remain in page.tsx.
 - [x] Added Playwright interaction checks for selecting product and gallery scene 2; both desktop/mobile browser suites passed in [run #50999814100](https://github.com/shojaeenia/Orchard/actions/runs/50999814100).
 - [x] `app/page.tsx` reduced from 52,826 to 31,725 bytes (approximately 40% smaller). Final .NET/EF pipeline steps are still running.
+
+
+### P6-039 Stage 3 — Final renderer extraction CI — 2026-12-22
+- [x] Products/Gallery component extraction, scene-navigation interaction tests, same-origin guard unit harness, full .NET publish and EF migration checks all passed in [run #50999814100](https://github.com/shojaeenia/Orchard/actions/runs/50999814100).
+- [x] `app/page.tsx` is 31,725 bytes, approximately 40% smaller than its original 52,826-byte size. Remaining coordinator extraction is intentionally deferred until independent GSAP lifecycle tests are added.
