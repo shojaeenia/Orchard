@@ -67,19 +67,7 @@ app.Use(async (context, next) =>
         (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method) ||
          HttpMethods.IsPatch(context.Request.Method) || HttpMethods.IsDelete(context.Request.Method)))
     {
-        var origin = context.Request.Headers["Origin"].ToString();
-        var source = string.IsNullOrWhiteSpace(origin)
-            ? context.Request.Headers["Referer"].ToString()
-            : origin;
-        var expectedPort = context.Request.Host.Port ??
-            (string.Equals(context.Request.Scheme, "https", StringComparison.OrdinalIgnoreCase) ? 443 : 80);
-
-        if (string.IsNullOrWhiteSpace(source) ||
-            !Uri.TryCreate(source, UriKind.Absolute, out var sourceUri) ||
-            !string.IsNullOrEmpty(sourceUri.UserInfo) ||
-            !string.Equals(sourceUri.Scheme, context.Request.Scheme, StringComparison.OrdinalIgnoreCase) ||
-            !string.Equals(sourceUri.Host, context.Request.Host.Host, StringComparison.OrdinalIgnoreCase) ||
-            sourceUri.Port != expectedPort)
+        if (!SameOriginRequestValidator.IsSameOrigin(context.Request))
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
