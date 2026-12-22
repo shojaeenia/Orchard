@@ -23,6 +23,21 @@ test("homepage editorial and FAQ sections render CMS content after component ext
           items: [
             { id: "faq-1", displayText: "Question", fields: { Question: { Text: "Does the FAQ render?" }, Answer: { Html: "<p>Yes, from Orchard content.</p>" } } }
           ]
+        },
+        {
+          id: "testimonial-section", contentType: "TestimonialsSection", displayText: "Testimonials",
+          fields: { Title: { Text: "Customer stories" } },
+          items: [{ id: "testimonial-1", displayText: "Customer name", fields: { Quote: { Text: "A great experience." }, Rating: { Text: "5" } } }]
+        },
+        {
+          id: "statistics-section", contentType: "StatisticsSection", displayText: "Statistics",
+          fields: { Title: { Text: "Our numbers" } },
+          items: [{ id: "stat-1", displayText: "Projects", fields: { Icon: { Text: "BarChart3" }, Value: { Text: "125+" }, Unit: { Text: "projects" } } }]
+        },
+        {
+          id: "branches-section", contentType: "BranchesSection", displayText: "Branches",
+          fields: { Title: { Text: "Our branches" } },
+          items: [{ id: "branch-1", displayText: "Central branch", fields: { EntityType: { Text: "legal" }, OrganizationName: { Text: "Central office" }, Address: { Text: "Main street" } } }]
         }
       ],
       products: [], testimonials: []
@@ -38,4 +53,8 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await expect(page.locator('a[href*="/news/detail/"]')).toHaveAttribute("href", /cms-news-item/);
   await expect(page.getByText("Does the FAQ render?")).toBeVisible();
   await expect(page.getByText("Yes, from Orchard content.")).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Customer stories" })).toBeVisible();
+  await expect(page.getByText("A great experience.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Our numbers" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Central office" })).toBeVisible();
 });
