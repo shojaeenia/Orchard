@@ -1282,3 +1282,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Reconciled the P6-039 summary in MyWebApp/PROJECT_TRACKER.md. Historical phase records and earlier checkpoint entries are preserved; stale pending notes remain as dated history and are superseded by this status index.
 - Updated docs/phase-6/PHASE-6-TEST-SCENARIOS.md with query-scope/localization parity, request-origin adversarial cases, contact accessibility, and viewport/pin-runway scenarios.
 - Documentation commit CI is still running. Final completion status must be updated after that run finishes.
+
+- Follow-up hardening: compare normalized scheme, hostname, and effective port rather than raw authority strings, so an explicitly written default port is equivalent to an omitted default port. Reject source URLs containing user-info credentials.
