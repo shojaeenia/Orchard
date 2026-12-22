@@ -888,3 +888,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-039 Stage 3 — Contact renderer checkpoint — 2026-12-22
 - [x] Extracted the homepage ContactSection presentation into `components/homepage/HomepageContactSection.tsx`; submission and CAPTCHA orchestration remain in page.tsx.
 - [x] TypeScript and desktop/mobile Playwright passed for commit `9ab04179b685cdfcb42e3529d712717e3e05640a`; the complete .NET/EF pipeline is still running in #50998920553.
+
+
+### P6-039 Stage 3 — Products/Gallery extraction checkpoint — 2026-12-22
+- [x] Extracted Products and Gallery presentation into dedicated components; cart, lightbox and GSAP/navigation state remain in page.tsx.
+- [x] Added Playwright interaction checks for selecting product and gallery scene 2; both desktop/mobile browser suites passed in [run #50999814100](https://github.com/shojaeenia/Orchard/actions/runs/50999814100).
+- [x] `app/page.tsx` reduced from 52,826 to 31,725 bytes (approximately 40% smaller). Final .NET/EF pipeline steps are still running.
