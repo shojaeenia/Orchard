@@ -814,3 +814,19 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] TypeScript, Next.js production build, and full CI.
 - [ ] Browser visual verification of the pill geometry, transparent background, Hero pin stability, full-bleed transition, reverse transition, and responsive overflow.
 - No PR or merge.
+
+
+## P6-039 — Approved quality and maintainability program
+- [x] Record the approved eight-workstream program and baseline on the active branch; no PR or merge.
+- [x] Add Playwright browser automation configuration with desktop and Chromium mobile-emulation projects.
+- [x] Add a minimal static-export test server and homepage smoke tests for header/footer rendering, document direction, client exceptions, and narrow-screen horizontal overflow.
+- [x] Add CI steps to install Chromium and execute the browser smoke suite after the production static export.
+- [ ] Complete first CI run and resolve any test/harness failures.
+- [ ] Consolidate CSS in controlled component-level passes, preserving the no-dot-texture rule and current design tokens.
+- [ ] Decompose the homepage page module into typed data, background, navigation/scroll and section components without changing runtime behavior.
+- [ ] Profile and optimize OrchardCore content queries/indexing and introduce safe culture-aware caching only where cache invalidation is demonstrably correct.
+- [ ] Separate visible section viewport geometry from ScrollTrigger sequence runway and verify pin/scrub/snap behavior.
+- [ ] Strengthen same-origin/CSRF checks for state-changing APIs and add adversarial request tests.
+- [ ] Improve form labels, validation announcements, focus handling and keyboard navigation.
+- [ ] Reorganize project status documentation and reconcile historical phase states.
+- Browser visual/interaction verification is only claimed for tests that actually execute in CI or a real browser. No PR or merge.
