@@ -35,5 +35,6 @@ Check("referer fallback", true, null, "https://example.com/path?q=1#fragment");
 Check("cross-origin referer", false, null, "https://evil.example/path");
 Check("missing source", false, null, null);
 Check("Origin takes precedence over Referer", false, "https://evil.example", "https://example.com");
+Check("empty Origin blocks Referer fallback", false, "", "https://example.com");
 
 Console.WriteLine($"Same-origin validator: {passed} cases passed.");
