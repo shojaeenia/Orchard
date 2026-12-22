@@ -38,12 +38,17 @@ test("homepage editorial and FAQ sections render CMS content after component ext
           id: "branches-section", contentType: "BranchesSection", displayText: "Branches",
           fields: { Title: { Text: "Our branches" } },
           items: [{ id: "branch-1", displayText: "Central branch", fields: { EntityType: { Text: "legal" }, OrganizationName: { Text: "Central office" }, Address: { Text: "Main street" } } }]
+        },
+        {
+          id: "contact-section", contentType: "ContactSection", displayText: "Contact",
+          fields: { Title: { Text: "Contact us" }, Description: { Text: "Send a message" }, Address: { Text: "Main street" }, Phone: { Text: "123" }, Email: { Text: "test@example.com" } },
+          items: []
         }
       ],
       products: [], testimonials: []
     }
   }));
-  await page.route("**/api/site/ui-resources", route => route.fulfill({ json: { resources: { more: "More" } } }));
+  await page.route("**/api/site/ui-resources", route => route.fulfill({ json: { resources: { more: "More", contactFormLabel: "Contact form", namePlaceholder: "Full name", emailPlaceholder: "Email address" } } }));
   await page.route("**/api/captcha", route => route.fulfill({ json: { token: "test-token", question: "2 + 2?" } }));
   await page.route("**/api/auth/me", route => route.fulfill({ status: 401, body: "" }));
 
