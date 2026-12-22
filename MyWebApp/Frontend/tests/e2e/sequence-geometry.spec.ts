@@ -61,4 +61,14 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
     expect(item.sectionHeight).toBeGreaterThanOrEqual(item.viewportHeight * 0.95);
     expect(item.spacerHeight).toBeGreaterThan(item.sectionHeight);
   }
+
+  const productStops = page.locator(".products-cinema-nav-stops button");
+  await expect(productStops).toHaveCount(2);
+  await productStops.nth(1).click();
+  await expect.poll(() => page.locator(".product-cinema-scene.is-current").getAttribute("data-scene-index")).toBe("1");
+
+  const galleryStops = page.locator(".gallery-cinema-thumbnails button");
+  await expect(galleryStops).toHaveCount(2);
+  await galleryStops.nth(1).click();
+  await expect.poll(() => page.locator(".gallery-cinema-scene.is-current").getAttribute("data-scene-index")).toBe("1");
 });
