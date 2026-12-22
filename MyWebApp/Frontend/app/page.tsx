@@ -16,6 +16,8 @@ import HomepageHeroSection from "../components/homepage/HomepageHeroSection";
 import HomepageServicesSection from "../components/homepage/HomepageServicesSection";
 import HomepageAboutSection from "../components/homepage/HomepageAboutSection";
 import HomepageContactSection from "../components/homepage/HomepageContactSection";
+import HomepageProductsSection from "../components/homepage/HomepageProductsSection";
+import HomepageGallerySection from "../components/homepage/HomepageGallerySection";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -642,56 +644,10 @@ export default function HomePage() {
       return <HomepageFaqSection section={section} items={items}/>;
     }
     if (section.contentType === "ProductShowcaseSection") {
-      const count=items.length;
-      const activeProduct=items[productActiveIndex]||items[0];
-      const activeFields=activeProduct?.fields||{};
-      const activeGroup=field(activeFields.ProductGroup)||field(activeFields.GroupName)||field(activeFields.CategoryName)||field(activeFields.Category)||field(activeFields.Group)||read("Products",rtl?"محصولات":"Products");
-      return <section id="products" className="section products-cinema-section" key={section.id} data-gsap-sequence="products" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
-        <div className="products-cinema-stage">
-          <header className="products-cinema-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div><a className="text-link" href="/products/">{read("More")} <span>←</span></a></header>
-
-          {count>0?<div className="products-cinema-scenes">{items.map((product,index)=>{
-            const pf=product.fields||{},image=media(pf.PrimaryImage||pf.Image||pf.FeaturedImage);
-            const title=product.displayText||field(pf.Title);
-            const inactive = !prefersReducedMotion && index !== productActiveIndex;
-            return <article className={"product-cinema-scene "+(index===productActiveIndex?"is-current":"")} key={product.id} data-scene-index={index} aria-hidden={inactive} inert={inactive}>
-              <div className="product-cinema-backdrop">{image?<img src={image} alt="" loading={index<2?"eager":"lazy"}/>:<div className="product-cinema-placeholder"/>}</div><div className="product-cinema-shade"/>
-              <div className="product-cinema-topline"><span>{String(index+1).padStart(2,"0")} <i/> {String(count).padStart(2,"0")}</span><span>{rtl?"مجموعه محصولات":"PRODUCT COLLECTION"}</span></div>
-              <div className="product-cinema-copy"><span className="eyebrow light">{field(pf.Badge)||(rtl?"محصول منتخب":"FEATURED PRODUCT")}</span><h3>{title}</h3><p>{field(pf.Summary)||field(pf.Description)}</p>
-                {Array.isArray(product.specifications)&&product.specifications.length>0&&<div className="product-cinema-specs">{product.specifications.slice(0,3).map((feature:any)=><span key={feature.id}><b>{feature.label}</b>{feature.value} {feature.unit}</span>)}</div>}
-                <div className="product-cinema-actions"><a className="btn btn-primary" href={"/products/detail/?id="+encodeURIComponent(product.id)}>{read("ProductDetailsLabel",rtl?"مشاهده محصول":"View product")} <span>↗</span></a>
-                  <div className="catalog-cart-actions" aria-label="Product order quantity">{(orderCart[product.id]||0)>0?<><button type="button" aria-label="Decrease quantity" onClick={()=>updateOrderCart(product.id,(orderCart[product.id]||0)-1)}>−</button><output aria-live="polite">{orderCart[product.id]}</output><button type="button" aria-label="Increase quantity" onClick={()=>updateOrderCart(product.id,(orderCart[product.id]||0)+1)}>+</button><button type="button" className="cart-remove" aria-label="Remove from cart" onClick={()=>updateOrderCart(product.id,0)}>×</button></>:<button type="button" className="cart-add" onClick={()=>updateOrderCart(product.id,1)}>{read("catalogOrderButton","افزودن به سفارش")}</button>}</div>
-                </div>
-              </div><div className="product-cinema-index"><b>{String(index+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>
-            </article>;
-          })}</div>:<p className="empty-state">{read("ProductsEmpty")}</p>}
-          {count>1&&<nav className="products-cinema-nav" aria-label={rtl?"ناوبری عمودی محصولات":"Vertical product gauge"}>
-            <svg className="products-cinema-gauge-svg" viewBox="0 0 150 320" aria-hidden="true">
-              <path className="products-gauge-track" d="M 112 18 C 24 74 24 246 112 302" pathLength="100"/>
-              <path className="products-gauge-progress" d="M 112 18 C 24 74 24 246 112 302" pathLength="100" style={{strokeDashoffset:100-(productActiveIndex/(count-1))*100}}/>
-            </svg>
-            <div className="products-cinema-nav-label"><small>{rtl?"گروه کالا":"COLLECTION"}</small><strong>{activeGroup}</strong><span>{String(productActiveIndex+1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span></div>
-            <div className="products-cinema-nav-stops">{items.map((product,index)=><button type="button" key={product.id} style={{top:((index/(count-1))*100)+"%",left:(75-59*(1-Math.cos(2*Math.PI*index/(count-1)))/2)+"%"}} className={index===productActiveIndex?"active":""} onClick={()=>jumpToSequence("products",index)} aria-label={(rtl?"رفتن به محصول ":"Go to product ")+(index+1)} aria-current={index===productActiveIndex?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
-          </nav>}
-        </div>
-      </section>;
+      return <HomepageProductsSection section={section} items={items} productActiveIndex={productActiveIndex} prefersReducedMotion={prefersReducedMotion} rtl={rtl} orderCart={orderCart} updateOrderCart={updateOrderCart} jumpToSequence={jumpToSequence} read={read}/>;
     }
     if (section.contentType === "GallerySection") {
-      const images: string[] = galleryImages, count = images.length;
-      return <section id="gallery" className="section gallery-cinema-section" key={section.id} data-gsap-sequence="gallery" data-sequence-count={Math.max(1,count)} style={{"--sequence-count":Math.max(1,count)} as CSSProperties}>
-        <div className="gallery-cinema-stage" dir={direction}>
-          <div className="gallery-cinema-heading"><span className="eyebrow light">{read("Gallery")}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p></div>
-          {count>0&&<div className="gallery-cinema-scenes">{images.map((src,index)=>{const inactive = !prefersReducedMotion && index !== galleryActiveIndex; return <article className={"gallery-cinema-scene "+(index===galleryActiveIndex?"is-current":"")} key={src+index} data-scene-index={index} aria-hidden={inactive} inert={inactive}>
-            <button type="button" className="gallery-cinema-open" onClick={()=>setLightboxIndex(index)} aria-label={rtl?"نمایش تصویر تمام‌صفحه":"Open fullscreen image"}><img className="gallery-cinema-image" src={src} alt={field(f.Title)+" "+(index+1)} loading={index<2?"eager":"lazy"} decoding="async" onLoad={event=>event.currentTarget.parentElement?.removeAttribute("data-image-error")} onError={event=>{event.currentTarget.parentElement?.setAttribute("data-image-error","true");console.warn("Gallery media failed to load:",src);}}/></button>
-            <div className="gallery-cinema-vignette"/>
-          </article>;})}</div>}
-          {count===0&&<p className="gallery-cinema-empty">{read("GalleryEmpty","تصویری برای نمایش در گالری ثبت نشده است.")}</p>}
-          {count>0&&<div className="gallery-cinema-counter" aria-live="polite"><b>{String(galleryActiveIndex+1).padStart(2,"0")}</b><span>/ {String(count).padStart(2,"0")}</span></div>}
-          {count>1&&<nav className="gallery-cinema-rail" aria-label={rtl?"ناوبری گالری":"Gallery navigation"}><button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.max(0,galleryActiveIndex-1))} aria-label={rtl?"تصویر قبلی":"Previous image"}>↑</button>
-            <div className="gallery-cinema-thumbnails">{images.map((src,index)=><button type="button" key={src+index} className={index===galleryActiveIndex?"active":""} onClick={() => selectGalleryImage(index)} aria-pressed={index===galleryActiveIndex} aria-label={(rtl?"انتخاب تصویر ":"Select image ")+(index+1)}><img src={src} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div>
-            <button type="button" className="gallery-cinema-arrow" onClick={()=>selectGalleryImage(Math.min(count-1,galleryActiveIndex+1))} aria-label={rtl?"تصویر بعدی":"Next image"}>↓</button></nav>}
-        </div>
-      </section>;
+      return <HomepageGallerySection section={section} images={galleryImages} direction={direction} rtl={rtl} galleryActiveIndex={galleryActiveIndex} prefersReducedMotion={prefersReducedMotion} setLightboxIndex={setLightboxIndex} selectGalleryImage={selectGalleryImage} read={read}/>;
     }
     if (section.contentType === "TestimonialsSection") {
       return <HomepageTestimonialsSection section={section} items={items} read={read}/>;
