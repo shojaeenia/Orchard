@@ -1215,3 +1215,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - CSS inventory before extraction: 81 media-query blocks, 162 `!important` declarations, and 144 repeated selector strings (many are intentionally scoped by responsive/theme/component contexts). These are audit signals, not proof that declarations can safely be merged. Selector deduplication is deferred until cascade-context and browser parity can be tested.
 - Stage 1 Playwright smoke tests passed in CI run #50991953079; that run remains in progress during .NET restore, so the full pipeline is not yet marked successful. A new CI run will validate the stylesheet import graph.
 - Browser visual parity across live Orchard content, RTL/LTR and all route families has not yet been established. No PR or merge.
+
+
+## P6-039 Stage 3 — Homepage module decomposition — Started — 2026-12-22
+- Baseline `app/page.tsx` is approximately 925 lines and currently owns CMS payload types, field/media normalization, safe section-background parsing, scroll/ScrollTrigger coordination, contact submission, gallery state, and every homepage section renderer.
+- Start with low-risk typed extraction: move shared CMS view-model types and pure field/media/background helpers into focused `lib` modules, preserving their exact logic and keeping the page as the orchestration layer.
+- Then isolate the scroll coordinator and section rendering only where component boundaries can be introduced without changing hook order, GSAP lifecycle, event behavior, or CMS data contracts. Keep this stage incremental and compile-verified.
+- No API or OrchardCore content contract changes. No PR or merge.
