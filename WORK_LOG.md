@@ -1222,3 +1222,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Start with low-risk typed extraction: move shared CMS view-model types and pure field/media/background helpers into focused `lib` modules, preserving their exact logic and keeping the page as the orchestration layer.
 - Then isolate the scroll coordinator and section rendering only where component boundaries can be introduced without changing hook order, GSAP lifecycle, event behavior, or CMS data contracts. Keep this stage incremental and compile-verified.
 - No API or OrchardCore content contract changes. No PR or merge.
+
+
+### P6-039 Stage 3 — Typed helper extraction checkpoint — 2026-12-22
+- Added `app/lib/homepage-types.ts` for the existing `CmsFeature`, `CmsItem`, and `HomePayload` view-model types.
+- Added `app/lib/homepage-content.ts` for the unchanged `field`, `media`, `sectionBackgroundStyle`, and `sectionId` helpers. The gradient allowlist, URL filtering, media path normalization, and section mapping logic were moved without edits.
+- `app/page.tsx` now imports these types/helpers; the extracted declarations account for approximately 3,871 characters. This is an initial decomposition only; ScrollTrigger lifecycle and JSX section rendering remain in place to avoid changing runtime behavior prematurely.
+- CI run #50992488766 was queued/in progress at this checkpoint. TypeScript/build/browser status for this extraction is pending; no runtime parity claim is made.
+- No PR or merge.
