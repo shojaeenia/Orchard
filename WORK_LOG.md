@@ -1322,3 +1322,5 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Cover exact same-origin, omitted/explicit default ports, cross-port, cross-scheme, cross-host, malformed/null Origin, credential-bearing URLs, Referer fallback, missing source, and Origin precedence. Wire the harness into CI so this security rule has executable regression coverage without requiring a live database or Orchard host.
 
 - Additional Origin grammar hardening: when the source is the Origin header, require its URL to contain only the origin (optional root slash) with no path, query, or fragment. Referer fallback continues to permit path/query/fragment. Added explicit path/query rejection cases to the .NET harness.
+
+- Origin precedence refinement: distinguish an absent Origin header from a present-but-empty one. A present empty Origin is rejected rather than falling back to a valid Referer; added a regression case.
