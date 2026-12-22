@@ -12,6 +12,7 @@ import HomepageStatisticsSection from "../components/homepage/HomepageStatistics
 import HomepageBranchesSection from "../components/homepage/HomepageBranchesSection";
 import HomepageApproachSection from "../components/homepage/HomepageApproachSection";
 import HomepageCallToActionSection from "../components/homepage/HomepageCallToActionSection";
+import HomepageLoadingSkeleton from "../components/homepage/HomepageLoadingSkeleton";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -801,11 +802,7 @@ export default function HomePage() {
             {renderSection(section)}
           </div>;
         }) : (
-          <div className="home-skeleton-content" aria-label="Loading homepage content">
-            <section className="home-skeleton-hero"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title"/><span className="skeleton skeleton-title skeleton-medium"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line skeleton-short"/><div className="home-skeleton-actions"><span className="skeleton"/><span className="skeleton"/></div></div></section>
-            <section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="services-grid">{Array.from({length:3},(_,i)=><article className="service-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-medium"/><span className="skeleton skeleton-line"/></article>)}</div></div></section>
-            <section className="section"><div className="container"><span className="skeleton skeleton-line skeleton-short"/><span className="skeleton skeleton-title home-skeleton-heading"/><div className="product-grid">{Array.from({length:3},(_,i)=><article className="product-card skeleton-card" key={i}><span className="skeleton skeleton-media"/><span className="skeleton skeleton-line skeleton-title"/><span className="skeleton skeleton-line"/></article>)}</div></div></section>
-          </div>
+          <HomepageLoadingSkeleton/>
         )}
       </main>
       <aside className="section-rail" aria-label="Homepage sections">{(payload?.sections || []).map(section => { const id = sectionId[section.contentType || ""] || ""; return id ? <button type="button" key={section.id} aria-label={id} title={section.displayText || id} className={activeSection === id ? "active" : ""} onClick={() => go(id)}/> : null; })}</aside>
