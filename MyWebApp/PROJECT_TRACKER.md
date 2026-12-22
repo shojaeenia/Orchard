@@ -830,3 +830,12 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [ ] Improve form labels, validation announcements, focus handling and keyboard navigation.
 - [ ] Reorganize project status documentation and reconcile historical phase states.
 - Browser visual/interaction verification is only claimed for tests that actually execute in CI or a real browser. No PR or merge.
+
+
+### P6-039 Stage 1 and Stage 2 checkpoint — 2026-12-22
+- [x] Playwright desktop Chromium and mobile Chromium-emulation smoke tests executed successfully in CI run [#50991953079](https://github.com/shojaeenia/Orchard/actions/runs/50991953079); header/footer, direction, uncaught client exceptions, and mobile overflow checks passed.
+- [ ] Full CI run #50991953079 is still in progress at the .NET restore stage; final pipeline status is not yet known.
+- [x] Split the 4,281-line / ~230 KB global stylesheet into ordered foundation, theme, editorial, and homepage modules; keep `globals.css` as the entry point and preserve all original imports.
+- [x] Verified the four module files are non-empty and their concatenated contents preserve the original stylesheet body byte-for-byte (229,639 bytes); no declarations, selectors, breakpoints, or cascade order were changed in this extraction.
+- [ ] Run a new full CI against the CSS modularization commits; inspect browser smoke results before marking CSS stage complete.
+- CSS selector deduplication is deliberately deferred to a separate cascade-aware pass: repeated selectors occur across theme, responsive, and component contexts, so textual merging without computed-style parity would be unsafe.
