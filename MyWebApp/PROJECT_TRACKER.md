@@ -866,3 +866,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Extracted Hero, Services, About, Approach, CTA, News/Events, FAQ, Testimonials, Statistics, Branches and loading-skeleton renderers into `components/homepage/`. Removed the now-unused Lucide namespace import from `app/page.tsx`.
 - [x] Added Playwright CMS-mocked section-rendering coverage and visible-button accessible-name assertions. Initial test assertions and Hero prop typing were corrected based on CI feedback.
 - [ ] Await final CI for latest branch-head component/test changes; Products/Gallery stateful renderers, ScrollTrigger coordinator, cart, lightbox and contact submission remain in the page pending dedicated interaction tests.
+
+
+### P6-039 Stage 3 CI checkpoint — 2026-12-22
+- [x] Full CI for extracted homepage renderers passed in [run #50996934359](https://github.com/shojaeenia/Orchard/actions/runs/50996934359), including TypeScript, static build, Playwright desktop/mobile, .NET build/publish, EF migration script generation and publish verification.
+- [ ] A follow-up test-only change to assert the Branches section heading is running in #50996989232; documentation commit CI is also pending.
