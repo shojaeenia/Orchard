@@ -425,3 +425,16 @@
 4. Repeat against real Orchard content for RTL/LTR, reduced motion, one-scene and multi-scene sections before changing the existing 108svh sticky-shell overlap. Static mocked content does not prove real CMS visual parity.
 
 5. Treat omitted HTTP/HTTPS ports as their protocol defaults (80/443); a same-origin URL with an explicitly written default port must be accepted, while a non-default port mismatch must be rejected. Reject source URIs containing user-info credentials.
+
+
+## AU. P6-039 — Extracted homepage renderers
+1. With mocked Orchard payloads, verify NewsSection and EventsSection retain item title, summary, Persian date, and detail URL behavior after delegation to HomepageEditorialSection.
+2. Verify FAQ questions/answers, Testimonials quote/rating/customer fields, Statistics localized numeric counters, Branches section title/cards, Approach background/parallax, CTA URL/label, Services icon/title/description, About summary/features, and Hero slide media/text/actions are mounted by their extracted components.
+3. Verify homepage loading skeleton appears while CMS payload is unavailable and is replaced after payload load.
+4. Verify every visible homepage button has a non-empty accessible name from aria-label, visible text, or title; manually verify screen-reader semantics and keyboard focus on the actual RTL/LTR site.
+5. Run desktop Chromium and Pixel 7 emulation, check browser exceptions and horizontal overflow, and do not claim live Orchard parity from mocked payloads.
+
+## AV. P6-039 — CSS cascade audit
+1. Preserve the current global stylesheet import order: texture defaults/header-footer, foundation, themes, editorial, homepage.
+2. Audit repeated selectors together with their enclosing media queries, theme selectors, and sequence states. Only merge declarations when computed styles and breakpoint behavior are demonstrably equivalent.
+3. Current four-module scan found no adjacent byte-identical rule blocks; repeated selector names span distinct cascade contexts. Do not perform text-only selector merging.
