@@ -81,12 +81,54 @@ public static class SiteContentEndpoints
             var culture = supportedCultures.FirstOrDefault(x =>
                 string.Equals(x, requestedCulture, StringComparison.OrdinalIgnoreCase)) ?? defaultCulture;
 
-            // Query published Orchard content once, then resolve every picker reference
-            // against the active Tenant culture. No client-supplied culture is trusted.
-            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            // Read only published content types used by the homepage and its picker references.
+            // Orchard remains authoritative; picker resolution still uses the active tenant culture.
+            var published = await session.Query<ContentItem, ContentItemIndex>(x =>
+                x.Published && (
+                x.ContentType == "HomePage" ||
+                x.ContentType == "SiteConfiguration" ||
+                x.ContentType == "HomePageDisplaySettings" ||
+                x.ContentType == "HeroSection" ||
+                x.ContentType == "AboutSection" ||
+                x.ContentType == "ServicesSection" ||
+                x.ContentType == "ApproachSection" ||
+                x.ContentType == "ProductShowcaseSection" ||
+                x.ContentType == "GallerySection" ||
+                x.ContentType == "TestimonialsSection" ||
+                x.ContentType == "ContactSection" ||
+                x.ContentType == "CallToActionSection" ||
+                x.ContentType == "NewsSection" ||
+                x.ContentType == "EventsSection" ||
+                x.ContentType == "FAQSection" ||
+                x.ContentType == "StatisticsSection" ||
+                x.ContentType == "BranchesSection" ||
+                x.ContentType == "HeroSlide" ||
+                x.ContentType == "Product" ||
+                x.ContentType == "ProductSpecification" ||
+                x.ContentType == "ProductFaq" ||
+                x.ContentType == "ProductCategory" ||
+                x.ContentType == "SiteMenuItem" ||
+                x.ContentType == "Testimonial" ||
+                x.ContentType == "ServiceItem" ||
+                x.ContentType == "AboutFeature" ||
+                x.ContentType == "AboutContentBlock" ||
+                x.ContentType == "FAQItem" ||
+                x.ContentType == "Statistic" ||
+                x.ContentType == "Branch" ||
+                x.ContentType == "NewsArticle" ||
+                x.ContentType == "Event")).ListAsync();
             var byId = published.Where(x => !string.IsNullOrWhiteSpace(x.ContentItemId))
                 .ToDictionary(x => x.ContentItemId, StringComparer.OrdinalIgnoreCase);
             var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
+            var byLocalizationSet = published
+                .Select(item => new
+                {
+                    Item = item,
+                    Set = nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>()
+                })
+                .Where(entry => !string.IsNullOrWhiteSpace(entry.Set))
+                .GroupBy(entry => entry.Set!, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.Select(entry => entry.Item).ToArray(), StringComparer.OrdinalIgnoreCase);
 
             ContentItem? Resolve(ContentItem? source)
             {
@@ -96,16 +138,8 @@ public static class SiteContentEndpoints
                 if (string.Equals(sourceCulture, culture, StringComparison.OrdinalIgnoreCase)) return source;
 
                 var localizationSet = sourceNode["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
-                if (string.IsNullOrWhiteSpace(localizationSet)) return null;
-
-                var candidates = published.Where(candidate =>
-                {
-                    var node = nodes[candidate.ContentItemId];
-                    return string.Equals(
-                        node["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>(),
-                        localizationSet,
-                        StringComparison.OrdinalIgnoreCase);
-                }).ToArray();
+                if (string.IsNullOrWhiteSpace(localizationSet) ||
+                    !byLocalizationSet.TryGetValue(localizationSet, out var candidates)) return null;
 
                 return candidates.FirstOrDefault(candidate =>
                            string.Equals(ReadCulture(nodes[candidate.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
@@ -333,7 +367,7 @@ public static class SiteContentEndpoints
             var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
                 ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
             var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
-            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published && (x.ContentType == "NewsArticle" || x.ContentType == "Event")).ListAsync();
             var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
             var editorial = published.Where(x => x.ContentType is "NewsArticle" or "Event");
             var localized = editorial
@@ -429,7 +463,7 @@ public static class SiteContentEndpoints
             var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
                 ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
             var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
-            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published).ListAsync();
+            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published && x.ContentType == contentType).ListAsync();
             var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
             var localized = published.Where(x => x.ContentType == contentType)
                 .GroupBy(item =>
