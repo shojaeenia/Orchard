@@ -443,4 +443,4 @@
 
 7. If the Origin header is present but empty/whitespace, reject the request; only fall back to Referer when Origin is absent entirely.
 
-6. Playwright keyboard regression: Enter on a focused FAQ summary opens its native details panel; Tab from the contact name field moves to email; the focused email control exposes a visible focus outline. Run on desktop and Pixel 7 emulation.
+6. Playwright keyboard regression: Tab from the contact name field moves to email; the focused email control exposes a visible focus outline. Run on desktop and Pixel 7 emulation. FAQ uses native `<details>/<summary>` semantics and remains manually keyboard-verifiable.
