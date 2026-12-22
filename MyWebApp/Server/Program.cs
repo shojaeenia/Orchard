@@ -58,22 +58,30 @@ app.Use(async (context, next) =>
     await next();
 });
 
-// Reject cross-origin state-changing API requests; do not enable permissive CORS.
+// Protect cookie-authenticated state changes from cross-origin browser requests.
+// Browsers send Origin on API writes; Referer is accepted as a compatibility fallback.
+// Compare scheme and authority (including a non-default port), not just the hostname.
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.StartsWithSegments("/api") &&
         (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method) ||
          HttpMethods.IsPatch(context.Request.Method) || HttpMethods.IsDelete(context.Request.Method)))
     {
-        var origin = context.Request.Headers["Origin"].ToString();
-        if (!string.IsNullOrEmpty(origin) &&
-            (!Uri.TryCreate(origin, UriKind.Absolute, out var parsedOrigin) ||
-             !string.Equals(parsedOrigin.Host, context.Request.Host.Host, StringComparison.OrdinalIgnoreCase)))
+        var origin = context.Request.Headers.Origin.ToString();
+        var source = string.IsNullOrWhiteSpace(origin)
+            ? context.Request.Headers.Referer.ToString()
+            : origin;
+        var expected = $"{context.Request.Scheme}://{context.Request.Host.Value}";
+
+        if (string.IsNullOrWhiteSpace(source) ||
+            !Uri.TryCreate(source, UriKind.Absolute, out var sourceUri) ||
+            !string.Equals(sourceUri.GetLeftPart(UriPartial.Authority), expected, StringComparison.OrdinalIgnoreCase))
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
         }
     }
+
     await next();
 });
 
