@@ -1353,3 +1353,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Moved the Products cinema JSX into `HomepageProductsSection` and Gallery cinema JSX into `HomepageGallerySection`. Product cart, selected indices, ScrollTrigger timeline navigation, Gallery lightbox state, keyboard handling and selection callbacks remain in the HomePage coordinator.
 - Added browser regression assertions that select the second product stop and second gallery thumbnail and verify the active scene changes, in addition to the existing visual viewport/pin-spacer runway assertions.
 - `app/page.tsx` is now 31,725 bytes / 774 lines, down from 52,826 bytes (approximately 40% smaller). TypeScript and static build passed; browser tests for the extraction passed in run #50999728345, and the new direct Products/Gallery navigation assertions passed in run #50999814100. The full .NET/EF steps in #50999814100 are still running.
+
+
+### P6-039 Products/Gallery extraction — full CI confirmation — 2026-12-22
+- Full CI passed in [run #50999814100](https://github.com/shojaeenia/Orchard/actions/runs/50999814100): TypeScript, Next static build, Playwright desktop/mobile (including product/galleria scene selection and pin-runway geometry), 17-case same-origin guard harness, .NET build/publish, EF migration script generation, and publish output verification.
+- Presentational renderers for all homepage section families are now separated. Stateful orchestration remains in HomePage for GSAP, cart, lightbox, contact submission, and culture/payload loading. `page.tsx` is 31,725 bytes versus 52,826 bytes at the P6-039 start.
