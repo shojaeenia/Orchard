@@ -7,7 +7,7 @@ public static class SameOriginRequestValidator
     public static bool IsSameOrigin(HttpRequest request)
     {
         var origin = request.Headers["Origin"].ToString();
-        var hasOrigin = !string.IsNullOrWhiteSpace(origin);
+        var hasOrigin = request.Headers.ContainsKey("Origin");
         var source = hasOrigin ? origin : request.Headers["Referer"].ToString();
         var expectedPort = request.Host.Port ??
             (string.Equals(request.Scheme, "https", StringComparison.OrdinalIgnoreCase) ? 443 : 80);
