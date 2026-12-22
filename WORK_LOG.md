@@ -1235,3 +1235,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-039 Stage 3 — CI path correction — 2026-12-22
 - First TypeScript run #50992488766 exposed that the two extracted modules were initially placed under `Frontend/app/lib` while the existing shared-library import convention resolves from `Frontend/lib`. This was a file-placement error, not a type/logic error; the typecheck also reported downstream implicit-any errors because the module imports could not resolve.
 - Corrected the module locations to `Frontend/lib/homepage-types.ts` and `Frontend/lib/homepage-content.ts`, retained the page imports (`../lib/...`), and deleted the two misplaced copies. A new CI run is required to confirm the correction.
+
+
+## P6-039 Stage 4 — OrchardCore query optimization — Started — 2026-12-22
+- Audit identified /api/site/home loading every published ContentItem tenant-wide, then repeatedly scanning that collection to resolve LocalizationSet references; /api/site/news-events and detail endpoints also load all published content although they only need NewsArticle/Event records.
+- Narrow the editorial endpoints to the required published content types and narrow homepage content retrieval to the content types actually referenced by the Persian test recipe and homepage picker model. Pre-index localization sets once to avoid repeated full-collection scans.
+- Preserve OrchardCore as content authority, culture-specific-first/default-culture fallback, picker ordering, and published-only semantics. No caching is introduced until publish/unpublish invalidation and tenant/culture cache keys are proven.
