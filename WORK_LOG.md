@@ -1275,3 +1275,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added a programmatic name to the contact form and accessible names/autocomplete values to name, email, phone, subject, and message fields. CAPTCHA answer was already explicitly named. Submission feedback now uses role=status with polite, atomic live announcements.
 - Added a Playwright accessibility regression with mocked culture/home/UI-resource/CAPTCHA/auth endpoints; it verifies the form landmark and all five text controls by accessible name. Authentication forms already had explicit aria-labels and autocomplete values; profile form uses its shared Field label component.
 - Keyboard-only and screen-reader manual verification on a live Orchard tenant has not been performed.
+
+
+## P6-039 Stage 8 — Documentation reconciliation — Checkpoint — 2026-12-22
+- Added docs/phase-6/P6-039-QUALITY-PLAN.md as the concise status index for the eight approved workstreams, delivered changes, validation evidence, and known limits.
+- Reconciled the P6-039 summary in MyWebApp/PROJECT_TRACKER.md. Historical phase records and earlier checkpoint entries are preserved; stale pending notes remain as dated history and are superseded by this status index.
+- Updated docs/phase-6/PHASE-6-TEST-SCENARIOS.md with query-scope/localization parity, request-origin adversarial cases, contact accessibility, and viewport/pin-runway scenarios.
+- Documentation commit CI is still running. Final completion status must be updated after that run finishes.
