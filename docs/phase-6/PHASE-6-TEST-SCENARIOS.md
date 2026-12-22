@@ -403,3 +403,23 @@
 5. Confirm UI resources remain restricted to published SiteResource items and application-localizer fallback remains intact.
 6. Run recipe validation, TypeScript, frontend build, Playwright desktop/mobile smoke tests, .NET build and publish. For runtime confidence, exercise fa-IR and en-US against a real Orchard tenant and compare payload IDs/order/counts before and after; do not claim this integration test unless performed.
 7. Measure query duration and materialized ContentItem counts on a representative tenant before/after. This repository CI does not currently provide a live database benchmark, so performance improvement is structurally expected but not quantified.
+
+
+## AR. P6-039 — Request-origin validation
+1. POST/PUT/PATCH/DELETE under /api with an Origin exactly matching request scheme, host, and port proceeds to endpoint handling.
+2. A matching Referer is accepted when Origin is absent; Referer path/query do not affect authority comparison.
+3. Missing Origin and Referer, malformed values, Origin `null`, a different hostname, a different port, or a different scheme return 403 before endpoint execution.
+4. GET/HEAD requests are unaffected; no permissive CORS policy is introduced.
+5. Verify the deployed reverse-proxy/TLS termination configuration supplies the correct request scheme and host before enabling the strict comparison in production. Test cookie-authenticated writes from the actual public origin and any supported non-browser API clients.
+
+## AS. P6-039 — Contact form accessibility
+1. The homepage contact form exposes a named form landmark and accessible names for name, email, phone, subject, and message controls even when placeholders are not visually present.
+2. Name/email/telephone controls expose appropriate autocomplete tokens; CAPTCHA answer remains explicitly named.
+3. Contact submission feedback is announced through a polite, atomic status region without moving focus unexpectedly.
+4. Playwright verifies controls through accessible roles/names in a mocked Orchard payload. Also manually test keyboard-only navigation, focus visibility, RTL labels, and screen-reader announcements on a real content-backed page.
+
+## AT. P6-039 — Pinned section geometry
+1. With mocked CMS payloads containing at least two Hero slides, two Products, and two Gallery images, wait for all three GSAP ScrollTriggers to create pin spacers.
+2. For each sequence, assert the visible pinned section retains at least 95% of the viewport height and its pin spacer is taller than the visible section, proving the scroll runway is additional to visual geometry.
+3. Run on desktop Chromium and Pixel 7 Chromium emulation; assert no client exceptions or horizontal overflow.
+4. Repeat against real Orchard content for RTL/LTR, reduced motion, one-scene and multi-scene sections before changing the existing 108svh sticky-shell overlap. Static mocked content does not prove real CMS visual parity.
