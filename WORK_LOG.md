@@ -1200,3 +1200,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Updated the GitHub Actions workflow to install Chromium and run the browser suite after the static build.
 - Tests intentionally do not claim GSAP interactions, real Orchard API integration, culture-specific CMS content, or production visual parity; those need a representative live/test fixture and broader browser scenarios.
 - Initial CI is pending. No PR or merge.
+
+
+### P6-039 Stage 2 — CSS consolidation — Started — 2026-12-22
+- Stage 1 Playwright smoke infrastructure is committed; desktop/mobile browser smoke tests passed in GitHub Actions run #50991953079, while the full .NET pipeline is still running.
+- Begin the CSS work with a selector/cascade inventory and identify safe, behavior-preserving consolidation candidates. Preserve import order, theme variants, reduced-motion rules, responsive breakpoints, the approved Header-only texture treatment, and the no-dot-texture rule.
+- Do not delete or merge declarations solely because selectors repeat: later overrides and breakpoint/context specificity may be intentional. Apply only changes supported by cascade/source analysis and browser regression checks; otherwise record the risk and leave the rule intact.
+- No PR or merge.
