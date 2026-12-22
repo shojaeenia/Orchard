@@ -440,3 +440,5 @@
 3. Current four-module scan found no adjacent byte-identical rule blocks; repeated selector names span distinct cascade contexts. Do not perform text-only selector merging.
 
 6. For Origin headers, reject path/query/fragment components in addition to cross-origin values; Referer fallback may contain a path/query/fragment and is compared by origin only.
+
+7. If the Origin header is present but empty/whitespace, reject the request; only fall back to Referer when Origin is absent entirely.
