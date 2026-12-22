@@ -1284,3 +1284,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Documentation commit CI is still running. Final completion status must be updated after that run finishes.
 
 - Follow-up hardening: compare normalized scheme, hostname, and effective port rather than raw authority strings, so an explicitly written default port is equivalent to an omitted default port. Reject source URLs containing user-info credentials.
+
+
+### P6-039 CI evidence update — 2026-12-22
+- Full pipeline for the combined scroll geometry and accessibility work (TypeScript, static export, Playwright desktop/mobile, .NET restore/build/publish, EF migration script and publish verification) passed in run #50995114521.
+- Dedicated sequence geometry regression passed in run #50995072196; contact form accessible-name regression passed in run #50994984989.
+- Same-origin guard build/publish passed in runs #50994858369 and #50994872582. A final comparison correction now normalizes omitted vs explicit default ports and rejects user-info URLs; follow-up CI #50995458131 is pending.
+- OrchardCore query narrowing and LocalizationSet pre-indexing passed full CI run #50994689208. Documentation reconciliation run #50995223049 is in progress.
