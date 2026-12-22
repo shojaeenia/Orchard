@@ -1291,3 +1291,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Dedicated sequence geometry regression passed in run #50995072196; contact form accessible-name regression passed in run #50994984989.
 - Same-origin guard build/publish passed in runs #50994858369 and #50994872582. A final comparison correction now normalizes omitted vs explicit default ports and rejects user-info URLs; follow-up CI #50995458131 is pending.
 - OrchardCore query narrowing and LocalizationSet pre-indexing passed full CI run #50994689208. Documentation reconciliation run #50995223049 is in progress.
+
+
+## P6-039 Stage 3 continuation — Homepage renderer extraction — Started — 2026-12-22
+- Continue decomposing the homepage's 51 KB client page in low-risk slices. The editorial list and FAQ JSX branches are being moved into focused presentational components with the same CMS fields, URLs, Persian date formatter, and empty-state text.
+- Keep GSAP lifecycle, navigation coordinator, contact form state, product/gallery interactions and lightbox in the page until dedicated lifecycle/interaction tests exist; avoid moving stateful behavior without coverage.
