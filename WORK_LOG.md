@@ -1358,3 +1358,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-039 Products/Gallery extraction — full CI confirmation — 2026-12-22
 - Full CI passed in [run #50999814100](https://github.com/shojaeenia/Orchard/actions/runs/50999814100): TypeScript, Next static build, Playwright desktop/mobile (including product/galleria scene selection and pin-runway geometry), 17-case same-origin guard harness, .NET build/publish, EF migration script generation, and publish output verification.
 - Presentational renderers for all homepage section families are now separated. Stateful orchestration remains in HomePage for GSAP, cart, lightbox, contact submission, and culture/payload loading. `page.tsx` is 31,725 bytes versus 52,826 bytes at the P6-039 start.
+
+
+### P6-039 Stage 7 — Keyboard focus regression and CSS correction — 2026-12-22
+- Added keyboard-order/focus-visibility assertions for the homepage contact form. The first run exposed a real cascade issue: `.contact-form input` and textarea base rules set `outline:none`, while the generic `:where(...):focus-visible` selector had lower specificity, so keyboard focus could have no visible outline.
+- Added a targeted `.site .contact-form input:focus-visible` / textarea rule with a 3px outline and offset in themes.css. The updated browser test verifies Tab moves from name to email and that the focused field has a visible outline. CI run #51001893344 is pending.
+- FAQ summary focus could not be exercised reliably in the current mocked layout because the section shell was inactive/offscreen; that assertion was removed rather than misrepresenting it as a passing keyboard test. FAQ's native details semantics remain in place for a manual real-page audit.
