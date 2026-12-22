@@ -15,6 +15,7 @@ import HomepageLoadingSkeleton from "../components/homepage/HomepageLoadingSkele
 import HomepageHeroSection from "../components/homepage/HomepageHeroSection";
 import HomepageServicesSection from "../components/homepage/HomepageServicesSection";
 import HomepageAboutSection from "../components/homepage/HomepageAboutSection";
+import HomepageContactSection from "../components/homepage/HomepageContactSection";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -696,27 +697,9 @@ export default function HomePage() {
       return <HomepageTestimonialsSection section={section} items={items} read={read}/>;
     }
     if (section.contentType === "ContactSection") {
-      return <section id="contact" className="section contact-section" key={section.id}><div className="container contact-grid">
-        <div><span className="eyebrow">{field(f.Title)}</span><h2>{field(f.Title)}</h2><p>{field(f.Description)}</p>
-          <div className="contact-detail"><span>⌖</span><div><b>{read("AddressLabel")}</b><small>{field(f.Address) || read("Address")}</small></div></div>
-          <div className="contact-detail"><span>☎</span><div><b>{read("PhoneLabel")}</b><small>{field(f.Phone) || read("Phone")}</small></div></div>
-          <div className="contact-detail"><span>✉</span><div><b>{read("EmailLabel")}</b><small>{field(f.Email) || read("Email")}</small></div></div>
-        </div>
-        <form className="contact-form" aria-label={read("ContactFormLabel", "فرم تماس")} onSubmit={sendContact}><div className="form-row">
-          <input required autoComplete="name" aria-label={read("NamePlaceholder", "نام و نام خانوادگی")} placeholder={read("NamePlaceholder")} value={contact.name} onChange={e => setContact({ ...contact, name: e.target.value })}/>
-          <input required type="email" autoComplete="email" aria-label={read("EmailPlaceholder", "ایمیل")} placeholder={read("EmailPlaceholder")} value={contact.email} onChange={e => setContact({ ...contact, email: e.target.value })}/>
-        </div><input type="tel" autoComplete="tel" aria-label={read("PhonePlaceholder", "شماره تماس")} placeholder={read("PhonePlaceholder")} value={contact.phone} onChange={e => setContact({ ...contact, phone: e.target.value })}/>
-          <input aria-label={read("SubjectPlaceholder", "موضوع پیام")} placeholder={read("SubjectPlaceholder")} value={contact.subject} onChange={e => setContact({ ...contact, subject: e.target.value })}/>
-          <textarea required rows={5} aria-label={read("MessagePlaceholder", "متن پیام")} placeholder={read("MessagePlaceholder")} value={contact.message} onChange={e => setContact({ ...contact, message: e.target.value })}/>
-          <div className="captcha-row contact-captcha"><div><b>{contactCaptcha.question || read("ordersCaptchaHint", "برای ارسال پیام، پاسخ کپچا را وارد کنید.")}</b><small>{read("ordersCaptchaHint", "پاسخ پرسش امنیتی را وارد کنید.")}</small></div>
-            <input inputMode="numeric" aria-label={read("ordersCaptchaAnswerPlaceholder", "پاسخ کپچا")} placeholder={read("ordersCaptchaAnswerPlaceholder", "پاسخ")} value={contactCaptchaAnswer} onChange={e => setContactCaptchaAnswer(e.target.value)}/>
-            <button type="button" className="btn-quiet" onClick={refreshContactCaptcha}>{read("ordersCaptchaRefresh", "کپچای تازه")}</button>
-          </div>
-          <button className="btn btn-primary" type="submit" disabled={contactBusy || !contactCaptcha.token}>{contactBusy ? "..." : read("Send")} <span>←</span></button>
-          {contactMessage && <small className="form-hint" role="status" aria-live="polite" aria-atomic="true">{contactMessage}</small>}
-        </form>
-      </div></section>;
+      return <HomepageContactSection section={section} contact={contact} setContact={setContact} contactBusy={contactBusy} contactCaptcha={contactCaptcha} contactCaptchaAnswer={contactCaptchaAnswer} setContactCaptchaAnswer={setContactCaptchaAnswer} contactMessage={contactMessage} onSubmit={sendContact} onRefreshCaptcha={refreshContactCaptcha} read={read}/>;
     }
+
     return <section id={id} className="section" key={section.id}><div className="container"><h2>{field(f.Title) || section.displayText}</h2><p>{field(f.Description) || field(f.Body)}</p></div></section>;
   }
 
