@@ -839,3 +839,11 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Verified the four module files are non-empty and their concatenated contents preserve the original stylesheet body byte-for-byte (229,639 bytes); no declarations, selectors, breakpoints, or cascade order were changed in this extraction.
 - [ ] Run a new full CI against the CSS modularization commits; inspect browser smoke results before marking CSS stage complete.
 - CSS selector deduplication is deliberately deferred to a separate cascade-aware pass: repeated selectors occur across theme, responsive, and component contexts, so textual merging without computed-style parity would be unsafe.
+
+
+### P6-039 Stage 3 checkpoint — 2026-12-22
+- [x] Extracted homepage CMS view-model types into `app/lib/homepage-types.ts`.
+- [x] Extracted pure CMS field/media normalization, safe section-background parsing, and content-type-to-section ID mapping into `app/lib/homepage-content.ts` without changing their implementations.
+- [x] Updated `app/page.tsx` to import the extracted modules; removed approximately 3.8 KB of top-level declarations from the page module.
+- [ ] TypeScript, static build, and Playwright checks for the decomposition are pending CI.
+- [ ] ScrollTrigger lifecycle and section rendering remain in the page orchestration module; their extraction needs explicit lifecycle and browser regression coverage before further movement.
