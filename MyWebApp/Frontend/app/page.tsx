@@ -13,6 +13,7 @@ import HomepageBranchesSection from "../components/homepage/HomepageBranchesSect
 import HomepageApproachSection from "../components/homepage/HomepageApproachSection";
 import HomepageCallToActionSection from "../components/homepage/HomepageCallToActionSection";
 import HomepageLoadingSkeleton from "../components/homepage/HomepageLoadingSkeleton";
+import HomepageHeroSection from "../components/homepage/HomepageHeroSection";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -612,36 +613,7 @@ export default function HomePage() {
     const items = section.contentType === "ProductShowcaseSection" && payload?.products?.length ? payload.products : section.items || [];
     const id = sectionId[section.contentType || ""] || section.contentType?.toLowerCase() || "section";
     if (section.contentType === "HeroSection") {
-      const slide = items[activeSlide] || items[0];
-      const sf = slide?.fields || {};
-      return <section id="home" className="hero" data-gsap-hero="" key={section.id}>
-        {items.map((item, index) => {
-          const x = item.fields || {};
-          const image = media(x.Media);
-          const mediaType = field(x.MediaType).trim().toLowerCase();
-          const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
-          const slideStyle = {
-            ...(!isVideo && image ? { backgroundImage: 'url("' + image + '")' } : {})
-          } as CSSProperties;
-          return <div key={item.id} className={"hero-slide" + (index === activeSlide ? " visible" : "")}
-            style={slideStyle}>
-            {isVideo && image && <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={media(x.Poster)} aria-hidden="true" tabIndex={-1}><source src={image}/></video>}
-          </div>;
-        })}
-        <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
-        {slide && <div className={"hero-content pos-" + (field(sf.TextPosition) || "right") + " texture-variant-" + heroTextureVariant} key={slide.id}>
-          <span className={"eyebrow light hero-enter " + heroEntryDirections[0]}>{field(sf.Eyebrow)}</span>
-          <h1 className={"hero-enter " + heroEntryDirections[1]}>{field(sf.Title)}<br/><span className={"hero-enter " + heroEntryDirections[2]}>{field(sf.Subtitle)}</span></h1>
-          <p className={"hero-enter " + heroEntryDirections[3]}>{field(sf.Description)}</p>
-          <div className="hero-buttons">
-            <a className={"btn btn-primary hero-enter " + heroEntryDirections[4]} href={field(sf.PrimaryButtonUrl) || "/products/"}>{field(sf.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
-            {field(sf.SecondaryButtonLabel) ? <a className={"play-link hero-enter " + heroEntryDirections[5]} href={field(sf.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(sf.SecondaryButtonLabel)}</a> : <button className={"play-link hero-enter " + heroEntryDirections[5]} onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
-          </div>
-        </div>}
-        <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
-          <div className="slide-dots">{items.map((item, index) => <button key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => jumpToHeroSlide(index)}/>)}</div>
-        </div>
-      </section>;
+      return <HomepageHeroSection section={section} items={items} activeSlide={activeSlide} heroTextureVariant={heroTextureVariant} heroEntryDirections={heroEntryDirections} jumpToHeroSlide={jumpToHeroSlide} go={go} read={read}/>;
     }
     if (section.contentType === "ServicesSection") {
       return <section id="services" className="section services-section" key={section.id}><div className="container">
