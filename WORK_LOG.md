@@ -1333,3 +1333,7 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Production reverse-proxy/TLS forwarded-header configuration and any supported non-browser integrations still need deployment-environment verification.
 
 - Final security/full build pipeline [#50998265167](https://github.com/shojaeenia/Orchard/actions/runs/50998265167) completed successfully: 17 Origin/Referer regression cases, TypeScript, Next static export, Playwright desktop/mobile, .NET build/publish, EF migration script generation, and publish output verification all passed.
+
+
+## P6-039 Stage 3 continuation — Contact renderer extraction — Started — 2026-12-22
+- Extract the stateless contact-section JSX into a dedicated component while keeping submission/network/captcha state and callbacks in the page coordinator. Preserve accessible names, autocomplete, status live region, and current endpoint behavior.
