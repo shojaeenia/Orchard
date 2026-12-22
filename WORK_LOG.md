@@ -1207,3 +1207,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Begin the CSS work with a selector/cascade inventory and identify safe, behavior-preserving consolidation candidates. Preserve import order, theme variants, reduced-motion rules, responsive breakpoints, the approved Header-only texture treatment, and the no-dot-texture rule.
 - Do not delete or merge declarations solely because selectors repeat: later overrides and breakpoint/context specificity may be intentional. Apply only changes supported by cascade/source analysis and browser regression checks; otherwise record the risk and leave the rule intact.
 - No PR or merge.
+
+
+### P6-039 Stage 2 — CSS modularization checkpoint — 2026-12-22
+- Split the former 4,281-line / 229,858-character `app/globals.css` into four ordered files: `styles/foundation.css` (40,142 bytes), `styles/themes.css` (72,114 bytes), `styles/editorial.css` (9,743 bytes), and `styles/homepage.css` (107,640 bytes). `globals.css` remains the single entry point and preserves the font and two existing texture imports before the four modules.
+- Verified the four modules are non-empty, import order is correct, and their concatenated contents equal the original CSS body byte-for-byte (229,639 bytes). This is a structural extraction only: no CSS rule, declaration, selector, media query, keyframe, or cascade order was changed.
+- CSS inventory before extraction: 81 media-query blocks, 162 `!important` declarations, and 144 repeated selector strings (many are intentionally scoped by responsive/theme/component contexts). These are audit signals, not proof that declarations can safely be merged. Selector deduplication is deferred until cascade-context and browser parity can be tested.
+- Stage 1 Playwright smoke tests passed in CI run #50991953079; that run remains in progress during .NET restore, so the full pipeline is not yet marked successful. A new CI run will validate the stylesheet import graph.
+- Browser visual parity across live Orchard content, RTL/LTR and all route families has not yet been established. No PR or merge.
