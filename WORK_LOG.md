@@ -1191,3 +1191,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Initial audit: frontend has TypeScript and production build scripts but no Playwright/Cypress/Vitest/Jest configuration or test suite. `globals.css` is 4,281 lines / ~230 KB with 81 media-query blocks and many repeated selectors; `page.tsx` is 925 lines. These are measured findings, not assumed runtime failures.
 - Baseline latest P6-038 CI run #47785378179 completed success. Browser visual/interaction verification has not been performed.
 - No PR or merge.
+
+
+### P6-039 Stage 1 — Playwright browser regression baseline — 2026-12-22
+- Added @playwright/test and npm run test:e2e to the frontend package scripts.
+- Added playwright.config.ts with desktop Chromium and mobile Chromium emulation, trace/screenshot retention on failure, and a local static-export server.
+- Added a dependency-free Node static server for the Next.js out/ export and two smoke tests covering header/footer rendering, document direction, uncaught client errors, and mobile horizontal overflow.
+- Updated the GitHub Actions workflow to install Chromium and run the browser suite after the static build.
+- Tests intentionally do not claim GSAP interactions, real Orchard API integration, culture-specific CMS content, or production visual parity; those need a representative live/test fixture and broader browser scenarios.
+- Initial CI is pending. No PR or merge.
