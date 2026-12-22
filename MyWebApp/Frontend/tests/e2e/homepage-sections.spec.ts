@@ -64,9 +64,11 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   expect(unnamedButtons, "visible buttons should expose an accessible name").toEqual([]);
 
   const faqSummary = page.locator(".faq-item summary").first();
+  await faqSummary.scrollIntoViewIfNeeded();
   await faqSummary.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator(".faq-item").first()).toHaveAttribute("open", "");
+  await expect(faqSummary).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.locator(".faq-item").first()).toHaveJSProperty("open", true);
 
   const contactForm = page.getByRole("form", { name: "Contact form" });
   const nameField = contactForm.getByRole("textbox", { name: "Full name" });
