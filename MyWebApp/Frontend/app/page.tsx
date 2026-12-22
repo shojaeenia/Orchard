@@ -14,6 +14,8 @@ import HomepageApproachSection from "../components/homepage/HomepageApproachSect
 import HomepageCallToActionSection from "../components/homepage/HomepageCallToActionSection";
 import HomepageLoadingSkeleton from "../components/homepage/HomepageLoadingSkeleton";
 import HomepageHeroSection from "../components/homepage/HomepageHeroSection";
+import HomepageServicesSection from "../components/homepage/HomepageServicesSection";
+import HomepageAboutSection from "../components/homepage/HomepageAboutSection";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -616,12 +618,7 @@ export default function HomePage() {
       return <HomepageHeroSection section={section} items={items} activeSlide={activeSlide} heroTextureVariant={heroTextureVariant} heroEntryDirections={heroEntryDirections} jumpToHeroSlide={jumpToHeroSlide} go={go} read={read}/>;
     }
     if (section.contentType === "ServicesSection") {
-      return <section id="services" className="section services-section" key={section.id}><div className="container">
-        <div className="section-heading"><div><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2></div></div>
-        <div className="services-grid">{items.map(item => <article className="service-card" key={item.id}>
-          <div className="service-icon">{(() => { const raw = field(item.fields?.Icon).trim(); const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(""); const Icon = (LucideIcons as unknown as Record<string, any>)[iconName] || LucideIcons.Sparkles; return <Icon size={26} strokeWidth={1.8} aria-hidden="true"/>; })()}</div><h3>{field(item.fields?.Title)}</h3><p>{field(item.fields?.Description)}</p>
-        </article>)}</div>
-      </div></section>;
+      return <HomepageServicesSection section={section} items={items}/>;
     }
     if (section.contentType === "ApproachSection") {
       return <HomepageApproachSection section={section}/>;
@@ -630,20 +627,7 @@ export default function HomePage() {
       return <HomepageCallToActionSection section={section}/>;
     }
     if (section.contentType === "AboutSection") {
-      const summaryHtml = field(f.SummaryHtml) || field(f.Body);
-      const dynamicFeatures = items.flatMap(block => block.items || []);
-      return <section id="about" className="section about-section" key={section.id}><div className="container about-grid">
-        <div className="about-visual"><div className="about-photo" style={media(f.Image) ? { backgroundImage: 'url("' + media(f.Image) + '")' } : undefined}/><div className="experience-card"><strong data-counter={field(f.ExperienceYears)}>{Number(field(f.ExperienceYears)) ? "0" : field(f.ExperienceYears)}</strong><span>{field(f.ExperienceLabel)}</span></div><div className="visual-outline"/></div>
-        <div className="about-copy"><span className="eyebrow">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><div className="accent-line"/><div className="rich-copy" dangerouslySetInnerHTML={{ __html: summaryHtml }} />
-          {dynamicFeatures.length > 0 && <div className="feature-list">{dynamicFeatures.map(feature => {
-            const ff = feature.fields || {};
-            const raw = field(ff.Icon).trim();
-            const iconName = raw.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
-            const Icon = (LucideIcons as unknown as Record<string, any>)[iconName] || LucideIcons.Sparkles;
-            return <div className="about-feature-card" key={feature.id}><span className="about-feature-icon"><Icon size={20}/></span><b>{field(ff.Title) || feature.displayText}</b><small>{field(ff.Description)}</small>{field(ff.Value) && <strong>{field(ff.Value)} {field(ff.Unit)}</strong>}</div>;
-          })}</div>}
-          <a className="text-link" href="/about/">{read("More")} <span>←</span></a></div>
-      </div></section>;
+      return <HomepageAboutSection section={section} items={items} read={read}/>;
     }
     if (section.contentType === "NewsSection" || section.contentType === "EventsSection") {
       return <HomepageEditorialSection section={section} items={items} read={read}/>;
