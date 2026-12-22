@@ -366,3 +366,12 @@
 6. Verify logo image/text, every CMS menu link, theme selector, culture selector, and CTA do not overlap at 1181px, 1280px, 1440px, and 1920px. At 1180px and below, verify the mobile/tablet panel contains the same navigation and theme/culture controls.
 7. Test fa-IR/ar-SA RTL and en-US LTR at 320px, 375px, 430px, 768px, 1024px, and desktop. Confirm no horizontal overflow, clipped menu labels, or controls painted over links.
 8. Verify `prefers-reduced-motion` reduces the state transition. Run TypeScript, Next.js production build and full CI; browser visual results must be recorded separately.
+
+
+## AN. P6-039 — Browser regression baseline and approved quality program
+1. Build the static Next.js export, launch the generated output with the repository's test server, and run Playwright in desktop Chromium and mobile Chromium emulation.
+2. Verify homepage header and footer render, document direction is set to a supported value, and no uncaught client exception occurs during initial render.
+3. Verify the homepage does not create horizontal document overflow at the mobile viewport. Extend later tests to 320/375/430/768/1024/1280/1440/1920 widths and both RTL/LTR cultures when a representative CMS fixture and runtime API are available.
+4. Treat these smoke tests as a first baseline only; they do not prove GSAP pin/scrub/snap transitions, CMS data correctness, actual header animation, or production Orchard integration.
+5. Subsequent approved workstreams require separate regression coverage for CSS parity, homepage component decomposition, API query/cache behavior, section geometry/pin runway, CSRF/Origin enforcement, accessibility, and documentation state.
+6. Run the full CI after each isolated implementation checkpoint; report browser tests, build checks, and untested production/admin behavior separately.
