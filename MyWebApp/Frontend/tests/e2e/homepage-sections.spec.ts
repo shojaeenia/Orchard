@@ -56,7 +56,7 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await expect(page.getByRole("heading", { name: "Customer stories" })).toBeAttached();
   await expect(page.getByText("A great experience.")).toBeAttached();
   await expect(page.getByRole("heading", { name: "Our numbers" })).toBeAttached();
-  await expect(page.getByRole("heading", { name: "Central office" })).toBeAttached();
+  await expect(page.locator(".branches-section .branch-card")).toHaveCount(1);
   const unnamedButtons = await page.locator("button:visible").evaluateAll(buttons => buttons.filter(button => {
     const element = button as HTMLButtonElement;
     return !((element.getAttribute("aria-label") || "").trim() || (element.innerText || "").trim() || (element.getAttribute("title") || "").trim());
