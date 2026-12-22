@@ -8,8 +8,8 @@
 
 | # | Workstream | Status | Delivered / remaining |
 |---|---|---|---|
-| 1 | Browser regression automation | Implemented; CI baseline passed | Playwright desktop Chromium and Pixel 7 Chromium emulation, static-export server, homepage smoke checks. CMS-mocked geometry and accessibility tests are now added; their CI run is pending. |
-| 2 | CSS consolidation | Partial | The global stylesheet was split into ordered foundation, themes, editorial and homepage modules with byte-for-byte rule-body preservation. Selector deduplication is deferred because repeated selectors occur in different responsive/theme/cascade contexts and no full visual baseline is available. |
+| 1 | Browser regression automation | Implemented; CI baseline passed | Playwright desktop Chromium and Pixel 7 Chromium emulation, static-export server, homepage smoke checks, mocked GSAP geometry, contact accessibility, and extracted-section/accessibility-name regression tests. The latest component test run is pending. |
+| 2 | CSS consolidation | Partial | The global stylesheet was split into ordered foundation, themes, editorial and homepage modules with byte-for-byte rule-body preservation. A conservative scan found no adjacent identical blocks; repeated selectors span media/theme/sequence contexts, so selector merging remains deferred until computed-style visual parity can be checked. |
 | 3 | Homepage module decomposition | Partial | CMS view-model types and pure field/media/background/section helpers moved to `Frontend/lib`. ScrollTrigger coordinator and JSX section renderers remain in `app/page.tsx`; further extraction needs interaction-level regression coverage. |
 | 4 | OrchardCore query optimization | Implemented structurally; runtime benchmark pending | Homepage query narrowed to 32 content types; LocalizationSet groups pre-indexed; editorial list/detail queries restricted to required content types. No unsafe cache added. Live tenant payload parity, query plan and before/after timings remain unmeasured. |
 | 5 | Viewport geometry vs pin runway | Regression added; geometry refactor deferred | Mocked-content browser test verifies Hero/Products/Gallery visual height and separate GSAP pin-spacer runway. Existing 108svh sticky overlap is intentionally unchanged pending real Orchard visual comparison. |
@@ -22,7 +22,7 @@
 - Baseline Playwright + full .NET pipeline: [run #50991953079](https://github.com/shojaeenia/Orchard/actions/runs/50991953079) — success.
 - Homepage helper extraction path correction: [run #50992670431](https://github.com/shojaeenia/Orchard/actions/runs/50992670431) — success.
 - OrchardCore query narrowing: [run #50994689208](https://github.com/shojaeenia/Orchard/actions/runs/50994689208) — success.
-- New scroll geometry, accessibility, and same-origin changes: Initial guard build/publish passed in CI runs #50994858369 and #50994872582. A follow-up normalized-default-port comparison is pending in run #50995458131.
+- Scroll geometry regression: [run #50995072196](https://github.com/shojaeenia/Orchard/actions/runs/50995072196) — success. Contact accessibility regression: [run #50994984989](https://github.com/shojaeenia/Orchard/actions/runs/50994984989) — success. Same-origin normalized-port hardening: [run #50995458131](https://github.com/shojaeenia/Orchard/actions/runs/50995458131) — success. Extracted homepage renderer/accessibility-name test is pending on latest branch head.
 
 ## Validation boundaries
 
