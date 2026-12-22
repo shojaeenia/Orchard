@@ -48,6 +48,14 @@ jobs:
         working-directory: MyWebApp/Frontend
         run: npm run build
 
+      - name: Install Playwright Chromium
+        working-directory: MyWebApp/Frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser smoke tests
+        working-directory: MyWebApp/Frontend
+        run: npm run test:e2e
+
       - name: Stage static frontend for ASP.NET host
         run: |
           mkdir -p MyWebApp/Server/wwwroot
