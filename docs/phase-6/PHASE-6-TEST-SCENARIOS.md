@@ -438,3 +438,5 @@
 1. Preserve the current global stylesheet import order: texture defaults/header-footer, foundation, themes, editorial, homepage.
 2. Audit repeated selectors together with their enclosing media queries, theme selectors, and sequence states. Only merge declarations when computed styles and breakpoint behavior are demonstrably equivalent.
 3. Current four-module scan found no adjacent byte-identical rule blocks; repeated selector names span distinct cascade contexts. Do not perform text-only selector merging.
+
+6. For Origin headers, reject path/query/fragment components in addition to cross-origin values; Referer fallback may contain a path/query/fragment and is compared by origin only.
