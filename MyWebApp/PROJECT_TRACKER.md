@@ -899,3 +899,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-039 Stage 3 — Final renderer extraction CI — 2026-12-22
 - [x] Products/Gallery component extraction, scene-navigation interaction tests, same-origin guard unit harness, full .NET publish and EF migration checks all passed in [run #50999814100](https://github.com/shojaeenia/Orchard/actions/runs/50999814100).
 - [x] `app/page.tsx` is 31,725 bytes, approximately 40% smaller than its original 52,826-byte size. Remaining coordinator extraction is intentionally deferred until independent GSAP lifecycle tests are added.
+
+
+### P6-039 Stage 7 — Focus visibility regression — 2026-12-22
+- [x] Fixed the contact form focus ring cascade so keyboard focus remains visibly outlined.
+- [x] Playwright keyboard-order and focus-visible checks passed on desktop/mobile; full pipeline passed in [run #51002245947](https://github.com/shojaeenia/Orchard/actions/runs/51002245947).
+- [ ] Complete manual keyboard, NVDA/VoiceOver, RTL/LTR and reduced-motion audit on a real Orchard tenant.
