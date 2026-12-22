@@ -10,6 +10,8 @@ import HomepageFaqSection from "../components/homepage/HomepageFaqSection";
 import HomepageTestimonialsSection from "../components/homepage/HomepageTestimonialsSection";
 import HomepageStatisticsSection from "../components/homepage/HomepageStatisticsSection";
 import HomepageBranchesSection from "../components/homepage/HomepageBranchesSection";
+import HomepageApproachSection from "../components/homepage/HomepageApproachSection";
+import HomepageCallToActionSection from "../components/homepage/HomepageCallToActionSection";
 import ThemeSelector from "../components/ThemeSelector";
 import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart";
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
@@ -649,21 +651,10 @@ export default function HomePage() {
       </div></section>;
     }
     if (section.contentType === "ApproachSection") {
-      const background = media(f.BackgroundImage);
-      const sectionBackground = sectionBackgroundStyle(f);
-      const parallaxStyle = sectionBackground.backgroundImage
-        ? sectionBackground
-        : background ? { backgroundImage: 'url("' + background + '")' } : undefined;
-      return <section id="approach" className="parallax-band" key={section.id}>
-        <div className="parallax-bg" style={parallaxStyle}/>
-        <div className="container parallax-content"><span className="eyebrow light">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Body)}</p></div>
-      </section>;
+      return <HomepageApproachSection section={section}/>;
     }
     if (section.contentType === "CallToActionSection") {
-      return <section className="cta-band" id="call-to-action" key={section.id}><div className="container cta-inner">
-        <div><span className="eyebrow light">{field(f.Eyebrow)}</span><h2>{field(f.Title)}</h2><p>{field(f.Body)}</p></div>
-        <a className="btn btn-white" href={field(f.ButtonUrl) || "/orders/"}>{field(f.ButtonLabel)} <span>←</span></a>
-      </div></section>;
+      return <HomepageCallToActionSection section={section}/>;
     }
     if (section.contentType === "AboutSection") {
       const summaryHtml = field(f.SummaryHtml) || field(f.Body);
