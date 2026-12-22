@@ -6,7 +6,7 @@ type Props = {
   section: CmsItem;
   items: CmsItem[];
   activeSlide: number;
-  heroTextureVariant: string;
+  heroTextureVariant: number;
   heroEntryDirections: string[];
   jumpToHeroSlide: (index: number) => void;
   go: (id: string) => void;
