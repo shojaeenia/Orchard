@@ -1576,3 +1576,11 @@ body { transition:background-color .25s ease,color .25s ease; }
 }
 
 
+
+
+/* Restore a visible keyboard focus indicator on contact fields whose base rule resets outline. */
+.site .contact-form input:focus-visible,
+.site .contact-form textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
