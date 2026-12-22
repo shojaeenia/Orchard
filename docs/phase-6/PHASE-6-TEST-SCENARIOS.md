@@ -423,3 +423,5 @@
 2. For each sequence, assert the visible pinned section retains at least 95% of the viewport height and its pin spacer is taller than the visible section, proving the scroll runway is additional to visual geometry.
 3. Run on desktop Chromium and Pixel 7 Chromium emulation; assert no client exceptions or horizontal overflow.
 4. Repeat against real Orchard content for RTL/LTR, reduced motion, one-scene and multi-scene sections before changing the existing 108svh sticky-shell overlap. Static mocked content does not prove real CMS visual parity.
+
+5. Treat omitted HTTP/HTTPS ports as their protocol defaults (80/443); a same-origin URL with an explicitly written default port must be accepted, while a non-default port mismatch must be rejected. Reject source URIs containing user-info credentials.
