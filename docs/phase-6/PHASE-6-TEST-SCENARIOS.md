@@ -393,3 +393,13 @@
 4. Run TypeScript, static production build, and desktop/mobile Playwright smoke tests. Confirm no new uncaught runtime exception or mobile horizontal overflow.
 5. Confirm GSAP registration, ScrollTrigger creation/cleanup, pin/scrub/snap configuration, active-section updates, direct scene navigation, contact submission, cart, and Gallery lightbox behavior are unchanged.
 6. Do not mark visual/interaction parity as passed until real browser checks cover the pinned sequences and CMS-backed sections.
+
+
+## AQ. P6-039 — OrchardCore content query scope and localization parity
+1. Validate the Persian recipe content-type inventory includes every homepage root, configured section, and picker target supported by the current content model; the homepage query must stay published-only and include all 32 required types.
+2. Confirm `/api/site/home` still selects HomePage, SiteConfiguration and HomePageDisplaySettings with active-culture-first/default-culture fallback, and that disabled sections, configured order, and legacy HomePage.Sections fallback remain unchanged.
+3. Confirm localized picker resolution preserves exact ContentItemId lookup, LocalizationSet matching, active-culture preference, default-culture fallback, and product/specification source fallback.
+4. Confirm news/events list returns only published NewsArticle/Event items and detail lookup returns only the requested published content type; localized grouping and sort order remain unchanged.
+5. Confirm UI resources remain restricted to published SiteResource items and application-localizer fallback remains intact.
+6. Run recipe validation, TypeScript, frontend build, Playwright desktop/mobile smoke tests, .NET build and publish. For runtime confidence, exercise fa-IR and en-US against a real Orchard tenant and compare payload IDs/order/counts before and after; do not claim this integration test unless performed.
+7. Measure query duration and materialized ContentItem counts on a representative tenant before/after. This repository CI does not currently provide a live database benchmark, so performance improvement is structurally expected but not quantified.
