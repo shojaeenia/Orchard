@@ -871,3 +871,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-039 Stage 3 CI checkpoint — 2026-12-22
 - [x] Full CI for extracted homepage renderers passed in [run #50996934359](https://github.com/shojaeenia/Orchard/actions/runs/50996934359), including TypeScript, static build, Playwright desktop/mobile, .NET build/publish, EF migration script generation and publish verification.
 - [ ] A follow-up test-only change to assert the Branches section heading is running in #50996989232; documentation commit CI is also pending.
+
+
+### P6-039 Stage 3 — Final regression confirmation — 2026-12-22
+- [x] Final mocked CMS renderer/accessibility suite and complete .NET/EF pipeline passed in [run #50996989232](https://github.com/shojaeenia/Orchard/actions/runs/50996989232).
+- [x] Status and evidence reconciled in `docs/phase-6/P6-039-QUALITY-PLAN.md`.
