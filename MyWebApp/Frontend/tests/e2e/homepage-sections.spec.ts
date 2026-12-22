@@ -35,7 +35,7 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Latest news" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "CMS news item" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "More" }).filter({ has: page.locator('[href*="/news/detail/"]') })).toHaveCount(0);
+  await expect(page.locator('a[href*="/news/detail/"]')).toHaveAttribute("href", /cms-news-item/);
   await expect(page.getByText("Does the FAQ render?")).toBeVisible();
   await expect(page.getByText("Yes, from Orchard content.")).toBeAttached();
 });
