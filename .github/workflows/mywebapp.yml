@@ -64,6 +64,9 @@ jobs:
       - name: Restore .NET solution
         run: dotnet restore MyWebApp/MyWebApp.sln
 
+      - name: Test API same-origin guard
+        run: dotnet run --project MyWebApp/Tests/SameOriginRequest.Tests/SameOriginRequest.Tests.csproj --configuration Release
+
       - name: Build .NET solution
         run: dotnet build MyWebApp/MyWebApp.sln --configuration Release --no-restore -p:SkipFrontendBuild=true
 
