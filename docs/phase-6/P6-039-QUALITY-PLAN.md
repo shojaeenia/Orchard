@@ -22,7 +22,7 @@
 - Baseline Playwright + full .NET pipeline: [run #50991953079](https://github.com/shojaeenia/Orchard/actions/runs/50991953079) — success.
 - Homepage helper extraction path correction: [run #50992670431](https://github.com/shojaeenia/Orchard/actions/runs/50992670431) — success.
 - OrchardCore query narrowing: [run #50994689208](https://github.com/shojaeenia/Orchard/actions/runs/50994689208) — success.
-- New scroll geometry, accessibility, and same-origin changes: CI runs are pending at this checkpoint. Update this section only after the final run results are known.
+- New scroll geometry, accessibility, and same-origin changes: Initial guard build/publish passed in CI runs #50994858369 and #50994872582. A follow-up normalized-default-port comparison is pending in run #50995458131.
 
 ## Validation boundaries
 
