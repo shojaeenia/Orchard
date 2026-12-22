@@ -71,11 +71,15 @@ app.Use(async (context, next) =>
         var source = string.IsNullOrWhiteSpace(origin)
             ? context.Request.Headers["Referer"].ToString()
             : origin;
-        var expected = $"{context.Request.Scheme}://{context.Request.Host.Value}";
+        var expectedPort = context.Request.Host.Port ??
+            (string.Equals(context.Request.Scheme, "https", StringComparison.OrdinalIgnoreCase) ? 443 : 80);
 
         if (string.IsNullOrWhiteSpace(source) ||
             !Uri.TryCreate(source, UriKind.Absolute, out var sourceUri) ||
-            !string.Equals(sourceUri.GetLeftPart(UriPartial.Authority), expected, StringComparison.OrdinalIgnoreCase))
+            !string.IsNullOrEmpty(sourceUri.UserInfo) ||
+            !string.Equals(sourceUri.Scheme, context.Request.Scheme, StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(sourceUri.Host, context.Request.Host.Host, StringComparison.OrdinalIgnoreCase) ||
+            sourceUri.Port != expectedPort)
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
