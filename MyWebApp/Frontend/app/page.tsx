@@ -2,7 +2,6 @@
 import { FormEvent, useEffect, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import * as LucideIcons from "lucide-react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
 import HomepageEditorialSection from "../components/homepage/HomepageEditorialSection";
