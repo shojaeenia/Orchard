@@ -847,3 +847,11 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Updated `app/page.tsx` to import the extracted modules; removed approximately 3.8 KB of top-level declarations from the page module.
 - [ ] TypeScript, static build, and Playwright checks for the decomposition are pending CI.
 - [ ] ScrollTrigger lifecycle and section rendering remain in the page orchestration module; their extraction needs explicit lifecycle and browser regression coverage before further movement.
+
+
+### P6-039 Stage 4 checkpoint — 2026-12-22
+- [x] Homepage published-content query is restricted to the 32 Orchard content types used by the homepage, its configured sections, and picker references in the Persian test recipe.
+- [x] LocalizationSet membership is indexed once per request; culture resolution now looks up a prebuilt group instead of rescanning every published item for each picker reference.
+- [x] News/events list query is restricted to published NewsArticle and Event records; detail query is restricted to the requested published editorial content type.
+- [x] UI resource query was already restricted to published SiteResource items; no unbounded content query or unsafe cache was added there.
+- [ ] CI and Orchard integration/runtime query behavior must pass before stage completion; no SQL/YesSQL execution plan or production tenant benchmark is available in this repository-only workflow.
