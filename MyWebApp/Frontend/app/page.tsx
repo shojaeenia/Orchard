@@ -158,6 +158,12 @@ export default function HomePage() {
     sectionId: string,
     index: number
   ) => {
+    // Reflect an explicit navigation choice immediately; ScrollTrigger then
+    // continues the cinematic scroll/scrub toward the matching timeline label.
+    if (timelineId === "cinema-hero") setActiveSlide(index);
+    if (timelineId === "cinema-products") setProductActiveIndex(index);
+    if (timelineId === "cinema-gallery") setGalleryActiveIndex(index);
+
     const trigger = ScrollTrigger.getById(timelineId);
 
     if (trigger) {
@@ -197,9 +203,6 @@ export default function HomePage() {
       setActiveSection(sectionId);
     }
 
-    if (timelineId === "cinema-hero") setActiveSlide(index);
-    if (timelineId === "cinema-products") setProductActiveIndex(index);
-    if (timelineId === "cinema-gallery") setGalleryActiveIndex(index);
   };
 
   const go = (id: string) => {
