@@ -859,3 +859,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] State-changing /api requests now require a valid Origin or Referer whose scheme and full authority (including port) match the request; missing, malformed, cross-origin and cross-port sources are rejected. Read-only requests are unchanged.
 - [x] Homepage contact form fields now have accessible names, relevant autocomplete tokens, a named form landmark, and a polite status announcement for submission feedback.
 - [ ] CI for the new geometry, accessibility, and request-origin changes is pending. Proxy/TLS termination and real Orchard interactions still need environment-specific verification.
+
+
+### P6-039 Stages 2–3 continuation — 2026-12-22
+- [x] Split global CSS into ordered modules and run a conservative duplicate-rule audit. No adjacent identical blocks were safe to remove; repeated selectors span responsive, theme, and sequence contexts, so cascade-aware merging remains deferred until computed-style visual regression is available.
+- [x] Extracted Hero, Services, About, Approach, CTA, News/Events, FAQ, Testimonials, Statistics, Branches and loading-skeleton renderers into `components/homepage/`. Removed the now-unused Lucide namespace import from `app/page.tsx`.
+- [x] Added Playwright CMS-mocked section-rendering coverage and visible-button accessible-name assertions. Initial test assertions and Hero prop typing were corrected based on CI feedback.
+- [ ] Await final CI for latest branch-head component/test changes; Products/Gallery stateful renderers, ScrollTrigger coordinator, cart, lightbox and contact submission remain in the page pending dedicated interaction tests.
