@@ -1241,3 +1241,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Audit identified /api/site/home loading every published ContentItem tenant-wide, then repeatedly scanning that collection to resolve LocalizationSet references; /api/site/news-events and detail endpoints also load all published content although they only need NewsArticle/Event records.
 - Narrow the editorial endpoints to the required published content types and narrow homepage content retrieval to the content types actually referenced by the Persian test recipe and homepage picker model. Pre-index localization sets once to avoid repeated full-collection scans.
 - Preserve OrchardCore as content authority, culture-specific-first/default-culture fallback, picker ordering, and published-only semantics. No caching is introduced until publish/unpublish invalidation and tenant/culture cache keys are proven.
+
+
+### P6-039 Stage 4 — Query narrowing and localization indexing — 2026-12-22
+- Updated SiteContentEndpoints: `/api/site/home` now requests only the 32 published content types present in the homepage/test-data content model instead of all published tenant content. The type list covers HomePage, SiteConfiguration, HomePageDisplaySettings, all homepage section types, picker targets (slides, services, products/specifications/FAQs/categories, menu items, testimonials, about blocks/features, FAQ items, statistics, branches), NewsArticle, and Event.
+- Built a per-request LocalizationSet lookup from the narrowed published collection. Resolve now uses dictionary lookup rather than running a full `published.Where(...)` scan for every localized picker item. Active culture then default culture selection remains unchanged.
+- Narrowed `/api/site/news-events` to published NewsArticle/Event items and `/api/site/news-events/detail` to the requested published content type. UI resources were already filtered by SiteResource and were left unchanged.
+- No response caching was added because publish/unpublish invalidation and tenant/culture cache isolation have not been proven. No real Orchard SQL/YesSQL execution plan, live tenant payload parity test, or production benchmark was available; the expected reduction in materialized records and repeated CPU scans is structural, not a measured performance claim.
+- CI for commit 04ef9865 is pending. No PR or merge.
