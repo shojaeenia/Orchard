@@ -4,6 +4,10 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.Extensions.Configuration;
+using MyWebApp.Security;
 using MyWebApp.Security;
 
 var passed = 0;
@@ -109,4 +113,40 @@ async Task CheckForwardedHost(string name, string forwardedHost, string expected
 await CheckForwardedHost("allow-listed forwarded host is applied", "public.example.com", "public.example.com");
 await CheckForwardedHost("unlisted forwarded host is ignored", "attacker.example", "internal.local");
 
-Console.WriteLine($"Same-origin validator and forwarded-header pipeline: {passed} cases passed.");
+
+
+void CheckAgentAuth(string name, bool expected, string? suppliedKey, string scope)
+{
+    const string secret = "local-test-agent-secret-with-more-than-32-characters";
+    var secretHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(secret)));
+    var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        ["AgentClients:0:ClientId"] = "test-agent",
+        ["AgentClients:0:SecretSha256"] = secretHash,
+        ["AgentClients:0:Scopes:0"] = "quotes:create",
+        ["AgentClients:0:Scopes:1"] = "quotes:read"
+    }).Build();
+
+    var context = new DefaultHttpContext();
+    if (suppliedKey is not null) context.Request.Headers["X-Agent-Key"] = suppliedKey;
+    var actual = AgentClientAuthenticator.TryAuthenticate(context.Request, configuration, scope, out var clientId);
+    if (actual != expected)
+        throw new InvalidOperationException($"{name}: expected {expected}, got {actual}");
+    if (actual && clientId != "test-agent")
+        throw new InvalidOperationException($"{name}: authenticated client identity was not returned");
+
+    passed++;
+    Console.WriteLine($"PASS {name}");
+}
+
+CheckAgentAuth("agent key with quotes:create scope", true,
+    "local-test-agent-secret-with-more-than-32-characters", "quotes:create");
+CheckAgentAuth("agent key with quotes:read scope", true,
+    "local-test-agent-secret-with-more-than-32-characters", "quotes:read");
+CheckAgentAuth("agent key cannot escalate to order:create", false,
+    "local-test-agent-secret-with-more-than-32-characters", "order:create");
+CheckAgentAuth("invalid agent key rejected", false, "incorrect-agent-key-value-that-is-long-enough-123", "quotes:create");
+CheckAgentAuth("missing agent key rejected", false, null, "quotes:create");
+CheckAgentAuth("short agent key rejected", false, "short", "quotes:create");
+
+Console.WriteLine($"Same-origin, forwarded-header and agent-authentication checks: {passed} cases passed.");
