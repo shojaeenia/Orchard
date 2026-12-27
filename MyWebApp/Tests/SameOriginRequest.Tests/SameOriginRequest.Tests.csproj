@@ -8,5 +8,6 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Compile Include="../../Server/Security/SameOriginRequestValidator.cs" Link="SameOriginRequestValidator.cs" />
+    <Compile Include="../../Server/Security/AgentClientAuthenticator.cs" Link="AgentClientAuthenticator.cs" />
   </ItemGroup>
 </Project>
