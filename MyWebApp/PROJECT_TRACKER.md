@@ -940,5 +940,5 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Idempotency and ownership | Implemented; CI pending | Unique (agent client, idempotency key); agent can retrieve only its own quote. |
 | Quote persistence | Implemented; migration CI pending | New AgentQuoteRequests / AgentQuoteItems tables and EF mapping. |
 | Staff review and offer | Implemented; CI pending | Administrator/SiteManager endpoints; staff-authored reference, total, currency, expiry and note. |
-| Rate limiting | Implemented; CI pending | 10 quote submissions/minute/source IP. |
+| Rate limiting | Implemented; CI pending | 10 agent quote API calls/minute/source IP; HTTPS enforced outside Development. |
 | Agent orders, pro-forma invoices and payments | Not exposed | Requires a separate customer-bound approval and transaction milestone. |
