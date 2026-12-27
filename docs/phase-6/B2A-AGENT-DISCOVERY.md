@@ -78,7 +78,7 @@ Example configuration:
 
 Generate a cryptographically random secret of at least 32 characters and store the SHA-256 digest in server configuration. The raw secret belongs only in the agent's secret manager. Send it in the X-Agent-Key header over HTTPS. Rotate a key by issuing a new secret and replacing its digest; revoke a client by removing its configuration entry.
 
-The quote endpoint is rate-limited to 10 requests per minute per source IP. Authentication failures return a generic 401.
+The agent quote API is rate-limited to 10 requests per minute per source IP and rejects non-HTTPS requests outside Development. Authentication failures return a generic 401.
 
 ## Agent quotation API
 
