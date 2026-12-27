@@ -1426,3 +1426,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The first proxy integration harness compile identified a namespace mismatch: `ForwardedHeadersOptions` belongs to `Microsoft.AspNetCore.Builder`, while `ForwardedHeaders` and `ForwardedHeadersMiddleware` belong to `Microsoft.AspNetCore.HttpOverrides`.
 - Corrected the explicit import and removed an unnecessary standalone NuGet package reference; the test project now relies on its existing `Microsoft.AspNetCore.App` framework reference. Server Program.cs also imports the options namespace explicitly.
 - The previous CI run had already passed TypeScript, static build and all Playwright tests; the next run validates the corrected .NET harness and production build.
+
+
+### P6-040 — Explicit pinned-scene scroll setter — 2026-12-27
+- A repeat CI run showed the mobile Products sequence could still remain on scene 0 after a direct jump, even though the nav stop briefly reflected scene 1. This indicates native `window.scrollTo({behavior:"auto"})` can still be affected by the page's CSS smooth-scroll behavior while a pinned scrub timeline is active.
+- Replaced the explicit timeline jump's native scroll call with `ScrollTrigger.getScrollFunc(window)`, which sets the same mapped destination through the active scroller, then refreshes on the next animation frame. The wheel/trackpad scrub and snap behavior is unchanged.
+- Re-run the desktop/mobile sequence test and full pipeline to verify the selected visual scene now tracks the nav stop consistently.
