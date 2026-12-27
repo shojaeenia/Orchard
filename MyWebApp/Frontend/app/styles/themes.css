@@ -583,7 +583,7 @@ html { scroll-padding-top: 0 !important; }
 .contact-detail>span,.feature-list span { color: var(--primary); background: var(--primary-soft); }
 .contact-form input:focus,.contact-form textarea:focus,.auth-card input:focus { border-color: var(--accent); }
 .cta-band { background: linear-gradient(110deg,var(--primary-dark),var(--accent)); }
-.btn-white { color: var(--primary); }
+
 .footer .newsletter button { background: var(--primary); }
 .admin-sidebar { background: linear-gradient(180deg,var(--primary-dark),var(--ink)); }
 .admin-sidebar nav button.current { background: color-mix(in srgb,var(--accent) 18%,transparent); color: color-mix(in srgb,var(--accent) 45%,white); box-shadow: inset 3px 0 var(--accent); }
@@ -654,7 +654,7 @@ html { scroll-padding-top: 0 !important; }
 .site .slide-count { color: var(--hero-text); }
 .site .slide-count span { background: color-mix(in srgb, var(--hero-text) 48%, transparent); }
 .site .slide-dots button { background: color-mix(in srgb, var(--hero-text) 45%, transparent); }
-.site .slide-dots button.selected { background: var(--hero-highlight); }
+
 .site .visual-outline { border-color: color-mix(in srgb, var(--accent) 48%, white); }
 .site .product-card { border-color: var(--line); }
 .site .product-card:hover { border-color: color-mix(in srgb, var(--primary) 38%, white); }
@@ -671,7 +671,7 @@ html { scroll-padding-top: 0 !important; }
 .site .footer-bottom { color: color-mix(in srgb, var(--footer-muted) 78%, transparent); }
 .site .footer-bottom a { color: var(--hero-highlight); }
 .site .section-rail button { border-color: color-mix(in srgb, var(--muted) 55%, white); }
-.site .section-rail button.active { background: var(--primary); border-color: var(--primary); }
+
 
 
 /* P3-012 — ensure every theme-aware surface inherits the selected palette */
@@ -689,7 +689,7 @@ html { scroll-padding-top: 0 !important; }
     color-mix(in srgb, var(--hero-bg) 76%, transparent),
     color-mix(in srgb, var(--primary) 48%, transparent));
 }
-.site .footer { background: var(--footer-bg); }
+
 .site .footer a:hover { color: var(--hero-highlight); }
 .site .about-icon,
 .site .feature-list span,
@@ -852,7 +852,7 @@ html { scroll-padding-top: 0 !important; }
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
-.home-next-section { border-color: color-mix(in srgb, var(--primary) 22%, white); }
+
 
 
 /* P3-012 — remove fixed teal-tinted shadows from shared controls */
