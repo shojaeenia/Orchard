@@ -1405,3 +1405,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Moved timeline/section navigation callbacks into `useHomepageScrollExperience`, so the hook now owns both ScrollTrigger lifecycle and label-based navigation. The page shell receives only the four callbacks needed by section components and SiteChrome.
 - Extracted contact form state, CAPTCHA challenge lifecycle, submit/refresh handling and status feedback into `useHomepageContactForm`. The contact section contract remains unchanged.
 - Next extraction target: culture-resolved CMS homepage bootstrap, to leave `page.tsx` primarily responsible for state composition and section rendering.
+
+
+### P6-040 — Homepage page-shell decomposition completed — 2026-12-27
+- `Frontend/app/page.tsx` reduced from 716 lines at the start of this work to 230 lines after extracting three focused hooks:
+  - `hooks/useHomepageScrollExperience.ts`: pinned Hero/Products/Gallery GSAP lifecycle, section rail observers, reveal/parallax/counters, geometry refresh, and label-based navigation callbacks.
+  - `hooks/useHomepageContactForm.ts`: contact form state, CAPTCHA challenge lifecycle, submission, refresh and feedback.
+  - `hooks/useHomepageContent.ts`: culture resolution, Orchard homepage/UI-resource fetch, direction/lang/title/favicon/description updates.
+- Section rendering remains in the page shell and section components. Orchard endpoints, CMS DTOs, section order, ScrollTrigger pin/scrub/snap geometry and contact API payload were not changed.
+- TypeScript and static build passed on the first scroll/content-hook CI run; the full browser + .NET pipeline is being rerun after the subsequent hook/test updates.
