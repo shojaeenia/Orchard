@@ -101,7 +101,12 @@ app.Use(async (context, next) =>
 // Compare scheme and authority (including a non-default port), not just the hostname.
 app.Use(async (context, next) =>
 {
-    if (context.Request.Path.StartsWithSegments("/api") &&
+    var isAgentQuoteSubmission = string.Equals(
+        context.Request.Path.Value?.TrimEnd('/'),
+        "/api/agents/quotes",
+        StringComparison.OrdinalIgnoreCase);
+
+    if (context.Request.Path.StartsWithSegments("/api") && !isAgentQuoteSubmission &&
         (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method) ||
          HttpMethods.IsPatch(context.Request.Method) || HttpMethods.IsDelete(context.Request.Method)))
     {
