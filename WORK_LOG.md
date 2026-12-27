@@ -1452,3 +1452,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Scope for this checkpoint: server-hosted `/llms.txt`, `/robots.txt`, `/sitemap.xml`, and `/api/agents/manifest`; manifest will point agents to the existing published, culture-aware `/api/products` catalog. The manifest explicitly distinguishes public read-only capabilities from order/payment/account actions, which remain unavailable to anonymous agents.
 - No autonomous order placement, payment, account access, private customer data, or write scopes are introduced. Those require a separate authenticated agent identity, explicit scopes, customer consent, audit trail, idempotency, and business approval.
 - OrchardCore remains the content authority; product details and localized product data must be sourced from published Orchard content, not duplicated in a second catalog.
+
+
+### P6-041 — B2A implementation validation — 2026-12-27
+- Added `AgentDiscoveryEndpoints` and registered it in the ASP.NET host. Public endpoints are `/api/agents/manifest`, `/llms.txt`, `/robots.txt`, and `/sitemap.xml`.
+- The first .NET build caught an invalid multiline raw-string form in sitemap XML construction. Replaced it with explicit newline concatenation; no workaround or skipped build step was used.
+- Full pipeline [#52082451870](https://github.com/shojaeenia/Orchard/actions/runs/52082451870) passed after the correction: TypeScript, static frontend build, Playwright desktop/mobile, .NET restore, 21-case same-origin harness, full solution build, ASP.NET publish, EF migration generation, and publish verification.
+- CI validates compilation and existing browser regressions. Live HTTP behavior, crawler interpretation, canonical host configuration, and actual AI-agent interoperability still require staging/production endpoint checks.
+- B2A remains read-only in this milestone. No agent order, payment, account, customer-data, or CMS-write capabilities were exposed.
