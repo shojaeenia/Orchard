@@ -918,7 +918,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
 | Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
-| B2A (Business-to-AI-Agent) discovery | Implemented; full CI passed #52082451870 | Public manifest, llms.txt, robots.txt and sitemap.xml; reuses published OrchardCore /api/products. Read-only boundary documented; transactional agent identity/scopes remain a separate milestone. Full TypeScript, Playwright desktop/mobile, .NET build/publish and migration CI passed in #52082451870. Live endpoint/crawler verification remains. |
+| B2A (Business-to-AI-Agent) discovery and quote workflow | Implemented; CI pending | Public discovery plus registered scoped agent keys, consent-bound/idempotent quote requests, own-request status, staff review/offer and EF persistence. No agent order/payment/invoice capability. |
 
 
 ## P6-041 — B2A (Business-to-AI-Agent) discovery — 2026-12-27
@@ -930,3 +930,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | OrchardCore product catalog for agents | Reused existing endpoint | `GET /api/products`; published localized products, specifications and FAQs remain CMS-authoritative. |
 | Transactional agent actions | Not implemented by design | Requires registered agent identity, OAuth/scoped authorization, user consent, audit/idempotency and explicit business approval. |
 | Configuration and rollout guide | Documented; source build/publish CI passed #52082451870 | `docs/phase-6/B2A-AGENT-DISCOVERY.md`; production must set canonical HTTPS origin and business identity. |
+
+## P6-042 — Authenticated B2A quotation workflow — 2026-12-27
+
+| Item | Status | Evidence / boundary |
+|---|---|---|
+| Per-agent API key authentication | Implemented; CI pending | SHA-256 configured secrets, constant-time comparison, exact quotes:create / quotes:read scopes. |
+| Consent-bound quote request | Implemented; CI pending | Requires recent consent assertion, reference, contact email, published product IDs and bounded quantities. |
+| Idempotency and ownership | Implemented; CI pending | Unique (agent client, idempotency key); agent can retrieve only its own quote. |
+| Quote persistence | Implemented; migration CI pending | New AgentQuoteRequests / AgentQuoteItems tables and EF mapping. |
+| Staff review and offer | Implemented; CI pending | Administrator/SiteManager endpoints; staff-authored reference, total, currency, expiry and note. |
+| Rate limiting | Implemented; CI pending | 10 quote submissions/minute/source IP. |
+| Agent orders, pro-forma invoices and payments | Not exposed | Requires a separate customer-bound approval and transaction milestone. |
