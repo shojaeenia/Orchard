@@ -50,7 +50,7 @@ ReverseProxy__AllowedHosts__0=www.example.com
 2. Confirm proxy IPs, TLS termination, Host preservation/rewrite, and forwarded headers in the deployed environment.
 3. Run manual keyboard-only, NVDA/VoiceOver, zoom, RTL/LTR, and reduced-motion review on actual CMS content.
 4. Perform visual/computed-style regression before merging any duplicate CSS selectors.
-5. Confirm whether the new B2A request means SEO content/landing pages or a CEO-facing product/management workflow before implementing a new public-sector commercial path. B2A is treated as Business-to-Administration pending that clarification.
+5. B2A has been clarified as Business-to-AI-Agent. The public discovery foundation is tracked in [B2A-AGENT-DISCOVERY.md](B2A-AGENT-DISCOVERY.md); transactional agent actions remain gated on identity, scopes, consent, audit and idempotency.
 
 ## Validation boundary
 
