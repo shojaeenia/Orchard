@@ -1420,3 +1420,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The full desktop/mobile regression suite exposed a timing defect in direct Products/Gallery scene selection: a synchronous ScrollTrigger update immediately after `window.scrollTo` could sample the previous browser scroll frame and restore the old active scene.
 - Changed the explicit navigation path to let the browser commit the requested scroll position, then refresh the relevant trigger and coordinator on the next animation frame. The active scene state still updates immediately; the scrubbed timeline remains driven by the mapped scroll position.
 - Re-run sequence geometry/navigation tests on both viewport projects before considering this fix validated.
+
+
+### P6-040 — Forwarded-header harness compile correction — 2026-12-27
+- The first proxy integration harness compile identified a namespace mismatch: `ForwardedHeadersOptions` belongs to `Microsoft.AspNetCore.Builder`, while `ForwardedHeaders` and `ForwardedHeadersMiddleware` belong to `Microsoft.AspNetCore.HttpOverrides`.
+- Corrected the explicit import and removed an unnecessary standalone NuGet package reference; the test project now relies on its existing `Microsoft.AspNetCore.App` framework reference. Server Program.cs also imports the options namespace explicitly.
+- The previous CI run had already passed TypeScript, static build and all Playwright tests; the next run validates the corrected .NET harness and production build.
