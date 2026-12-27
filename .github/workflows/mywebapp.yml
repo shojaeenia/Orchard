@@ -36,6 +36,9 @@ jobs:
       - name: Validate Orchard localization recipe
         run: node MyWebApp/Modules/MyWebApp.Content/Recipes/validate-recipe.mjs
 
+      - name: Validate live benchmark script syntax
+        run: node --check MyWebApp/Performance/benchmark-site-content.mjs
+
       - name: Install frontend dependencies
         working-directory: MyWebApp/Frontend
         run: npm install
