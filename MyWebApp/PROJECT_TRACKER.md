@@ -905,3 +905,17 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Fixed the contact form focus ring cascade so keyboard focus remains visibly outlined.
 - [x] Playwright keyboard-order and focus-visible checks passed on desktop/mobile; full pipeline passed in [run #51002245947](https://github.com/shojaeenia/Orchard/actions/runs/51002245947).
 - [ ] Complete manual keyboard, NVDA/VoiceOver, RTL/LTR and reduced-motion audit on a real Orchard tenant.
+
+
+## P6-040 — Remaining quality tasks — 2026-12-27
+| Item | Status | Evidence / boundary |
+|---|---|---|
+| Extract GSAP/ScrollTrigger lifecycle from homepage page shell | Implemented; CI pending | 309-line effect moved into `Frontend/hooks/useHomepageScrollExperience.ts`; same dependencies and timeline geometry retained. |
+| Global keyboard focus visibility | Implemented; CI pending | High-specificity `:is(...):focus-visible` covers public and admin controls; Playwright checks contact fields and theme selector. |
+| Reverse-proxy-aware same-origin validation | Implemented; CI pending | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. |
+| Forwarded-header trust regression | Implemented; CI pending | Harness checks trusted and untrusted proxy cases. |
+| Live content endpoint benchmark | Script/documentation added | `MyWebApp/Performance/benchmark-site-content.mjs`; must be run against real tenant. |
+| CSS duplicate consolidation | Deferred safely | Exact duplicates exist but cascade order/context can be meaningful; no unsafe deletion without computed-style visual regression. |
+| SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
+| Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
+| B2A business path | Awaiting one clarification | Need confirm whether "ceo" means SEO or CEO workflow; B2A assumed Business-to-Administration. |
