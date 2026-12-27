@@ -1,6 +1,6 @@
 # B2A — Business-to-AI-Agent readiness
 
-**Status:** Public discovery and read-only product catalog foundation implemented  
+**Status:** Public discovery and authenticated agent quotation workflow implemented; CI validation pending  
 **Date:** 2026-12-27  
 **Source of truth:** OrchardCore published content
 
@@ -50,34 +50,66 @@ The catalog follows OrchardCore's active request culture and default-culture fal
 
 ## Security and transaction boundary
 
-The current B2A surface is intentionally **public and read-only**:
+The public discovery surface remains read-only, while registered agents can use a separate, narrowly scoped quotation workflow:
 
-- No anonymous order creation or checkout.
-- No payment initiation.
-- No access to customer profiles, order history, messages, or other personal data.
-- No CMS writes or administrative actions.
-- No agent credentials or broad CORS policy are introduced.
+- Agents can submit quotation requests and read only requests owned by their registered client identity.
+- Each request requires a client API key with quotes:create, an idempotency key, a contact email, and a recent explicit end-user consent attestation with a reference.
+- Registered clients use separate quotes:create and quotes:read scopes; API keys are stored only as SHA-256 hashes in server configuration.
+- Authorized Administrator/SiteManager staff can review the queue and publish an offer with a reference, total, currency, expiry, and public note.
+- Quote requests snapshot published Orchard product identifiers and descriptions. The server does not invent or calculate a price.
+- No agent order placement, stock reservation, invoice issuance, payment, account access, customer account data, or CMS writes are provided.
 
 The existing human-authenticated B2B/B2C order and account flows remain unchanged. Public product information can be retrieved by agents without granting them access to customer sessions.
 
-## Transactional B2A — separate authorization milestone
 
-To let an agent request a quote, reserve stock, create an order, or pay on behalf of a user, implement a separately authenticated agent integration rather than exposing the existing cookie-authenticated endpoints. Minimum requirements:
+## Registered agent configuration
 
-1. OAuth 2.0 client credentials or another revocable agent identity, with per-agent registration.
-2. Narrow scopes such as `catalog:read`, `quote:create`, and (only if approved) `order:create`; never grant account or admin scopes by default.
-3. Explicit end-user consent and a clear confirmation step before a commercial commitment.
-4. Server-side validation of customer eligibility, product availability, pricing, tax, shipping, and terms at action time.
-5. Idempotency keys, rate limits, replay protection, audit logs, revocation, and abuse monitoring.
-6. Human-readable order/quote confirmation and a traceable link back to the website.
+Register each trusted integration through server-side configuration. Never place raw API keys in source control.
 
-Do not expose a generic agent tool that can submit arbitrary Orchard content or invoke existing management endpoints.
+Example configuration:
 
-## Verification checklist
+    AgentClients: [
+      {
+        ClientId: "partner-agent-01",
+        SecretSha256: "<64-character SHA-256 hex digest>",
+        Scopes: ["quotes:create", "quotes:read"]
+      }
+    ]
 
-- [ ] `/api/agents/manifest` returns JSON without authentication and declares only read-only public capabilities.
-- [ ] `/api/products` returns published products in the selected culture and does not expose customer/order data.
-- [ ] `/llms.txt` uses the configured canonical HTTPS origin and points to the live catalog and manifest.
-- [ ] `/robots.txt` allows public catalog discovery but disallows account, order, and management routes.
-- [ ] `/sitemap.xml` is valid XML and uses the configured canonical origin.
-- [ ] Run the same checks through the production reverse proxy after deployment.
+Generate a cryptographically random secret of at least 32 characters and store the SHA-256 digest in server configuration. The raw secret belongs only in the agent's secret manager. Send it in the X-Agent-Key header over HTTPS. Rotate a key by issuing a new secret and replacing its digest; revoke a client by removing its configuration entry.
+
+The quote endpoint is rate-limited to 10 requests per minute per source IP. Authentication failures return a generic 401.
+
+## Agent quotation API
+
+Submit a quote request using POST /api/agents/quotes with X-Agent-Key and Idempotency-Key headers:
+
+    {
+      "items": [
+        { "orchardContentItemId": "<published-product-content-item-id>", "quantity": 25 }
+      ],
+      "contactEmail": "buyer@example.com",
+      "externalCustomerReference": "buyer-reference-123",
+      "customerNote": "Please provide a formal quotation.",
+      "consent": {
+        "granted": true,
+        "reference": "consent-record-123",
+        "grantedAtUtc": "2026-12-27T10:00:00Z"
+      }
+    }
+
+The product IDs must come from the live /api/products catalog. The consent timestamp must be within the previous 24 hours (with a one-minute clock-skew allowance). The consent reference is the agent's traceable record of the user's permission; the website records the assertion but does not independently verify the agent's consent UX. Reusing the same idempotency key for the same client returns the original request rather than creating a duplicate.
+
+Read a request using GET /api/agents/quotes/{id} and the X-Agent-Key header. This requires quotes:read and returns only a request belonging to the authenticated agent client.
+
+Authorized staff workflow:
+
+- GET /api/admin/agent-quotes/ — list recent requests for Administrator/SiteManager.
+- PUT /api/admin/agent-quotes/{id}/status — mark a request UnderReview, Declined, or Closed.
+- PUT /api/admin/agent-quotes/{id}/offer — publish a manually reviewed quote reference, total, currency, expiry (within 90 days), and customer-facing note.
+
+A quotation is not a pro-forma invoice, binding order, stock reservation, or payment authorization. The current agent API deliberately has no quote acceptance or order-creation action. Do not expose the existing cookie-authenticated /api/orders endpoint to agents.
+
+## Later transactional milestone
+
+Before quote acceptance, pro-forma invoice generation, or order/payment actions are added, implement a customer-bound approval step and an independently revocable agent authorization model. Validate stock, current prices, tax, shipping, and terms at action time; require fresh user confirmation; use idempotency, replay protection, audit history, rate limits, revocation, and reconciliation. Payment credentials and customer sessions must never be delegated to an agent.
