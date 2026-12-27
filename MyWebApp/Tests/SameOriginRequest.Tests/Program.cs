@@ -75,4 +75,37 @@ async Task CheckForwardedHeaders(string name, IPAddress proxyAddress, bool expec
 await CheckForwardedHeaders("trusted proxy HTTPS proto is applied before origin validation", IPAddress.Loopback, true);
 await CheckForwardedHeaders("untrusted proxy forwarded proto is ignored", IPAddress.Parse("192.0.2.20"), false);
 
+async Task CheckForwardedHost(string name, string forwardedHost, string expectedHost)
+{
+    var options = new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedHost,
+        ForwardLimit = 1
+    };
+    options.KnownProxies.Add(IPAddress.Loopback);
+    options.AllowedHosts.Add("public.example.com");
+
+    var context = new DefaultHttpContext();
+    context.Connection.RemoteIpAddress = IPAddress.Loopback;
+    context.Request.Scheme = "https";
+    context.Request.Host = new HostString("internal.local");
+    context.Request.Headers["X-Forwarded-Host"] = forwardedHost;
+
+    var middleware = new ForwardedHeadersMiddleware(
+        _ => Task.CompletedTask,
+        NullLoggerFactory.Instance,
+        Options.Create(options));
+    await middleware.Invoke(context);
+
+    var actual = context.Request.Host.Host;
+    if (!string.Equals(actual, expectedHost, StringComparison.OrdinalIgnoreCase))
+        throw new InvalidOperationException($"{name}: expected {expectedHost}, got {actual}");
+
+    passed++;
+    Console.WriteLine($"PASS {name}");
+}
+
+await CheckForwardedHost("allow-listed forwarded host is applied", "public.example.com", "public.example.com");
+await CheckForwardedHost("unlisted forwarded host is ignored", "attacker.example", "internal.local");
+
 Console.WriteLine($"Same-origin validator and forwarded-header pipeline: {passed} cases passed.");
