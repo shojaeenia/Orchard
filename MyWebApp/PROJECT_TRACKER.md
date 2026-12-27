@@ -918,7 +918,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
 | Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
-| B2A (Business-to-AI-Agent) discovery and quote workflow | Implemented; CI pending | Public discovery plus registered scoped agent keys, consent-bound/idempotent quote requests, own-request status, staff review/offer and EF persistence. No agent order/payment/invoice capability. Full CI #52084530257 passed TypeScript, Playwright desktop/mobile, security harness, .NET build/publish and idempotent migration-script generation. |
+| B2A (Business-to-AI-Agent) discovery and quote workflow | Implemented; full CI passed #52084530257 | Public discovery plus registered scoped agent keys, consent-bound/idempotent quote requests, own-request status, staff review/offer and EF persistence. No agent order/payment/invoice capability. Full CI passed TypeScript, Playwright desktop/mobile, security harness, .NET build/publish and idempotent migration-script generation. |
 
 
 ## P6-041 — B2A (Business-to-AI-Agent) discovery — 2026-12-27
