@@ -1,6 +1,6 @@
 # B2A — Business-to-AI-Agent readiness
 
-**Status:** Public discovery and authenticated agent quotation workflow implemented; CI validation pending  
+**Status:** Public discovery and authenticated agent quotation workflow implemented; full CI passed (#52084530257)  
 **Date:** 2026-12-27  
 **Source of truth:** OrchardCore published content
 
