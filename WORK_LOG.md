@@ -1399,3 +1399,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 ### P6-040 — Conservative CSS duplicate cleanup — 2026-12-27
 - Removed nine exact repeated CSS rules after checking selector, declaration body, at-rule scope and intervening cascade rules: two from foundation, five from themes, and two from homepage styles.
 - Left remaining repeats in place where responsive/reduced-motion context or intervening selectors could make declaration order meaningful. This is deliberately not a wholesale minification or selector merge. CI will verify build and browser regressions.
+
+
+### P6-040 — Further page-shell decomposition — 2026-12-27
+- Moved timeline/section navigation callbacks into `useHomepageScrollExperience`, so the hook now owns both ScrollTrigger lifecycle and label-based navigation. The page shell receives only the four callbacks needed by section components and SiteChrome.
+- Extracted contact form state, CAPTCHA challenge lifecycle, submit/refresh handling and status feedback into `useHomepageContactForm`. The contact section contract remains unchanged.
+- Next extraction target: culture-resolved CMS homepage bootstrap, to leave `page.tsx` primarily responsible for state composition and section rendering.
