@@ -76,6 +76,20 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await expect(nameField).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(emailField).toBeFocused();
-  const focusRing = await emailField.evaluate(element => getComputedStyle(element).outlineStyle);
-  expect(focusRing).not.toBe("none");
+  const focusRing = await emailField.evaluate(element => ({
+    style: getComputedStyle(element).outlineStyle,
+    width: getComputedStyle(element).outlineWidth
+  }));
+  expect(focusRing.style).not.toBe("none");
+  expect(focusRing.width).not.toBe("0px");
+
+  const themeSelect = page.getByRole("combobox", { name: "انتخاب تم رنگی" });
+  await themeSelect.focus();
+  await expect(themeSelect).toBeFocused();
+  const selectFocus = await themeSelect.evaluate(element => ({
+    style: getComputedStyle(element).outlineStyle,
+    width: getComputedStyle(element).outlineWidth
+  }));
+  expect(selectFocus.style).not.toBe("none");
+  expect(selectFocus.width).not.toBe("0px");
 });
