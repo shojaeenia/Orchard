@@ -82,7 +82,9 @@ export function useHomepageScrollExperience({
           ? mapped
           : trigger.start + progress * (trigger.end - trigger.start);
 
-        window.scrollTo({ top: Math.max(0, destination), behavior: "auto" });
+        // Use ScrollTrigger's scroller setter so CSS smooth-scroll styles cannot
+        // turn an explicit scene choice into a long native scroll animation.
+        ScrollTrigger.getScrollFunc(window)(Math.max(0, destination));
         // Let the browser commit the scroll position before asking ScrollTrigger
         // to sample it; a synchronous update can still observe the previous frame
         // and snap the selected scene back to its old index.
