@@ -1432,3 +1432,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - A repeat CI run showed the mobile Products sequence could still remain on scene 0 after a direct jump, even though the nav stop briefly reflected scene 1. This indicates native `window.scrollTo({behavior:"auto"})` can still be affected by the page's CSS smooth-scroll behavior while a pinned scrub timeline is active.
 - Replaced the explicit timeline jump's native scroll call with `ScrollTrigger.getScrollFunc(window)`, which sets the same mapped destination through the active scroller, then refreshes on the next animation frame. The wheel/trackpad scrub and snap behavior is unchanged.
 - Re-run the desktop/mobile sequence test and full pipeline to verify the selected visual scene now tracks the nav stop consistently.
+
+
+### P6-040 — Full pipeline and proxy regression validation — 2026-12-27
+- Full CI run [#52080106715](https://github.com/shojaeenia/Orchard/actions/runs/52080106715) passed: TypeScript, static frontend build, Playwright desktop/mobile, .NET restore, the expanded same-origin/forwarded-header harness, full solution build, ASP.NET publish, EF idempotent migration generation and publish-output verification.
+- The security harness reported **21 cases passed**, including trusted proxy HTTPS propagation, ignored untrusted forwarded-proto headers, accepted allow-listed forwarded host, and rejected unlisted forwarded host.
+- The later ScrollTrigger.getScrollFunc(window) refinement for explicit pinned-scene navigation is under a separate CI run and is not included in the above pass.
+- Existing NuGet vulnerability warnings remain in the broader solution restore (AngleSharp, HtmlSanitizer, Microsoft.Identity.Web, MySqlConnector, ImageSharp and cryptography package advisories); they predate this change and should be handled in a dedicated dependency-security pass.
