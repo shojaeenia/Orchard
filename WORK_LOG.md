@@ -1414,3 +1414,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
   - `hooks/useHomepageContent.ts`: culture resolution, Orchard homepage/UI-resource fetch, direction/lang/title/favicon/description updates.
 - Section rendering remains in the page shell and section components. Orchard endpoints, CMS DTOs, section order, ScrollTrigger pin/scrub/snap geometry and contact API payload were not changed.
 - TypeScript and static build passed on the first scroll/content-hook CI run; the full browser + .NET pipeline is being rerun after the subsequent hook/test updates.
+
+
+### P6-040 — Scroll navigation frame synchronization — 2026-12-27
+- The full desktop/mobile regression suite exposed a timing defect in direct Products/Gallery scene selection: a synchronous ScrollTrigger update immediately after `window.scrollTo` could sample the previous browser scroll frame and restore the old active scene.
+- Changed the explicit navigation path to let the browser commit the requested scroll position, then refresh the relevant trigger and coordinator on the next animation frame. The active scene state still updates immediately; the scrubbed timeline remains driven by the mapped scroll position.
+- Re-run sequence geometry/navigation tests on both viewport projects before considering this fix validated.
