@@ -918,4 +918,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
 | Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
-| B2A business path | Awaiting one clarification | Need confirm whether "ceo" means SEO or CEO workflow; B2A assumed Business-to-Administration. |
+| B2A (Business-to-AI-Agent) discovery | Implemented; CI pending | Public manifest, llms.txt, robots.txt and sitemap.xml; reuses published OrchardCore /api/products. Read-only boundary documented; transactional agent identity/scopes remain a separate milestone. |
+
+
+## P6-041 — B2A (Business-to-AI-Agent) discovery — 2026-12-27
+| Item | Status | Evidence / boundary |
+|---|---|---|
+| Public AI-agent manifest | Implemented; CI pending | `GET /api/agents/manifest`; machine-readable capabilities, supported cultures, catalog URL and explicit read-only boundary. |
+| LLM/search discovery file | Implemented; CI pending | `GET /llms.txt`; canonical site pages, product catalog and agent usage guidance. |
+| Crawler policy and sitemap | Implemented; CI pending | `GET /robots.txt` and `GET /sitemap.xml`; public routes discoverable, account/order/management areas disallowed. |
+| OrchardCore product catalog for agents | Reused existing endpoint | `GET /api/products`; published localized products, specifications and FAQs remain CMS-authoritative. |
+| Transactional agent actions | Not implemented by design | Requires registered agent identity, OAuth/scoped authorization, user consent, audit/idempotency and explicit business approval. |
+| Configuration and rollout guide | Documented | `docs/phase-6/B2A-AGENT-DISCOVERY.md`; production must set canonical HTTPS origin and business identity. |
