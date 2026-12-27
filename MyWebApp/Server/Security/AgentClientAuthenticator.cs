@@ -22,7 +22,7 @@ public static class AgentClientAuthenticator
             var configuredHash = client["SecretSha256"];
             if (string.IsNullOrWhiteSpace(configuredId) ||
                 string.IsNullOrWhiteSpace(configuredHash) ||
-                !client.GetSection("Scopes").Get<string[]>()!.Contains(requiredScope, StringComparer.Ordinal))
+                !(client.GetSection("Scopes").Get<string[]>() ?? []).Contains(requiredScope, StringComparer.Ordinal))
                 continue;
 
             byte[] expectedHash;
