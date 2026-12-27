@@ -1,4 +1,8 @@
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using System.Net;
 using MyWebApp.Security;
 
 var passed = 0;
@@ -37,4 +41,38 @@ Check("missing source", false, null, null);
 Check("Origin takes precedence over Referer", false, "https://evil.example", "https://example.com");
 Check("empty Origin blocks Referer fallback", false, "", "https://example.com");
 
-Console.WriteLine($"Same-origin validator: {passed} cases passed.");
+async Task CheckForwardedHeaders(string name, IPAddress proxyAddress, bool expected)
+{
+    var options = new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+        ForwardLimit = 1
+    };
+    options.KnownProxies.Add(IPAddress.Loopback);
+
+    var context = new DefaultHttpContext();
+    context.Connection.RemoteIpAddress = proxyAddress;
+    context.Request.Scheme = "http";
+    context.Request.Host = new HostString("example.com");
+    context.Request.Headers["X-Forwarded-Proto"] = "https";
+    context.Request.Headers["X-Forwarded-For"] = "203.0.113.10";
+    context.Request.Headers["Origin"] = "https://example.com";
+
+    var middleware = new ForwardedHeadersMiddleware(
+        _ => Task.CompletedTask,
+        NullLoggerFactory.Instance,
+        Options.Create(options));
+    await middleware.Invoke(context);
+
+    var actual = SameOriginRequestValidator.IsSameOrigin(context.Request);
+    if (actual != expected)
+        throw new InvalidOperationException($"{name}: expected {expected}, got {actual}; scheme={context.Request.Scheme}");
+
+    passed++;
+    Console.WriteLine($"PASS {name}");
+}
+
+await CheckForwardedHeaders("trusted proxy HTTPS proto is applied before origin validation", IPAddress.Loopback, true);
+await CheckForwardedHeaders("untrusted proxy forwarded proto is ignored", IPAddress.Parse("192.0.2.20"), false);
+
+Console.WriteLine($"Same-origin validator and forwarded-header pipeline: {passed} cases passed.");
