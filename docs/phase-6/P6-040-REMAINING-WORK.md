@@ -7,7 +7,7 @@
 ## Completed in this checkpoint
 
 - Extracted the homepage GSAP/ScrollTrigger coordinator lifecycle into `Frontend/hooks/useHomepageScrollExperience.ts`. The hook owns pinned Hero/Products/Gallery timelines, section-rail ScrollTriggers, reveal/parallax/counter effects, and geometry refresh/cleanup. Existing section geometry and navigation mapping remain unchanged.
-- Strengthened `:focus-visible` with a higher-specificity global selector so it overrides legacy `outline:none` declarations for links, buttons, inputs, selects, textareas, summaries, and tabindex controls. Expanded Playwright coverage to check both the contact form and theme selector.
+- Strengthened `:focus-visible` with a higher-specificity global selector so it overrides legacy `outline:none` declarations for links, buttons, inputs, selects, textareas, summaries, and tabindex controls. Expanded Playwright coverage checks contact form Tab order, theme selector focus, and native FAQ keyboard activation.
 - Added safe reverse-proxy support: forwarded client IP and scheme are honored only from known proxies; forwarded host is disabled by default and requires an explicit host allow-list. The middleware runs before HTTPS redirection and the same-origin guard.
 - Extended the standalone .NET security harness to exercise trusted and untrusted proxy forwarded-proto behavior.
 - Added a reproducible live endpoint benchmark script for homepage, news/events, and UI-resource GET endpoints.
