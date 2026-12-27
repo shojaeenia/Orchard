@@ -471,7 +471,7 @@
 
 ## P6-042 — Authenticated B2A quotation workflow scenarios
 
-1. **Agent authentication:** a configured SHA-256 API-key hash authenticates only the matching secret; missing, short, malformed or incorrect keys return 401. Cookie sessions do not authenticate agent calls.
+1. **Agent authentication:** a configured SHA-256 API-key hash authenticates only the matching secret; missing, short, malformed or incorrect keys return 401. Cookie sessions do not authenticate agent calls. Production HTTP requests are rejected; verify HTTPS through the trusted reverse proxy.
 2. **Scope isolation:** quotes:create can submit but cannot read requests; quotes:read can read owned requests but cannot create; unrelated scopes such as order:create are denied.
 3. **Consent evidence:** reject absent/false consent, missing/oversized reference, timestamps older than 24 hours or more than one minute in the future, and invalid contact email.
 4. **Published product validation:** reject unknown, unpublished, duplicate or wrong-culture product IDs and invalid quantities; snapshots are sourced from the OrchardCore published catalog.
@@ -479,7 +479,7 @@
 6. **Ownership:** agent A cannot retrieve agent B's quote by ID; responses include only the authenticated client's request.
 7. **Staff authorization:** anonymous and non-Administrator/SiteManager users cannot list or update quote requests; staff actions record reviewer identity and time.
 8. **Quote offer validation:** reject non-positive totals, malformed currency, missing reference, expired or over-90-day validity, and oversized public notes. A valid offer is visible only to the owning agent.
-9. **Rate limiting:** quote submissions exceed 10 requests per minute per source IP only with HTTP 429; reads remain bounded by the same named policy.
+9. **Rate limiting:** agent quote API calls exceed 10 requests per minute per source IP only with HTTP 429; both create and status reads use the named policy.
 10. **Transaction boundary:** quote creation and offer publication never create a CustomerOrder, reserve inventory, issue an invoice, or initiate payment.
 11. **Migration:** apply the AgentQuoteRequests migration to a disposable SQL Server database and verify unique idempotency/request-number indexes and cascade deletion of quote items.
 12. **Deployment:** configure a random per-agent secret and its SHA-256 digest outside source control, require HTTPS, and verify rotation/revocation through the production proxy.
