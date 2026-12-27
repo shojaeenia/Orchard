@@ -1460,3 +1460,12 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Full pipeline [#52082451870](https://github.com/shojaeenia/Orchard/actions/runs/52082451870) passed after the correction: TypeScript, static frontend build, Playwright desktop/mobile, .NET restore, 21-case same-origin harness, full solution build, ASP.NET publish, EF migration generation, and publish verification.
 - CI validates compilation and existing browser regressions. Live HTTP behavior, crawler interpretation, canonical host configuration, and actual AI-agent interoperability still require staging/production endpoint checks.
 - B2A remains read-only in this milestone. No agent order, payment, account, customer-data, or CMS-write capabilities were exposed.
+
+
+### P6-042 — Authenticated B2A quote workflow — 2026-12-27
+- User authorized the next B2A milestone after public read-only discovery: registered AI-agent clients can request product quotations and retrieve only their own request status; authorized staff can review requests and publish a quote offer.
+- Existing OrchardCore published Product content remains the catalog authority. Quote requests snapshot product identifiers/names/codes/descriptions and quantities; they do not calculate or invent prices.
+- Agent access is isolated from Orchard cookie sessions and uses per-client API keys whose SHA-256 hashes are configured server-side, fixed-time comparison, narrow `quotes:create` / `quotes:read` scopes, per-IP rate limiting, and mandatory idempotency keys.
+- Each quote request requires explicit end-user consent attestation, a recent consent timestamp, a consent reference, and a contact email. The record stores the agent identity and consent evidence reference for traceability.
+- Staff quote offers require Administrator/SiteManager authorization and include a reference, total, currency, expiry and customer-facing note. This is a quotation only: no invoice, payment, stock reservation, or order is created or accepted automatically.
+- Before implementation, inspected the current Orchard product API, customer order flow, EF entities/context, migration conventions, authentication model, rate limiter, and test harness. The existing `/api/orders` is customer-cookie authenticated and CAPTCHA-protected; it will not be exposed to agents.
