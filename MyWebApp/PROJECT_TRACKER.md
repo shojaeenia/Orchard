@@ -910,7 +910,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ## P6-040 — Remaining quality tasks — 2026-12-27
 | Item | Status | Evidence / boundary |
 |---|---|---|
-| Extract GSAP/ScrollTrigger lifecycle from homepage page shell | Implemented; CI pending | 309-line effect moved into `Frontend/hooks/useHomepageScrollExperience.ts`; same dependencies and timeline geometry retained. |
+| Decompose homepage page shell into hooks | Implemented; CI pending | `page.tsx` reduced from 716 to 230 lines. Scroll lifecycle/navigation, contact+CAPTCHA, and culture-resolved CMS bootstrap moved to dedicated hooks; section renderer remains in page/components. |
 | Global keyboard focus visibility | Implemented; CI pending | High-specificity `:is(...):focus-visible` covers public and admin controls; Playwright checks contact fields and theme selector. |
 | Reverse-proxy-aware same-origin validation | Implemented; CI pending | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. |
 | Forwarded-header trust regression | Implemented; CI pending | Harness checks trusted and untrusted proxy cases. |
