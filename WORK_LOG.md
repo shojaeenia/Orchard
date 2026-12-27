@@ -1376,3 +1376,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Playwright verifies visible homepage button names, contact accessible names, Tab order from name to email, and the visible focus outline in desktop Chromium and Pixel 7 emulation.
 - Full CI passed in [run #51002245947](https://github.com/shojaeenia/Orchard/actions/runs/51002245947): TypeScript, static build, Playwright, 17-case same-origin validator harness, .NET build/publish, EF migration generation and publish-output verification.
 - FAQ summary keyboard activation was not claimed as automated because the mocked section shell is inactive/offscreen in the test fixture; retain it for manual keyboard/screen-reader audit on a real content-backed page.
+
+
+## P6-040 — Remaining quality work and B2A discovery — 2026-12-27
+- User authorized completion of the remaining P6-039 work and asked to extend the website's market coverage from B2B/B2C to B2A.
+- Planned implementation on the active branch: extract the homepage GSAP/ScrollTrigger lifecycle into a dedicated hook without changing animation geometry; audit and strengthen focus-visible styles across public/admin controls; add stable browser and .NET request-pipeline regression coverage where the existing harness permits; perform conservative duplicate CSS analysis; and document all non-executable live-environment checks.
+- B2A is provisionally interpreted as Business-to-Administration (public sector/government institutions). Need confirm whether "ceo" in the request means SEO or CEO before changing the commercial/SEO surface; implementation must not assume a new CRM, tender portal, or government integration without knowing the intended capability.
+- Live Orchard SQL/YesSQL benchmarking, deployed reverse-proxy forwarded-header verification, and manual assistive-technology testing cannot be truthfully claimed from the current GitHub/static-CI environment. Prepare reproducible procedures and code-level safeguards instead.
