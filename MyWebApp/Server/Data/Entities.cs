@@ -152,3 +152,41 @@ public sealed class SurveyAnswer
     public decimal? NumericValue { get; set; }
     public string? TextValue { get; set; }
 }
+
+
+public sealed class AgentQuoteRequest
+{
+    public long Id { get; set; }
+    public string RequestNumber { get; set; } = "";
+    public string AgentClientId { get; set; } = "";
+    public string IdempotencyKey { get; set; } = "";
+    public string? ExternalCustomerReference { get; set; }
+    public string ContactEmail { get; set; } = "";
+    public string ConsentReference { get; set; } = "";
+    public DateTime ConsentGrantedUtc { get; set; }
+    public string Culture { get; set; } = "";
+    public string Status { get; set; } = "PendingReview";
+    public string? CustomerNote { get; set; }
+    public string? QuoteReference { get; set; }
+    public decimal? QuotedTotal { get; set; }
+    public string? CurrencyCode { get; set; }
+    public DateTime? ValidUntilUtc { get; set; }
+    public string? ResponseNote { get; set; }
+    public string? ReviewedByOrchardUserId { get; set; }
+    public DateTime? ReviewedUtc { get; set; }
+    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+    public List<AgentQuoteItem> Items { get; set; } = [];
+}
+
+public sealed class AgentQuoteItem
+{
+    public long Id { get; set; }
+    public long AgentQuoteRequestId { get; set; }
+    public AgentQuoteRequest Request { get; set; } = null!;
+    public string OrchardContentItemId { get; set; } = "";
+    public string ProductCode { get; set; } = "";
+    public string ProductName { get; set; } = "";
+    public string? ProductDescription { get; set; }
+    public int Quantity { get; set; }
+}
