@@ -1,6 +1,5 @@
 "use client";
 import { FormEvent, useEffect, useState, type CSSProperties } from "react";
-import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
