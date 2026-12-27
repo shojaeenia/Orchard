@@ -455,3 +455,15 @@
 5. **Forwarded host opt-in:** startup fails if `ForwardedHostEnabled=true` without `AllowedHosts`; only allow-listed forwarded host values are accepted.
 6. **Live endpoint benchmark:** run `BASE_URL=...` with a fixed culture, 30+ measured requests and concurrency 3; retain p50/p95/response-size JSON for before/after comparison. Also capture SQL Query Store/actual execution plans; HTTP timing alone is not a database benchmark.
 7. **Production/manual gates:** verify actual proxy IP and TLS topology, then perform keyboard-only, screen-reader, 200% zoom, reduced-motion and RTL/LTR checks with real Orchard content. Mark Not Run until executed.
+
+
+## P6-041 — B2A (Business-to-AI-Agent) discovery scenarios
+
+1. **Agent manifest:** anonymous `GET /api/agents/manifest` returns valid JSON, configured business identity, supported cultures, the published product catalog URL, and only the declared public read capabilities.
+2. **No transaction escalation:** the manifest explicitly marks order placement, payments, customer account/private data, and CMS writes unavailable; no anonymous write endpoint is added for agents.
+3. **Live catalog reuse:** `GET /api/products` remains the single source for published product descriptions, specifications, FAQs, and localized content. Verify draft/unpublished products and customer/order data are absent.
+4. **LLM discovery:** `GET /llms.txt` returns UTF-8 plain text, links to the manifest and live catalog, includes supported languages, and uses `AgentDiscovery:PublicBaseUrl` when configured.
+5. **Crawler policy:** `GET /robots.txt` allows public pages and catalog/manifest discovery but disallows account, order, and management routes.
+6. **Sitemap:** `GET /sitemap.xml` returns parseable XML with canonical public URLs and the configured public origin.
+7. **Production proxy:** repeat all discovery checks through the real HTTPS reverse proxy and verify the configured canonical host is stable.
+8. **Future transactional B2A gate:** before enabling quote/order/payment tools, verify registered agent identity, narrow scopes, end-user consent, server-side commercial validation, idempotency, rate limits, audit trail and revocation.
