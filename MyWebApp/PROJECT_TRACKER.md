@@ -911,10 +911,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Item | Status | Evidence / boundary |
 |---|---|---|
 | Decompose homepage page shell into hooks | Implemented; CI pending | `page.tsx` reduced from 716 to 230 lines. Scroll lifecycle/navigation, contact+CAPTCHA, and culture-resolved CMS bootstrap moved to dedicated hooks; section renderer remains in page/components. |
-| Global keyboard focus visibility | Implemented; CI pending | High-specificity `:is(...):focus-visible` covers public and admin controls; Playwright checks contact fields and theme selector. |
-| Reverse-proxy-aware same-origin validation | Implemented; 21-case harness and full CI passed | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. Full run [#52080106715](https://github.com/shojaeenia/Orchard/actions/runs/52080106715) passed build, publish and migration checks. Deployment proxy IP/TLS verification remains. |
+| Global keyboard focus visibility | Implemented; full CI passed #52080464382 | High-specificity `:is(...):focus-visible` covers public and admin controls; Playwright checks contact fields and theme selector. |
+| Reverse-proxy-aware same-origin validation | Implemented; 21-case harness and full CI passed #52080464382 | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. Full run [#52080106715](https://github.com/shojaeenia/Orchard/actions/runs/52080106715) passed build, publish and migration checks. Deployment proxy IP/TLS verification remains. |
 | Forwarded-header trust regression | Passed | 21 assertions passed, including trusted/untrusted proto and allow-listed/unlisted host behavior; full pipeline #52080106715 passed. |
-| Live content endpoint benchmark | Script/documentation added | `MyWebApp/Performance/benchmark-site-content.mjs`; must be run against real tenant. |
+| Live content endpoint benchmark | Script/documentation added; syntax checked in full CI #52080464382 | `MyWebApp/Performance/benchmark-site-content.mjs`; must be run against real tenant. |
 | CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
 | Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
