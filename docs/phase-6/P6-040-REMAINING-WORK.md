@@ -32,6 +32,16 @@ Run it against the same tenant/culture before and after the query changes, prefe
 - Keep `ReverseProxy:ForwardedHostEnabled=false` when the proxy preserves the original Host header (preferred).
 - If the proxy rewrites Host and emits `X-Forwarded-Host`, enable the flag and provide a non-empty `ReverseProxy:AllowedHosts` list.
 - Configure exactly one trusted forwarding hop unless the deployment topology and `ForwardLimit` are deliberately changed.
+
+Example environment variables (replace the sample proxy IP and host with deployment values):
+
+```bash
+ReverseProxy__KnownProxies__0=10.0.0.10
+# Only if the proxy rewrites Host and sends X-Forwarded-Host:
+ReverseProxy__ForwardedHostEnabled=true
+ReverseProxy__AllowedHosts__0=www.example.com
+```
+
 - Verify that direct untrusted requests cannot spoof `X-Forwarded-Proto` or `X-Forwarded-For`; validate HTTPS redirects and same-origin POST/PUT/PATCH/DELETE behavior through the actual proxy.
 
 ## Remaining environment-gated checks
