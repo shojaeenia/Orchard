@@ -1469,3 +1469,14 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Each quote request requires explicit end-user consent attestation, a recent consent timestamp, a consent reference, and a contact email. The record stores the agent identity and consent evidence reference for traceability.
 - Staff quote offers require Administrator/SiteManager authorization and include a reference, total, currency, expiry and customer-facing note. This is a quotation only: no invoice, payment, stock reservation, or order is created or accepted automatically.
 - Before implementation, inspected the current Orchard product API, customer order flow, EF entities/context, migration conventions, authentication model, rate limiter, and test harness. The existing `/api/orders` is customer-cookie authenticated and CAPTCHA-protected; it will not be exposed to agents.
+
+
+### P6-042 — Authenticated B2A quote workflow implementation — 2026-12-27
+- Added registered agent API-key authentication using SHA-256 digests from server configuration, constant-time hash comparison, and exact quotes:create / quotes:read scopes. Raw keys are never persisted or returned.
+- Added consent-bound POST /api/agents/quotes with published Orchard product validation, bounded line items, 24-hour consent recency, contact email, per-client idempotency key and unique database index. A repeated operation returns the original quote request.
+- Added GET /api/agents/quotes/{id}, restricted to the authenticated client identity; no cross-agent quote access.
+- Added staff-only quote queue, status updates and manual offer publication. Offer total/currency/reference/expiry are supplied by authorized staff; the system does not calculate prices or create invoices.
+- Added AgentQuoteRequests and AgentQuoteItems EF entities/configuration and SQL Server migration 20261227120000_AgentQuoteRequests.
+- Added per-IP rate limiting for the agent quote API, HTTPS enforcement outside Development, and a narrow same-origin middleware exception for the exact POST quote route. The exception is safe only because that route requires the separate registered API key and quotes:create scope; cookie authentication alone is not accepted.
+- Added six executable agent-key authentication cases to the existing security harness and documented the complete API, staff workflow, configuration, migration, and regression scenarios.
+- Remaining validation: CI build/test/migration pipeline; live SQL Server migration and endpoint exercise are not available in this repository session. Agent consent is recorded as an attestation/reference and is not independently verified by the server.
