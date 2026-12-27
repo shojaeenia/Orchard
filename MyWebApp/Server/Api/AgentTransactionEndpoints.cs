@@ -22,10 +22,12 @@ public static class AgentTransactionEndpoints
             AgentQuoteCreateRequest request,
             HttpContext context,
             IConfiguration configuration,
+            IHostEnvironment environment,
             MyWebAppDbContext db,
             IOptions<RequestLocalizationOptions> localizationOptions,
             [FromServices] ISession session) =>
         {
+            if (!context.Request.IsHttps && !environment.IsDevelopment()) return Results.BadRequest(new { error = "Agent API requests require HTTPS." });
             if (!AgentClientAuthenticator.TryAuthenticate(context.Request, configuration, "quotes:create", out var agentClientId))
                 return Results.Unauthorized();
 
@@ -143,8 +145,9 @@ public static class AgentTransactionEndpoints
         }).AllowAnonymous().RequireRateLimiting("agent-quotes");
 
         endpoints.MapGet("/api/agents/quotes/{id:long}", async Task<IResult> (
-            long id, HttpContext context, IConfiguration configuration, MyWebAppDbContext db) =>
+            long id, HttpContext context, IConfiguration configuration, IHostEnvironment environment, MyWebAppDbContext db) =>
         {
+            if (!context.Request.IsHttps && !environment.IsDevelopment()) return Results.BadRequest(new { error = "Agent API requests require HTTPS." });
             if (!AgentClientAuthenticator.TryAuthenticate(context.Request, configuration, "quotes:read", out var agentClientId))
                 return Results.Unauthorized();
 
