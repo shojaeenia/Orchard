@@ -18,7 +18,7 @@ A conservative exact-rule scan found repeated identical declarations in foundati
 
 ## Live OrchardCore performance validation
 
-The current GitHub CI has no connection string or access to the production/staging Orchard SQL/YesSQL database. The benchmark script measures real endpoint latency and response size without mutating content:
+Full CI passed in [run #52080106715](https://github.com/shojaeenia/Orchard/actions/runs/52080106715), including desktop/mobile Playwright, .NET restore/build/publish, EF migration generation, publish verification, and the 21-case same-origin/forwarded-header harness. The CI environment still has no connection string or access to the production/staging Orchard SQL/YesSQL database. The benchmark script measures real endpoint latency and response size without mutating content:
 
 ```bash
 BASE_URL=https://staging.example.com CULTURE=fa-IR ITERATIONS=50 CONCURRENCY=3 node MyWebApp/Performance/benchmark-site-content.mjs
@@ -44,4 +44,4 @@ Run it against the same tenant/culture before and after the query changes, prefe
 
 ## Validation boundary
 
-Static CI can validate TypeScript, Playwright mocked pages, .NET compilation and deterministic security harness cases. It cannot prove live database query performance, production proxy topology, or manual assistive-technology outcomes.
+Static CI validates TypeScript, Playwright mocked pages, .NET compilation/publish and the 21 deterministic security harness cases. The latest scroller-setter navigation refinement is awaiting its own CI run. It cannot prove live database query performance, production proxy topology, or manual assistive-technology outcomes.
