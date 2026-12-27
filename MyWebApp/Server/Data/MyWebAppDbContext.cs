@@ -10,6 +10,8 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
     public DbSet<OrderStatusHistory> OrderStatusHistory => Set<OrderStatusHistory>();
     public DbSet<CustomerFeedback> CustomerFeedback => Set<CustomerFeedback>();
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
+    public DbSet<AgentQuoteRequest> AgentQuoteRequests => Set<AgentQuoteRequest>();
+    public DbSet<AgentQuoteItem> AgentQuoteItems => Set<AgentQuoteItem>();
     public DbSet<CustomerSurvey> Surveys => Set<CustomerSurvey>();
     public DbSet<SurveyQuestion> SurveyQuestions => Set<SurveyQuestion>();
     public DbSet<SurveyResponse> SurveyResponses => Set<SurveyResponse>();
@@ -107,6 +109,37 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.Property(x => x.TextValue).HasMaxLength(2000);
             b.HasIndex(x => new { x.SurveyResponseId, x.SurveyQuestionId }).IsUnique();
             b.HasOne(x => x.Question).WithMany().HasForeignKey(x => x.SurveyQuestionId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AgentQuoteRequest>(b =>
+        {
+            b.Property(x => x.RequestNumber).HasMaxLength(40).IsRequired();
+            b.Property(x => x.AgentClientId).HasMaxLength(100).IsRequired();
+            b.Property(x => x.IdempotencyKey).HasMaxLength(128).IsRequired();
+            b.Property(x => x.ExternalCustomerReference).HasMaxLength(128);
+            b.Property(x => x.ContactEmail).HasMaxLength(254).IsRequired();
+            b.Property(x => x.ConsentReference).HasMaxLength(128).IsRequired();
+            b.Property(x => x.Culture).HasMaxLength(35).IsRequired();
+            b.Property(x => x.Status).HasMaxLength(24).IsRequired();
+            b.Property(x => x.CustomerNote).HasMaxLength(2000);
+            b.Property(x => x.QuoteReference).HasMaxLength(64);
+            b.Property(x => x.QuotedTotal).HasPrecision(18, 2);
+            b.Property(x => x.CurrencyCode).HasMaxLength(3);
+            b.Property(x => x.ResponseNote).HasMaxLength(2000);
+            b.Property(x => x.ReviewedByOrchardUserId).HasMaxLength(256);
+            b.HasIndex(x => new { x.AgentClientId, x.IdempotencyKey }).IsUnique();
+            b.HasIndex(x => x.RequestNumber).IsUnique();
+            b.HasIndex(x => new { x.Status, x.CreatedUtc });
+        });
+        modelBuilder.Entity<AgentQuoteItem>(b =>
+        {
+            b.Property(x => x.OrchardContentItemId).HasMaxLength(256).IsRequired();
+            b.Property(x => x.ProductCode).HasMaxLength(64).IsRequired();
+            b.Property(x => x.ProductName).HasMaxLength(250).IsRequired();
+            b.Property(x => x.ProductDescription).HasMaxLength(4000);
+            b.HasIndex(x => x.AgentQuoteRequestId);
+            b.HasOne(x => x.Request).WithMany(x => x.Items)
+                .HasForeignKey(x => x.AgentQuoteRequestId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
