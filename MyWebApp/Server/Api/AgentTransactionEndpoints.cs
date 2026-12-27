@@ -54,7 +54,7 @@ public static class AgentTransactionEndpoints
                 string.IsNullOrWhiteSpace(request.Consent.Reference) || request.Consent.Reference.Length > 128)
                 return Results.BadRequest(new { error = "Explicit customer consent, a consent reference, and bounded request details are required." });
 
-            if (!MailAddress.TryCreate(request.ContactEmail, out var email) ||
+            if (!MailAddress.TryCreate(request.ContactEmail, out var email) || email is null ||
                 !string.Equals(email.Address, request.ContactEmail.Trim(), StringComparison.OrdinalIgnoreCase) ||
                 email.Address.Length > 254)
                 return Results.BadRequest(new { error = "A valid customer contact email is required with the customer's consent." });
@@ -218,7 +218,7 @@ public static class AgentTransactionEndpoints
         });
 
         admin.MapPut("/{id:long}/status", async Task<IResult> (
-            long id, AgentQuoteStatusRequest request, MyWebAppDbContext db) =>
+            long id, AgentQuoteStatusRequest request, ClaimsPrincipal user, MyWebAppDbContext db) =>
         {
             if (request.Status is not ("UnderReview" or "Declined" or "Closed"))
                 return Results.BadRequest(new { error = "Status must be UnderReview, Declined or Closed." });
@@ -227,7 +227,7 @@ public static class AgentTransactionEndpoints
             if (quote.Status == "Quoted" && request.Status != "Closed")
                 return Results.Conflict(new { error = "A quoted request can only be closed; issue a revised offer through the offer endpoint." });
             quote.Status = request.Status;
-            quote.ReviewedByOrchardUserId = null;
+            quote.ReviewedByOrchardUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             quote.ReviewedUtc = DateTime.UtcNow;
             quote.UpdatedUtc = DateTime.UtcNow;
             await db.SaveChangesAsync();
