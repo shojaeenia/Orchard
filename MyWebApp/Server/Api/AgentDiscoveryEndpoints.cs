@@ -42,10 +42,11 @@ public static class AgentDiscoveryEndpoints
                         "product-faq",
                         "localized-content"
                     },
-                    authenticatedActions = Array.Empty<string>(),
+                    authenticatedActions = new[] { "request-quote", "read-own-quote-status" },
                     unavailableActions = new[]
                     {
                         "place-order",
+                        "accept-quote",
                         "make-payment",
                         "read-customer-account",
                         "read-private-customer-data",
@@ -69,6 +70,24 @@ public static class AgentDiscoveryEndpoints
                         authentication = "none",
                         responseMediaType = "application/json"
                     },
+                    quoteRequest = new
+                    {
+                        method = "POST",
+                        path = "/api/agents/quotes",
+                        authentication = "X-Agent-Key",
+                        requiredScope = "quotes:create",
+                        idempotencyHeader = "Idempotency-Key",
+                        requiresEndUserConsent = true,
+                        responseMediaType = "application/json"
+                    },
+                    quoteStatus = new
+                    {
+                        method = "GET",
+                        path = "/api/agents/quotes/{id}",
+                        authentication = "X-Agent-Key",
+                        requiredScope = "quotes:read",
+                        responseMediaType = "application/json"
+                    },
                     sitemap = new
                     {
                         method = "GET",
@@ -89,7 +108,7 @@ public static class AgentDiscoveryEndpoints
                     sourceOfTruth = "Use the live catalog endpoint for current product facts; do not infer availability, price, delivery, or contractual terms when absent.",
                     attribution = "Link users to the canonical website pages when presenting business or product information.",
                     privacy = "Do not attempt to access account, order, administrative, or other non-public endpoints.",
-                    transactions = "The public agent interface is read-only. Orders and payments must be completed through the website's existing customer-authorized flows."
+                    transactions = "Registered agents may request quotations and read only their own quote status using scoped API keys and customer consent. No order placement, stock reservation, invoice issuance, or payment capability is provided."
                 }
             });
         }).AllowAnonymous();
@@ -137,7 +156,7 @@ public static class AgentDiscoveryEndpoints
                 - Use the live product catalog for current published product names, descriptions, specifications, and FAQs.
                 - Respect the selected language and the language negotiation supported by the website.
                 - Do not invent prices, stock, delivery dates, warranties, certifications, or commercial terms that are not explicitly published.
-                - Public agent access is read-only. No anonymous order placement, payment, account access, customer-data access, or CMS write operation is provided.
+                - Quote requests require a registered agent key, the quotes:create scope, an Idempotency-Key and explicit recent end-user consent. Agents can read only quote requests belonging to their own client identity.\n- No agent order placement, stock reservation, invoice issuance, payment, account access, customer-data access, or CMS write operation is provided.
                 - Link users to the website for inquiries and customer-authorized transactions.
                 """;
 
