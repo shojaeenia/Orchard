@@ -1578,9 +1578,9 @@ body { transition:background-color .25s ease,color .25s ease; }
 
 
 
-/* Restore a visible keyboard focus indicator on contact fields whose base rule resets outline. */
-.site .contact-form input:focus-visible,
-.site .contact-form textarea:focus-visible {
+/* A stronger global selector beats legacy control rules that reset outline:none. */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 18%, transparent);
 }
