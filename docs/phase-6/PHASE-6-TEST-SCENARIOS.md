@@ -444,3 +444,14 @@
 7. If the Origin header is present but empty/whitespace, reject the request; only fall back to Referer when Origin is absent entirely.
 
 6. Playwright keyboard regression: Tab from the contact name field moves to email; the focused email control exposes a visible focus outline. Run on desktop and Pixel 7 emulation. FAQ uses native `<details>/<summary>` semantics and remains manually keyboard-verifiable.
+
+
+## P6-040 — Remaining quality and deployment regression scenarios
+
+1. **Extracted homepage scroll hook:** with mocked multi-scene Hero, Products and Gallery CMS payloads, verify all three pin spacers are created, scene selection updates the active state, direct navigation reaches the selected label, and cleanup leaves no duplicate triggers after culture/motion preference changes.
+2. **Global focus visibility:** keyboard-tab through the contact form and public theme selector; verify a visible outline and offset on input and select controls. Repeat for management/admin fields, buttons, links, textarea and summary controls.
+3. **Trusted reverse proxy:** when the immediate peer is in `ReverseProxy:KnownProxies`, `X-Forwarded-Proto: https` is applied before HTTPS redirection and Origin validation.
+4. **Untrusted forwarded metadata:** requests from an unlisted peer cannot change the effective scheme using `X-Forwarded-Proto`; a forged HTTPS Origin must fail same-origin validation.
+5. **Forwarded host opt-in:** startup fails if `ForwardedHostEnabled=true` without `AllowedHosts`; only allow-listed forwarded host values are accepted.
+6. **Live endpoint benchmark:** run `BASE_URL=...` with a fixed culture, 30+ measured requests and concurrency 3; retain p50/p95/response-size JSON for before/after comparison. Also capture SQL Query Store/actual execution plans; HTTP timing alone is not a database benchmark.
+7. **Production/manual gates:** verify actual proxy IP and TLS topology, then perform keyboard-only, screen-reader, 200% zoom, reduced-motion and RTL/LTR checks with real Orchard content. Mark Not Run until executed.
