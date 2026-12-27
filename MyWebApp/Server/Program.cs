@@ -61,6 +61,9 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("captcha-submit", context =>
         RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(5), QueueLimit = 0, AutoReplenishment = true }));
+    options.AddPolicy("agent-quotes", context =>
+        RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
 });
 
 var connectionString = builder.Configuration.GetConnectionString("MyWebApp")
@@ -193,6 +196,7 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
 app.MapAuthEndpoints();
 app.MapOperationalEndpoints();
 app.MapAgentDiscoveryEndpoints();
+app.MapAgentTransactionEndpoints();
 app.MapNewCmsEndpoints();
 app.MapOrchardContentManagementEndpoints();
 app.MapSiteContentEndpoints();
