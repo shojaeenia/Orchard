@@ -83,7 +83,11 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   expect(focusRing.style).not.toBe("none");
   expect(focusRing.width).not.toBe("0px");
 
+  if (await page.evaluate(() => window.matchMedia("(max-width: 680px)").matches)) {
+    await page.getByRole("button", { name: "باز کردن منو" }).click();
+  }
   const themeSelect = page.getByRole("combobox", { name: "انتخاب تم رنگی" });
+  await expect(themeSelect).toBeVisible();
   await themeSelect.focus();
   await expect(themeSelect).toBeFocused();
   const selectFocus = await themeSelect.evaluate(element => ({
