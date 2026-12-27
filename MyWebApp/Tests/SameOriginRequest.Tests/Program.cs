@@ -8,7 +8,6 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using MyWebApp.Security;
-using MyWebApp.Security;
 
 var passed = 0;
 
