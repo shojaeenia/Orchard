@@ -1445,3 +1445,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The ScrollTrigger scroller-setter fix passed both Chromium desktop and mobile Playwright projects in [full CI run #52080464382](https://github.com/shojaeenia/Orchard/actions/runs/52080464382).
 - The same run passed TypeScript, static frontend build, the 21-case Origin/forwarded-header harness, full .NET solution build, ASP.NET publish, idempotent EF migration generation, and publish-output verification.
 - The latest tested code includes the page decomposition hooks, global focus-visible rule, nine safe CSS duplicate removals, benchmark-script syntax check, trusted reverse-proxy configuration, and direct pinned-scene navigation synchronization.
+
+
+### P6-041 — B2A (Business-to-AI-Agent) discovery foundation — 2026-12-27
+- Clarified that B2A means business-to-AI-agent, not business-to-administration. The goal is to make the public business identity, product catalog, supported locales, and safe machine interfaces discoverable and machine-readable alongside existing B2B/B2C experiences.
+- Scope for this checkpoint: server-hosted `/llms.txt`, `/robots.txt`, `/sitemap.xml`, and `/api/agents/manifest`; manifest will point agents to the existing published, culture-aware `/api/products` catalog. The manifest explicitly distinguishes public read-only capabilities from order/payment/account actions, which remain unavailable to anonymous agents.
+- No autonomous order placement, payment, account access, private customer data, or write scopes are introduced. Those require a separate authenticated agent identity, explicit scopes, customer consent, audit trail, idempotency, and business approval.
+- OrchardCore remains the content authority; product details and localized product data must be sourced from published Orchard content, not duplicated in a second catalog.
