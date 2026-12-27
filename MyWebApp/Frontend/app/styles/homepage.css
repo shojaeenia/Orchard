@@ -1494,9 +1494,9 @@ html:has(.site.home-site) { scroll-behavior: auto; scroll-snap-type: none; }
   animation: none !important;
   will-change: clip-path;
 }
-.site.home-site .hero-slide:not(.visible) { pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .site.home-site .hero-slide:not(.visible) { display: none; }
+  
 }
 
 /* P6-032 — every homepage content section gets at least one viewport of vertical space. */
