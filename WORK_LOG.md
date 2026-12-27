@@ -1394,3 +1394,8 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - CSS exact-rule audit found repeated declarations, but several occur in responsive/reduced-motion scopes or after intervening declarations. They were not deleted blindly because later repetitions can intentionally restore cascade values. A CSS parser plus real computed-style visual snapshots remains required before consolidation.
 - Live SQL/YesSQL benchmarking, deployed reverse-proxy verification, and manual screen-reader/keyboard audit remain environment-gated; they are explicitly documented as not run. No production environment or credentials were available in CI.
 - CI is required for the new hook, global focus selector, Playwright checks and forwarded-header middleware/harness before this checkpoint is considered validated.
+
+
+### P6-040 — Conservative CSS duplicate cleanup — 2026-12-27
+- Removed nine exact repeated CSS rules after checking selector, declaration body, at-rule scope and intervening cascade rules: two from foundation, five from themes, and two from homepage styles.
+- Left remaining repeats in place where responsive/reduced-motion context or intervening selectors could make declaration order meaningful. This is deliberately not a wholesale minification or selector merge. CI will verify build and browser regressions.
