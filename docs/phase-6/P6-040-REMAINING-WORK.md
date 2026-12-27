@@ -44,4 +44,4 @@ Run it against the same tenant/culture before and after the query changes, prefe
 
 ## Validation boundary
 
-Static CI validates TypeScript, Playwright mocked pages, .NET compilation/publish and the 21 deterministic security harness cases. The latest scroller-setter navigation refinement is awaiting its own CI run. It cannot prove live database query performance, production proxy topology, or manual assistive-technology outcomes.
+Static CI validates TypeScript, Playwright mocked pages, .NET compilation/publish and the 21 deterministic security harness cases. The ScrollTrigger scroller-setter refinement passed desktop/mobile Playwright and the full pipeline in [run #52080464382](https://github.com/shojaeenia/Orchard/actions/runs/52080464382). It cannot prove live database query performance, production proxy topology, or manual assistive-technology outcomes.
