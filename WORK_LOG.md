@@ -1439,3 +1439,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The security harness reported **21 cases passed**, including trusted proxy HTTPS propagation, ignored untrusted forwarded-proto headers, accepted allow-listed forwarded host, and rejected unlisted forwarded host.
 - The later ScrollTrigger.getScrollFunc(window) refinement for explicit pinned-scene navigation is under a separate CI run and is not included in the above pass.
 - Existing NuGet vulnerability warnings remain in the broader solution restore (AngleSharp, HtmlSanitizer, Microsoft.Identity.Web, MySqlConnector, ImageSharp and cryptography package advisories); they predate this change and should be handled in a dedicated dependency-security pass.
+
+
+### P6-040 — Final navigation and full CI confirmation — 2026-12-27
+- The ScrollTrigger scroller-setter fix passed both Chromium desktop and mobile Playwright projects in [full CI run #52080464382](https://github.com/shojaeenia/Orchard/actions/runs/52080464382).
+- The same run passed TypeScript, static frontend build, the 21-case Origin/forwarded-header harness, full .NET solution build, ASP.NET publish, idempotent EF migration generation, and publish-output verification.
+- The latest tested code includes the page decomposition hooks, global focus-visible rule, nine safe CSS duplicate removals, benchmark-script syntax check, trusted reverse-proxy configuration, and direct pinned-scene navigation synchronization.
