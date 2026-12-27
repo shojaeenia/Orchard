@@ -59,7 +59,10 @@ test("homepage editorial and FAQ sections render CMS content after component ext
   await expect(page.getByText("Does the FAQ render?")).toBeAttached();
   await expect(page.getByText("Yes, from Orchard content.")).toBeAttached();
   const faqSummary = page.locator(".faq-item summary").first();
-  await faqSummary.press("Enter");
+  await faqSummary.scrollIntoViewIfNeeded();
+  await faqSummary.focus();
+  await expect(faqSummary).toBeFocused();
+  await page.keyboard.press("Space");
   await expect(page.locator(".faq-item").first()).toHaveJSProperty("open", true);
   await expect(page.getByRole("heading", { name: "Customer stories" })).toBeAttached();
   await expect(page.getByText("A great experience.")).toBeAttached();
