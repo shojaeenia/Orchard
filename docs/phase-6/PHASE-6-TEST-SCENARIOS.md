@@ -483,3 +483,8 @@
 10. **Transaction boundary:** quote creation and offer publication never create a CustomerOrder, reserve inventory, issue an invoice, or initiate payment.
 11. **Migration:** apply the AgentQuoteRequests migration to a disposable SQL Server database and verify unique idempotency/request-number indexes and cascade deletion of quote items.
 12. **Deployment:** configure a random per-agent secret and its SHA-256 digest outside source control, require HTTPS, and verify rotation/revocation through the production proxy.
+
+
+## P6-042 validation note
+
+The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validates viewport-sized pinned visuals, separate pin runway, and accessible navigation-control presence. It does not currently assert that clicking product/gallery navigation controls completes the matching scene transition; keep that as a separate focused browser regression before claiming full timeline-navigation coverage.
