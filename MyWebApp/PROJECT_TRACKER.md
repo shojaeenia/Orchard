@@ -915,7 +915,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Reverse-proxy-aware same-origin validation | Implemented; CI pending | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. |
 | Forwarded-header trust regression | Implemented; CI pending | Harness checks trusted and untrusted proxy cases. |
 | Live content endpoint benchmark | Script/documentation added | `MyWebApp/Performance/benchmark-site-content.mjs`; must be run against real tenant. |
-| CSS duplicate consolidation | Deferred safely | Exact duplicates exist but cascade order/context can be meaningful; no unsafe deletion without computed-style visual regression. |
+| CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
 | Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
 | B2A business path | Awaiting one clarification | Need confirm whether "ceo" means SEO or CEO workflow; B2A assumed Business-to-Administration. |
