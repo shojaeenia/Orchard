@@ -918,7 +918,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
 | Manual screen-reader and production proxy verification | Not run — environment unavailable | Requires real deployment and assistive technology. |
-| B2A (Business-to-AI-Agent) discovery and quote workflow | Implemented; CI pending | Public discovery plus registered scoped agent keys, consent-bound/idempotent quote requests, own-request status, staff review/offer and EF persistence. No agent order/payment/invoice capability. |
+| B2A (Business-to-AI-Agent) discovery and quote workflow | Implemented; CI pending | Public discovery plus registered scoped agent keys, consent-bound/idempotent quote requests, own-request status, staff review/offer and EF persistence. No agent order/payment/invoice capability. Full CI #52084530257 passed TypeScript, Playwright desktop/mobile, security harness, .NET build/publish and idempotent migration-script generation. |
 
 
 ## P6-041 — B2A (Business-to-AI-Agent) discovery — 2026-12-27
@@ -935,10 +935,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 | Item | Status | Evidence / boundary |
 |---|---|---|
-| Per-agent API key authentication | Implemented; CI pending | SHA-256 configured secrets, constant-time comparison, exact quotes:create / quotes:read scopes. |
-| Consent-bound quote request | Implemented; CI pending | Requires recent consent assertion, reference, contact email, published product IDs and bounded quantities. |
-| Idempotency and ownership | Implemented; CI pending | Unique (agent client, idempotency key); agent can retrieve only its own quote. |
-| Quote persistence | Implemented; migration CI pending | New AgentQuoteRequests / AgentQuoteItems tables and EF mapping. |
-| Staff review and offer | Implemented; CI pending | Administrator/SiteManager endpoints; staff-authored reference, total, currency, expiry and note. |
-| Rate limiting | Implemented; CI pending | 10 agent quote API calls/minute/source IP; HTTPS enforced outside Development. |
+| Per-agent API key authentication | Implemented; full CI passed #52084530257 | SHA-256 configured secrets, constant-time comparison, exact quotes:create / quotes:read scopes. |
+| Consent-bound quote request | Implemented; full CI passed #52084530257 | Requires recent consent assertion, reference, contact email, published product IDs and bounded quantities. |
+| Idempotency and ownership | Implemented; full CI passed #52084530257 | Unique (agent client, idempotency key); agent can retrieve only its own quote. |
+| Quote persistence | Implemented; migration script CI passed #52084530257 | New AgentQuoteRequests / AgentQuoteItems tables and EF mapping. |
+| Staff review and offer | Implemented; full CI passed #52084530257 | Administrator/SiteManager endpoints; staff-authored reference, total, currency, expiry and note. |
+| Rate limiting | Implemented; full CI passed #52084530257 | 10 agent quote API calls/minute/source IP; HTTPS enforced outside Development. |
 | Agent orders, pro-forma invoices and payments | Not exposed | Requires a separate customer-bound approval and transaction milestone. |
