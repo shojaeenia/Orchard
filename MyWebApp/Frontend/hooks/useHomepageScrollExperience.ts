@@ -25,6 +25,119 @@ export function useHomepageScrollExperience({
   setActiveSection, setActiveSlide, setProductActiveIndex,
   setGalleryActiveIndex, setHeroPinned
 }: Params) {
+  const cancelPendingSnapTweens = () => {
+    ScrollTrigger.getAll().forEach(item => {
+      // ScrollTrigger's getTween(true) is not guaranteed to return a GSAP
+      // Tween in every state/version. Treat it as an unknown runtime value.
+      const controller = item as unknown as {
+        getTween?: (snap?: boolean) => unknown;
+      };
+      const snapTween = controller.getTween?.(true);
+      if (
+        snapTween &&
+        typeof snapTween === "object" &&
+        "kill" in snapTween &&
+        typeof (snapTween as { kill?: unknown }).kill === "function"
+      ) {
+        (snapTween as { kill: () => void }).kill();
+      }
+    });
+  };
+
+  const scrollToPosition = (top: number) => {
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    ScrollTrigger.update();
+  };
+
+  const navigateToTimelineLabel = (
+    timelineId: string,
+    label: string,
+    sectionId: string,
+    index: number
+  ) => {
+    // Reflect an explicit navigation choice immediately; ScrollTrigger then
+    // continues the cinematic scroll/scrub toward the matching timeline label.
+    if (timelineId === "cinema-hero") setActiveSlide(index);
+    if (timelineId === "cinema-products") setProductActiveIndex(index);
+    if (timelineId === "cinema-gallery") setGalleryActiveIndex(index);
+
+    const trigger = ScrollTrigger.getById(timelineId);
+
+    if (trigger) {
+      const timeline = trigger.animation as gsap.core.Timeline;
+      const labelTime = timeline.labels?.[label];
+      const duration = timeline.duration();
+      if (typeof labelTime === "number" && duration > 0) {
+        // Use ScrollTrigger's label mapping so the destination follows its
+        // refreshed pin range (including the Product/Gallery initial hold).
+        // Cancel every pending snap first: a different pinned scene may still
+        // own a delayed snap tween while the user selects a section or scene.
+        cancelPendingSnapTweens();
+        const controller = trigger as unknown as {
+          labelToScroll?: (targetLabel: string) => number;
+        };
+        const progress = Math.max(0, Math.min(1, labelTime / duration));
+        const mapped = controller.labelToScroll?.(label);
+        const destination = typeof mapped === "number" && Number.isFinite(mapped)
+          ? mapped
+          : trigger.start + progress * (trigger.end - trigger.start);
+
+        window.scrollTo({ top: Math.max(0, destination), behavior: "auto" });
+        trigger.update();
+        ScrollTrigger.update();
+        return;
+      }
+    }
+
+    // Single-scene and reduced-motion sequences have no pinned timeline.
+    // Navigate to the containing shell rather than the inner section element.
+    cancelPendingSnapTweens();
+    const target = document.getElementById(sectionId);
+    const shell = target?.closest<HTMLElement>(".home-section-shell");
+    const destination = shell || target;
+    if (destination) {
+      scrollToPosition(window.scrollY + destination.getBoundingClientRect().top);
+      setActiveSection(sectionId);
+    }
+
+  };
+
+  const go = (id: string) => {
+    const timelineId =
+      id === "home" ? "cinema-hero" :
+      id === "products" ? "cinema-products" :
+      id === "gallery" ? "cinema-gallery" : "";
+
+    if (timelineId) {
+      navigateToTimelineLabel(timelineId, "item-0", id, 0);
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const shell = target.closest<HTMLElement>(".home-section-shell");
+    const destination = shell || target;
+    // A direct section click must not be animated into a pinned scene's
+    // pending snap. Use an exact shell-top jump; wheel/trackpad snap is untouched.
+    cancelPendingSnapTweens();
+    scrollToPosition(window.scrollY + destination.getBoundingClientRect().top);
+    setActiveSection(id);
+  };
+
+  const jumpToSequence = (sectionId: "products" | "gallery", index: number) => {
+    const timelineId = sectionId === "products" ? "cinema-products" : "cinema-gallery";
+    navigateToTimelineLabel(timelineId, "item-" + index, sectionId, index);
+  };
+
+  const jumpToHeroSlide = (index: number) => {
+    navigateToTimelineLabel("cinema-hero", "item-" + index, "home", index);
+  };
+
+  const selectGalleryImage = (index: number) => {
+    jumpToSequence("gallery", index);
+  };
+
   useEffect(() => {
     if (!payload) return;
 
@@ -334,4 +447,6 @@ export function useHomepageScrollExperience({
 
     return () => context.revert();
   }, [payload, culture, direction, prefersReducedMotion, setActiveSection, setActiveSlide, setProductActiveIndex, setGalleryActiveIndex, setHeroPinned]);
+  return { go, jumpToSequence, jumpToHeroSlide, selectGalleryImage };
+
 }
