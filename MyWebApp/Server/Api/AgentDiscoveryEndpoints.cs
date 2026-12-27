@@ -178,10 +178,9 @@ public static class AgentDiscoveryEndpoints
             var entries = string.Join(
                 Environment.NewLine,
                 paths.Select(path => $"  <url><loc>{System.Security.SecurityElement.Escape(baseUrl + path)}</loc></url>"));
-            var xml = $"""<?xml version="1.0" encoding="UTF-8"?>
-                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-                {entries}
-                </urlset>""";
+            var xml = $"<?xml version=\"1.0\" encoding=\"UTF-8\"?>{Environment.NewLine}" +
+                $"<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">{Environment.NewLine}" +
+                $"{entries}{Environment.NewLine}</urlset>";
 
             context.Response.Headers.CacheControl = "public, max-age=3600";
             return Results.Text(xml, "application/xml; charset=utf-8");
