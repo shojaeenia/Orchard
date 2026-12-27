@@ -10,7 +10,8 @@ using MyWebApp.Data;
 using MyWebApp.Security;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
-using YesSql;
+using IConfiguration = Microsoft.Extensions.Configuration.IConfiguration;
+using ISession = YesSql.ISession;
 
 namespace MyWebApp.Api;
 
