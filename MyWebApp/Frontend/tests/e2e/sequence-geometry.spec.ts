@@ -74,7 +74,7 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
   const galleryStops = page.locator(".gallery-cinema-thumbnails button");
   await expect(galleryStops).toHaveCount(2);
   await galleryStops.nth(1).click();
-  await expect(galleryStops.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect(galleryStops.nth(1)).toHaveAttribute("aria-pressed", "true");
   await expect.poll(
     () => page.locator(".gallery-cinema-scene.is-current").getAttribute("data-scene-index"),
     { timeout: 10_000 }
