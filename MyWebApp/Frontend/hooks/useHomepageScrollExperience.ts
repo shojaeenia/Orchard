@@ -83,8 +83,13 @@ export function useHomepageScrollExperience({
           : trigger.start + progress * (trigger.end - trigger.start);
 
         window.scrollTo({ top: Math.max(0, destination), behavior: "auto" });
-        trigger.update();
-        ScrollTrigger.update();
+        // Let the browser commit the scroll position before asking ScrollTrigger
+        // to sample it; a synchronous update can still observe the previous frame
+        // and snap the selected scene back to its old index.
+        requestAnimationFrame(() => {
+          trigger.update();
+          ScrollTrigger.update();
+        });
         return;
       }
     }
