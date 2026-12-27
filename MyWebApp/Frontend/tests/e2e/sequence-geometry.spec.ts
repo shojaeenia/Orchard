@@ -68,5 +68,5 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
 
   const galleryStops = page.locator(".gallery-cinema-thumbnails button");
   await expect(galleryStops).toHaveCount(2);
-  await expect(galleryStops.nth(1)).toHaveAttribute("aria-label", "View image 2");
+  await expect(galleryStops.nth(1)).toHaveAttribute("aria-label", "Select image 2");
 });
