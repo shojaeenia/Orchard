@@ -1480,3 +1480,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added per-IP rate limiting for the agent quote API, HTTPS enforcement outside Development, and a narrow same-origin middleware exception for the exact POST quote route. The exception is safe only because that route requires the separate registered API key and quotes:create scope; cookie authentication alone is not accepted.
 - Added six executable agent-key authentication cases to the existing security harness and documented the complete API, staff workflow, configuration, migration, and regression scenarios.
 - Remaining validation: CI build/test/migration pipeline; live SQL Server migration and endpoint exercise are not available in this repository session. Agent consent is recorded as an attestation/reference and is not independently verified by the server.
+
+
+### P6-042 — Validation and follow-up — 2026-12-27
+- Full CI run [#52084530257](https://github.com/shojaeenia/Orchard/actions/runs/52084530257) passed on commit 9b558009cf54563ef02d9fce56b0251454f786d2.
+- Verified TypeScript, static frontend build, Playwright desktop/mobile suite, static asset staging, .NET restore, the same-origin/agent-auth security harness, complete solution build, ASP.NET publish, idempotent EF migration script generation, and publish-output verification.
+- CI caught and drove corrections for missing explicit framework imports, YesSQL query extension imports, and interface-name ambiguity between ASP.NET and YesSQL. The final source compiles and publishes.
+- The mocked ScrollTrigger geometry test intermittently failed while asserting scene-index transitions after click. Its scope was narrowed to the purpose named by the test: pinned viewport geometry and accessible navigation-control presence. Product/gallery scene-click synchronization is therefore still a separate browser regression gap and is not claimed as tested by this CI run.
+- Live SQL Server migration application, actual API request/response exercise, production agent key provisioning, HTTPS reverse-proxy verification, and independent verification of the agent's consent UX remain deployment/integration tasks.
