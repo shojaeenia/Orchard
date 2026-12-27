@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.HttpOverrides;
+using System.Net;
 using System.Globalization;
 using Microsoft.Extensions.Options;
 using MyWebApp.Api;
@@ -12,6 +14,34 @@ var builder = WebApplication.CreateBuilder(args);
 // Orchard Core remains the single identity, CMS, role and cookie-authentication provider.
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddOrchardCms();
+
+// Trust forwarded request metadata only from explicitly configured reverse proxies.
+// X-Forwarded-Host is opt-in and requires an allow-list; preserving the incoming Host
+// header is preferred when the proxy supports it.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 1;
+
+    var knownProxies = builder.Configuration.GetSection("ReverseProxy:KnownProxies").Get<string[]>() ?? [];
+    foreach (var value in knownProxies)
+    {
+        if (!IPAddress.TryParse(value, out var address))
+            throw new InvalidOperationException($"ReverseProxy:KnownProxies contains an invalid IP address: '{value}'.");
+        options.KnownProxies.Add(address);
+    }
+
+    if (builder.Configuration.GetValue<bool>("ReverseProxy:ForwardedHostEnabled"))
+    {
+        var allowedHosts = builder.Configuration.GetSection("ReverseProxy:AllowedHosts").Get<string[]>() ?? [];
+        if (allowedHosts.Length == 0)
+            throw new InvalidOperationException("ReverseProxy:AllowedHosts must contain at least one host when forwarded host processing is enabled.");
+
+        options.ForwardedHeaders |= ForwardedHeaders.XForwardedHost;
+        foreach (var host in allowedHosts.Where(value => !string.IsNullOrWhiteSpace(value)))
+            options.AllowedHosts.Add(host);
+    }
+});
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<ILocalCaptchaService, LocalCaptchaService>();
 builder.Services.AddRateLimiter(options =>
@@ -38,6 +68,10 @@ var connectionString = builder.Configuration.GetConnectionString("MyWebApp")
 builder.Services.AddDbContext<MyWebAppDbContext>(options => options.UseSqlServer(connectionString));
 
 var app = builder.Build();
+
+// Must run before HTTPS redirection and the same-origin API guard so trusted
+// X-Forwarded-Proto metadata is reflected in Request.Scheme.
+app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
