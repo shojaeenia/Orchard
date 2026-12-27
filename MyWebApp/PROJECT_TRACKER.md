@@ -912,8 +912,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 |---|---|---|
 | Decompose homepage page shell into hooks | Implemented; CI pending | `page.tsx` reduced from 716 to 230 lines. Scroll lifecycle/navigation, contact+CAPTCHA, and culture-resolved CMS bootstrap moved to dedicated hooks; section renderer remains in page/components. |
 | Global keyboard focus visibility | Implemented; CI pending | High-specificity `:is(...):focus-visible` covers public and admin controls; Playwright checks contact fields and theme selector. |
-| Reverse-proxy-aware same-origin validation | Implemented; CI pending | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. |
-| Forwarded-header trust regression | Implemented; CI pending | Harness checks trusted/untrusted forwarded proto and allow-listed/unlisted forwarded host cases (21 total assertions including the original Origin cases). |
+| Reverse-proxy-aware same-origin validation | Implemented; 21-case harness and full CI passed | Forwarded IP/proto trusted only from configured proxy IPs; forwarded host is opt-in and allow-listed. Full run [#52080106715](https://github.com/shojaeenia/Orchard/actions/runs/52080106715) passed build, publish and migration checks. Deployment proxy IP/TLS verification remains. |
+| Forwarded-header trust regression | Passed | 21 assertions passed, including trusted/untrusted proto and allow-listed/unlisted host behavior; full pipeline #52080106715 passed. |
 | Live content endpoint benchmark | Script/documentation added | `MyWebApp/Performance/benchmark-site-content.mjs`; must be run against real tenant. |
 | CSS duplicate consolidation | Partial | Removed nine exact same-scope duplicate rules after cascade checks; retained responsive/context-sensitive repeats pending real computed-style visual regression. |
 | SQL/YesSQL query plan and latency benchmark | Not run — environment unavailable | Requires staging/production database access and Query Store/actual plans. |
