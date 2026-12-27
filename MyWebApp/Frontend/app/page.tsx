@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import CultureSelector from "../components/CultureSelector";
 import SiteChrome from "../components/SiteChrome";
 import HomepageEditorialSection from "../components/homepage/HomepageEditorialSection";
@@ -21,6 +21,7 @@ import { readOrderCart, writeOrderCart, type OrderCart } from "../lib/order-cart
 import type { CmsItem, HomePayload } from "../lib/homepage-types";
 import { field, media, sectionBackgroundStyle, sectionId } from "../lib/homepage-content";
 import { useHomepageScrollExperience } from "../hooks/useHomepageScrollExperience";
+import { useHomepageContactForm } from "../hooks/useHomepageContactForm";
 
 
 export default function HomePage() {
@@ -29,11 +30,6 @@ export default function HomePage() {
   const [culture, setCulture] = useState("");
   const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
   const [supportedCultures, setSupportedCultures] = useState<string[]>([]);
-  const [contact, setContact] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
-  const [contactBusy, setContactBusy] = useState(false);
-  const [contactCaptcha, setContactCaptcha] = useState({ token: "", question: "" });
-  const [contactCaptchaAnswer, setContactCaptchaAnswer] = useState("");
-  const [contactMessage, setContactMessage] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeSlide, setActiveSlide] = useState(0);
@@ -61,8 +57,6 @@ export default function HomePage() {
 
   useEffect(() => {
     setOrderCart(readOrderCart());
-    fetch("/api/captcha").then(response => response.ok ? response.json() : null)
-      .then(value => { if (value) setContactCaptcha(value); }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -126,6 +120,10 @@ export default function HomePage() {
     const key = name.charAt(0).toLowerCase() + name.slice(1);
     return uiResources[key] || field(site[name]) || fallback;
   };
+  const {
+    contact, setContact, contactBusy, contactCaptcha, contactCaptchaAnswer,
+    setContactCaptchaAnswer, contactMessage, sendContact, refreshContactCaptcha
+  } = useHomepageContactForm(read);
   const rtl = direction === "rtl";
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY >= 50);
@@ -141,33 +139,6 @@ export default function HomePage() {
     setActiveSection, setActiveSlide, setProductActiveIndex,
     setGalleryActiveIndex, setHeroPinned
   });
-
-  async function refreshContactCaptcha() {
-    try { const response = await fetch("/api/captcha", { cache: "no-store" }); if (response.ok) { setContactCaptcha(await response.json()); setContactCaptchaAnswer(""); } } catch { /* keep the current challenge visible */ }
-  }
-
-  async function sendContact(event: FormEvent) {
-    event.preventDefault();
-    if (!contactCaptcha.token || !contactCaptchaAnswer.trim()) { setContactMessage(read("ordersCaptchaHint", "لطفاً پاسخ کپچا را وارد کنید.")); return; }
-    setContactBusy(true);
-    setContactMessage("");
-    try {
-      const response = await fetch("/api/site/contact", {
-        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contact, website: "", captchaToken: contactCaptcha.token, captchaAnswer: contactCaptchaAnswer })
-      });
-      const result = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(result?.error || "ارسال پیام انجام نشد.");
-      setContact({ name: "", email: "", phone: "", subject: "", message: "" });
-      setContactMessage(read("MessageSent", "پیام شما با موفقیت ارسال شد."));
-      await refreshContactCaptcha();
-    } catch (error) {
-      setContactMessage(error instanceof Error ? error.message : read("MessageError", "ارسال پیام انجام نشد."));
-      await refreshContactCaptcha();
-    } finally {
-      setContactBusy(false);
-    }
-  }
 
   const gallerySection = payload?.sections.find(section => section.contentType === "GallerySection");
   const galleryMediaField = gallerySection?.fields?.Images;
