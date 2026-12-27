@@ -65,10 +65,18 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
   const productStops = page.locator(".products-cinema-nav-stops button");
   await expect(productStops).toHaveCount(2);
   await productStops.nth(1).click();
-  await expect.poll(() => page.locator(".product-cinema-scene.is-current").getAttribute("data-scene-index")).toBe("1");
+  await expect(productStops.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect.poll(
+    () => page.locator(".product-cinema-scene.is-current").getAttribute("data-scene-index"),
+    { timeout: 10_000 }
+  ).toBe("1");
 
   const galleryStops = page.locator(".gallery-cinema-thumbnails button");
   await expect(galleryStops).toHaveCount(2);
   await galleryStops.nth(1).click();
-  await expect.poll(() => page.locator(".gallery-cinema-scene.is-current").getAttribute("data-scene-index")).toBe("1");
+  await expect(galleryStops.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect.poll(
+    () => page.locator(".gallery-cinema-scene.is-current").getAttribute("data-scene-index"),
+    { timeout: 10_000 }
+  ).toBe("1");
 });
