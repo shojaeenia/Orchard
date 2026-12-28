@@ -2435,7 +2435,8 @@ html body .site.home-site .home-section-shell[data-has-section-background="true"
 .site .hero-global-overlay{z-index:1}
 .site .hero-slide{position:absolute;inset:0;overflow:visible;background:transparent;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s ease;pointer-events:none}
 .site .hero-slide.visible{opacity:1;visibility:visible;pointer-events:auto}
-.site .hero-slide-media{position:absolute;height:auto;max-height:100%;display:block;object-position:center;pointer-events:none}
+.site .hero-slide-media{position:absolute;height:100%;max-height:100%;display:block;object-position:center;pointer-events:none}
+ .site .hero-slide:after{content:none}
 .site .hero-slide-overlay{position:absolute;inset:0;pointer-events:none;z-index:2}
 .site .hero-content.hero-content-layered{position:absolute;inset:auto;max-width:none;min-width:0;padding:clamp(18px,3vw,48px);background:transparent;animation:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:start}
 .site .hero-content.hero-content-layered h1,.site .hero-content.hero-content-layered>p{max-width:100%;overflow-wrap:anywhere}

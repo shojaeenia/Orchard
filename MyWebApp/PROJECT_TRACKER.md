@@ -942,13 +942,3 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Staff review and offer | Implemented; full CI passed #52084530257 | Administrator/SiteManager endpoints; staff-authored reference, total, currency, expiry and note. |
 | Rate limiting | Implemented; full CI passed #52084530257 | 10 agent quote API calls/minute/source IP; HTTPS enforced outside Development. |
 | Agent orders, pro-forma invoices and payments | Not exposed | Requires a separate customer-bound approval and transaction milestone. |
-
-
-## P6-043 — Configurable Hero and product grid — 2026-12-28
-| Item | Status | Notes |
-|---|---|---|
-| Hero background | Source implemented | Orchard fields: color/image/video, overlay color and opacity 0–100. |
-| Per-slide layers | Source implemented | Independent media/text X/Y, width and z-index; media overlay color/opacity. |
-| Product collection | Source implemented | Responsive grid: 4 wide desktop, 3 medium, 2 compact tablet, 1 narrow mobile; GSAP product pin removed. |
-| Orchard definitions | Recipe updated | Import/update MyWebAppContentSettings recipe before fields appear in admin. |
-| Runtime visual validation | Pending | CI and actual Orchard tenant visual review required. |

@@ -20,7 +20,10 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
         },
         {
           id: "products-test", contentType: "ProductShowcaseSection", displayText: "Products",
-          fields: { Title: { Text: "Products" } }, items: []
+          fields: { Title: { Text: "Products" }, Columns: { Text: "4" } }, items: [
+            { id: "product-card-1", contentType: "Product", displayText: "Product card one", fields: { Summary: { Text: "Product summary" } } },
+            { id: "product-card-2", contentType: "Product", displayText: "Product card two", fields: { Summary: { Text: "Second summary" } } }
+          ]
         },
         {
           id: "gallery-test", contentType: "GallerySection", displayText: "Gallery",
@@ -40,12 +43,14 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
 
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator('[data-gsap-hero]')).toBeAttached();
-  await expect(page.locator('[data-gsap-sequence="products"]')).toBeAttached();
   await expect(page.locator('[data-gsap-sequence="gallery"]')).toBeAttached();
 
-  await expect.poll(async () => page.locator(".pin-spacer").count()).toBeGreaterThanOrEqual(3);
+  await expect.poll(async () => page.locator(".pin-spacer").count()).toBeGreaterThanOrEqual(2);
+  await expect(page.locator('[data-gsap-sequence="products"]')).toHaveCount(0);
+  await expect(page.locator(".homepage-products-grid .homepage-product-card")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Product card one" })).toBeVisible();
   const geometry = await page.evaluate(() => {
-    const selectors = ["[data-gsap-hero]", '[data-gsap-sequence="products"]', '[data-gsap-sequence="gallery"]'];
+    const selectors = ["[data-gsap-hero]", '[data-gsap-sequence="gallery"]'];
     return selectors.map(selector => {
       const section = document.querySelector<HTMLElement>(selector);
       const spacer = section?.parentElement;
@@ -61,10 +66,6 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
     expect(item.sectionHeight).toBeGreaterThanOrEqual(item.viewportHeight * 0.95);
     expect(item.spacerHeight).toBeGreaterThan(item.sectionHeight);
   }
-
-  const productStops = page.locator(".products-cinema-nav-stops button");
-  await expect(productStops).toHaveCount(2);
-  await expect(productStops.nth(1)).toHaveAttribute("aria-label", "Go to product 2");
 
   const galleryStops = page.locator(".gallery-cinema-thumbnails button");
   await expect(galleryStops).toHaveCount(2);

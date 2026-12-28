@@ -4,7 +4,7 @@
   "description": "تعریف انواع محتوای وب‌سایت شامل ویژگی مشترک، درباره ما، آمار، نمایندگی‌ها، پرسش‌های پرتکرار، اخبار و رویدادها.",
   "author": "MyWebApp",
   "website": "https://github.com/shojaeenia/Orchard",
-  "version": "3.6.0",
+  "version": "3.5.0",
   "issetuprecipe": false,
   "tags": [
     "MyWebApp",
@@ -2113,69 +2113,6 @@
                   ]
                 }
               }
-            },
-            {
-              "Name": "BackgroundType",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "نوع پس‌زمینه color/image/video",
-                  "Position": "4"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "BackgroundColor",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "رنگ پس‌زمینه HEX",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "BackgroundMedia",
-              "FieldName": "MediaField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تصویر یا ویدئوی پس‌زمینه",
-                  "Position": "6"
-                },
-                "MediaFieldSettings": {
-                  "Required": false,
-                  "Multiple": false,
-                  "Editor": "Standard",
-                  "MediaTypes": [
-                    "Image",
-                    "Video"
-                  ]
-                }
-              }
-            },
-            {
-              "Name": "BackgroundOverlayColor",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "رنگ لایه پوششی",
-                  "Position": "7"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "BackgroundOpacity",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "شفافیت لایه پوششی ۰ تا ۱۰۰",
-                  "Position": "8"
-                },
-                "TextFieldSettings": {}
-              }
             }
           ]
         },
@@ -2406,105 +2343,6 @@
                 },
                 "TextFieldSettings": {}
               }
-            },
-            {
-              "Name": "OverlayColor",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "رنگ لایه روی اسلاید",
-                  "Position": "19"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaX",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "موقعیت افقی رسانه درصد",
-                  "Position": "20"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaY",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "موقعیت عمودی رسانه درصد",
-                  "Position": "21"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaWidth",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عرض رسانه درصد",
-                  "Position": "22"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "MediaZIndex",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ترتیب لایه رسانه",
-                  "Position": "23"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "TextX",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "موقعیت افقی متن درصد",
-                  "Position": "24"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "TextY",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "موقعیت عمودی متن درصد",
-                  "Position": "25"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "TextWidth",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "عرض متن درصد",
-                  "Position": "26"
-                },
-                "TextFieldSettings": {}
-              }
-            },
-            {
-              "Name": "TextZIndex",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "ترتیب لایه متن",
-                  "Position": "27"
-                },
-                "TextFieldSettings": {}
-              }
             }
           ]
         },
@@ -2694,17 +2532,6 @@
                     "Product"
                   ]
                 }
-              }
-            },
-            {
-              "Name": "Columns",
-              "FieldName": "TextField",
-              "Settings": {
-                "ContentPartFieldSettings": {
-                  "DisplayName": "تعداد ستون دسکتاپ: ۳ یا ۴",
-                  "Position": "5"
-                },
-                "TextFieldSettings": {}
               }
             }
           ]

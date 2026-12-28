@@ -488,12 +488,3 @@
 ## P6-042 validation note
 
 The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validates viewport-sized pinned visuals, separate pin runway, and accessible navigation-control presence. It does not currently assert that clicking product/gallery navigation controls completes the matching scene transition; keep that as a separate focused browser regression before claiming full timeline-navigation coverage.
-
-
-## P6-043 — Hero layout and product grid scenarios
-1. Set Hero background to color, image and video; verify selected source, overlay color/opacity and fallback color.
-2. Set independent media/text X/Y/width/z-index for multiple slides; verify overlap, stacking and responsive behavior; invalid values are clamped.
-3. Verify cover/contain, video poster/muted/loop/playsInline, slide dots, CTA, RTL/LTR and reduced motion.
-4. Verify products are no longer pinned and create no product pin-spacer; verify 4/3/2/1 responsive columns, card images, specs, detail links and cart actions.
-5. Set ProductShowcaseSection.Columns to 3 and 4 and verify desktop column count.
-6. Import/update content-definition recipe on existing tenant and verify old slide/product content remains compatible with defaults.
