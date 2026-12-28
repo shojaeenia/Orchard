@@ -947,7 +947,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ## P6-043 — Configurable Hero and product grid — 2026-12-28
 | Item | Status | Notes |
 |---|---|---|
-| Hero background | Source implemented | Orchard fields: color/image/video, overlay color and opacity 0–100. |
+| Hero background | Source implemented | Orchard fields: color/image/video, independent media opacity and overlay color/opacity (0–100). |
 | Per-slide layers | Source implemented | Independent media/text X/Y, width and z-index; media overlay color/opacity. |
 | Product collection | Source implemented | Responsive grid: 4 wide desktop, 3 medium, 2 compact tablet, 1 narrow mobile; GSAP product pin removed. |
 | Orchard definitions | Recipe updated | Import/update MyWebAppContentSettings recipe before fields appear in admin. |

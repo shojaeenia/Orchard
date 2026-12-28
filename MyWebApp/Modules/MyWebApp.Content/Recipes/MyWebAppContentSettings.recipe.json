@@ -2176,6 +2176,17 @@
                 },
                 "TextFieldSettings": {}
               }
+            },
+            {
+              "Name": "BackgroundMediaOpacity",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شفافیت تصویر یا ویدئوی پس‌زمینه ۰ تا ۱۰۰",
+                  "Position": "9"
+                },
+                "TextFieldSettings": {}
+              }
             }
           ]
         },
@@ -2502,6 +2513,17 @@
                 "ContentPartFieldSettings": {
                   "DisplayName": "ترتیب لایه متن",
                   "Position": "27"
+                },
+                "TextFieldSettings": {}
+              }
+            },
+            {
+              "Name": "MediaOpacity",
+              "FieldName": "TextField",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "شفافیت رسانه اسلاید ۰ تا ۱۰۰",
+                  "Position": "28"
                 },
                 "TextFieldSettings": {}
               }
