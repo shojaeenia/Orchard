@@ -1,46 +1,23 @@
 import type { CSSProperties } from "react";
 import type { CmsItem } from "../../lib/homepage-types";
 import { field, media } from "../../lib/homepage-content";
-
-type Props = {
-  section: CmsItem;
-  items: CmsItem[];
-  activeSlide: number;
-  heroTextureVariant: number;
-  heroEntryDirections: string[];
-  jumpToHeroSlide: (index: number) => void;
-  go: (id: string) => void;
-  read: (name: string, fallback?: string) => string;
-};
-
-export default function HomepageHeroSection({ section, items, activeSlide, heroTextureVariant, heroEntryDirections, jumpToHeroSlide, go, read }: Props) {
-  const slide = items[activeSlide] || items[0];
-  const fields = slide?.fields || {};
-  return (
-    <section id="home" className="hero" data-gsap-hero="" key={section.id}>
-      {items.map((item, index) => {
-        const values = item.fields || {};
-        const image = media(values.Media);
-        const mediaType = field(values.MediaType).trim().toLowerCase();
-        const isVideo = mediaType === "video" || /\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(image);
-        const slideStyle = { ...(!isVideo && image ? { backgroundImage: 'url("' + image + '")' } : {}) } as CSSProperties;
-        return <div key={item.id} className={"hero-slide" + (index === activeSlide ? " visible" : "")} style={slideStyle}>
-          {isVideo && image && <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={media(values.Poster)} aria-hidden="true" tabIndex={-1}><source src={image}/></video>}
-        </div>;
-      })}
-      <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
-      {slide && <div className={"hero-content pos-" + (field(fields.TextPosition) || "right") + " texture-variant-" + heroTextureVariant} key={slide.id}>
-        <span className={"eyebrow light hero-enter " + heroEntryDirections[0]}>{field(fields.Eyebrow)}</span>
-        <h1 className={"hero-enter " + heroEntryDirections[1]}>{field(fields.Title)}<br/><span className={"hero-enter " + heroEntryDirections[2]}>{field(fields.Subtitle)}</span></h1>
-        <p className={"hero-enter " + heroEntryDirections[3]}>{field(fields.Description)}</p>
-        <div className="hero-buttons">
-          <a className={"btn btn-primary hero-enter " + heroEntryDirections[4]} href={field(fields.PrimaryButtonUrl) || "/products/"}>{field(fields.PrimaryButtonLabel) || read("HeroCta")} <span>←</span></a>
-          {field(fields.SecondaryButtonLabel) ? <a className={"play-link hero-enter " + heroEntryDirections[5]} href={field(fields.SecondaryButtonUrl) || "#about"}><span className="play-icon">▶</span>{field(fields.SecondaryButtonLabel)}</a> : <button className={"play-link hero-enter " + heroEntryDirections[5]} onClick={() => go("about")}><span className="play-icon">▶</span>{read("More")}</button>}
-        </div>
-      </div>}
-      <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide + 1}</b><span/>0{items.length}</div>
-        <div className="slide-dots">{items.map((item, index) => <button type="button" key={item.id} aria-label={"slide " + (index + 1)} className={index === activeSlide ? "selected" : ""} onClick={() => jumpToHeroSlide(index)}/>)}</div>
-      </div>
-    </section>
-  );
+type Props={section:CmsItem;items:CmsItem[];activeSlide:number;heroTextureVariant:number;heroEntryDirections:string[];jumpToHeroSlide:(index:number)=>void;go:(id:string)=>void;read:(name:string,fallback?:string)=>string};
+const pct=(v:unknown,d:number,min=0,max=100)=>{const n=Number.parseFloat(String(v??""));return Number.isFinite(n)?Math.min(max,Math.max(min,n)):d};
+const z=(v:unknown,d:number)=>{const n=Number.parseInt(String(v??""),10);return Number.isFinite(n)?Math.min(20,Math.max(0,n)):d};
+const videoUrl=(s:string)=>/\.(mp4|webm|ogg|mov|m4v)(?:[?#]|$)/i.test(s);
+export default function HomepageHeroSection({section,items,activeSlide,heroTextureVariant,heroEntryDirections,jumpToHeroSlide,go,read}:Props){
+ const sf=section.fields||{},bt=field(sf.BackgroundType).toLowerCase(),bm=media(sf.BackgroundMedia),bv=bt==="video"||(bt==="image"&&videoUrl(bm)),slide=items[activeSlide]||items[0],f=slide?.fields||{};
+ return <section id="home" className="hero hero-layered" data-gsap-hero="" style={{backgroundColor:field(sf.BackgroundColor)||"#14232b"} as CSSProperties}>
+ {bm&&bt!=="color"&&<div className="hero-global-media" aria-hidden="true">{bv?<video autoPlay muted loop playsInline preload="metadata" poster={media(sf.BackgroundPoster)}><source src={bm}/></video>:<img src={bm} alt=""/>}</div>}
+ <div className="hero-global-overlay" aria-hidden="true" style={{backgroundColor:field(sf.BackgroundOverlayColor)||"#071019",opacity:pct(field(sf.BackgroundOpacity),0)/100}}/>
+ {items.map((item,index)=>{const v=item.fields||{},src=media(v.Media),isVideo=field(v.MediaType).toLowerCase()==="video"||videoUrl(src),pos=field(v.TextPosition).toLowerCase(),mx=pct(field(v.MediaX),50),my=pct(field(v.MediaY),50),mw=pct(field(v.MediaWidth),100,5,100),tx=pct(field(v.TextX),pos==="left"?28:pos==="center"?50:72),ty=pct(field(v.TextY),50),tw=pct(field(v.TextWidth),42,10,95),mz=z(field(v.MediaZIndex),1),opacity=pct(field(v.OverlayOpacity),0)/100;
+ const style={left:mx+"%",top:my+"%",width:mw+"%",zIndex:mz,transform:"translate(-50%,-50%)",objectFit:field(v.DisplayMode).toLowerCase()==="contain"?"contain":"cover"} as CSSProperties;
+ return <div key={item.id} className={"hero-slide"+(index===activeSlide?" visible":"")}>{src&&(isVideo?<video className="hero-slide-media" style={style} autoPlay={field(v.Autoplay).toLowerCase()!=="false"} muted loop playsInline preload="metadata" poster={media(v.Poster)} aria-hidden="true" tabIndex={-1}><source src={src}/></video>:<img className="hero-slide-media" style={style} src={src} alt=""/>)}<div className="hero-slide-overlay" aria-hidden="true" style={{backgroundColor:field(v.OverlayColor)||"#071019",opacity}}/></div>;
+ })}
+ <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
+ {slide&&<div className={"hero-content hero-content-layered pos-"+(field(f.TextPosition)||"right")+" texture-variant-"+heroTextureVariant} key={slide.id} style={{left:pct(field(f.TextX),field(f.TextPosition)==="left"?28:field(f.TextPosition)==="center"?50:72)+"%",top:pct(field(f.TextY),50)+"%",width:pct(field(f.TextWidth),42,10,95)+"%",zIndex:z(field(f.TextZIndex),5),transform:"translate(-50%,-50%)"}}>
+ <span className={"eyebrow light hero-enter "+heroEntryDirections[0]}>{field(f.Eyebrow)}</span><h1 className={"hero-enter "+heroEntryDirections[1]}>{field(f.Title)}<br/><span className={"hero-enter "+heroEntryDirections[2]}>{field(f.Subtitle)}</span></h1><p className={"hero-enter "+heroEntryDirections[3]}>{field(f.Description)}</p>
+ <div className="hero-buttons"><a className={"btn btn-primary hero-enter "+heroEntryDirections[4]} href={field(f.PrimaryButtonUrl)||"/products/"}>{field(f.PrimaryButtonLabel)||read("HeroCta")} <span>←</span></a>{field(f.SecondaryButtonLabel)?<a className={"play-link hero-enter "+heroEntryDirections[5]} href={field(f.SecondaryButtonUrl)||"#about"}><span className="play-icon">▶</span>{field(f.SecondaryButtonLabel)}</a>:<button className={"play-link hero-enter "+heroEntryDirections[5]} onClick={()=>go("about")}><span className="play-icon">▶</span>{read("More")}</button>}</div></div>}
+ <div className="hero-bottom"><div className="slide-count"><b>0{activeSlide+1}</b><span/>0{items.length}</div><div className="slide-dots">{items.map((item,index)=><button type="button" key={item.id} aria-label={"slide "+(index+1)} className={index===activeSlide?"selected":""} onClick={()=>jumpToHeroSlide(index)}/>)}</div></div>
+ </section>;
 }
