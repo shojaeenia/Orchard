@@ -971,3 +971,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 ### P6-045 follow-up — Search null-safety
 - Fixed NullReferenceException in /api/site/search when DisplayText or optional search text fields are null.
 - Added the null-content regression requirement to the test scenarios. CI pending.
+
+
+## P6-046 — Header/search refinement — Source updated; CI pending
+- Search field wrapper and input are borderless in idle and focus states; search trigger is a compact magnifier-only control with an accessible Persian name and title.
+- The header account action is consistently `/login/` with the visible label `ورود / ثبت‌نام`; the header/mobile orders shortcut is removed.
+- Public routes inspected (home, about, editorial listing, products, product detail, login, register, orders, profile, change-password) render the shared SiteChrome component. Editorial listing loads the same SiteConfiguration through loadSiteContent. Existing product-detail parity coverage remains; new assertions cover the refined controls.
+- CI #52728301830 exposed stale browser assertions for the search trigger and its accessible name; updated the tests to match the intended accessible UI. Final CI pending; live deployment visual verification remains pending.
