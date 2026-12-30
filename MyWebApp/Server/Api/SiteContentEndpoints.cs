@@ -399,11 +399,16 @@ public static class SiteContentEndpoints
                     : (item.ContentType == "NewsArticle" ? "/news/detail/?slug=" : "/events/detail/?slug=") + Uri.EscapeDataString(path);
                 return new { id = item.ContentItemId, title, summary, imageUrl = image, url, contentType = item.ContentType };
             }
-            var matches = localized.Select(item => new { Item = item, Part = nodes[item.ContentItemId][item.ContentType] as JsonObject })
-                .Where(entry => entry.Item.DisplayText.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    || ReadText(entry.Part, "Summary").Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    || ReadText(entry.Part, "Description").Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    || ReadText(entry.Part, "Tags").Contains(query, StringComparison.CurrentCultureIgnoreCase))
+            static bool ContainsQuery(string? value, string query) =>
+                !string.IsNullOrWhiteSpace(value) && value.Contains(query, StringComparison.CurrentCultureIgnoreCase);
+
+            var matches = localized
+                .Where(item => item is not null && nodes.ContainsKey(item.ContentItemId))
+                .Select(item => new { Item = item, Part = nodes[item.ContentItemId]?[item.ContentType] as JsonObject })
+                .Where(entry => ContainsQuery(entry.Item.DisplayText, query)
+                    || ContainsQuery(ReadText(entry.Part, "Summary"), query)
+                    || ContainsQuery(ReadText(entry.Part, "Description"), query)
+                    || ContainsQuery(ReadText(entry.Part, "Tags"), query))
                 .ToArray();
             context.Response.Headers.CacheControl = "no-store";
             return Results.Ok(new

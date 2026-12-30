@@ -513,3 +513,9 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 3. Enter three or more characters; verify published product, news and event results are grouped and each link uses the corresponding detail route.
 4. Verify empty and error states, close button, backdrop click, Escape, body scroll lock and focus restoration.
 5. Verify localized results use active culture with default-culture fallback and do not expose unpublished content.
+
+
+## P6-045 follow-up — Null-safe search content
+1. Search published product/news/event records where DisplayText is null; endpoint must return HTTP 200 and omit records with no matching searchable text.
+2. Search records with missing Summary, Description or Tags; endpoint must not throw and should match against remaining populated fields.
+3. Confirm normal matching, localization fallback and published-only filtering remain unchanged.

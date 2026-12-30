@@ -966,3 +966,8 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - Search modal is full-screen overlay within current route, minimum three characters, grouped Product / News / Event results, and navigates to existing detail routes.
 - OrchardCore endpoint searches published content only, applies culture fallback, caps results by content type and returns title/summary/image/URL fields.
 - Playwright regression added; final CI and live Orchard content verification pending.
+
+
+### P6-045 follow-up — Search null-safety
+- Fixed NullReferenceException in /api/site/search when DisplayText or optional search text fields are null.
+- Added the null-content regression requirement to the test scenarios. CI pending.
