@@ -959,3 +959,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - Homepage continues to pass the live home payload to the same SiteChrome component. Product list/detail and other SiteContent-backed public pages use the same component and shared configuration.
 - Added Playwright regression comparing homepage and product detail header/footer link data and checking that legacy utility/search/top-strip elements are not rendered.
 - Production tenant/cache/deployment visual verification remains pending.
+
+
+## P6-045 — Unified site search modal — Source implemented, CI pending
+- Header consultation CTA replaced by Search button; mobile navigation uses the same modal action.
+- Search modal is full-screen overlay within current route, minimum three characters, grouped Product / News / Event results, and navigates to existing detail routes.
+- OrchardCore endpoint searches published content only, applies culture fallback, caps results by content type and returns title/summary/image/URL fields.
+- Playwright regression added; final CI and live Orchard content verification pending.

@@ -1502,3 +1502,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Extended SiteContent with the exact SiteConfiguration/headerMenu/footerMenu payload already fetched by loadSiteContent. SiteChrome now consumes that same payload on catalog/detail pages instead of issuing a second /api/site/home request. Homepage continues to pass its active payload directly.
 - Added Playwright regression comparing homepage and product-detail header navigation and footer links, and asserting legacy top strip/search/utility elements are absent.
 - TypeScript/build and Playwright CI are pending; no live deployment visual test is claimed.
+
+
+## P6-045 — Unified site search modal — 2026-12-30
+- Replaced the header consultation CTA with a responsive search action in desktop and mobile navigation.
+- Added accessible same-screen search dialog with autofocus, Escape/backdrop/close handling, focus restoration, scroll locking and a three-character minimum.
+- Added published OrchardCore search endpoint for Product, NewsArticle and Event, localized by active culture with default-culture fallback; results are grouped and capped at eight per type, with route links and optional images.
+- Added Playwright coverage for the minimum query length, grouped product/news/event results, modal dismissal and focus restoration. CI pending.

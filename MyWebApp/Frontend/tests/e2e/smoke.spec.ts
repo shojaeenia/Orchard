@@ -108,3 +108,40 @@ test("product detail uses the same canonical navigation and footer as the homepa
   const productChrome = await readChrome("/products/detail/?id=product-a");
   expect(productChrome).toEqual(homepageChrome);
 });
+
+
+test("site search opens a same-screen accessible modal and groups live results after three characters", async ({ page }) => {
+  await page.route("**/api/site/culture**", route => route.fulfill({
+    json: { culture: "en-US", defaultCulture: "en-US", direction: "ltr", supportedCultures: ["en-US"], supportedCultureOptions: [] }
+  }));
+  await page.route("**/api/site/home", route => route.fulfill({
+    json: { culture: "en-US", site: { fields: { BrandName: { Text: "Mehrnegar" } }, headerMenu: [], footerMenu: [] }, sections: [], products: [], testimonials: [] }
+  }));
+  await page.route("**/api/site/ui-resources", route => route.fulfill({ json: { resources: {} } }));
+  await page.route("**/api/auth/me", route => route.fulfill({ status: 401, body: "" }));
+  let requested = "";
+  await page.route("**/api/site/search**", async route => {
+    requested = new URL(route.request().url()).searchParams.get("q") || "";
+    await route.fulfill({ json: {
+      products: [{ id: "p1", title: "Mehrnegar Ladder", summary: "Product", imageUrl: null, url: "/products/detail/?id=p1" }],
+      news: [{ id: "n1", title: "Mehrnegar News", summary: "News", imageUrl: null, url: "/news/detail/?slug=mehrnegar-news" }],
+      events: [{ id: "e1", title: "Mehrnegar Event", summary: "Event", imageUrl: null, url: "/events/detail/?slug=mehrnegar-event" }]
+    } });
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Search" }).click();
+  const dialog = page.getByRole("dialog", { name: "What are you looking for?" });
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole("searchbox");
+  await input.fill("ab");
+  await expect(page.getByText("Enter at least 3 characters to search.")).toBeVisible();
+  expect(requested).toBe("");
+  await input.fill("ladder");
+  await expect(dialog.getByRole("link", { name: /Mehrnegar Ladder/ })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /Mehrnegar News/ })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /Mehrnegar Event/ })).toBeVisible();
+  await expect.poll(() => requested).toBe("ladder");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Search" })).toBeFocused();
+});

@@ -505,3 +505,11 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 3. Assert legacy top strip, search and utility-bar elements are absent from both routes.
 4. Verify product detail uses the same SiteConfiguration payload loaded for its content, rather than a separate header/menu fetch.
 5. Repeat in RTL and LTR, desktop and mobile; confirm responsive menu toggling and route navigation.
+
+
+## P6-045 — Header search
+1. Click header search on desktop and mobile; verify a same-screen accessible modal opens and input receives focus.
+2. Enter fewer than three characters; verify no search request is sent.
+3. Enter three or more characters; verify published product, news and event results are grouped and each link uses the corresponding detail route.
+4. Verify empty and error states, close button, backdrop click, Escape, body scroll lock and focus restoration.
+5. Verify localized results use active culture with default-culture fallback and do not expose unpublished content.
