@@ -1515,3 +1515,9 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Fixed the search endpoint crash when a published Orchard content item has a null DisplayText or optional searchable fields.
 - Search matching now treats missing title/summary/description/tags as non-matches instead of dereferencing null; items without a corresponding projected content node are skipped defensively.
 - Regression scenarios: content items with null DisplayText and absent optional text fields must return HTTP 200 without throwing.
+
+
+## P6-046 — Header/search refinement and cross-route navigation audit — Started — 2026-12-30
+- Scope: remove the search trigger's visible text while retaining an accessible name; remove the search input's visible border/focus frame; show a stable `/login/` entry regardless of account state; remove the header/mobile orders shortcut; and trace/fix any remaining public-route header divergence.
+- Validation plan: inspect all public route shells and shared chrome usage, add/adjust Playwright assertions for desktop/mobile and representative routes, run frontend typecheck/build and the full CI workflow. Browser verification is limited to the automated CI browser suite; no live deployment visual test is claimed.
+- Existing CI evidence reviewed before edits: run #52728301830 passed TypeScript and static build but failed 4 Playwright cases. Two failures were stale assertions that expected the search trigger to be absent; two expected an English accessible name although the rendered trigger uses Persian. These test failures will be corrected alongside the requested UI refinements.
