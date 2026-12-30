@@ -129,12 +129,12 @@ test("site search opens a same-screen accessible modal and groups live results a
     } });
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Search" }).click();
-  const dialog = page.getByRole("dialog", { name: "What are you looking for?" });
+  await page.getByRole("button", { name: "جستجو" }).click();
+  const dialog = page.getByRole("dialog", { name: "چه چیزی را جستجو می‌کنید؟" });
   await expect(dialog).toBeVisible();
   const input = dialog.getByRole("searchbox");
   await input.fill("ab");
-  await expect(page.getByText("Enter at least 3 characters to search.")).toBeVisible();
+  await expect(page.getByText("برای جستجو حداقل ۳ حرف وارد کنید.")).toBeVisible();
   expect(requested).toBe("");
   await input.fill("ladder");
   await expect(dialog.getByRole("link", { name: /Mehrnegar Ladder/ })).toBeVisible();
