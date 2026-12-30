@@ -519,3 +519,12 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 1. Search published product/news/event records where DisplayText is null; endpoint must return HTTP 200 and omit records with no matching searchable text.
 2. Search records with missing Summary, Description or Tags; endpoint must not throw and should match against remaining populated fields.
 3. Confirm normal matching, localization fallback and published-only filtering remain unchanged.
+
+
+## P6-046 — Header actions and borderless search
+1. On desktop and mobile, the header search action displays only a magnifying-glass icon (no visible text) and retains the accessible name `جستجو`.
+2. Open the search dialog and verify the search input and its wrapper have no visible border, outline or focus ring before and during focus; keyboard focus remains perceivable through the dialog/input context without restoring a border frame.
+3. On public routes, verify the account action points to `/login/` and displays `ورود / ثبت‌نام`, independent of guest/customer/admin state.
+4. Verify no `.orders-link` shortcut is rendered in the desktop header or mobile action panel; footer/order page functionality remains unchanged.
+5. Compare the same Orchard header menu and footer payload on homepage, product detail and other SiteChrome-backed routes; verify responsive menu links, RTL/LTR, and no stale legacy header variant.
+6. Run TypeScript, static frontend build and Playwright desktop/mobile tests. Do not claim production visual verification until the deployed tenant is inspected.
