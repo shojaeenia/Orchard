@@ -48,7 +48,7 @@ test("cinematic sections keep viewport-sized visuals and reserve a separate pin 
   await expect.poll(async () => page.locator(".pin-spacer").count()).toBeGreaterThanOrEqual(2);
   await expect(page.locator('[data-gsap-sequence="products"]')).toHaveCount(0);
   await expect(page.locator(".homepage-products-grid .homepage-product-card")).toHaveCount(2);
-  await expect(page.getByRole("heading", { name: "Product card one" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Product one" })).toBeVisible();
   const geometry = await page.evaluate(() => {
     const selectors = ["[data-gsap-hero]", '[data-gsap-sequence="gallery"]'];
     return selectors.map(selector => {
