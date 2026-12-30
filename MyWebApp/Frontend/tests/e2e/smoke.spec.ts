@@ -94,7 +94,11 @@ test("product detail uses the same canonical navigation and footer as the homepa
     await expect(page.locator("footer.footer")).toBeAttached();
     await expect(header.locator(".nav-primary-links a")).toHaveCount(3);
     await expect(header.locator(".nav-primary-links a").nth(1)).toHaveAttribute("href", "/products/");
-    await expect(page.locator(".top-strip, .nav-search-trigger, .nav-utility")).toHaveCount(0);
+    await expect(page.locator(".top-strip, .nav-utility")).toHaveCount(0);
+    await expect(header.locator(".nav-search-trigger")).toHaveCount(1);
+    await expect(header.locator(".login-link")).toHaveAttribute("href", "/login/");
+    await expect(header.locator(".login-link")).toHaveText("ورود / ثبت‌نام");
+    await expect(header.locator(".orders-link")).toHaveCount(0);
     return {
       links: await header.locator(".nav-primary-links a").evaluateAll(nodes => nodes.map(node => ({
         text: node.textContent?.trim(), href: (node as HTMLAnchorElement).getAttribute("href")
@@ -133,6 +137,7 @@ test("site search opens a same-screen accessible modal and groups live results a
   const dialog = page.getByRole("dialog", { name: "چه چیزی را جستجو می‌کنید؟" });
   await expect(dialog).toBeVisible();
   const input = dialog.getByRole("searchbox");
+  await expect(input).toHaveCSS("border-top-width", "0px");
   await input.fill("ab");
   await expect(page.getByText("برای جستجو حداقل ۳ حرف وارد کنید.")).toBeVisible();
   expect(requested).toBe("");
@@ -143,5 +148,5 @@ test("site search opens a same-screen accessible modal and groups live results a
   await expect.poll(() => requested).toBe("ladder");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Search" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "جستجو" })).toBeFocused();
 });
