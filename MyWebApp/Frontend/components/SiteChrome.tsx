@@ -179,8 +179,8 @@ export default function SiteChrome({
   })).filter(item => item.label && item.url);
   const social = [["in", read("LinkedInUrl")], ["◎", read("InstagramUrl")], ["◉", read("TelegramUrl")], ["f", read("FacebookUrl")], ["𝕏", read("XUrl")]].filter(item => item[1]);
   const logo = media(site.Logo);
-  const accountUrl = account === "admin" ? "/management/" : account === "customer" ? "/profile/" : "/login/";
-  const accountLabel = account === "admin" ? read("AdminLabel", "مدیریت") : account === "customer" ? read("AccountLabel", content?.profileTitle || "حساب کاربری") : read("LoginLabel", content?.loginLabel || "ورود");
+  const accountUrl = "/login/";
+  const accountLabel = "ورود / ثبت‌نام";
   const culturePrefix = pathname.match(/^\/(fa|en|ar)(?=\/|$)/i)?.[0] || "";
   const isHomePath = pathname === "/" || pathname.toLowerCase() === culturePrefix.toLowerCase();
   const resolveNavUrl = (url: string) => url.startsWith("#") && !isHomePath ? culturePrefix + "/" + url : url;
@@ -232,8 +232,7 @@ export default function SiteChrome({
             <div className="nav-actions">
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
-              <a className="orders-link" href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <button ref={searchButtonRef} type="button" className={"nav-search-trigger" + (searchOpen ? " is-open" : "")} aria-label={read("SearchLabel", "جستجو")} aria-haspopup="dialog" aria-expanded={searchOpen} onClick={() => { setMobileMenu(false); setSearchOpen(true); }}><span aria-hidden="true">⌕</span><span className="nav-search-label">{read("SearchLabel", "جستجو")}</span></button>
+              <button ref={searchButtonRef} type="button" className={"nav-search-trigger" + (searchOpen ? " is-open" : "")} aria-label="جستجو" title="جستجو" aria-haspopup="dialog" aria-expanded={searchOpen} onClick={() => { setMobileMenu(false); setSearchOpen(true); }}><span className="search-icon" aria-hidden="true" /></button>
               <button type="button" className="menu-toggle" aria-label={read("MenuLabel", "باز کردن منو")} aria-expanded={mobileMenu} aria-controls="nav-mobile-panel" onClick={() => setMobileMenu(open => !open)}><span></span><span></span></button>
             </div>
           </div>
@@ -243,8 +242,7 @@ export default function SiteChrome({
             </nav>
             <div className="nav-mobile-actions">
               <a href={accountUrl}>{accountLabel}</a>
-              <a href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <button type="button" className="nav-search-trigger" onClick={() => { setMobileMenu(false); setSearchOpen(true); }}><span aria-hidden="true">⌕</span>{read("SearchLabel", "جستجو")}</button>
+              <button type="button" className="nav-search-trigger" aria-label="جستجو" title="جستجو" onClick={() => { setMobileMenu(false); setSearchOpen(true); }}><span className="search-icon" aria-hidden="true" /></button>
             </div>
             <div className="nav-mobile-utility">
               {topControls || <>
