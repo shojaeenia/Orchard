@@ -37,7 +37,7 @@ export default function SiteChrome({
   uiLabels,
   className = ""
 }: Props) {
-  const [home, setHome] = useState<HomePayload | null>(homePayload ?? null);
+  const [home, setHome] = useState<HomePayload | null>(homePayload ?? content?.siteChrome ?? null);
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
   const [compact, setCompact] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -49,13 +49,18 @@ export default function SiteChrome({
       setHome(homePayload);
       return;
     }
+    if (content?.siteChrome) {
+      setHome(content.siteChrome);
+      return;
+    }
+    if (content === null) return;
     let active = true;
     fetch("/api/site/home", { credentials: "same-origin", cache: "no-store" })
       .then(response => response.ok ? response.json() : null)
       .then(payload => { if (active) setHome(payload); })
       .catch(() => {});
     return () => { active = false; };
-  }, [homePayload]);
+  }, [homePayload, content]);
 
   useEffect(() => {
     let active = true;

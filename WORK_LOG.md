@@ -1495,3 +1495,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Replaced pinned product scenes with responsive Orchard-driven product cards; retained product detail, specification and cart controls. Removed the product GSAP sequence marker; Hero and Gallery remain cinematic.
 - Added ProductShowcaseSection desktop column setting (3 or 4) and updated content-definition recipe to version 3.6.0. Existing tenants must import/update the recipe before the new editor fields appear.
 - CI and real-tenant visual validation remain pending; no browser visual success is claimed.
+
+
+## P6-044 — Canonical shared public chrome across routes — 2026-12-30
+- Investigated the reported legacy navigation on product detail. Homepage and product detail both rendered SiteChrome, but route pages independently fetched Orchard homepage configuration while also loading it for page content.
+- Extended SiteContent with the exact SiteConfiguration/headerMenu/footerMenu payload already fetched by loadSiteContent. SiteChrome now consumes that same payload on catalog/detail pages instead of issuing a second /api/site/home request. Homepage continues to pass its active payload directly.
+- Added Playwright regression comparing homepage and product-detail header navigation and footer links, and asserting legacy top strip/search/utility elements are absent.
+- TypeScript/build and Playwright CI are pending; no live deployment visual test is claimed.

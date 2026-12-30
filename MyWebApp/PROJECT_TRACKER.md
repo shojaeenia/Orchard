@@ -952,3 +952,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Product collection | Source implemented | Responsive grid: 4 wide desktop, 3 medium, 2 compact tablet, 1 narrow mobile; GSAP product pin removed. |
 | Orchard definitions | Recipe updated | Import/update MyWebAppContentSettings recipe before fields appear in admin. |
 | Runtime visual validation | Pending | CI and actual Orchard tenant visual review required. |
+
+
+## P6-044 — Shared header/menu/footer consistency — Source implemented, CI pending
+- SiteChrome now receives the same Orchard SiteConfiguration/menu/footer payload that the page's loadSiteContent call already resolved; product detail no longer performs an independent duplicate menu fetch.
+- Homepage continues to pass the live home payload to the same SiteChrome component. Product list/detail and other SiteContent-backed public pages use the same component and shared configuration.
+- Added Playwright regression comparing homepage and product detail header/footer link data and checking that legacy utility/search/top-strip elements are not rendered.
+- Production tenant/cache/deployment visual verification remains pending.

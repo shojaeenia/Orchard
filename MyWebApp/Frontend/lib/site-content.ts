@@ -30,7 +30,10 @@ const fields = [
   "statusRejected", "statusCancelled"
 ] as const;
 
+export type SiteChromePayload = { site?: { fields?: Record<string, unknown>; headerMenu?: Array<{ id?: string; fields?: Record<string, unknown> }>; footerMenu?: Array<{ id?: string; fields?: Record<string, unknown> }> } };
+
 export type SiteContent = Record<string, any> & {
+  siteChrome: SiteChromePayload;
   culture: string;
   cultureTag: string;
   direction: "ltr" | "rtl";
@@ -81,5 +84,5 @@ export async function loadSiteContent(): Promise<SiteContent> {
     document.documentElement.dir = direction;
     document.title = [content.brandName, content.tagline].filter(Boolean).join(" | ") || document.title;
   }
-  return { ...content, culture: cultureTag.split("-")[0], cultureTag, direction, supportedCultures };
+  return { ...content, siteChrome: { site: { fields: home.site.fields, headerMenu: Array.isArray(home.site.headerMenu) ? home.site.headerMenu : [], footerMenu: Array.isArray(home.site.footerMenu) ? home.site.footerMenu : [] } }, culture: cultureTag.split("-")[0], cultureTag, direction, supportedCultures };
 }

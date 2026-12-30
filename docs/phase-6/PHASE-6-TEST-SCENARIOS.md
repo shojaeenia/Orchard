@@ -497,3 +497,11 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 4. Verify products are no longer pinned and create no product pin-spacer; verify 4/3/2/1 responsive columns, card images, specs, detail links and cart actions.
 5. Set ProductShowcaseSection.Columns to 3 and 4 and verify desktop column count.
 6. Import/update content-definition recipe on existing tenant and verify old slide/product content remains compatible with defaults.
+
+
+## P6-044 — Shared public chrome route parity
+1. Mock one Orchard SiteConfiguration payload with header/footer menu items; visit homepage and product detail.
+2. Assert identical header navigation labels/URLs and footer links on both routes.
+3. Assert legacy top strip, search and utility-bar elements are absent from both routes.
+4. Verify product detail uses the same SiteConfiguration payload loaded for its content, rather than a separate header/menu fetch.
+5. Repeat in RTL and LTR, desktop and mobile; confirm responsive menu toggling and route navigation.

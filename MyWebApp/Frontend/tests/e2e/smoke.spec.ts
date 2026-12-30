@@ -61,3 +61,50 @@ test("homepage contact form exposes accessible names for every field", async ({ 
   await expect(form.getByRole("textbox", { name: "Subject" })).toBeVisible();
   await expect(form.getByRole("textbox", { name: "Message" })).toBeVisible();
 });
+
+
+test("product detail uses the same canonical navigation and footer as the homepage", async ({ page }) => {
+  const homePayload = {
+    culture: "en-US",
+    site: {
+      fields: { BrandName: { Text: "Mehrnegar" } },
+      headerMenu: [
+        { id: "home", fields: { Label: { Text: "Home" }, Url: { Text: "/" } } },
+        { id: "products", fields: { Label: { Text: "Products" }, Url: { Text: "/products/" } } },
+        { id: "about", fields: { Label: { Text: "About us" }, Url: { Text: "/about/" } } }
+      ],
+      footerMenu: [{ id: "footer-products", fields: { Label: { Text: "Products" }, Url: { Text: "/products/" } } }]
+    },
+    sections: [], products: [], testimonials: []
+  };
+  await page.route("**/api/site/home", route => route.fulfill({ json: homePayload }));
+  await page.route("**/api/site/culture**", route => route.fulfill({
+    json: { culture: "en-US", defaultCulture: "en-US", direction: "ltr", supportedCultures: ["en-US"], supportedCultureOptions: [] }
+  }));
+  await page.route("**/api/site/ui-resources", route => route.fulfill({ json: { resources: {} } }));
+  await page.route("**/api/auth/me", route => route.fulfill({ status: 401, body: "" }));
+  await page.route("**/api/products", route => route.fulfill({
+    json: { products: [{ id: "product-a", orchardContentItemId: "product-a", name: "Product A", summary: "Test product" }] }
+  }));
+
+  const readChrome = async (url: string) => {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    const header = page.locator("header.nav-header");
+    await expect(header).toBeVisible();
+    await expect(page.locator("footer.footer")).toBeAttached();
+    await expect(header.locator(".nav-primary-links a")).toHaveCount(3);
+    await expect(header.locator(".nav-primary-links a").nth(1)).toHaveAttribute("href", "/products/");
+    await expect(page.locator(".top-strip, .nav-search-trigger, .nav-utility")).toHaveCount(0);
+    return {
+      links: await header.locator(".nav-primary-links a").evaluateAll(nodes => nodes.map(node => ({
+        text: node.textContent?.trim(), href: (node as HTMLAnchorElement).getAttribute("href")
+      }))),
+      footerLinks: await page.locator("footer.footer .footer-main a").evaluateAll(nodes => nodes.map(node => ({
+        text: node.textContent?.trim(), href: (node as HTMLAnchorElement).getAttribute("href")
+      })))
+    };
+  };
+  const homepageChrome = await readChrome("/");
+  const productChrome = await readChrome("/products/detail/?id=product-a");
+  expect(productChrome).toEqual(homepageChrome);
+});
