@@ -41,6 +41,13 @@ export default function SiteChrome({
   const [account, setAccount] = useState<"guest" | "customer" | "admin">("guest");
   const [compact, setCompact] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<{ products: any[]; news: any[]; events: any[] }>({ products: [], news: [], events: [] });
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
+  const searchButtonRef = useRef<HTMLButtonElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const [pathname, setPathname] = useState("/");
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -77,6 +84,55 @@ export default function SiteChrome({
   useEffect(() => {
     setPathname(window.location.pathname.replace(/\/$/, "") || "/");
   }, []);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => searchInputRef.current?.focus(), 0);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setSearchOpen(false); setSearchQuery(""); }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      searchButtonRef.current?.focus();
+    };
+  }, [searchOpen]);
+
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (!searchOpen || query.length < 3) {
+      setSearchResults({ products: [], news: [], events: [] });
+      setSearchLoading(false);
+      setSearchError("");
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setSearchLoading(true);
+      setSearchError("");
+      try {
+        const response = await fetch("/api/site/search?q=" + encodeURIComponent(query), {
+          credentials: "same-origin", cache: "no-store", signal: controller.signal
+        });
+        if (!response.ok) throw new Error("جستجو با خطا روبه‌رو شد.");
+        const payload = await response.json();
+        if (!controller.signal.aborted) setSearchResults({
+          products: Array.isArray(payload.products) ? payload.products : [],
+          news: Array.isArray(payload.news) ? payload.news : [],
+          events: Array.isArray(payload.events) ? payload.events : []
+        });
+      } catch (error) {
+        if (!controller.signal.aborted) setSearchError(error instanceof Error ? error.message : "جستجو با خطا روبه‌رو شد.");
+      } finally {
+        if (!controller.signal.aborted) setSearchLoading(false);
+      }
+    }, 250);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [searchOpen, searchQuery]);
 
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
@@ -177,7 +233,7 @@ export default function SiteChrome({
               {account === "customer" && <a className="profile-password-link" href="/change-password/">{read("ProfileChangePassword", content?.profileChangePassword || "تغییر رمز")}</a>}
               <a className="login-link" href={accountUrl}>{accountLabel}</a>
               <a className="orders-link" href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <a className="nav-primary-cta" href={isHomePath ? "#contact" : resolveNavUrl("#contact")} onClick={event => navigateHomeAnchor(event, "#contact")}>{read("HeaderCtaLabel", "درخواست مشاوره")}<span aria-hidden="true">↗</span></a>
+              <button ref={searchButtonRef} type="button" className={"nav-search-trigger" + (searchOpen ? " is-open" : "")} aria-label={read("SearchLabel", "جستجو")} aria-haspopup="dialog" aria-expanded={searchOpen} onClick={() => { setMobileMenu(false); setSearchOpen(true); }}><span aria-hidden="true">⌕</span><span className="nav-search-label">{read("SearchLabel", "جستجو")}</span></button>
               <button type="button" className="menu-toggle" aria-label={read("MenuLabel", "باز کردن منو")} aria-expanded={mobileMenu} aria-controls="nav-mobile-panel" onClick={() => setMobileMenu(open => !open)}><span></span><span></span></button>
             </div>
           </div>
@@ -188,7 +244,7 @@ export default function SiteChrome({
             <div className="nav-mobile-actions">
               <a href={accountUrl}>{accountLabel}</a>
               <a href="/orders/">{read("OrdersLabel", content?.ordersLabel || "سفارش‌ها")}</a>
-              <a className="nav-primary-cta" href={isHomePath ? "#contact" : resolveNavUrl("#contact")} onClick={event => { navigateHomeAnchor(event, "#contact"); setMobileMenu(false); }}>{read("HeaderCtaLabel", "درخواست مشاوره")}<span aria-hidden="true">↗</span></a>
+              <button type="button" className="nav-search-trigger" onClick={() => { setMobileMenu(false); setSearchOpen(true); }}><span aria-hidden="true">⌕</span>{read("SearchLabel", "جستجو")}</button>
             </div>
             <div className="nav-mobile-utility">
               {topControls || <>
@@ -199,6 +255,33 @@ export default function SiteChrome({
           </div>}
         </header>
       </div>
+      {searchOpen && <div className="site-search-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) { setSearchOpen(false); setSearchQuery(""); } }}>
+        <section className="site-search-dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-title" dir={direction || content?.direction || "rtl"}>
+          <div className="site-search-heading">
+            <div><span className="site-search-eyebrow">{read("SearchEyebrow", "جستجوی سایت")}</span><h2 id="site-search-title">{read("SearchTitle", "چه چیزی را جستجو می‌کنید؟")}</h2></div>
+            <button type="button" className="site-search-close" aria-label={read("CloseLabel", "بستن")} onClick={() => { setSearchOpen(false); setSearchQuery(""); }}>×</button>
+          </div>
+          <label className="site-search-input-wrap"><span aria-hidden="true">⌕</span>
+            <input ref={searchInputRef} type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder={read("SearchPlaceholder", "عنوان محصول، خبر یا رویداد را وارد کنید")} aria-label={read("SearchTitle", "چه چیزی را جستجو می‌کنید؟")} autoComplete="off"/>
+            {searchQuery && <button type="button" aria-label={read("ClearLabel", "پاک کردن")} onClick={() => setSearchQuery("")}>×</button>}
+          </label>
+          <div className="site-search-content" aria-live="polite" aria-busy={searchLoading}>
+            {searchQuery.trim().length < 3 ? <p className="site-search-hint">{read("SearchMinChars", "برای جستجو حداقل ۳ حرف وارد کنید.")}</p>
+            : searchLoading ? <p className="site-search-hint">{read("SearchLoading", "در حال جستجو…")}</p>
+            : searchError ? <p className="site-search-error" role="alert">{searchError}</p>
+            : <>
+              {([["products", read("SearchProducts", "محصولات"), searchResults.products], ["news", read("SearchNews", "اخبار"), searchResults.news], ["events", read("SearchEvents", "رویدادها"), searchResults.events]] as [string,string,any[]][]).map(([group,label,items]) => <section className="site-search-group" key={group}>
+                <h3>{label}<span>{items.length}</span></h3>
+                {items.length ? items.map(item => <a className="site-search-result" key={item.id} href={item.url}>
+                  {item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy"/> : <span className="site-search-result-icon" aria-hidden="true">{group === "products" ? "▱" : group === "news" ? "▤" : "◷"}</span>}
+                  <span><strong>{item.title}</strong>{item.summary && <small>{item.summary}</small>}</span><span className="site-search-result-arrow" aria-hidden="true">↗</span>
+                </a>) : <p className="site-search-no-group">{read("SearchNoGroup", "موردی یافت نشد")}</p>}
+              </section>)}
+              {!searchResults.products.length && !searchResults.news.length && !searchResults.events.length && <p className="site-search-hint">{read("SearchEmpty", "نتیجه‌ای برای عبارت واردشده پیدا نشد.")}</p>}
+            </>}
+          </div>
+        </section>
+      </div>}
       {!isHomePath && <nav className="site-breadcrumb" aria-label={read("BreadcrumbLabel", "مسیر صفحه")}>
         <div className="container"><a href={culturePrefix ? culturePrefix + "/" : "/"}>{read("navHome", "خانه")}</a>
           {breadcrumbs.map((crumb, index) => <span className="breadcrumb-item" key={crumb.href}>
