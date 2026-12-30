@@ -359,6 +359,61 @@ public static class SiteContentEndpoints
             });
         }).AllowAnonymous();
 
+        endpoints.MapGet("/api/site/search", async (
+            HttpContext context,
+            string? q,
+            [FromServices] YesSql.ISession session,
+            IOptions<RequestLocalizationOptions> localizationOptions) =>
+        {
+            var query = (q ?? string.Empty).Trim();
+            if (query.Length < 3) return Results.Ok(new { products = Array.Empty<object>(), news = Array.Empty<object>(), events = Array.Empty<object>() });
+            query = query.Length > 120 ? query[..120] : query;
+            var culture = context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name
+                ?? localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var defaultCulture = localizationOptions.Value.DefaultRequestCulture.UICulture.Name;
+            var published = await session.Query<ContentItem, ContentItemIndex>(x => x.Published &&
+                (x.ContentType == "Product" || x.ContentType == "NewsArticle" || x.ContentType == "Event")).ListAsync();
+            var nodes = published.ToDictionary(x => x.ContentItemId, ToNode, StringComparer.OrdinalIgnoreCase);
+            var localized = published.GroupBy(item =>
+                {
+                    var set = nodes[item.ContentItemId]["LocalizationPart"]?["LocalizationSet"]?.GetValue<string>();
+                    return item.ContentType + ":" + (string.IsNullOrWhiteSpace(set) ? item.ContentItemId : set);
+                }, StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.FirstOrDefault(item => string.Equals(ReadCulture(nodes[item.ContentItemId]), culture, StringComparison.OrdinalIgnoreCase))
+                    ?? group.FirstOrDefault(item => string.Equals(ReadCulture(nodes[item.ContentItemId]), defaultCulture, StringComparison.OrdinalIgnoreCase)))
+                .Where(item => item is not null).Cast<ContentItem>();
+            object Project(ContentItem item)
+            {
+                var node = nodes[item.ContentItemId];
+                var part = node[item.ContentType] as JsonObject;
+                var title = item.DisplayText ?? string.Empty;
+                var summary = ReadText(part, "Summary");
+                var image = (part?["FeaturedImage"]?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+                if (string.IsNullOrWhiteSpace(image))
+                    image = (part?["Image"]?["Paths"] as JsonArray)?.FirstOrDefault()?.GetValue<string>();
+                if (!string.IsNullOrWhiteSpace(image))
+                    image = image.StartsWith("/", StringComparison.Ordinal) ? image : "/media/" + image.TrimStart('/');
+                var path = node["AutoroutePart"]?["Path"]?.GetValue<string>() ?? string.Empty;
+                var url = item.ContentType == "Product"
+                    ? "/products/detail/?id=" + Uri.EscapeDataString(item.ContentItemId)
+                    : (item.ContentType == "NewsArticle" ? "/news/detail/?slug=" : "/events/detail/?slug=") + Uri.EscapeDataString(path);
+                return new { id = item.ContentItemId, title, summary, imageUrl = image, url, contentType = item.ContentType };
+            }
+            var matches = localized.Select(item => new { Item = item, Part = nodes[item.ContentItemId][item.ContentType] as JsonObject })
+                .Where(entry => entry.Item.DisplayText.Contains(query, StringComparison.CurrentCultureIgnoreCase)
+                    || ReadText(entry.Part, "Summary").Contains(query, StringComparison.CurrentCultureIgnoreCase)
+                    || ReadText(entry.Part, "Description").Contains(query, StringComparison.CurrentCultureIgnoreCase)
+                    || ReadText(entry.Part, "Tags").Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                .ToArray();
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new
+            {
+                products = matches.Where(x => x.Item.ContentType == "Product").Take(8).Select(x => Project(x.Item)).ToArray(),
+                news = matches.Where(x => x.Item.ContentType == "NewsArticle").Take(8).Select(x => Project(x.Item)).ToArray(),
+                events = matches.Where(x => x.Item.ContentType == "Event").Take(8).Select(x => Project(x.Item)).ToArray()
+            });
+        }).AllowAnonymous();
+
         endpoints.MapGet("/api/site/news-events", async (
             HttpContext context,
             [FromServices] YesSql.ISession session,
