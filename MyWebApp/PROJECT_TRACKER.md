@@ -990,3 +990,10 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Delivery history and retry | Planned | Track channel, destination, event, status, provider response metadata and retry without recording OTP secrets. |
 | Provider integrations | Pending credentials | Actual external delivery requires SMS provider details, Bale bot token/destination and SMTP/provider settings. |
 | Validation | Pending | Automated security, event, migration, frontend and full CI checks; live provider tests require deployment credentials. |
+
+
+## P6-047a — Content Recipe entry point
+- [ ] Surface the two existing canonical OrchardCore Recipes in the NewCms Content Management view without duplicating their definitions.
+- [ ] Link to OrchardCore's native Recipe list; preserve Orchard permissions and execution feedback.
+- [ ] Show settings-before-test-data order and disposable-tenant warning.
+- [ ] Validate frontend build/CI; owner verifies actual Recipe execution on a disposable tenant.
