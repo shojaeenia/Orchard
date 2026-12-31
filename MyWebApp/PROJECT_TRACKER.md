@@ -997,3 +997,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - [x] Link to OrchardCore's native Recipe list; preserve Orchard permissions and execution feedback.
 - [x] Show settings-before-test-data order and disposable-tenant warning.
 - [ ] Validate frontend build/CI; owner verifies actual Recipe execution on a disposable tenant. CI did not return a run for the current branch commits; browser and tenant import remain unverified.
+
+
+## P6-047b — Communications foundation and admin configuration
+| Item | Status | Notes |
+|---|---|---|
+| Provider configuration records and migration | Implemented, CI pending | SMS/Bale/email metadata, protected secret payloads, unique channel/name; migration not applied to a live database. |
+| Admin-only provider configuration API | Implemented, CI pending | Secrets encrypted with Data Protection, masked in responses; plaintext-secret property names rejected in general settings. |
+| Management communications UI | Implemented, CI pending | Provider registry and per-event channels/templates for login 2FA, order registration and warranty start. |
+| Central 2FA activation | Intentionally disabled | API forces LoginTwoFactor policy off until secure challenge and verify-before-cookie flow is delivered. |
+| Delivery adapters, test-send and queue/outbox | Planned | No real delivery is possible yet; provider credentials were not supplied. |
+| Order/warranty event dispatch and delivery logs/retry | Planned | Order persistence boundary identified; warranty lifecycle still needs locating/defining. |
+| Validation | In progress | CI #724 triggered; check final status. No live database migration or provider send. |
