@@ -138,17 +138,14 @@ public static class CommunicationsEndpoints
                 .Take(limit).Select(x => new
                 {
                     x.Id, x.EventKey, x.Channel, x.Status, x.AttemptCount, x.CreatedUtc,
-                    x.UpdatedUtc, x.NextAttemptUtc, x.LastError, x.Destination,
-                    attempts = x.Attempts.OrderByDescending(a => a.AttemptedUtc)
-                        .Select(a => new { a.AttemptedUtc, a.Succeeded, a.Diagnostic }).ToArray()
+                    x.UpdatedUtc, x.NextAttemptUtc, x.LastError, x.Destination
                 }).ToListAsync();
             return Results.Ok(rows.Select(x => new
             {
                 x.Id, x.EventKey, x.Channel, x.Status, x.AttemptCount, x.CreatedUtc,
                 x.UpdatedUtc, x.NextAttemptUtc, x.LastError,
                 destination = x.Destination.Length <= 4 ? "••••" :
-                    new string('•', Math.Min(8, x.Destination.Length - 4)) + x.Destination[^4..],
-                x.attempts
+                    new string('•', Math.Min(8, x.Destination.Length - 4)) + x.Destination[^4..]
             }));
         });
 
