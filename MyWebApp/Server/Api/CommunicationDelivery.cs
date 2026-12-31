@@ -161,13 +161,20 @@ public sealed class NotificationOutboxWorker(
         using var scope = scopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<MyWebAppDbContext>();
         var now = DateTime.UtcNow;
+        await db.NotificationOutbox
+            .Where(x => x.Status == "Processing" && x.NextAttemptUtc <= now && x.AttemptCount >= MaxAttempts)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(x => x.Status, "Failed")
+                .SetProperty(x => x.LastError, "Delivery attempts exhausted.")
+                .SetProperty(x => x.UpdatedUtc, now), cancellationToken);
         var item = await db.NotificationOutbox.AsNoTracking()
-            .Where(x => (x.Status == "Pending" || x.Status == "Processing") && x.NextAttemptUtc <= now)
+            .Where(x => (x.Status == "Pending" || x.Status == "Processing") &&
+                x.NextAttemptUtc <= now && x.AttemptCount < MaxAttempts)
             .OrderBy(x => x.CreatedUtc).FirstOrDefaultAsync(cancellationToken);
         if (item is null) return false;
 
         var claimed = await db.NotificationOutbox.Where(x => x.Id == item.Id &&
-                ((x.Status == "Pending" || x.Status == "Processing") && x.NextAttemptUtc <= now))
+                ((x.Status == "Pending" || x.Status == "Processing") && x.NextAttemptUtc <= now && x.AttemptCount < MaxAttempts))
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(x => x.Status, "Processing")
                 .SetProperty(x => x.AttemptCount, x => x.AttemptCount + 1)
