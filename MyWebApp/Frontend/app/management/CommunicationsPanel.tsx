@@ -6,7 +6,7 @@ type Policy = { eventKey:string; isEnabled:boolean; channels:string[]; template:
 type Delivery = {id:number;eventKey:string;channel:string;status:string;attemptCount:number;createdUtc:string;destination:string;lastError?:string|null};
 const channelNames:Record<string,string>={Sms:"پیامک",Bale:"بله",Email:"ایمیل"};
 const eventNames:Record<string,string>={LoginTwoFactor:"کد ورود دومرحله‌ای (2FA)",ProductOrderRegistered:"ثبت سفارش محصول",WarrantyStarted:"شروع گارانتی"};
-const emptySettings = '{"endpoint":"","sender":""}';
+const emptySettings = '{"Endpoint":"","Sender":""}';
 
 export default function CommunicationsPanel(){
  const [providers,setProviders]=useState<Provider[]>([]);
