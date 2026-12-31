@@ -46,7 +46,7 @@ public static class CommunicationsEndpoints
             var provider = new CommunicationProvider
             {
                 Name = name, Channel = channel, SettingsJson = request.SettingsJson,
-                ProtectedSecrets = protector.Protect(secretJson), IsEnabled = false,
+                ProtectedSecrets = request.Secrets is { Count: > 0 } ? protector.Protect(secretJson) : "", IsEnabled = false,
                 CreatedUtc = DateTime.UtcNow, UpdatedUtc = DateTime.UtcNow
             };
             db.CommunicationProviders.Add(provider);
