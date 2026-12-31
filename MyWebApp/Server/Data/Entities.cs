@@ -190,3 +190,29 @@ public sealed class AgentQuoteItem
     public string? ProductDescription { get; set; }
     public int Quantity { get; set; }
 }
+
+
+public sealed class CommunicationProvider
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    // Sms, Bale, Email. Adapter-specific delivery is implemented in a later increment.
+    public string Channel { get; set; } = "";
+    public string SettingsJson { get; set; } = "{}";
+    // Protected with ASP.NET Core Data Protection; never returned by admin APIs.
+    public string ProtectedSecrets { get; set; } = "";
+    public bool IsEnabled { get; set; }
+    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+}
+
+public sealed class NotificationEventPolicy
+{
+    public int Id { get; set; }
+    // LoginTwoFactor, ProductOrderRegistered, WarrantyStarted.
+    public string EventKey { get; set; } = "";
+    public bool IsEnabled { get; set; }
+    public string ChannelsJson { get; set; } = "[]";
+    public string Template { get; set; } = "";
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+}
