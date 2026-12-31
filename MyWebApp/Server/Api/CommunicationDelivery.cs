@@ -65,7 +65,7 @@ public sealed class CommunicationDeliveryService(
     {
         var settings = JsonSerializer.Deserialize<JsonElement>(provider.SettingsJson);
         var protector = protection.CreateProtector("MyWebApp.Communications.ProviderSecrets.v1");
-        var secretsJson = protector.Unprotect(provider.ProtectedSecrets);
+        var secretsJson = string.IsNullOrWhiteSpace(provider.ProtectedSecrets) ? "{}" : protector.Unprotect(provider.ProtectedSecrets);
         var secrets = JsonSerializer.Deserialize<Dictionary<string, string>>(secretsJson) ?? [];
         string Setting(string name, string fallback = "") =>
             settings.ValueKind == JsonValueKind.Object && settings.TryGetProperty(name, out var value)
