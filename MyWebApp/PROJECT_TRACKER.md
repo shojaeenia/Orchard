@@ -1021,3 +1021,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Warranty-start event | Blocked on lifecycle audit | No authoritative warranty activation boundary found in the prior operational endpoint review. |
 | 2FA | Intentionally disabled | No OTP generation or authentication-cookie changes in this increment. |
 | Validation | Pending | CI, migration script and source/security review; production DB and provider tests remain deployment checks. |
+
+
+### P6-047c — Notification outbox and order event
+| Item | Status | Notes |
+|---|---|---|
+| Durable outbox and attempt history | Source implemented | `NotificationOutbox` / `NotificationDeliveryAttempts` tables; bounded retries and processing lease. Migration `20261231110000_NotificationOutbox` pending CI/deployment validation. |
+| SMS / Bale / SMTP adapters | Source implemented | SMS HTTPS JSON endpoint, Bale Bot API (configured `DefaultChatId`), SMTP; actual delivery requires valid provider settings and credentials. |
+| Admin test-send / history / retry | Source implemented | Admin-only routes; masked destinations, sanitized diagnostics, no message bodies or secrets in history. |
+| ProductOrderRegistered | Source implemented | Outbox entries saved atomically with order. Provider outage does not roll back order. |
+| WarrantyStarted | Pending lifecycle | No authoritative warranty activation event found; not wired to an invented trigger. |
+| LoginTwoFactor | Intentionally disabled | No OTP flow or auth-cookie change; remains forced off. |
+| CI / migration / live sends | Pending | CI and migration script must pass; production DB and provider sends require deployment credentials. |
