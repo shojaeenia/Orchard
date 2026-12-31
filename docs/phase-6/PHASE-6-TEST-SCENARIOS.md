@@ -573,3 +573,14 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 7. Delivery records never contain OTP values, full message bodies, provider secrets or raw provider responses; destination is masked in admin views.
 8. LoginTwoFactor remains forced off. WarrantyStarted remains non-dispatching until an authoritative warranty activation event exists.
 9. Generate migration SQL and run full CI. Live SQL migration and actual SMS/Bale/SMTP sends are deployment checks requiring owner credentials.
+
+### P6-047c — Outbox and order notification implementation
+1. Verify order creation and selected notification outbox entries commit in one database SaveChanges operation; invalid CAPTCHA/cooldown/product data creates no outbox entry.
+2. Confirm disabled policy/provider, missing destination and missing provider create no external send and do not block order persistence.
+3. Confirm SMS sends only to an absolute HTTPS endpoint, Bale sends to configured DefaultChatId, and Email uses configured SMTP host/from/port with TLS enabled by default.
+4. Test provider rejection, timeout, invalid configuration and disabled/deleted provider; verify sanitized failure diagnostics and bounded exponential retries.
+5. Verify concurrent worker claims do not dispatch the same pending item twice; stale Processing leases become eligible after five minutes.
+6. Verify successful items become Sent and clear transient message payload; terminal failures become Failed and can be retried only by Administrator/SiteManager while a payload remains.
+7. Verify the admin delivery-history endpoint masks destinations and excludes message bodies/secrets; test-send and retry require admin authorization.
+8. Verify ProductOrderRegistered outbox creation is atomic with the order. WarrantyStarted remains unconnected until the real warranty lifecycle is implemented; LoginTwoFactor remains forced off.
+9. Generate migration SQL and run complete CI; live database migration and real SMS/Bale/SMTP sends require owner credentials and deployment environment.
