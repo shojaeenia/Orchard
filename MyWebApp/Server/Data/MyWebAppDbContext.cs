@@ -14,6 +14,8 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
     public DbSet<AgentQuoteItem> AgentQuoteItems => Set<AgentQuoteItem>();
     public DbSet<CommunicationProvider> CommunicationProviders => Set<CommunicationProvider>();
     public DbSet<NotificationEventPolicy> NotificationEventPolicies => Set<NotificationEventPolicy>();
+    public DbSet<NotificationOutbox> NotificationOutbox => Set<NotificationOutbox>();
+    public DbSet<NotificationDeliveryAttempt> NotificationDeliveryAttempts => Set<NotificationDeliveryAttempt>();
     public DbSet<CustomerSurvey> Surveys => Set<CustomerSurvey>();
     public DbSet<SurveyQuestion> SurveyQuestions => Set<SurveyQuestion>();
     public DbSet<SurveyResponse> SurveyResponses => Set<SurveyResponse>();
@@ -120,6 +122,24 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.Property(x => x.SettingsJson).HasMaxLength(8000).IsRequired();
             b.Property(x => x.ProtectedSecrets).HasMaxLength(12000).IsRequired();
             b.HasIndex(x => new { x.Channel, x.Name }).IsUnique();
+        });
+        modelBuilder.Entity<NotificationOutbox>(b =>
+        {
+            b.Property(x => x.EventKey).HasMaxLength(64).IsRequired();
+            b.Property(x => x.Channel).HasMaxLength(16).IsRequired();
+            b.Property(x => x.Destination).HasMaxLength(320).IsRequired();
+            b.Property(x => x.MessageBody).HasMaxLength(4000);
+            b.Property(x => x.Status).HasMaxLength(20).IsRequired();
+            b.Property(x => x.LastError).HasMaxLength(500);
+            b.HasIndex(x => new { x.Status, x.NextAttemptUtc, x.CreatedUtc });
+            b.HasIndex(x => new { x.EventKey, x.CreatedUtc });
+            b.HasMany(x => x.Attempts).WithOne(x => x.Outbox)
+                .HasForeignKey(x => x.NotificationOutboxId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<NotificationDeliveryAttempt>(b =>
+        {
+            b.Property(x => x.Diagnostic).HasMaxLength(500);
+            b.HasIndex(x => new { x.NotificationOutboxId, x.AttemptedUtc });
         });
         modelBuilder.Entity<NotificationEventPolicy>(b =>
         {
