@@ -1559,3 +1559,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Added Management → Communications & Notifications UI for SMS/Bale/email provider configuration and event channel/template policy for login 2FA, product-order registration and warranty start.
 - 2FA remains forcibly disabled in persisted policy until the secure OTP challenge, verification, throttling and delayed-cookie flow is implemented. No provider delivery adapters, test-send, outbox worker or warranty event integration are included yet. No provider credentials supplied; no live sends attempted.
 - CI run #724 was triggered on this branch. At first inspection Recipe validation, TypeScript validation and static frontend build passed; browser and .NET stages were still running. Final CI result must be checked before reporting.
+
+
+### P6-047c — Durable notification outbox and order event dispatch — Started — 2026-12-31
+- Latest branch CI run #726 completed successfully before this increment.
+- Scope: introduce a durable, idempotent notification outbox and delivery-attempt records; enqueue ProductOrderRegistered notifications in the same EF Core SaveChanges operation as the order; add a hosted dispatcher with bounded retries and channel adapters driven by protected provider credentials; expose sanitized delivery history and an authorized retry action.
+- Keep LoginTwoFactor forcibly disabled; do not generate or deliver OTPs until the challenge/verify-before-cookie implementation and security tests are complete. WarrantyStarted remains unconnected until the repository's warranty lifecycle is identified.
+- Provider delivery is external and cannot be verified without credentials. Adapter implementation must validate destinations/configuration, enforce HTTPS for HTTP providers, apply timeouts, sanitize response details, and never persist message bodies/OTP values or secrets in delivery logs.
+- Validation: add migration and regression scenarios, run full CI, inspect generated migration SQL/build output. Do not claim live SQL migration or external delivery.
