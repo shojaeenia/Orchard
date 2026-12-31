@@ -528,3 +528,18 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 4. Verify no `.orders-link` shortcut is rendered in the desktop header or mobile action panel; footer/order page functionality remains unchanged.
 5. Compare the same Orchard header menu and footer payload on homepage, product detail and other SiteChrome-backed routes; verify responsive menu links, RTL/LTR, and no stale legacy header variant.
 6. Run TypeScript, static frontend build and Playwright desktop/mobile tests. Do not claim production visual verification until the deployed tenant is inspected.
+
+
+## AW. P6-047 — Communication providers and centrally controlled 2FA
+1. With no global 2FA configuration, login succeeds through the existing password-only flow and no OTP is generated or sent.
+2. If 2FA is enabled but no supported delivery channel is configured, settings validation prevents activation; it must not silently fall back to password-only.
+3. Only an authorized site administrator can read/update global provider and 2FA settings. Ordinary users cannot select or override the channel.
+4. With 2FA enabled and a valid admin-selected channel, correct password validation creates a short-lived challenge but does not issue an authenticated cookie until a correct OTP is verified.
+5. Reject incorrect, expired, reused, malformed and over-attempt OTPs; enforce per-account and per-IP throttling; do not disclose whether an account exists through challenge responses.
+6. Verify OTPs are stored only as a one-way keyed digest or equivalent protected representation, never returned to the browser, and never written to logs. Challenge state is single-use and invalidated after success or expiry.
+7. Provider credentials are encrypted/protected at rest and masked in admin responses. Test-send actions require administrator authorization and never expose secrets.
+8. Exercise SMS, Bale and email adapters with deterministic fake providers; verify timeout, provider rejection, retry and delivery-log behavior without relying on live credentials.
+9. Verify product-order and warranty-start events enqueue notifications according to admin-selected channels and that provider outages do not roll back the underlying business transaction.
+10. Verify each event can enable multiple channels, disable all channels, and use an event-specific template with safe variable substitution; unknown template variables are handled safely.
+11. Verify delivery logs contain event/channel/status/time/recipient and sanitized provider diagnostics, but no OTP value, provider secret or unnecessary personal data; retries are authorized and idempotent.
+12. Generate and inspect EF migrations; run the full TypeScript, Playwright desktop/mobile, .NET build/publish and migration-script CI pipeline. Actual SQL application and live provider delivery remain deployment checks.
