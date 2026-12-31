@@ -584,3 +584,8 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 7. Verify the admin delivery-history endpoint masks destinations and excludes message bodies/secrets; test-send and retry require admin authorization.
 8. Verify ProductOrderRegistered outbox creation is atomic with the order. WarrantyStarted remains unconnected until the real warranty lifecycle is implemented; LoginTwoFactor remains forced off.
 9. Generate migration SQL and run complete CI; live database migration and real SMS/Bale/SMTP sends require owner credentials and deployment environment.
+
+
+10. Enabling a provider for a channel deactivates any previously active provider in that channel, preventing duplicate fan-out from the same event policy.
+11. Verify attempt count increments on claim, stale processing leases are reclaimed, and a crashed worker cannot retry indefinitely beyond the configured five attempts.
+12. For Bale, verify both HTTP success and the provider response JSON `ok` flag; a 200 response with `ok=false` must be treated as a failed attempt.
