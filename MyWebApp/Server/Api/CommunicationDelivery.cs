@@ -125,6 +125,11 @@ public sealed class CommunicationDeliveryService(
                 .PostAsJsonAsync(endpoint, new { chat_id = destination, text = message }, cancellationToken);
             if (!response.IsSuccessStatusCode)
                 throw new InvalidOperationException("Bale provider rejected the delivery.");
+            using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            using var payload = await JsonDocument.ParseAsync(responseStream, cancellationToken: cancellationToken);
+            if (payload.RootElement.TryGetProperty("ok", out var ok) &&
+                ok.ValueKind == JsonValueKind.False)
+                throw new InvalidOperationException("Bale provider rejected the delivery.");
             return;
         }
 
