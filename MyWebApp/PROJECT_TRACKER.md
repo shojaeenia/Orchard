@@ -1009,3 +1009,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | Delivery adapters, test-send and queue/outbox | Planned | No real delivery is possible yet; provider credentials were not supplied. |
 | Order/warranty event dispatch and delivery logs/retry | Planned | Order persistence boundary identified; warranty lifecycle still needs locating/defining. |
 | Validation | In progress | CI #724 triggered; check final status. No live database migration or provider send. |
+
+
+## P6-047c — Notification outbox and order event dispatch — In progress
+| Item | Status | Notes |
+|---|---|---|
+| Durable outbox and delivery attempts | Started | Persist event/channel/provider/destination metadata and sanitized status; message content is not retained in logs. |
+| Product order event | Started | Enqueue only after valid order creation, in the same database save operation. |
+| Provider adapters and hosted dispatch | Planned | SMS/Bale HTTP and SMTP adapters require configuration and external credentials; no live delivery claim. |
+| Admin delivery history and retry | Planned | Administrator/SiteManager only; retry must be bounded and idempotent. |
+| Warranty-start event | Blocked on lifecycle audit | No authoritative warranty activation boundary found in the prior operational endpoint review. |
+| 2FA | Intentionally disabled | No OTP generation or authentication-cookie changes in this increment. |
+| Validation | Pending | CI, migration script and source/security review; production DB and provider tests remain deployment checks. |
