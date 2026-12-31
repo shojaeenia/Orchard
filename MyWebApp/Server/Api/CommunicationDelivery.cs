@@ -170,6 +170,7 @@ public sealed class NotificationOutboxWorker(
                 ((x.Status == "Pending" || x.Status == "Processing") && x.NextAttemptUtc <= now))
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(x => x.Status, "Processing")
+                .SetProperty(x => x.AttemptCount, x => x.AttemptCount + 1)
                 .SetProperty(x => x.NextAttemptUtc, now.AddMinutes(5))
                 .SetProperty(x => x.UpdatedUtc, now), cancellationToken);
         if (claimed == 0) return true;
@@ -197,7 +198,6 @@ public sealed class NotificationOutboxWorker(
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
         catch (Exception ex)
         {
-            current.AttemptCount++;
             current.LastError = SafeError(ex);
             current.UpdatedUtc = DateTime.UtcNow;
             var terminal = current.AttemptCount >= MaxAttempts;
