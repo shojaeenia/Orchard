@@ -13,7 +13,7 @@ export default function CommunicationsPanel(){
  const [policies,setPolicies]=useState<Policy[]>([]); const [deliveries,setDeliveries]=useState<Delivery[]>([]);\n const [testDestinations,setTestDestinations]=useState<Record<number,string>>({});
  const [name,setName]=useState(""); const [channel,setChannel]=useState("Sms");
  const [settings,setSettings]=useState(emptySettings); const [secretName,setSecretName]=useState("ApiKey");
- const [secretValue,setSecretValue]=useState(""); const [busy,setBusy]=useState(false);
+ const [secretValue,setSecretValue]=useState(""); const [secretName2,setSecretName2]=useState("Password"); const [secretValue2,setSecretValue2]=useState(""); const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState(""); const [error,setError]=useState("");
  async function api<T>(url:string,init:RequestInit={}):Promise<T>{
   const response=await fetch(url,{...init,credentials:"include",headers:{"Content-Type":"application/json",...(init.headers||{})}});
@@ -25,8 +25,8 @@ export default function CommunicationsPanel(){
  useEffect(()=>{void load();},[]);
  async function addProvider(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setNotice("");try{
   let parsed:unknown;try{parsed=JSON.parse(settings);if(!parsed||Array.isArray(parsed)||typeof parsed!=="object")throw new Error();}catch{throw new Error("تنظیمات باید JSON معتبر از نوع شیء باشد.");}
-  await api("/api/admin/communications/providers",{method:"POST",body:JSON.stringify({name,channel,settingsJson:JSON.stringify(parsed),secrets:secretValue?{[secretName]:secretValue}:{}})});
-  setName("");setSecretValue("");setNotice("اطلاعات ارائه‌دهنده ذخیره شد. برای ارسال واقعی، تنظیمات و مقصد را با پیام آزمایشی بررسی کنید.");await load();
+  await api("/api/admin/communications/providers",{method:"POST",body:JSON.stringify({name,channel,settingsJson:JSON.stringify(parsed),secrets:Object.fromEntries([[secretName,secretValue],[secretName2,secretValue2]].filter(([,value])=>value))})});
+  setName("");setSecretValue("");setSecretValue2("");setNotice("اطلاعات ارائه‌دهنده ذخیره شد. برای ارسال واقعی، تنظیمات و مقصد را با پیام آزمایشی بررسی کنید.");await load();
  }catch(e){setError(e instanceof Error?e.message:"ذخیره ارائه‌دهنده ناموفق بود.");}finally{setBusy(false);}}
  async function toggleProvider(p:Provider){setBusy(true);setError("");try{await api("/api/admin/communications/providers/"+p.id,{method:"PUT",body:JSON.stringify({isEnabled:!p.isEnabled})});await load();}catch(e){setError(e instanceof Error?e.message:"تغییر وضعیت ناموفق بود.");}finally{setBusy(false);}}
  async function testProvider(p:Provider){const destination=testDestinations[p.id]?.trim();if(!destination){setError("مقصد آزمایش را وارد کنید.");return;}setBusy(true);setError("");setNotice("");try{await api("/api/admin/communications/providers/"+p.id+"/test",{method:"POST",body:JSON.stringify({destination,message:"پیام آزمایشی سامانه"})});setNotice("درخواست ارسال آزمایشی با موفقیت به ارائه‌دهنده تحویل شد.");await load();}catch(e){setError(e instanceof Error?e.message:"ارسال آزمایشی ناموفق بود.");}finally{setBusy(false);}}
@@ -38,9 +38,12 @@ export default function CommunicationsPanel(){
   <section className="admin-panel"><div className="panel-heading"><div><h3>ارائه‌دهندگان ارتباطی</h3><p>ثبت تنظیمات پیامک، پیام‌رسان بله و ایمیل؛ مقادیر محرمانه در سرور محافظت و در پاسخ‌ها مخفی می‌شوند.</p></div><span className="status green">آداپتورهای ارسال آماده آزمون</span></div>
    <form className="admin-form-grid" onSubmit={addProvider}>
     <label className="admin-field"><span>نام نمایشی</span><input required maxLength={120} value={name} onChange={e=>setName(e.target.value)} placeholder="مثلاً سرویس پیامک اصلی"/></label>
-    <label className="admin-field"><span>کانال</span><select value={channel} onChange={e=>{setChannel(e.target.value);setSecretName(e.target.value==="Email"?"Password":e.target.value==="Bale"?"BotToken":"ApiKey");}}><option value="Sms">پیامک</option><option value="Bale">بله</option><option value="Email">ایمیل</option></select></label>
+    <label className="admin-field"><span>کانال</span><select value={channel} onChange={e=>{setChannel(e.target.value);setSecretName(e.target.value==="Email"?"Username":e.target.value==="Bale"?"BotToken":"ApiKey");setSecretName2("Password");setSecretValue("");setSecretValue2("");setSettings(e.target.value==="Email"?'{"Host":"","Port":587,"From":"","EnableSsl":true}':e.target.value==="Bale"?'{"DefaultChatId":""}':'{"Endpoint":"","Sender":""}');}}><option value="Sms">پیامک</option><option value="Bale">بله</option><option value="Email">ایمیل</option></select></label>
     <label className="admin-field"><span>نام کلید محرمانه</span><input value={secretName} onChange={e=>setSecretName(e.target.value)} maxLength={80}/></label>
-    <label className="admin-field"><span>مقدار محرمانه</span><input type="password" autoComplete="new-password" value={secretValue} onChange={e=>setSecretValue(e.target.value)} placeholder="توکن یا رمز؛ پس از ذخیره نمایش داده نمی‌شود"/></label>
+    <label className="admin-field"><span>کلید محرمانه اول</span><input value={secretName} onChange={e=>setSecretName(e.target.value)} maxLength={80}/></label>
+    <label className="admin-field"><span>مقدار محرمانه اول</span><input type="password" autoComplete="new-password" value={secretValue} onChange={e=>setSecretValue(e.target.value)} placeholder="توکن یا نام کاربری؛ پس از ذخیره مخفی می‌شود"/></label>
+    <label className="admin-field"><span>کلید محرمانه دوم</span><input value={secretName2} onChange={e=>setSecretName2(e.target.value)} maxLength={80}/></label>
+    <label className="admin-field"><span>مقدار محرمانه دوم</span><input type="password" autoComplete="new-password" value={secretValue2} onChange={e=>setSecretValue2(e.target.value)} placeholder="مثلاً رمز SMTP"/></label>
     <label className="admin-field" style={{gridColumn:"1 / -1"}}><span>تنظیمات عمومی (JSON)</span><textarea rows={3} value={settings} onChange={e=>setSettings(e.target.value)} spellCheck={false}/></label>
     <div className="form-actions"><button className="btn btn-primary" disabled={busy||!name.trim()}>ذخیره ارائه‌دهنده</button></div>
    </form>
