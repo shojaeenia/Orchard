@@ -543,3 +543,11 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 10. Verify each event can enable multiple channels, disable all channels, and use an event-specific template with safe variable substitution; unknown template variables are handled safely.
 11. Verify delivery logs contain event/channel/status/time/recipient and sanitized provider diagnostics, but no OTP value, provider secret or unnecessary personal data; retries are authorized and idempotent.
 12. Generate and inspect EF migrations; run the full TypeScript, Playwright desktop/mobile, .NET build/publish and migration-script CI pipeline. Actual SQL application and live provider delivery remain deployment checks.
+
+
+## P6-047a — Content Recipe discoverability
+1. An authorized Administrator/SiteManager opening Management → Content sees the two canonical Recipes: content definitions and Persian test data.
+2. The settings Recipe is identified as definitions/settings only; the test-data Recipe is identified as seed content and must run second.
+3. Both links open OrchardCore's native Recipe list; the native Recipe engine reports execution result/errors.
+4. Test-data Recipe is not run against production or a tenant containing valuable content; import is verified only on a clean disposable tenant.
+5. Verify the existing Recipe validator and run the frontend build/CI. No successful tenant import or browser check is claimed without execution evidence.
