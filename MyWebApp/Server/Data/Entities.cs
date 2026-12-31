@@ -216,3 +216,32 @@ public sealed class NotificationEventPolicy
     public string Template { get; set; } = "";
     public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
 }
+
+
+public sealed class NotificationOutbox
+{
+    public long Id { get; set; }
+    public string EventKey { get; set; } = "";
+    public string Channel { get; set; } = "";
+    public int ProviderId { get; set; }
+    public string Destination { get; set; } = "";
+    // Transient delivery payload; cleared after terminal success/failure.
+    public string? MessageBody { get; set; }
+    public string Status { get; set; } = "Pending";
+    public int AttemptCount { get; set; }
+    public DateTime NextAttemptUtc { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedUtc { get; set; } = DateTime.UtcNow;
+    public string? LastError { get; set; }
+    public List<NotificationDeliveryAttempt> Attempts { get; set; } = [];
+}
+
+public sealed class NotificationDeliveryAttempt
+{
+    public long Id { get; set; }
+    public long NotificationOutboxId { get; set; }
+    public NotificationOutbox Outbox { get; set; } = null!;
+    public DateTime AttemptedUtc { get; set; } = DateTime.UtcNow;
+    public bool Succeeded { get; set; }
+    public string? Diagnostic { get; set; }
+}
