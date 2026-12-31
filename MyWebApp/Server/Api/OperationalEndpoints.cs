@@ -232,6 +232,9 @@ public static class OperationalEndpoints
             customer.LastOrderSubmittedUtc = now;
             customer.UpdatedUtc = now;
             db.Orders.Add(order);
+            await NotificationEnqueuer.EnqueueAsync(db, "ProductOrderRegistered",
+                new Dictionary<string, string> { ["OrderNumber"] = order.OrderNumber },
+                customer.Email, customer.PhoneNumber, context.RequestAborted);
             await db.SaveChangesAsync();
             return Results.Created($"/api/orders/{order.Id}", new { order.Id, order.OrderNumber,
                 status = order.Status.ToString(), order.CreatedUtc, cooldownMinutes = 15 });
