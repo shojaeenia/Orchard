@@ -44,6 +44,9 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     }
 });
 builder.Services.AddHttpClient();
+builder.Services.AddHttpClient("communication-delivery", client => client.Timeout = TimeSpan.FromSeconds(20));
+builder.Services.AddScoped<CommunicationDeliveryService>();
+builder.Services.AddHostedService<NotificationOutboxWorker>();
 builder.Services.AddDataProtection();
 builder.Services.AddSingleton<ILocalCaptchaService, LocalCaptchaService>();
 builder.Services.AddRateLimiter(options =>
