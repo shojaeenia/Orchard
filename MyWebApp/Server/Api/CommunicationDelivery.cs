@@ -204,7 +204,7 @@ public sealed class NotificationOutboxWorker(
             current.Status = terminal ? "Failed" : "Pending";
             current.NextAttemptUtc = terminal ? DateTime.MaxValue :
                 DateTime.UtcNow.AddMinutes(Math.Min(60, Math.Pow(2, current.AttemptCount)));
-            if (terminal) current.MessageBody = null;
+
             db.NotificationDeliveryAttempts.Add(new NotificationDeliveryAttempt
             {
                 NotificationOutboxId = current.Id, AttemptedUtc = DateTime.UtcNow,
