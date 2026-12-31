@@ -1033,3 +1033,9 @@ If a visual requirement cannot be completed without changing an excluded area, d
 | WarrantyStarted | Pending lifecycle | No authoritative warranty activation event found; not wired to an invented trigger. |
 | LoginTwoFactor | Intentionally disabled | No OTP flow or auth-cookie change; remains forced off. |
 | CI / migration / live sends | Pending | CI and migration script must pass; production DB and provider sends require deployment credentials. |
+
+
+#### P6-047c validation update
+- Full CI run #742 passed on c64cff89ce9f5a1cb38fd4ec37c06e2ff540c8c9, including TypeScript, static frontend build, Playwright browser smoke suite, .NET build/publish, 27 security harness cases and idempotent migration script generation.
+- Subsequent retry-lease, provider exclusivity, Bale response-validation and delivery-history query refinements were committed afterward; their newer CI runs remain pending. Do not mark the latest branch head as fully validated until those runs complete.
+- No production DB migration or live provider delivery has been performed. 2FA remains intentionally off; WarrantyStarted is not wired without a confirmed lifecycle event.
