@@ -1552,3 +1552,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Re-audited current branch source: OrchardCore owns user identity/cookies; `/api/auth/login` currently signs in immediately after password validation. The operational order endpoint persists orders in EF Core. No warranty-start event boundary was found in the inspected operational endpoint.
 - Planned first increment: persisted provider metadata with protected secret payloads, event-to-channel routing configuration, admin-only API and a Communications section in management. No secrets are supplied, and no live delivery will be attempted.
 - Do not claim end-to-end SMS/Bale/email, 2FA, queued dispatch or warranty notifications complete in this increment. These require provider adapters, outbox/worker, identified warranty lifecycle and dedicated security/integration tests.
+
+### P6-047b implementation checkpoint
+- Added EF entities and SQL migration `20261231100000_CommunicationConfiguration` for provider records and event policies.
+- Added admin-only `/api/admin/communications` endpoints for provider CRUD and event policy read/update. Provider secrets are stored using ASP.NET Core Data Protection; APIs expose only a `HasSecrets` flag. General settings reject nested secret-like property names to prevent accidental plaintext credential storage.
+- Added Management → Communications & Notifications UI for SMS/Bale/email provider configuration and event channel/template policy for login 2FA, product-order registration and warranty start.
+- 2FA remains forcibly disabled in persisted policy until the secure OTP challenge, verification, throttling and delayed-cookie flow is implemented. No provider delivery adapters, test-send, outbox worker or warranty event integration are included yet. No provider credentials supplied; no live sends attempted.
+- CI run #724 was triggered on this branch. At first inspection Recipe validation, TypeScript validation and static frontend build passed; browser and .NET stages were still running. Final CI result must be checked before reporting.
