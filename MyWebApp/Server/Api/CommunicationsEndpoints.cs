@@ -244,7 +244,8 @@ public static class CommunicationsEndpoints
         Dictionary<string, string>? Secrets = null, bool? IsEnabled = null);
     public sealed record ProviderView(int Id, string Name, string Channel, string SettingsJson,
         bool IsEnabled, bool HasSecrets, DateTime CreatedUtc, DateTime UpdatedUtc);
-    public sealed record PolicyRequest(bool IsEnabled, string[]? Channels, string? Template);\n    public sealed record TestDeliveryRequest(string Destination, string? Message);
+    public sealed record PolicyRequest(bool IsEnabled, string[]? Channels, string? Template);
+    public sealed record TestDeliveryRequest(string Destination, string? Message);
     public sealed record PolicyView(string EventKey, bool IsEnabled, string[] Channels,
         string Template, DateTime? UpdatedUtc);
 }
