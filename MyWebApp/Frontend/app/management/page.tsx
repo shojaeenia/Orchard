@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DynamicContentManager from "./DynamicContentManager";
+import ContentRecipesPanel from "./ContentRecipesPanel";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 import { formatPersianDate } from "../../lib/date-format";
 import ThemeSelector from "../../components/ThemeSelector";
@@ -82,7 +83,7 @@ export default function AdminPage(){
    <header className="admin-topbar"><button type="button" className="icon-button" aria-label={collapsed?"گسترش منو":"جمع‌کردن منو"} aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>☰</button><div className="admin-breadcrumb">NewCms / <b>{title}</b></div><div className="admin-top-actions"><ThemeSelector/><button className="subtle-button" onClick={()=>refresh()}>↻ بروزرسانی</button><button className="icon-button" onClick={logout} title="خروج">⇥</button><div className="avatar small">N</div></div></header>
    <div className="admin-content">
     {notice&&<div className="admin-alert success" role="status">{notice}</div>}{error&&<div className="admin-alert error" role="alert">{error}</div>}
-    {active==="content"&&<DynamicContentManager/>}
+    {active==="content"&&<><ContentRecipesPanel/><DynamicContentManager/></>}
     {active==="overview"&&<><div className="stat-grid">{stats.map(s=><article className="stat-card" key={s.label}><div className="stat-top"><span>{s.icon}</span><small>{ui?.managementLiveData||"داده زنده"}</small></div><strong>{s.value}</strong><p>{s.label}</p></article>)}</div><section className="admin-panel"><div className="panel-heading"><div><h3>{ui?.managementLatestOrders||"آخرین سفارش‌ها"}</h3><p>{ui?.managementDatabaseInfo||"اطلاعات از پایگاه داده عملیاتی"}</p></div><button className="subtle-button" onClick={()=>setActive("orders")}>{ui?.managementViewAll||"مشاهده همه"} ←</button></div><OrdersTable orders={orders.slice(0,8)} orderStatus={orderStatus} setOrderStatus={setOrderStatus} orderNotes={orderNotes} setOrderNotes={setOrderNotes} updateOrder={updateOrder} statusLabels={statusLabels} culture={ui?.cultureTag} saveLabel={ui?.managementSave||"ذخیره"} emptyLabel={ui?.managementNoOrders||"سفارشی ثبت نشده است."}/></section></>}
     {active==="orders"&&<section className="admin-panel"><div className="panel-heading"><div><h3>سفارش‌های مشتریان</h3><p>تغییر وضعیت همراه با ثبت تاریخچه و یادداشت عمومی برای مشتری</p></div></div><OrdersTable orders={orders} orderStatus={orderStatus} setOrderStatus={setOrderStatus} orderNotes={orderNotes} setOrderNotes={setOrderNotes} updateOrder={updateOrder} statusLabels={statusLabels} culture={ui?.cultureTag||"fa-IR"} saveLabel={ui?.managementSave||"ذخیره"} emptyLabel={ui?.managementNoOrders||"سفارشی ثبت نشده است."}/></section>}
     {active==="customers"&&<section className="admin-panel"><div className="panel-heading"><div><h3>دفتر مشتریان</h3><p>اطلاعات پروفایل متصل به Orchard Core Identity</p></div></div><div className="table-wrap"><table><thead><tr><th>نام</th><th>ایمیل</th><th>موبایل</th><th>نشانی</th><th>عضویت</th></tr></thead><tbody>{customers.map(c=><tr key={c.id}><td>{c.displayName}</td><td>{c.email}</td><td>{c.phoneNumber}</td><td>{c.address||"—"}</td><td>{dateFa(c.createdUtc,ui?.cultureTag)}</td></tr>)}</tbody></table>{customers.length===0&&<EmptyState text="مشتری‌ای ثبت نشده است."/>}</div></section>}
