@@ -2,11 +2,12 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import DynamicContentManager from "./DynamicContentManager";
 import ContentRecipesPanel from "./ContentRecipesPanel";
+import CommunicationsPanel from "./CommunicationsPanel";
 import { loadSiteContent, type SiteContent } from "../../lib/site-content";
 import { formatPersianDate } from "../../lib/date-format";
 import ThemeSelector from "../../components/ThemeSelector";
 
-type Section = "overview" | "content" | "orders" | "customers" | "feedback" | "surveys" | "messages";
+type Section = "overview" | "content" | "orders" | "customers" | "feedback" | "surveys" | "messages" | "communications";
 const sectionDefinitions:{id:Section;resource:keyof SiteContent;fallback:string;icon:string}[]=[
  {id:"overview",resource:"managementOverview",fallback:"نمای کلی",icon:"⌂"},
  {id:"content",resource:"managementContent",fallback:"مدیریت محتوا",icon:"◫"},
@@ -14,7 +15,8 @@ const sectionDefinitions:{id:Section;resource:keyof SiteContent;fallback:string;
  {id:"customers",resource:"managementCustomers",fallback:"مشتریان",icon:"♙"},
  {id:"feedback",resource:"managementFeedback",fallback:"بازخورد مشتریان",icon:"✉"},
  {id:"surveys",resource:"managementSurveys",fallback:"نظرسنجی‌ها",icon:"◎"},
- {id:"messages",resource:"managementMessages",fallback:"پیام‌های تماس",icon:"☷"}
+ {id:"messages",resource:"managementMessages",fallback:"پیام‌های تماس",icon:"☷"},
+ {id:"communications",resource:"managementContent",fallback:"ارتباطات و اعلان‌ها",icon:"♧"}
 ];
 const statuses=["Submitted","UnderReview","Approved","Preparing","Shipped","Delivered","Rejected","Cancelled"];
 const statusResources:Record<string,keyof SiteContent>={Submitted:"statusSubmitted",UnderReview:"statusUnderReview",Approved:"statusApproved",Preparing:"statusPreparing",Shipped:"statusShipped",Delivered:"statusDelivered",Rejected:"statusRejected",Cancelled:"statusCancelled"};
@@ -84,6 +86,7 @@ export default function AdminPage(){
    <div className="admin-content">
     {notice&&<div className="admin-alert success" role="status">{notice}</div>}{error&&<div className="admin-alert error" role="alert">{error}</div>}
     {active==="content"&&<><ContentRecipesPanel/><DynamicContentManager/></>}
+    {active==="communications"&&<CommunicationsPanel/>}
     {active==="overview"&&<><div className="stat-grid">{stats.map(s=><article className="stat-card" key={s.label}><div className="stat-top"><span>{s.icon}</span><small>{ui?.managementLiveData||"داده زنده"}</small></div><strong>{s.value}</strong><p>{s.label}</p></article>)}</div><section className="admin-panel"><div className="panel-heading"><div><h3>{ui?.managementLatestOrders||"آخرین سفارش‌ها"}</h3><p>{ui?.managementDatabaseInfo||"اطلاعات از پایگاه داده عملیاتی"}</p></div><button className="subtle-button" onClick={()=>setActive("orders")}>{ui?.managementViewAll||"مشاهده همه"} ←</button></div><OrdersTable orders={orders.slice(0,8)} orderStatus={orderStatus} setOrderStatus={setOrderStatus} orderNotes={orderNotes} setOrderNotes={setOrderNotes} updateOrder={updateOrder} statusLabels={statusLabels} culture={ui?.cultureTag} saveLabel={ui?.managementSave||"ذخیره"} emptyLabel={ui?.managementNoOrders||"سفارشی ثبت نشده است."}/></section></>}
     {active==="orders"&&<section className="admin-panel"><div className="panel-heading"><div><h3>سفارش‌های مشتریان</h3><p>تغییر وضعیت همراه با ثبت تاریخچه و یادداشت عمومی برای مشتری</p></div></div><OrdersTable orders={orders} orderStatus={orderStatus} setOrderStatus={setOrderStatus} orderNotes={orderNotes} setOrderNotes={setOrderNotes} updateOrder={updateOrder} statusLabels={statusLabels} culture={ui?.cultureTag||"fa-IR"} saveLabel={ui?.managementSave||"ذخیره"} emptyLabel={ui?.managementNoOrders||"سفارشی ثبت نشده است."}/></section>}
     {active==="customers"&&<section className="admin-panel"><div className="panel-heading"><div><h3>دفتر مشتریان</h3><p>اطلاعات پروفایل متصل به Orchard Core Identity</p></div></div><div className="table-wrap"><table><thead><tr><th>نام</th><th>ایمیل</th><th>موبایل</th><th>نشانی</th><th>عضویت</th></tr></thead><tbody>{customers.map(c=><tr key={c.id}><td>{c.displayName}</td><td>{c.email}</td><td>{c.phoneNumber}</td><td>{c.address||"—"}</td><td>{dateFa(c.createdUtc,ui?.cultureTag)}</td></tr>)}</tbody></table>{customers.length===0&&<EmptyState text="مشتری‌ای ثبت نشده است."/>}</div></section>}
