@@ -978,3 +978,15 @@ If a visual requirement cannot be completed without changing an excluded area, d
 - The header account action is consistently `/login/` with the visible label `ورود / ثبت‌نام`; the header/mobile orders shortcut is removed.
 - Public routes inspected (home, about, editorial listing, products, product detail, login, register, orders, profile, change-password) render the shared SiteChrome component. Editorial listing loads the same SiteConfiguration through loadSiteContent. Existing product-detail parity coverage remains; new assertions cover the refined controls.
 - CI #52728301830 exposed stale browser assertions for the search trigger and its accessible name; updated the tests to match the intended accessible UI. Final CI pending; live deployment visual verification remains pending.
+
+
+## P6-047 — Communication providers and centrally controlled 2FA — Started
+| Item | Status | Notes |
+|---|---|---|
+| Extensible provider configuration (SMS/Bale/email) | Planned | Admin-managed provider settings, protected secrets, connection tests; no provider credentials supplied yet. |
+| Central notification policy | Planned | Per-event channel selection for 2FA, product-order confirmation and warranty-start notification. |
+| Central 2FA policy | Specified | Admin-only global setting; no configured/enabled method means 2FA is off; users cannot choose a channel. |
+| Secure challenge lifecycle | Planned | Password check must not issue the auth cookie until OTP verification; expiry, bounded attempts, one-time use and rate limits required. |
+| Delivery history and retry | Planned | Track channel, destination, event, status, provider response metadata and retry without recording OTP secrets. |
+| Provider integrations | Pending credentials | Actual external delivery requires SMS provider details, Bale bot token/destination and SMTP/provider settings. |
+| Validation | Pending | Automated security, event, migration, frontend and full CI checks; live provider tests require deployment credentials. |
