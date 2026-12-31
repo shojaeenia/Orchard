@@ -1577,3 +1577,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Connected ProductOrderRegistered: enabled event policies and configured providers create one outbox row per selected channel in the same `SaveChangesAsync` as the order. A provider outage therefore does not undo the order.
 - Bale dispatch uses a configured `DefaultChatId` because the current customer profile has no Bale chat-ID field; SMS and Email use the customer's phone and email. WarrantyStarted remains unconnected because no authoritative warranty lifecycle was identified. LoginTwoFactor remains forced off.
 - Validation boundary: source-level implementation only at this checkpoint. CI for the latest commit, generated migration script, live database migration, provider credentials and real sends remain to be checked; no live delivery is claimed.
+
+
+### P6-047c — CI correction and robustness follow-up — 2026-12-31
+- CI run #742 passed end-to-end on commit c64cff89ce9f5a1cb38fd4ec37c06e2ff540c8c9: Recipe validation, TypeScript, static frontend build, Playwright browser smoke suite, .NET restore, same-origin/agent-auth harness (27 cases), .NET solution build, publish, idempotent EF migration script generation and publish-output verification.
+- CI initially caught a generated literal line-break error in CommunicationsEndpoints.cs and a TypeScript invalid-character error in CommunicationsPanel.tsx. Both were corrected; #742 then passed all stages.
+- Follow-up hardening: count attempts when an outbox row is claimed (so worker crashes cannot bypass the retry cap), finalize expired processing leases at the maximum attempt count, permit only one active provider per channel to avoid duplicate sends, simplify delivery-history query projection, and inspect Bale's JSON `ok` result in addition to HTTP status.
+- Later commits #743–#746 include these robustness refinements. Their CI runs are still being monitored; do not treat #742 as validation of those later changes.
+- No live SQL database migration or real SMS/Bale/SMTP test was performed. 2FA remains disabled; warranty event remains unconnected pending a verified lifecycle.
