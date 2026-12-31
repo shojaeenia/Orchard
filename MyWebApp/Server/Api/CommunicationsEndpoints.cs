@@ -72,7 +72,13 @@ public static class CommunicationsEndpoints
                 var protector = protection.CreateProtector("MyWebApp.Communications.ProviderSecrets.v1");
                 provider.ProtectedSecrets = protector.Protect(JsonSerializer.Serialize(request.Secrets));
             }
-            if (!string.IsNullOrWhiteSpace(request.Name)) provider.Name = request.Name.Trim();
+            if (!string.IsNullOrWhiteSpace(request.Name))
+            {
+                var normalizedName = request.Name.Trim();
+                if (await db.CommunicationProviders.AnyAsync(x => x.Id != id && x.Channel == provider.Channel && x.Name == normalizedName))
+                    return Results.Conflict(new { error = "ارائه‌دهنده‌ای با این نام در این کانال وجود دارد." });
+                provider.Name = normalizedName;
+            }
             if (request.SettingsJson is not null) provider.SettingsJson = request.SettingsJson;
             if (request.IsEnabled.HasValue) provider.IsEnabled = request.IsEnabled.Value;
             provider.UpdatedUtc = DateTime.UtcNow;
@@ -89,6 +95,61 @@ public static class CommunicationsEndpoints
             db.CommunicationProviders.Remove(provider);
             await db.SaveChangesAsync();
             return Results.NoContent();
+        });
+
+        admin.MapPost("/providers/{id:int}/test", async Task<IResult> (
+            int id, TestDeliveryRequest request, MyWebAppDbContext db,
+            CommunicationDeliveryService delivery, CancellationToken cancellationToken) =>
+        {
+            if (string.IsNullOrWhiteSpace(request.Destination) || request.Destination.Length > 320)
+                return Results.BadRequest(new { error = "مقصد آزمایش معتبر نیست." });
+            var provider = await db.CommunicationProviders.AsNoTracking()
+                .SingleOrDefaultAsync(x => x.Id == id && x.IsEnabled, cancellationToken);
+            if (provider is null) return Results.NotFound(new { error = "ارائه‌دهنده فعال پیدا نشد." });
+            try
+            {
+                await delivery.SendAsync(provider, request.Destination.Trim(),
+                    string.IsNullOrWhiteSpace(request.Message) ? "پیام آزمایشی سامانه" : request.Message[..Math.Min(request.Message.Length, 500)],
+                    cancellationToken);
+                return Results.Ok(new { success = true, message = "ارسال آزمایشی با موفقیت به ارائه‌دهنده تحویل شد." });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+            catch
+            {
+                return Results.Problem("ارسال آزمایشی انجام نشد. تنظیمات ارائه‌دهنده و گزارش سرور را بررسی کنید.",
+                    statusCode: StatusCodes.Status502BadGateway);
+            }
+        });
+
+        admin.MapGet("/deliveries", async (MyWebAppDbContext db, int? take) =>
+        {
+            var limit = Math.Clamp(take ?? 100, 1, 200);
+            var rows = await db.NotificationOutbox.AsNoTracking().OrderByDescending(x => x.CreatedUtc)
+                .Take(limit).Select(x => new
+                {
+                    x.Id, x.EventKey, x.Channel, x.Status, x.AttemptCount, x.CreatedUtc,
+                    x.UpdatedUtc, x.NextAttemptUtc, x.LastError,
+                    destination = x.Destination.Length <= 4 ? "••••" : new string('•', Math.Min(8, x.Destination.Length - 4)) + x.Destination[^4..],
+                    attempts = x.Attempts.OrderByDescending(a => a.AttemptedUtc)
+                        .Select(a => new { a.AttemptedUtc, a.Succeeded, a.Diagnostic }).ToArray()
+                }).ToListAsync();
+            return Results.Ok(rows);
+        });
+
+        admin.MapPost("/deliveries/{id:long}/retry", async Task<IResult> (
+            long id, MyWebAppDbContext db) =>
+        {
+            var item = await db.NotificationOutbox.SingleOrDefaultAsync(x => x.Id == id);
+            if (item is null) return Results.NotFound();
+            if (item.Status != "Failed" || string.IsNullOrWhiteSpace(item.MessageBody))
+                return Results.Conflict(new { error = "فقط اعلان ناموفق دارای محتوای صف قابل تلاش مجدد است." });
+            item.Status = "Pending";
+            item.AttemptCount = 0;
+            item.NextAttemptUtc = DateTime.UtcNow;
+            item.UpdatedUtc = DateTime.UtcNow;
+            item.LastError = null;
+            await db.SaveChangesAsync();
+            return Results.Accepted($"/api/admin/communications/deliveries/{id}", new { item.Id, item.Status });
         });
 
         admin.MapGet("/policies", async (MyWebAppDbContext db) =>
@@ -177,7 +238,7 @@ public static class CommunicationsEndpoints
         Dictionary<string, string>? Secrets = null, bool? IsEnabled = null);
     public sealed record ProviderView(int Id, string Name, string Channel, string SettingsJson,
         bool IsEnabled, bool HasSecrets, DateTime CreatedUtc, DateTime UpdatedUtc);
-    public sealed record PolicyRequest(bool IsEnabled, string[]? Channels, string? Template);
+    public sealed record PolicyRequest(bool IsEnabled, string[]? Channels, string? Template);\n    public sealed record TestDeliveryRequest(string Destination, string? Message);
     public sealed record PolicyView(string EventKey, bool IsEnabled, string[] Channels,
         string Template, DateTime? UpdatedUtc);
 }
