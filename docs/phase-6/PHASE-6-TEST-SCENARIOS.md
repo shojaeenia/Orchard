@@ -551,3 +551,13 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 3. Both links open OrchardCore's native Recipe list; the native Recipe engine reports execution result/errors.
 4. Test-data Recipe is not run against production or a tenant containing valuable content; import is verified only on a clean disposable tenant.
 5. Verify the existing Recipe validator and run the frontend build/CI. No successful tenant import or browser check is claimed without execution evidence.
+
+
+## P6-047b — Communications configuration
+1. Confirm only Administrator/SiteManager can access all `/api/admin/communications` routes; anonymous/customer requests are denied.
+2. Create SMS, Bale and Email providers; verify duplicate channel/name pairs are rejected and provider records default to disabled.
+3. Verify secret payloads are Data Protection-protected, never returned by GET/POST/PUT responses, and replaced only by submitting a new value. Ensure secret-like property names (password/token/secret/API key/credential) are rejected in general SettingsJson.
+4. Verify invalid JSON, oversized values, unknown channels/events and duplicate event channels are rejected.
+5. Verify event policy GET returns safe defaults for LoginTwoFactor, ProductOrderRegistered and WarrantyStarted; LoginTwoFactor cannot be enabled in this increment.
+6. Verify event channel/template configuration persists but does not send messages before delivery adapters/outbox integration are implemented.
+7. Generate and inspect the EF migration; do not apply it to production without deployment review. Continue with adapter, outbox, OTP lifecycle, order/warranty event and failure/retry tests.
