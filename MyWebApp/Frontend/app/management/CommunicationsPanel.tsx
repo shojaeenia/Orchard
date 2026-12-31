@@ -1,0 +1,56 @@
+"use client";
+import { useEffect, useState } from "react";
+
+type Provider = { id:number; name:string; channel:string; settingsJson:string; isEnabled:boolean; hasSecrets:boolean };
+type Policy = { eventKey:string; isEnabled:boolean; channels:string[]; template:string };
+const channelNames:Record<string,string>={Sms:"پیامک",Bale:"بله",Email:"ایمیل"};
+const eventNames:Record<string,string>={LoginTwoFactor:"کد ورود دومرحله‌ای (2FA)",ProductOrderRegistered:"ثبت سفارش محصول",WarrantyStarted:"شروع گارانتی"};
+const emptySettings = '{"endpoint":"","sender":""}';
+
+export default function CommunicationsPanel(){
+ const [providers,setProviders]=useState<Provider[]>([]);
+ const [policies,setPolicies]=useState<Policy[]>([]);
+ const [name,setName]=useState(""); const [channel,setChannel]=useState("Sms");
+ const [settings,setSettings]=useState(emptySettings); const [secretName,setSecretName]=useState("ApiKey");
+ const [secretValue,setSecretValue]=useState(""); const [busy,setBusy]=useState(false);
+ const [notice,setNotice]=useState(""); const [error,setError]=useState("");
+ async function api<T>(url:string,init:RequestInit={}):Promise<T>{
+  const response=await fetch(url,{...init,credentials:"include",headers:{"Content-Type":"application/json",...(init.headers||{})}});
+  const body=response.status===204?null:await response.json().catch(()=>null);
+  if(!response.ok)throw new Error(body?.error||"عملیات انجام نشد.");
+  return body as T;
+ }
+ async function load(){setError("");try{const [p,r]=await Promise.all([api<Provider[]>("/api/admin/communications/providers"),api<Policy[]>("/api/admin/communications/policies")]);setProviders(p);setPolicies(r);}catch(e){setError(e instanceof Error?e.message:"دریافت تنظیمات ارتباطات ناموفق بود.");}}
+ useEffect(()=>{void load();},[]);
+ async function addProvider(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setNotice("");try{
+  let parsed:unknown;try{parsed=JSON.parse(settings);if(!parsed||Array.isArray(parsed)||typeof parsed!=="object")throw new Error();}catch{throw new Error("تنظیمات باید JSON معتبر از نوع شیء باشد.");}
+  await api("/api/admin/communications/providers",{method:"POST",body:JSON.stringify({name,channel,settingsJson:JSON.stringify(parsed),secrets:secretValue?{[secretName]:secretValue}:{}})});
+  setName("");setSecretValue("");setNotice("اطلاعات ارائه‌دهنده ذخیره شد. تا زمان پیاده‌سازی و آزمون آداپتور، ارسال واقعی فعال نیست.");await load();
+ }catch(e){setError(e instanceof Error?e.message:"ذخیره ارائه‌دهنده ناموفق بود.");}finally{setBusy(false);}}
+ async function toggleProvider(p:Provider){setBusy(true);setError("");try{await api("/api/admin/communications/providers/"+p.id,{method:"PUT",body:JSON.stringify({isEnabled:!p.isEnabled})});await load();}catch(e){setError(e instanceof Error?e.message:"تغییر وضعیت ناموفق بود.");}finally{setBusy(false);}}
+ async function savePolicy(policy:Policy){setBusy(true);setError("");setNotice("");try{await api("/api/admin/communications/policies/"+policy.eventKey,{method:"PUT",body:JSON.stringify(policy)});setNotice(policy.eventKey==="LoginTwoFactor"?"تنظیمات کانال ذخیره شد؛ فعال‌سازی 2FA تا تکمیل جریان امن OTP مسدود است.":"سیاست اعلان ذخیره شد.");await load();}catch(e){setError(e instanceof Error?e.message:"ذخیره سیاست ناموفق بود.");}finally{setBusy(false);}}
+ function changePolicy(key:string,patch:Partial<Policy>){setPolicies(current=>current.map(p=>p.eventKey===key?{...p,...patch}:p));}
+ return <div className="admin-stack">
+  {notice&&<div className="admin-alert success" role="status">{notice}</div>}{error&&<div className="admin-alert error" role="alert">{error}</div>}
+  <section className="admin-panel"><div className="panel-heading"><div><h3>ارائه‌دهندگان ارتباطی</h3><p>ثبت تنظیمات پیامک، پیام‌رسان بله و ایمیل؛ مقادیر محرمانه در سرور محافظت و در پاسخ‌ها مخفی می‌شوند.</p></div><span className="status orange">ارسال واقعی هنوز فعال نیست</span></div>
+   <form className="admin-form-grid" onSubmit={addProvider}>
+    <label className="admin-field"><span>نام نمایشی</span><input required maxLength={120} value={name} onChange={e=>setName(e.target.value)} placeholder="مثلاً سرویس پیامک اصلی"/></label>
+    <label className="admin-field"><span>کانال</span><select value={channel} onChange={e=>{setChannel(e.target.value);setSecretName(e.target.value==="Email"?"Password":e.target.value==="Bale"?"BotToken":"ApiKey");}}><option value="Sms">پیامک</option><option value="Bale">بله</option><option value="Email">ایمیل</option></select></label>
+    <label className="admin-field"><span>نام کلید محرمانه</span><input value={secretName} onChange={e=>setSecretName(e.target.value)} maxLength={80}/></label>
+    <label className="admin-field"><span>مقدار محرمانه</span><input type="password" autoComplete="new-password" value={secretValue} onChange={e=>setSecretValue(e.target.value)} placeholder="توکن یا رمز؛ پس از ذخیره نمایش داده نمی‌شود"/></label>
+    <label className="admin-field" style={{gridColumn:"1 / -1"}}><span>تنظیمات عمومی (JSON)</span><textarea rows={3} value={settings} onChange={e=>setSettings(e.target.value)} spellCheck={false}/></label>
+    <div className="form-actions"><button className="btn btn-primary" disabled={busy||!name.trim()}>ذخیره ارائه‌دهنده</button></div>
+   </form>
+   <div className="table-wrap"><table><thead><tr><th>نام</th><th>کانال</th><th>تنظیمات</th><th>اطلاعات محرمانه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>{providers.map(p=><tr key={p.id}><td>{p.name}</td><td>{channelNames[p.channel]||p.channel}</td><td><code>{p.settingsJson}</code></td><td>{p.hasSecrets?"ثبت شده · مخفی":"ثبت نشده"}</td><td><span className={"status "+(p.isEnabled?"green":"orange")}>{p.isEnabled?"فعال":"غیرفعال"}</span></td><td><button className="table-action" disabled={busy} onClick={()=>toggleProvider(p)}>{p.isEnabled?"غیرفعال‌سازی":"فعال‌سازی"}</button></td></tr>)}</tbody></table>{providers.length===0&&<div className="empty-state">هنوز ارائه‌دهنده‌ای ثبت نشده است.</div>}</div>
+  </section>
+  <section className="admin-panel"><div className="panel-heading"><div><h3>سیاست مرکزی اعلان‌ها</h3><p>برای هر رویداد می‌توان چند کانال را هم‌زمان انتخاب کرد. این تنظیمات فعلاً ذخیره پیکربندی است و به‌تنهایی ارسال انجام نمی‌دهد.</p></div></div>
+   {policies.map(p=><article className="feedback-item" key={p.eventKey}><div><b>{eventNames[p.eventKey]||p.eventKey}</b><small>{p.eventKey}</small></div>
+    <div className="form-actions">{Object.entries(channelNames).map(([key,label])=><label className="check-field" key={key}><input type="checkbox" checked={p.channels.includes(key)} onChange={e=>changePolicy(p.eventKey,{channels:e.target.checked?[...p.channels,key]:p.channels.filter(x=>x!==key)})}/>{label}</label>)}</div>
+    <label className="admin-field"><span>قالب پیام</span><textarea rows={2} maxLength={4000} value={p.template} onChange={e=>changePolicy(p.eventKey,{template:e.target.value})} placeholder="متن پیام و متغیرهای رویداد"/></label>
+    {p.eventKey==="LoginTwoFactor"?<p className="admin-alert">2FA به‌صورت پیش‌فرض خاموش می‌ماند. تا تکمیل صدور چالش، تأیید OTP و جلوگیری از صدور کوکی زودهنگام، امکان فعال‌سازی از این قسمت وجود ندارد.</p>:<label className="check-field"><input type="checkbox" checked={p.isEnabled} onChange={e=>changePolicy(p.eventKey,{isEnabled:e.target.checked})}/> فعال بودن سیاست اعلان</label>}
+    <div className="form-actions"><button className="btn btn-primary" disabled={busy} onClick={()=>savePolicy(p)}>ذخیره سیاست</button></div>
+   </article>)}
+  </section>
+  <div className="admin-alert">کلیدهای API، رمز SMTP و توکن ربات پس از ثبت قابل بازیابی از رابط مدیریت نیستند. برای جایگزینی آن‌ها مقدار جدید وارد کنید. فعال‌کردن ارائه‌دهنده در این مرحله صرفاً وضعیت پیکربندی را ثبت می‌کند و هنوز به معنی امکان ارسال نیست.</div>
+ </div>;
+}
