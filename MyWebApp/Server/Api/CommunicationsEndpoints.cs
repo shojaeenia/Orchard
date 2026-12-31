@@ -36,7 +36,7 @@ public static class CommunicationsEndpoints
             if (!IsJsonObject(request.SettingsJson, 8000))
                 return Results.BadRequest(new { error = "تنظیمات ارائه‌دهنده باید یک شیء JSON معتبر و حداکثر ۸۰۰۰ نویسه باشد." });
             if (request.Secrets is { Count: > 0 } && request.Secrets.Any(x =>
-                string.IsNullOrWhiteSpace(x.Key) || x.Key.Length > 80 || (x.Value?.Length ?? 0) > 4000))
+                string.IsNullOrWhiteSpace(x.Key) || string.IsNullOrWhiteSpace(x.Value) || x.Key.Length > 80 || (x.Value?.Length ?? 0) > 4000))
                 return Results.BadRequest(new { error = "اطلاعات محرمانه ارائه‌دهنده معتبر نیست." });
             var name = request.Name.Trim();
             if (await db.CommunicationProviders.AnyAsync(x => x.Channel == channel && x.Name == name))
