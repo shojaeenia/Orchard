@@ -561,3 +561,15 @@ The full CI run #52084530257 passed. The ScrollTrigger geometry spec now validat
 5. Verify event policy GET returns safe defaults for LoginTwoFactor, ProductOrderRegistered and WarrantyStarted; LoginTwoFactor cannot be enabled in this increment.
 6. Verify event channel/template configuration persists but does not send messages before delivery adapters/outbox integration are implemented.
 7. Generate and inspect the EF migration; do not apply it to production without deployment review. Continue with adapter, outbox, OTP lifecycle, order/warranty event and failure/retry tests.
+
+
+## P6-047c — Durable notification outbox and order event
+1. Order creation persists its outbox entries atomically with the order; validation/captcha/cooldown failures enqueue nothing.
+2. Event policy disabled, missing channels, disabled/missing providers, or missing recipient causes a safe non-send result and no order rollback.
+3. Dispatcher claims pending entries safely, records attempt count/timestamps and sanitized status, and applies bounded exponential retry; concurrent workers must not send the same claimed entry.
+4. SMS/Bale HTTP adapters reject non-HTTPS endpoints, apply finite timeout, never log request credentials/body, and treat non-success provider responses as failures.
+5. SMTP adapter validates host/port/from/to and uses TLS where configured; credentials are unprotected only in process memory and never returned or logged.
+6. Delivery history and manual retry are Administrator/SiteManager-only; retry is denied for sent entries and after the maximum attempt count unless explicitly reset by an authorized action.
+7. Delivery records never contain OTP values, full message bodies, provider secrets or raw provider responses; destination is masked in admin views.
+8. LoginTwoFactor remains forced off. WarrantyStarted remains non-dispatching until an authoritative warranty activation event exists.
+9. Generate migration SQL and run full CI. Live SQL migration and actual SMS/Bale/SMTP sends are deployment checks requiring owner credentials.
