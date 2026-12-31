@@ -993,7 +993,7 @@ If a visual requirement cannot be completed without changing an excluded area, d
 
 
 ## P6-047a — Content Recipe entry point
-- [ ] Surface the two existing canonical OrchardCore Recipes in the NewCms Content Management view without duplicating their definitions.
-- [ ] Link to OrchardCore's native Recipe list; preserve Orchard permissions and execution feedback.
-- [ ] Show settings-before-test-data order and disposable-tenant warning.
-- [ ] Validate frontend build/CI; owner verifies actual Recipe execution on a disposable tenant.
+- [x] Surface the two existing canonical OrchardCore Recipes in the NewCms Content Management view without duplicating their definitions.
+- [x] Link to OrchardCore's native Recipe list; preserve Orchard permissions and execution feedback.
+- [x] Show settings-before-test-data order and disposable-tenant warning.
+- [ ] Validate frontend build/CI; owner verifies actual Recipe execution on a disposable tenant. CI did not return a run for the current branch commits; browser and tenant import remain unverified.
