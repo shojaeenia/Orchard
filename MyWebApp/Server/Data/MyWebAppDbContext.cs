@@ -12,6 +12,8 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
     public DbSet<AgentQuoteRequest> AgentQuoteRequests => Set<AgentQuoteRequest>();
     public DbSet<AgentQuoteItem> AgentQuoteItems => Set<AgentQuoteItem>();
+    public DbSet<CommunicationProvider> CommunicationProviders => Set<CommunicationProvider>();
+    public DbSet<NotificationEventPolicy> NotificationEventPolicies => Set<NotificationEventPolicy>();
     public DbSet<CustomerSurvey> Surveys => Set<CustomerSurvey>();
     public DbSet<SurveyQuestion> SurveyQuestions => Set<SurveyQuestion>();
     public DbSet<SurveyResponse> SurveyResponses => Set<SurveyResponse>();
@@ -109,6 +111,22 @@ public sealed class MyWebAppDbContext(DbContextOptions<MyWebAppDbContext> option
             b.Property(x => x.TextValue).HasMaxLength(2000);
             b.HasIndex(x => new { x.SurveyResponseId, x.SurveyQuestionId }).IsUnique();
             b.HasOne(x => x.Question).WithMany().HasForeignKey(x => x.SurveyQuestionId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<CommunicationProvider>(b =>
+        {
+            b.Property(x => x.Name).HasMaxLength(120).IsRequired();
+            b.Property(x => x.Channel).HasMaxLength(16).IsRequired();
+            b.Property(x => x.SettingsJson).HasMaxLength(8000).IsRequired();
+            b.Property(x => x.ProtectedSecrets).HasMaxLength(12000).IsRequired();
+            b.HasIndex(x => new { x.Channel, x.Name }).IsUnique();
+        });
+        modelBuilder.Entity<NotificationEventPolicy>(b =>
+        {
+            b.Property(x => x.EventKey).HasMaxLength(64).IsRequired();
+            b.Property(x => x.ChannelsJson).HasMaxLength(256).IsRequired();
+            b.Property(x => x.Template).HasMaxLength(4000).IsRequired();
+            b.HasIndex(x => x.EventKey).IsUnique();
         });
 
         modelBuilder.Entity<AgentQuoteRequest>(b =>
