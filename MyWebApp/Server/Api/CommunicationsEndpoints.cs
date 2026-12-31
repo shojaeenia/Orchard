@@ -138,8 +138,37 @@ public static class CommunicationsEndpoints
     private static bool IsJsonObject(string? value, int maxLength)
     {
         if (string.IsNullOrWhiteSpace(value) || value.Length > maxLength) return false;
-        try { return JsonNode.Parse(value) is JsonObject; }
+        try
+        {
+            if (JsonNode.Parse(value) is not JsonObject root) return false;
+            return ContainsNoSecretProperties(root);
+        }
         catch (JsonException) { return false; }
+    }
+
+    private static bool ContainsNoSecretProperties(JsonNode node)
+    {
+        if (node is JsonObject obj)
+        {
+            foreach (var property in obj)
+            {
+                var key = property.Key.Replace("_", "", StringComparison.Ordinal)
+                    .Replace("-", "", StringComparison.Ordinal).ToLowerInvariant();
+                if (key.Contains("password", StringComparison.Ordinal) ||
+                    key.Contains("secret", StringComparison.Ordinal) ||
+                    key.Contains("token", StringComparison.Ordinal) ||
+                    key.Contains("apikey", StringComparison.Ordinal) ||
+                    key.Contains("credential", StringComparison.Ordinal))
+                    return false;
+                if (property.Value is not null && !ContainsNoSecretProperties(property.Value)) return false;
+            }
+        }
+        else if (node is JsonArray array)
+        {
+            foreach (var item in array)
+                if (item is not null && !ContainsNoSecretProperties(item)) return false;
+        }
+        return true;
     }
 
     public sealed record ProviderRequest(string Name, string Channel, string SettingsJson,
