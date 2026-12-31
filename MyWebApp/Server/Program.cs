@@ -44,6 +44,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     }
 });
 builder.Services.AddHttpClient();
+builder.Services.AddDataProtection();
 builder.Services.AddSingleton<ILocalCaptchaService, LocalCaptchaService>();
 builder.Services.AddRateLimiter(options =>
 {
@@ -200,6 +201,7 @@ app.MapGet("/api/site/culture", (HttpContext context, IOptions<RequestLocalizati
 });
 
 app.MapAuthEndpoints();
+app.MapCommunicationsEndpoints();
 app.MapOperationalEndpoints();
 app.MapAgentDiscoveryEndpoints();
 app.MapAgentTransactionEndpoints();
