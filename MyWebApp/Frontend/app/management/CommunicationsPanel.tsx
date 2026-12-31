@@ -10,7 +10,8 @@ const emptySettings = '{"endpoint":"","sender":""}';
 
 export default function CommunicationsPanel(){
  const [providers,setProviders]=useState<Provider[]>([]);
- const [policies,setPolicies]=useState<Policy[]>([]); const [deliveries,setDeliveries]=useState<Delivery[]>([]);\n const [testDestinations,setTestDestinations]=useState<Record<number,string>>({});
+ const [policies,setPolicies]=useState<Policy[]>([]); const [deliveries,setDeliveries]=useState<Delivery[]>([]);
+ const [testDestinations,setTestDestinations]=useState<Record<number,string>>({});
  const [name,setName]=useState(""); const [channel,setChannel]=useState("Sms");
  const [settings,setSettings]=useState(emptySettings); const [secretName,setSecretName]=useState("ApiKey");
  const [secretValue,setSecretValue]=useState(""); const [secretName2,setSecretName2]=useState("Password"); const [secretValue2,setSecretValue2]=useState(""); const [busy,setBusy]=useState(false);
