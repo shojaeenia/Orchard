@@ -1538,3 +1538,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Do not create duplicate Recipe files. Add a discoverable entry point in the NewCms Content Management view that directs authorized managers to OrchardCore's native Recipe list; actual execution remains within OrchardCore so its permissions, result reporting and Recipe engine remain authoritative.
 - Display the required execution order and warn that test-data Recipe is a seed intended for a clean/disposable tenant, not a production update.
 - Source-only implementation unless the repository CI can be run; no tenant import or browser execution is claimed.
+
+### P6-047a implementation checkpoint
+- Added `ContentRecipesPanel` to the authorized NewCms Management → Content view. It surfaces the two existing canonical Recipes, displays their purposes and versions, and links to OrchardCore's native `/Admin/Recipes` list for selection/execution.
+- The panel explicitly states the required order (content definitions first, test data second) and warns against running the seed Recipe on production or a tenant containing valuable data.
+- The existing Recipe files and validator were not duplicated or altered. OrchardCore remains responsible for Recipe permissions, execution and result reporting.
+- Added `feature/guarantee` to the MyWebApp CI push branch filter so future commits on this workstream can trigger the repository pipeline. No workflow run was returned for the current commits, so CI is not claimed as passed.
+- Source review only; no browser verification, Recipe import, tenant/database operation, frontend build or end-to-end test was executed.
