@@ -1567,3 +1567,13 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Keep LoginTwoFactor forcibly disabled; do not generate or deliver OTPs until the challenge/verify-before-cookie implementation and security tests are complete. WarrantyStarted remains unconnected until the repository's warranty lifecycle is identified.
 - Provider delivery is external and cannot be verified without credentials. Adapter implementation must validate destinations/configuration, enforce HTTPS for HTTP providers, apply timeouts, sanitize response details, and never persist message bodies/OTP values or secrets in delivery logs.
 - Validation: add migration and regression scenarios, run full CI, inspect generated migration SQL/build output. Do not claim live SQL migration or external delivery.
+
+
+### P6-047c implementation checkpoint — 2026-12-31
+- Added `NotificationOutbox` and `NotificationDeliveryAttempt` entities, EF mappings, and SQL migration `20261231110000_NotificationOutbox`.
+- Added a hosted outbox worker with atomic conditional claims, a five-attempt cap, exponential retry delay, a five-minute processing lease, and sanitized attempt diagnostics. Successful delivery clears the transient message payload; terminal failures retain it only inside the protected admin retry workflow.
+- Added SMS HTTPS JSON, Bale Bot API and SMTP delivery adapters. Provider credentials are unprotected only in process memory; request/response bodies and credentials are not logged. SMTP uses TLS by default and a finite timeout; HTTP sends use a finite timeout.
+- Added admin-only test-send, masked delivery history and failed-item retry endpoints. Provider rename now checks uniqueness before persistence.
+- Connected ProductOrderRegistered: enabled event policies and configured providers create one outbox row per selected channel in the same `SaveChangesAsync` as the order. A provider outage therefore does not undo the order.
+- Bale dispatch uses a configured `DefaultChatId` because the current customer profile has no Bale chat-ID field; SMS and Email use the customer's phone and email. WarrantyStarted remains unconnected because no authoritative warranty lifecycle was identified. LoginTwoFactor remains forced off.
+- Validation boundary: source-level implementation only at this checkpoint. CI for the latest commit, generated migration script, live database migration, provider credentials and real sends remain to be checked; no live delivery is claimed.
