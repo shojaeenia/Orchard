@@ -111,6 +111,7 @@ public static class CommunicationsEndpoints
             var channels = (request.Channels ?? []).Select(NormalizeChannel).ToArray();
             if (channels.Any(x => x is null) || channels.Distinct(StringComparer.OrdinalIgnoreCase).Count() != channels.Length)
                 return Results.BadRequest(new { error = "کانال‌ها باید از میان SMS، بله و ایمیل و بدون تکرار انتخاب شوند." });
+            var normalizedChannels = channels.Select(x => x!).ToArray();
             if ((request.Template?.Length ?? 0) > 4000)
                 return Results.BadRequest(new { error = "قالب پیام بیش از ۴۰۰۰ نویسه است." });
             // LoginTwoFactor remains configuration-only until the secure challenge and delivery flow is deployed.
@@ -121,11 +122,11 @@ public static class CommunicationsEndpoints
                 db.NotificationEventPolicies.Add(item);
             }
             item.IsEnabled = eventKey == "LoginTwoFactor" ? false : request.IsEnabled;
-            item.ChannelsJson = JsonSerializer.Serialize(channels);
+            item.ChannelsJson = JsonSerializer.Serialize(normalizedChannels);
             item.Template = request.Template ?? "";
             item.UpdatedUtc = DateTime.UtcNow;
             await db.SaveChangesAsync();
-            return Results.Ok(new PolicyView(item.EventKey, item.IsEnabled, channels!, item.Template, item.UpdatedUtc));
+            return Results.Ok(new PolicyView(item.EventKey, item.IsEnabled, normalizedChannels, item.Template, item.UpdatedUtc));
         });
 
         return endpoints;
