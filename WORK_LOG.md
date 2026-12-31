@@ -1545,3 +1545,10 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - The existing Recipe files and validator were not duplicated or altered. OrchardCore remains responsible for Recipe permissions, execution and result reporting.
 - Added `feature/guarantee` to the MyWebApp CI push branch filter so future commits on this workstream can trigger the repository pipeline. No workflow run was returned for the current commits, so CI is not claimed as passed.
 - Source review only; no browser verification, Recipe import, tenant/database operation, frontend build or end-to-end test was executed.
+
+
+### P6-047b — Communications foundation and admin configuration — Started
+- Owner requested continuation after the content Recipe panel. Proceeding with the first safe increment of P6-047: centrally managed provider records and per-event channel policy, while keeping 2FA disabled by default and not issuing OTP challenges until delivery adapters and security tests are complete.
+- Re-audited current branch source: OrchardCore owns user identity/cookies; `/api/auth/login` currently signs in immediately after password validation. The operational order endpoint persists orders in EF Core. No warranty-start event boundary was found in the inspected operational endpoint.
+- Planned first increment: persisted provider metadata with protected secret payloads, event-to-channel routing configuration, admin-only API and a Communications section in management. No secrets are supplied, and no live delivery will be attempted.
+- Do not claim end-to-end SMS/Bale/email, 2FA, queued dispatch or warranty notifications complete in this increment. These require provider adapters, outbox/worker, identified warranty lifecycle and dedicated security/integration tests.
