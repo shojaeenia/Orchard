@@ -1530,3 +1530,11 @@ If a visual requirement appears to need a backend/API/data change, stop and desc
 - Initial source audit: current `/api/auth/login` immediately signs in after password validation and the login page expects a completed session; OrchardCore Identity is the authentication authority. A secure two-step challenge must therefore delay cookie issuance until the server verifies the one-time code. Provider delivery and event notifications must be decoupled from core order/warranty transactions.
 - Before implementation, inspect OrchardCore admin authorization/navigation conventions, order and warranty event boundaries, existing EF migration patterns, and test/CI setup. Do not store raw provider secrets or OTP values; do not log OTP contents. No provider credentials or external service accounts have been supplied, so live provider delivery cannot be claimed.
 - Validation plan: add automated tests for disabled-by-default 2FA, centrally enforced provider selection, expiry/attempt limits/replay resistance, provider failure behavior, authorization of settings, notification event dispatch, and migrations; run the full CI pipeline. Real SMS/Bale/email delivery and production migration application remain deployment checks.
+
+
+### P6-047a — Surface existing content Recipes in management — Started
+- Owner clarified that the two requested “instructions” are OrchardCore Recipes, not textual guides, and approved implementation.
+- Repository audit found both canonical Recipes already present in `MyWebApp/Modules/MyWebApp.Content/Recipes/`: `MyWebAppContentSettings.recipe.json` (content definitions only) and `MyWebAppTestData.fa.recipe.json` (Persian test content). The validator also references the separate homepage display-settings Recipe.
+- Do not create duplicate Recipe files. Add a discoverable entry point in the NewCms Content Management view that directs authorized managers to OrchardCore's native Recipe list; actual execution remains within OrchardCore so its permissions, result reporting and Recipe engine remain authoritative.
+- Display the required execution order and warn that test-data Recipe is a seed intended for a clean/disposable tenant, not a production update.
+- Source-only implementation unless the repository CI can be run; no tenant import or browser execution is claimed.
