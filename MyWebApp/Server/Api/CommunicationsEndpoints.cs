@@ -80,6 +80,16 @@ public static class CommunicationsEndpoints
                 provider.Name = normalizedName;
             }
             if (request.SettingsJson is not null) provider.SettingsJson = request.SettingsJson;
+            if (request.IsEnabled == true)
+            {
+                var otherProviders = await db.CommunicationProviders
+                    .Where(x => x.Id != id && x.Channel == provider.Channel && x.IsEnabled).ToListAsync();
+                foreach (var other in otherProviders)
+                {
+                    other.IsEnabled = false;
+                    other.UpdatedUtc = DateTime.UtcNow;
+                }
+            }
             if (request.IsEnabled.HasValue) provider.IsEnabled = request.IsEnabled.Value;
             provider.UpdatedUtc = DateTime.UtcNow;
             await db.SaveChangesAsync();
